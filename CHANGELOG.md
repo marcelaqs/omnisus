@@ -33,6 +33,13 @@
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
 
+### Docs site
+
+- The SIA page (`docs/sources/sia.md`) says that the April 2023 race/colour rule of the
+  DATASUS report to the CIT (`sihsus-737abb0473fe`, p. 2) covers the SIA as well as the
+  SIH: code 99 is no longer accepted from the April 2023 competence on, in `ap_racacor`
+  (APAC) and `racacor` (BPA-I and psychosocial RAAS). The SIA files were not measured.
+
 ### Tests
 
 - The strict date test reads every DBC fixture of every dictionary, DBF `D` dates
