@@ -90,3 +90,53 @@ def test_linkage_refuses_to_skip_a_required_base(monkeypatch, tmp_path, dbc_fixt
     assert "Faltam: sinasc_nascidos_vivos." in texto
     assert "verificacoes" not in defs
     assert baixados == []
+
+
+def _resumo_de(contagens, validacao=95.0):
+    """The notebook's ``resumo`` on a cascade given as ``(pares, pares no controle)`` per
+    pass. The input is a pass report (counts), not DATASUS bytes: what is under test is
+    the verdict rule of CONTEXT.md ("Viable linkage")."""
+    import importlib.util
+
+    import polars as pl
+
+    spec = importlib.util.spec_from_file_location("notebook_linkage_regra", LINKAGE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _, defs = module.ferramentas_de_linkage.run(pl=pl)
+    passos = pl.DataFrame(
+        [
+            {"passo": n, "chaves": "k", "pares": reais, "pares no controle negativo": controle}
+            for n, (reais, controle) in enumerate(contagens, start=1)
+        ]
+    ).with_columns(
+        (100 * pl.col("pares no controle negativo") / pl.col("pares"))
+        .round(1)
+        .alias("% estimado por acaso")
+    )
+    pares = pl.DataFrame(
+        {"passo": [n for n, (reais, _) in enumerate(contagens, start=1) for _ in range(reais)]},
+        schema={"passo": pl.Int32},
+    )
+    a = pl.DataFrame({"id": range(2 * pares.height)})
+    return defs["resumo"]("teste", a, pares, passos, "validação", validacao)
+
+
+def test_veredito_decide_passo_a_passo():
+    """#88: CONTEXT.md, "Every kept pass has at most 5% estimated chance". A pass at 10%
+    makes the linkage "com cautela" even when the summed chance is 1.8%."""
+    linha = _resumo_de([(1000, 10), (100, 10)])
+    assert linha["% estimado por acaso"] == 10.0
+    assert linha["veredito"] == "com cautela"
+    assert _resumo_de([(1000, 10), (100, 5)])["veredito"] == "viável"
+
+
+def test_passo_acima_de_20_por_cento_torna_o_linkage_nao_viavel():
+    """#88: CONTEXT.md, "Above 20% chance, or when a pass's control finds as many pairs
+    as the pass itself, it is 'not viable'": the pass is not dropped and the linkage
+    does not go on."""
+    acima = _resumo_de([(1000, 0), (50, 20)])
+    assert acima["pares"] == 1050
+    assert acima["passos reprovados"] == "2"
+    assert acima["veredito"] == "não viável"
+    assert _resumo_de([(1000, 0), (5, 5)])["veredito"] == "não viável"
