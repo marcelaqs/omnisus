@@ -5,6 +5,7 @@ server."""
 from __future__ import annotations
 
 import io
+import json
 import zipfile
 from importlib.resources import files
 from pathlib import Path
@@ -13,15 +14,24 @@ import polars as pl
 import pytest
 from dbfread2 import DBF
 from scripts.build_bootstrap_zip import (
+    ENCODING,
+    NEW_MUNICIPALITIES,
+    SIGTAP,
+    TABELAS,
+    TERRITORIAL,
     _from_territorial,
+    _member,
+    assemble,
     aux_cid10,
     aux_municipios,
     parse_tb_cid,
     sigtap_cid10,
 )
 
+from omnisus.metadata import sources_registry
+
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
-SIGTAP = FIXTURES / "sigtap"
+SIGTAP_FIXTURES = FIXTURES / "sigtap"
 # tb_cid.txt codes that CID10.DBF (2020) lacks: the 9 of the first review, plus A925, A97,
 # C823 to C826 and W460 to W469.
 MISSING = [
@@ -45,8 +55,10 @@ SITUACAO = ["ATIVO", "EXTIN", "IGNOR", "TRANS"]
 
 
 def tb_cid_files() -> tuple[list[str], list[str]]:
-    layout = (SIGTAP / "tb_cid_layout_202610.txt").read_text(encoding="latin-1").splitlines()
-    lines = (SIGTAP / "tb_cid_202610.txt").read_text(encoding="latin-1").splitlines()
+    layout = (
+        (SIGTAP_FIXTURES / "tb_cid_layout_202610.txt").read_text(encoding="latin-1").splitlines()
+    )
+    lines = (SIGTAP_FIXTURES / "tb_cid_202610.txt").read_text(encoding="latin-1").splitlines()
     return layout, lines
 
 
@@ -142,3 +154,101 @@ def test_a_territorial_code_cadmun_already_has_stops_the_build() -> None:
     """CADMUN with Pinto Bandeira, built from the real record: the clash the build refuses."""
     with pytest.raises(SystemExit, match=r"CADMUN already has \['431454'\]"):
         aux_municipios([_from_territorial(PINTO_BANDEIRA)], [PINTO_BANDEIRA])
+
+
+# The build put together from sources already read (#170): the TABELAS files are whole or
+# their first records (tests/fixtures/FIXTURES.md, auxiliares/), as the build reads them.
+AUXILIARES = FIXTURES / "auxiliares"
+TABELAS_FIXTURES = {
+    "TABUF.DBF": "TABUF.DBF",
+    "CADMUN.DBF": "CADMUN_excerpt.dbf",
+    "CID10.DBF": "CID10_excerpt.dbf",
+    "CIDCAP10.DBF": "CIDCAP10.DBF",
+    "TABOCUP.DBF": "TABOCUP_excerpt.dbf",
+    "TABPAIS.DBF": "TABPAIS.DBF",
+}
+
+
+def _registered(url: str) -> dict[str, str]:
+    """The source the build records for ``url``: what ``fetch`` returns after its check."""
+    entry = next(s for s in sources_registry()["sources"] if s["url"] == url)
+    return {"url": url, "sha256": entry["sha256"]}
+
+
+def _read_tabelas() -> dict:
+    return {
+        name: (
+            [dict(r) for r in DBF(AUXILIARES / fixture, encoding=ENCODING[name])],
+            _registered(TABELAS + name),
+        )
+        for name, fixture in TABELAS_FIXTURES.items()
+    }
+
+
+def _assemble(tmp_path: Path, territorial: list[dict] | None = None) -> zipfile.ZipFile:
+    layout, lines = tb_cid_files()
+    records = list(TB_MUNICIP.values()) if territorial is None else territorial
+    out = tmp_path / "auxiliares-bootstrap.zip"
+    assemble(
+        _read_tabelas(),
+        (records, _registered(TERRITORIAL)),
+        (layout, lines, _registered(SIGTAP)),
+        out,
+    )
+    return zipfile.ZipFile(out)
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory: pytest.TempPathFactory) -> zipfile.ZipFile:
+    return _assemble(tmp_path_factory.mktemp("build"))
+
+
+def _table(built: zipfile.ZipFile, table: str) -> pl.DataFrame:
+    return pl.read_parquet(built.read(f"{table}.parquet"))
+
+
+def test_the_built_aux_cid10_holds_every_sigtap_code_cid10_lacks(
+    built: zipfile.ZipFile,
+) -> None:
+    cid10 = {r["CID10"] for r in _read_tabelas()["CID10.DBF"][0]}
+    sigtap = set(parse_tb_cid(*tb_cid_files()))
+    codes = list(_table(built, "aux_cid10")["codigo"])
+    assert len(codes) == len(set(codes))
+    assert set(codes) == cid10 | sigtap
+    assert {"A97", "N185", "W469"} <= set(codes) - cid10
+
+
+def test_the_built_aux_municipios_appends_the_six(built: zipfile.ZipFile) -> None:
+    codes = list(_table(built, "aux_municipios")["codigo_6"])
+    assert len(codes) == 20 + 6
+    assert sorted(codes[20:]) == sorted(NEW_MUNICIPALITIES)
+
+
+def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -> None:
+    tabelas = {name: source for name, (_, source) in _read_tabelas().items()}
+    cbo = _member("sim/CBO2002.CNV")[1]
+    blocks = _member("sim/CID10-grup_d.cnv")[1]
+    manifest = json.loads(built.read("manifest.json"))
+    assert {table: entry["sources"] for table, entry in manifest.items()} == {
+        "aux_uf": [tabelas["TABUF.DBF"]],
+        "aux_municipios": [tabelas["CADMUN.DBF"], _registered(TERRITORIAL)],
+        "aux_cid10": [
+            tabelas["CID10.DBF"],
+            tabelas["CIDCAP10.DBF"],
+            blocks,
+            _registered(SIGTAP),
+        ],
+        "aux_ocupacoes": [tabelas["TABOCUP.DBF"], cbo],
+        "aux_paises": [tabelas["TABPAIS.DBF"]],
+    }
+    assert {table: entry["rows"] for table, entry in manifest.items()} == {
+        table: _table(built, table).height for table in manifest
+    }
+
+
+@pytest.mark.parametrize("missing", NEW_MUNICIPALITIES)
+def test_a_tb_municip_without_one_of_the_six_stops_the_build(missing: str, tmp_path: Path) -> None:
+    territorial = [r for code, r in TB_MUNICIP.items() if code != missing]
+    with pytest.raises(SystemExit, match=r"tb_municip\.dbf lacks some of"):
+        _assemble(tmp_path, territorial)
+    assert not (tmp_path / "auxiliares-bootstrap.zip").exists()
