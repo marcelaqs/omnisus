@@ -10,12 +10,13 @@ Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
   re-wrapped by `scripts/dbc_excerpt.py`; `source_sha256` is the digest of the
   full server file. They are the first records unless `note` names the first one
   kept (0-based, `--first`) or the filter `--where COLUMN=V1,V2` that kept every
-  record holding one of the values, in file order. A `.dbf` excerpt is a plain DBF,
+  record holding one of the values, in the order of the values. A `.dbf` excerpt is a plain DBF,
   not re-wrapped as a DBC; when its source is a member of an archive, `source` is
   `<archive URL>#<member>`, `source_sha256` the archive's digest and `note` gives the
   member's. A CSV excerpt from a zip (`cnes_base/`) keeps the
-  header line and the records `note` names, byte for byte, re-zipped under the
-  member's name. A `blanked:` list in `note` names the columns
+  header line and the records `note` names, byte for byte and in that order, re-zipped
+  under the member's name; `scripts/csv_excerpt.py --where` cuts it again from the
+  server file, and `blanked:` there means emptied (`""`). A `blanked:` list in `note` names the columns
   `--blank` filled with spaces because they hold a CPF or CNS in clear
   (AGENTS.md, "Never commit"); `COLUMN:FLAG=VALUE` blanks only the records whose
   `FLAG` holds `VALUE`. Every other byte of those records is as published.
