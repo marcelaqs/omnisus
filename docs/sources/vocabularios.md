@@ -58,6 +58,12 @@ que não resolve (`tests/unit/test_references.py`).
   build só aceita os quatro do enum do dicionário (`ATIVO`, `EXTIN`, `IGNOR`, `TRANS`),
   parando diante de `REG ADM`, `IGNR` ou outro valor. `NU_AREA` vem vazio em Nazária,
   Pescaria Brava e Balneário Rincão, e a `area` fica nula nesses três.
+- **`510183` Boa Esperança do Norte (MT) não está na tabela.** A base territorial tem 74
+  códigos que o CADMUN não tem, 7 deles `ATIVO`: os seis acima e `510183`, com
+  `DT_INSTAL` 2024. Ele é o único dos sete fora do `br_municgestor.cnv` do SIH, e três
+  arquivos do RD de MT de 2025 e 2026 não o gravam
+  (`evidence/2026-11-29-tb-municip-fora-do-cadmun/`, com a lista dos 74). A issue #180
+  decide se ele entra.
 - **Coordenadas nulas em 91 municípios.** O CADMUN grava 0 e 0 nas linhas de ignorado
   (27), transferidos (60) e em 4 ativos; o lake guarda nulo, porque 0°, 0° fica no
   Atlântico.
