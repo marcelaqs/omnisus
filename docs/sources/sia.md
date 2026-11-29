@@ -138,6 +138,11 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   cirurgia bariátrica (`AB`, p. 12) e tratamento dialítico (p. 14), e nenhum código, com
   2 caracteres, em
   medicamentos (p. 7).
+- O `CARAT_AT.CNV` lista a chave `0-` e o `RACA_COR.CNV`, a chave ` D` (com espaço à
+  esquerda), e os mapas as guardam como estão. No PA de RR e no AQ e no AR de AL, um
+  arquivo por mês de 2008-01 a 2026-07 (7.646.253 registros), nenhuma das duas aparece
+  (`evidence/2026-11-29-sia-catend-racacor/`). Os campos lidos que têm a chave trazem um
+  issue aberto com esse alcance; os outros campos e as outras UFs não foram lidos (#73).
 - Os cinco dicionários de APAC decodificam `ap_ufdif` e `ap_mndif` a partir de
   `Invasao.CNV`, ligado pelo DEF de cada laudo de APAC no pacote oficial
   `TAB_SIA.zip` (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
