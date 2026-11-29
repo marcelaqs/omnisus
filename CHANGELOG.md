@@ -8,6 +8,38 @@
   SINAN national files no longer fall back to the Python reader. `API_VERSION` stays 2
   (#149).
 
+## v0.5.2 — 2026-11-29
+
+**Upgrading from 0.5.1:** no parser version changed (the import still reads the same
+`encoding` and `x-identity` of every dictionary), so a 0.5.1 lake keeps every scope;
+`load` downloads nothing again. The date fields of `sih_aih_reduzida_1998_2007` and
+`sih_aih_rejeitada_erro` change type from text to date (below).
+
+### API
+
+- `TransactionStateError` is exported from `omnisus`; `Lake.transaction()` documents
+  that the error of a body undone by the ROLLBACK leaves unchanged with the handle
+  usable, and that a failed ROLLBACK leaves as `TransactionStateError` (#253).
+- `publications()` documents every key it returns, among them `managed` and
+  `scope_json`, and a test fails when a key has no documentation (#248).
+- `describe_dataset("ibge_populacao")["storage"]` names the base table
+  `ibge_population` (`canonical_table`, `canonical_key`) and `manifest_table`; its
+  `provenance` is the manifest, not `LakeReader.publications()` (#252).
+- `latest_estimate_edition()` returns the year of the IBGE estimate's latest edition,
+  the only one `import_ibge_populacao(census=False)` accepts; `IbgeUnavailable` when
+  the IBGE does not answer (#249).
+
+### Import
+
+- `fetch_dbc_bytes` and the CNES full-base download share one retry loop
+  (`fetch.with_retries`, `fetch.retrieve`); the transient 550 and `OMNISUS_FTP_HOST`
+  are tested on both (#159).
+- Development: `scripts/dbc_excerpt.py --where COLUMN=V1,V2` keeps chosen records and
+  reads or writes plain DBF; the six territorial municipalities are a recorded fixture
+  instead of transcribed records (#163). `scripts/csv_excerpt.py` cuts a CSV excerpt
+  from a zip member again from the server file (#161), and
+  `build_bootstrap_zip.assemble` is tested apart from the download (#170).
+
 ### Dictionaries
 
 - `sim_obitos` 2.16.1 and `sim_obitos_externos`, `sim_obitos_infantis` and
@@ -52,6 +84,42 @@
   with a cancelled AIH; in the `RD` files every AIH with the mark has the manager's CPF,
   and from 2015-08 the mark is in 0.04% of the AIH. `evidence/2026-11-28-sih-homonimo/`
   has the counts, the passages and the list of the documents read.
+- `sih_aih_reduzida` 2.35.0 (rule 1.5.0): `proc_rea` and `proc_solic` reference
+  `aux_sigtap_procedimentos`, joined on the code and the competência of the month of
+  admission (`left(dt_inter, 6)`); a competência not imported gives no name (#8).
+  `RDRR2503` is the reference of RD layout 6 and 459 RD files from 2025-03 to 2026-07
+  are validated sources, so harmonised categories now cover 2020-01 to 2026-07 (#86).
+  `nat_jur` gains the labels of `natjurc.cnv` and `cnaer` those of `CNAE.CNV`; code
+  `000` of `cnaer` stays unlabelled, with the issue `cnaer-000-sem-fonte` (#7).
+- `sih_aih_rejeitada` 1.13.0: `nat_jur` and `cnaer` gain the same labels, and `000` of
+  `cnaer` the same issue (#7).
+- `sih_aih_rejeitada_erro` 1.2.0: `dt_inter` and `dt_saida` become dates `yyyyMMdd`,
+  measured in the 4,984 ER files of the server and without a document (issue
+  `formato-sem-documento`; `evidence/2026-11-29-er-datas`) (#9).
+- `sih_aih_reduzida_1992_1997` 1.3.0 and `sih_aih_reduzida_1998_2007` 1.5.0: `nasc`,
+  `dt_inter` and `dt_saida` of 1998-2007 become dates `yyyyMMdd`; in 1992-1997 they
+  stay text, with the issue `data-aammdd-sem-seculo`. `marca_uti` gains the map of the
+  `MARCAUTI.CNV` of its era, and the fields without a CNV are recorded as such (#12).
+- `sim_obitos_externos`, `sim_obitos_infantis` and `sim_obitos_maternos` 1.11.2: the
+  applicability of the 13 fields that cited `validated_sources` becomes `unknown`
+  instead of `confirmed`, because these dictionaries have no validated source (#177).
+- The `sinan_tuberculose` and `sinan_chagas` pages say that `TUBEBR19` and `CHAGBR19`
+  publish one-character codes right-aligned (`' 2'`); the value stays as published
+  (`evidence/2026-11-29-sinan-codigos-alinhados/`) (#146).
+- `sia_producao_ambulatorial` 1.4.1, `sia_apac_quimioterapia` 0.6.2 and
+  `sia_apac_radioterapia` 1.5.1: the fields whose CNV map holds the literal keys `0-`
+  (`CARAT_AT.CNV`) or ` D` (`RACA_COR.CNV`) get an open issue: neither key appears in
+  the 7,646,253 records of PA of RR and AQ and AR of AL, one file per month from
+  2008-01 to 2026-07 (`evidence/2026-11-29-sia-catend-racacor/`). Maps and reader
+  unchanged (#73).
+- `sia_apac_cirurgia_bariatrica` 0.7.0, `sia_bpa_individualizado` 0.9.0,
+  `sia_apac_fistula_arteriovenosa` 1.5.0 and
+  `sia_apac_acompanhamento_multiprofissional` 1.2.0 declare a reference to
+  `aux_cid10.codigo` on their CID fields (#175).
+- `cnes_estabelecimentos` 2.4.0: the dictionary declares the 208 fields of the ST, and
+  `tpgestao`, `niv_dep`, `clientel`, `atividad` and `vinc_sus` gain the label of the
+  CNV of TAB_CNES (#70). TP_PFPJ, legal nature and CPF in the name were measured in
+  201701, 201901, 202101 and 202312; the 201701 ZIP of the server does not open (#158).
 
 ## v0.5.1 — 2026-11-28
 
