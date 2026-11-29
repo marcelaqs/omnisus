@@ -1,5 +1,6 @@
-"""The pure parts of scripts/build_bootstrap_zip.py, on the SIGTAP and base files the
-build reads (tests/fixtures/FIXTURES.md); the build itself needs the DATASUS server."""
+"""The pure parts of scripts/build_bootstrap_zip.py, on excerpts of the SIGTAP and base
+files the build reads (tests/fixtures/FIXTURES.md); the build itself needs the DATASUS
+server."""
 
 from __future__ import annotations
 
@@ -10,6 +11,7 @@ from pathlib import Path
 
 import polars as pl
 import pytest
+from dbfread2 import DBF
 from scripts.build_bootstrap_zip import (
     _from_territorial,
     aux_cid10,
@@ -18,7 +20,8 @@ from scripts.build_bootstrap_zip import (
     sigtap_cid10,
 )
 
-SIGTAP = Path(__file__).resolve().parents[2] / "fixtures" / "sigtap"
+FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
+SIGTAP = FIXTURES / "sigtap"
 # tb_cid.txt codes that CID10.DBF (2020) lacks: the 9 of the first review, plus A925, A97,
 # C823 to C826 and W460 to W469.
 MISSING = [
@@ -27,30 +30,14 @@ MISSING = [
 ]  # fmt: skip
 
 
-# Records of tb_municip.dbf in 06-base_territorial_jun26.zip (SHA-256 f6e06a67...316a;
-# tb_municip.dbf SHA-256 a99e4594fcfa824212536b589cf6ebe2adec9a9f3c18047b88fb836a6fce20f3,
-# 5725 records), as dbfread2 reads them with cp1252, unchanged. Transcribed, not committed
-# as a file: the DBF is 1.2 MB.
-PINTO_BANDEIRA = {
-    "CO_MUNICIP": "431454", "CO_MUNICDV": "4314548", "CO_STATUS": "ATIVO", "CO_TIPO": "ATIVO",
-    "DS_NOME": "Pinto Bandeira", "UF": "RS", "MACRORREGI": "4310",
-    "DS_NOMEPAD": "PINTO BANDEIRA", "DS_OBSERV": "S", "CO_REGIAO": "4", "CO_UF": "43",
-    "CO_ALTER": "", "CO_ALTERDV": "", "IN_CAPITAL": "N", "IN_AMAZLEG": "N", "IN_SEMIAR": "",
-    "IN_FRONTZN": "N", "DT_INSTAL": "2013", "DT_EXTIN": "", "CO_SUCESS": "", "NU_ORDEM": "",
-    "NU_ORDMAP": "", "NU_LATITUD": "-29,09777778", "NU_LONGIT": "-51,45027778",
-    "NU_ALTITUD": "638", "NU_AREA": "104,821",
-}  # fmt: skip
-# Nazária, all 26 fields as dbfread2 reads them from the same tb_municip.dbf, unchanged;
-# nothing is inherited from Pinto Bandeira.
-NAZARIA = {
-    "CO_MUNICIP": "220672", "CO_MUNICDV": "2206720", "CO_STATUS": "ATIVO", "CO_TIPO": "ATIVO",
-    "DS_NOME": "Nazaria", "UF": "PI", "MACRORREGI": "2208", "DS_NOMEPAD": "NAZARIA",
-    "DS_OBSERV": "S", "CO_REGIAO": "2", "CO_UF": "22", "CO_ALTER": "", "CO_ALTERDV": "",
-    "IN_CAPITAL": "N", "IN_AMAZLEG": "N", "IN_SEMIAR": "", "IN_FRONTZN": "N",
-    "DT_INSTAL": "2009", "DT_EXTIN": "", "CO_SUCESS": "", "NU_ORDEM": "", "NU_ORDMAP": "",
-    "NU_LATITUD": "-5,346925", "NU_LONGIT": "-42,8140484695768", "NU_ALTITUD": "72",
-    "NU_AREA": "",
-}  # fmt: skip
+# The six records of tb_municip.dbf in 06-base_territorial_jun26.zip that CADMUN.DBF
+# lacks, as dbfread2 reads them with cp1252 (auxiliares/tb_municip_excerpt.dbf).
+TB_MUNICIP = {
+    r["CO_MUNICIP"]: dict(r)
+    for r in DBF(FIXTURES / "auxiliares" / "tb_municip_excerpt.dbf", encoding="cp1252")
+}
+PINTO_BANDEIRA = TB_MUNICIP["431454"]
+NAZARIA = TB_MUNICIP["220672"]  # the one without NU_AREA
 # CO_STATUS of the 5725 records: ATIVO 5571, REG ADM 63, TRANS 60, IGNR 27, EXTIN 2,
 # IGNOR 2 (evidence/2026-10-31-tb-municip-co-status/). The build takes only the enum of
 # aux_municipios.yaml, CADMUN's four.

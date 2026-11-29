@@ -1,14 +1,19 @@
 # Fixture provenance
 
 Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
-`tests/fixtures/cnv/`, `tests/fixtures/sigtap/` and `tests/fixtures/cnes_base/` has one row here (AGENTS.md, zero-assumption policy, rule 2).
+`tests/fixtures/cnv/`, `tests/fixtures/sigtap/`, `tests/fixtures/cnes_base/` and
+`tests/fixtures/auxiliares/` has one row here (AGENTS.md, zero-assumption policy, rule 2).
 `tests/unit/test_fixture_provenance.py` enforces it.
 
 - `whole`: the unchanged server file; `source_sha256` is its digest.
 - `excerpt`: `records` consecutive records of the server file named in `source`,
   re-wrapped by `scripts/dbc_excerpt.py`; `source_sha256` is the digest of the
   full server file. They are the first records unless `note` names the first one
-  kept (0-based, `--first`). A CSV excerpt from a zip (`cnes_base/`) keeps the
+  kept (0-based, `--first`) or the filter `--where COLUMN=V1,V2` that kept every
+  record holding one of the values, in file order. A `.dbf` excerpt is a plain DBF,
+  not re-wrapped as a DBC; when its source is a member of an archive, `source` is
+  `<archive URL>#<member>`, `source_sha256` the archive's digest and `note` gives the
+  member's. A CSV excerpt from a zip (`cnes_base/`) keeps the
   header line and the records `note` names, byte for byte, re-zipped under the
   member's name. A `blanked:` list in `note` names the columns
   `--blank` filled with spaces because they hold a CPF or CNS in clear
@@ -31,6 +36,7 @@ zone), or `unknown`.
 
 | file | kind | source | server_modified | source_sha256 | records | note |
 | --- | --- | --- | --- | --- | --- | --- |
+| auxiliares/tb_municip_excerpt.dbf | excerpt | ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip#tb_municip.dbf | 2026-06-24T10:46 | f6e06a674cf7c83693df6a230b2068ea2e257c27970050ca320353e42688316a | 6 | --where CO_MUNICIP=150475,220672,421265,422000,431454,500627, the six municipalities CADMUN.DBF lacks; member SHA-256 a99e4594fcfa824212536b589cf6ebe2adec9a9f3c18047b88fb836a6fce20f3, 5725 records |
 | cnes_base/BASE_DE_DADOS_CNES_202312.ZIP | excerpt | ftp://ftp.datasus.gov.br/cnes/BASE_DE_DADOS_CNES_202312.ZIP#tbEstabelecimento202312.csv | 2024-01-12T21:27 | b7933bb5af98e594d3b39652d28c1129b03844c2715594138cb264cc8d51bd42 | 6 | records with CO_CNES 2320886, 2319659, 0860638, 6185177, 4339517, 3107981 (the only one with TP_PFPJ=1, a pessoa física); blanked: NU_TELEFONE, NU_FAX, NO_EMAIL, NU_CPF, CO_USUARIO, CO_CPFDIRETORCLN, REG_DIRETORCLN, NO_USUARIO_GEO, NO_RAZAO_SOCIAL:TP_PFPJ=1, NO_FANTASIA:TP_PFPJ=1, NO_LOGRADOURO:TP_PFPJ=1, NU_ENDERECO:TP_PFPJ=1, NO_COMPLEMENTO:TP_PFPJ=1, NO_BAIRRO:TP_PFPJ=1, CO_CEP:TP_PFPJ=1, NU_ALVARA:TP_PFPJ=1, DT_EXPEDICAO:TP_PFPJ=1, DT_VAL_LIC_SANI:TP_PFPJ=1, NO_URL:TP_PFPJ=1, NU_LATITUDE:TP_PFPJ=1, NU_LONGITUDE:TP_PFPJ=1, NO_FANTASIA_ABREV:TP_PFPJ=1 |
 | cnv/DNNOVA.CNV | member | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Auxiliar/Arq_Para_Tabulacao_A_Partir_1996.zip#Arquivos Auxiliares para Tabulação a partir de 1996/DNNOVA.CNV | 2026-07-09T19:46 | c8ea069a96007e047ac47b5b8594b5d3b5a0ec92a81616e47cf7ff91ac425b33 | | archive SHA-256 de43d0c99630e3229d0c23e00ceca7b13eb41d80b5108da769d61c248aed1ab6; code written in column 60, outside the TabWin layout |
 | cnv/IDADEDET.CNV | member | ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Auxiliar/TAB_SIA.zip#CNV/IDADEDET.CNV | 2026-09-15T23:18 | 47e02370f68924ac1748e526215b95a12a2942a97ea216e96f4ad9c562954d6e | | archive SHA-256 e5812b51d802b2fe3d0c7988a24d694b97a7998a9f2f5cff390b0b4103e74d98; the same bytes as TAB_SIH `CNV/IDADEDET.CNV` |
