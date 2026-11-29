@@ -76,6 +76,12 @@ The FTP importers return `ImportReport`; inspect `report.failed`, `report.skippe
 and `report.ok`. `import_ibge_populacao` returns `list[ImportResult]`, while
 `import_cnes_master` and `import_cnes_master_ftp` return the number of records written.
 
+`import_ibge_populacao` writes the base table `ibge_population` (one row per
+`publication_id`, `codigo_ibge` and `ano`) and its manifest `ibge_population_manifest`;
+`ibge_populacao` is a view over the base table that refuses an ambiguous value. Read
+the base table when you pin a snapshot with `AT (VERSION => N)`.
+`describe_dataset("ibge_populacao")["storage"]` names both tables.
+
 `import_research` is the researcher door: it requires `run_id` and defaults to
 `policy="skip_same"`. It refuses `append`. `import_dataset` remains the operator
 API and still appends unless a policy is set.

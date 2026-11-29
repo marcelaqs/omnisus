@@ -11,8 +11,13 @@ from omnisus.lake.sql import qualified
 from omnisus.sources._base import ImportResult
 from omnisus.sources.ibge.fetch import fetch_pop_by_year
 from omnisus.sources.ibge.parse import pop_json_to_lazyframe
+from omnisus.transforms.dictionaries import load_dicionario
 
-_VIEW_ERROR = "ambiguous IBGE population publication; select a publication_id from ibge_population"
+# The dictionary names the relations; describe_dataset() publishes the same names.
+_DICTIONARY = load_dicionario("ibge_populacao").raw
+_TABLE: str = _DICTIONARY["x-canonical-table"]
+_MANIFEST: str = _DICTIONARY["x-manifest-table"]
+_VIEW_ERROR = f"ambiguous IBGE population publication; select a publication_id from {_TABLE}"
 
 
 async def import_pop_year(*, year: int, lake: Lake, product: str) -> ImportResult:
@@ -85,9 +90,9 @@ async def import_pop_year(*, year: int, lake: Lake, product: str) -> ImportResul
                 raise ValueError(
                     "unrecognized ibge_populacao view exists; explicit migration required"
                 )
-        result = lake.ingest("ibge_population", data, partition_by=("ano",))
+        result = lake.ingest(_TABLE, data, partition_by=("ano",))
         result.publication_id = publication_id
-        lake.ingest("ibge_population_manifest", manifest)
+        lake.ingest(_MANIFEST, manifest)
         if not existing:
             # Static SQL; names are quoted and all source values travel through ingest.
             con.execute(
@@ -95,6 +100,6 @@ async def import_pop_year(*, year: int, lake: Lake, product: str) -> ImportResul
                 "SELECT codigo_ibge, ano, CASE WHEN "
                 "count(*) OVER (PARTITION BY codigo_ibge, ano) = 1 "
                 f"THEN populacao ELSE error('{_VIEW_ERROR}') END AS populacao "
-                f"FROM {qualified(lake.alias, 'ibge_population')}"
+                f"FROM {qualified(lake.alias, _TABLE)}"
             )
     return result
