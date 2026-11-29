@@ -20,12 +20,17 @@ Arquivo de estabelecimentos (ST) do Cadastro Nacional de Estabelecimentos de Sa�
 - O layout ST numera os campos de 1 a 203 (Informe CNES 2017-06, p. 3–11) e não traz
   o nome do estabelecimento (p. 3–11).
 - O dicionário da biblioteca descreve a base como "CNES — Estabelecimentos (ST)", não
-  declara chave primária e declara 12 colunas
+  declara chave primária e declara, na ordem do arquivo, os 208 campos que `STRR2401` e
+  `STSP2212` publicam, mais as 4 colunas que a importação acrescenta
   (`src/omnisus/data/dicionarios/cnes_estabelecimentos.yaml`, `title` e
-  `schema.fields`, sem `primaryKey`).
+  `schema.fields`, sem `primaryKey`;
+  `tests/unit/sources/cnes/test_estabelecimentos_campos.py`).
+- Rótulos de código só existem onde uma tabela CNV do `TAB_CNES.zip` decodifica o campo
+  pelo `Estabelecimento.def`: `tp_unid`, `turno_at`, `tpgestao`, `niv_dep`, `clientel`,
+  `atividad` e `vinc_sus`. Os demais campos ficam sem rótulo.
 - A importação grava as colunas do arquivo com nomes em minúsculas e acrescenta `ano`,
-  `uf`, `mes` e `_source_release` a cada linha, então a tabela guarda também as
-  colunas que o dicionário não declara
+  `uf`, `mes` e `_source_release` a cada linha, então a tabela guarda também uma
+  coluna que um arquivo traga e o dicionário não declare
   (`src/omnisus/sources/datasus_ftp/staging.py`, `dbc_bytes_to_parquet`;
   `src/omnisus/sources/datasus_ftp/_runner.py`, `ingest_raw`).
 - `cpf_cnpj` traz o CPF do estabelecimento, se pessoa física, ou o CNPJ, se pessoa
