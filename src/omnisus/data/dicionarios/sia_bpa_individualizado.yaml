@@ -4,7 +4,7 @@ profile: tabular-data-resource
 # latin-1 e OBRIGATORIO: o CNS cifrado usa bytes 0x7B-0x84 e 0x81 e
 # indefinido em cp1252 (UnicodeDecodeError). Medido em BIAC2401/BIRR2401.
 encoding: latin-1
-x-version: "0.8.0"
+x-version: "0.9.0"
 schema:
   fields:
     # ========================================================================
@@ -114,6 +114,8 @@ schema:
     - name: cidpri
       type: string
       label: CID-10 principal (sem ponto)
+      foreignKeys:
+        - { fields: cidpri, reference: { resource: aux_cid10, fields: codigo } }
     - name: catend
       type: string
       label: Caráter do atendimento

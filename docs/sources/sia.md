@@ -138,6 +138,11 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   cirurgia bariátrica (`AB`, p. 12) e tratamento dialítico (p. 14), e nenhum código, com
   2 caracteres, em
   medicamentos (p. 7).
+- O `CARAT_AT.CNV` lista a chave `0-` e o `RACA_COR.CNV`, a chave ` D` (com espaço à
+  esquerda), e os mapas as guardam como estão. No PA de RR e no AQ e no AR de AL, um
+  arquivo por mês de 2008-01 a 2026-07 (7.646.253 registros), nenhuma das duas aparece
+  (`evidence/2026-11-29-sia-catend-racacor/`). Os campos lidos que têm a chave trazem um
+  issue aberto com esse alcance; os outros campos e as outras UFs não foram lidos (#73).
 - Os cinco dicionários de APAC decodificam `ap_ufdif` e `ap_mndif` a partir de
   `Invasao.CNV`, ligado pelo DEF de cada laudo de APAC no pacote oficial
   `TAB_SIA.zip` (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
@@ -354,3 +359,25 @@ Também declaram referência a `aux_cid10.codigo` os campos de CID-10 de
 dos testes (AD de RR e SP, PS de RR e SP, AM e ATD de RR, AN do PA, SAD do MA), onde o
 único valor sem linha na `aux_cid10` é o `0000`. No ATD de RR de 2024-01, `ap_cidpri`
 é `0000` em todas as 358 linhas.
+
+`sia_apac_cirurgia_bariatrica` (`ABO`) declara referência a `aux_cid10.codigo` só em
+`ap_cidcas`. O DEF pós-cirurgia relaciona `AP_CIDPRI`, `AP_CIDSEC` e `AP_CIDCAS` a
+`S_CID.DBF`, mas o `ABOSP2401` não tem os dois primeiros: publica `CO_CIDPRIM` e
+`CO_CIDSEC`, que o DEF não nomeia e que ficam sem referência. No `ABOSP2401`,
+`ap_cidcas` é C(4), 357 das 844 linhas têm um código com linha na `aux_cid10`, e as
+outras 487 têm `0000`. `sia_bpa_individualizado` declara referência em `cidpri`, o único
+campo de CID do BPA-I. O `TAB_SIA.zip` não tem DEF do BPA-I; `cidpri` é C(4) nas quatro
+fixtures (BI de RR de 2022-01 e 2024-01 e os dois trechos do BI de MG de 2024-12), onde
+o único valor sem linha na `aux_cid10` é o `0000`.
+
+`sia_apac_fistula_arteriovenosa` (`ACF`) declara referência em `ap_cidpri`, `ap_cidsec` e
+`ap_cidcas`, os três campos que o seu DEF relaciona a `S_CID.DBF`. São C(4) no `ACFRR2401`
+e no `ACFSP2401`; no `ACFSP2401` inteiro (581 linhas), `ap_cidcas` tem 73 códigos com
+linha na `aux_cid10` e `0000` nas outras, e `ap_cidpri` e `ap_cidsec` são `0000` em todas.
+`sia_apac_acompanhamento_multiprofissional` (`AMP`), que não tem DEF, declara referência
+só em `ap_cidcas`: no `AMPSP2401` inteiro (681 linhas), 83 têm código com linha na
+`aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todas as
+linhas do `AMPDF2401` e do `AMPSP2401` e ficam sem referência. Também fica sem referência
+`sia_apac_acompanhamento_bariatrica` (`AB`): os três campos de CID são `0000` em todas as
+linhas do `ABSE2507` (5) e do `ABSP2507` (993) (#175). As contagens dos arquivos de SP
+inteiros estão em `evidence/2026-11-29-sia-cid-ab-acf-amp/`.

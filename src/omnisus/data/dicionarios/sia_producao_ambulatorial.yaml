@@ -2,7 +2,7 @@ name: sia_producao_ambulatorial
 title: SIASUS — Produção ambulatorial (PA)
 profile: tabular-data-resource
 encoding: latin-1
-x-version: "1.4.0"
+x-version: "1.4.1"
 x-source-format: dbc
 x-evidence:
   physical_schema: sia_pa_rr_2024_01_mini.dbc, 60 fields; observed 2026-09-22
@@ -407,6 +407,10 @@ schema:
           locator: 'Producao_Ambulatorial.DEF: XCarater de Atendimento., PA_CATEND, 1, CNV/CARAT_AT.CNV;
             CNV/CARAT_AT.CNV'
         note: Mapa do CNV.
+      issues:
+      - id: chave-do-cnv-nao-publicada
+        status: open
+        description: 'O CARAT_AT.CNV (linha 12), de onde vem o mapa, lista a chave ''0-'' entre os códigos de "CARATER DE ATENDIMENTO INVALIDO", e o leitor a guarda como chave literal. O censo de evidence/2026-11-29-sia-catend-racacor/ (lido em 2026-11-29) contou os bytes de PA_CATEND nos 223 arquivos PARR, um por mês de 2008-01 a 2026-07, 6878281 registros: nenhum é ''0-''. O censo leu uma UF (RR) e não diz que a chave nunca é publicada; o mapa fica como o CNV o escreve (#73).'
   - name: pa_idade
     type: string
   - name: idademin
@@ -489,6 +493,10 @@ schema:
           pages: []
           locator: 'Producao_Ambulatorial.DEF: XRaça/Cor Paciente, PA_RACACOR, 1, CNV/RACA_COR.CNV; CNV/RACA_COR.CNV'
         note: Mapa do CNV.
+      issues:
+      - id: chave-do-cnv-nao-publicada
+        status: open
+        description: 'O RACA_COR.CNV (linha 11), de onde vem o mapa, lista a chave '' D'' entre os códigos de "RAÇA/COR (OUTROS INDEVIDOS)", e o leitor a guarda como chave literal. O censo de evidence/2026-11-29-sia-catend-racacor/ (lido em 2026-11-29) contou os bytes de PA_RACACOR nos 223 arquivos PARR, um por mês de 2008-01 a 2026-07, 6878281 registros: nenhum é '' D''. O censo leu uma UF (RR) e não diz que a chave nunca é publicada; o mapa fica como o CNV o escreve (#73).'
   - name: pa_munpcn
     type: string
   - name: pa_qtdpro
