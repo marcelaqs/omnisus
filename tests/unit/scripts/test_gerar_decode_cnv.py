@@ -83,8 +83,6 @@ _RJ_FIXTURES = ("sih_rj_rr_2024_01_mini", "sih_rj_sp_2022_03_excerpt", "sih_rj_s
 SIH_FIELDS_WAITING_FOR_A_MEMBER = {
     ("sih_aih_reduzida", "nat_jur"): (("sih_rr_2024_01_mini",), {"1236", "1244", "2062"}),
     ("sih_aih_reduzida", "cnaer"): (("sih_rr_2024_01_mini",), {"000"}),
-    ("sih_aih_rejeitada", "nat_jur"): (("sih_rj_rr_2024_01_mini",), {"1236", "1244"}),
-    ("sih_aih_rejeitada", "cnaer"): (("sih_rj_rr_2024_01_mini",), {"000"}),
     ("sih_aih_rejeitada", "gestor_cod"): (_RJ_FIXTURES, {""}),
 }
 # The wording of a `sem_cnv` reason; each formula is checked against the packaged DEF,

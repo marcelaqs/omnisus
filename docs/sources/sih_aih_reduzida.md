@@ -571,12 +571,18 @@ Em `sih_aih_reduzida` e `sih_aih_rejeitada`, `CONTRAC.CNV` (`contracep1` e `cont
   `largura-difere-do-documento` de cada um dos seis campos.
 - Se o layout vale para arquivos processados depois de 2016-03: o documento é o informe
   desse processamento (p. 1).
-- `nat_jur` e `cnaer` (no RD e no RJ) e `gestor_cod` (no RJ) ficam sem rótulo: o DEF
-  liga cada um a tabelas do `TAB_SIH.zip` que ainda não estão empacotadas (`NATJUR.CNV`,
+- `nat_jur` e `cnaer` (no RD) e `gestor_cod` (no RJ) ficam sem rótulo: o DEF liga cada
+  um a tabelas do `TAB_SIH.zip` que ainda não estão empacotadas (`NATJUR.CNV`,
   `NATJURC.CNV`, `ESFERAJUR.CNV` e `ESFERAJURC.CNV`; `CNAEG.CNV` e `CNAE.CNV`;
   `AUTORIZ.CNV`), e a escolha do vínculo está na issue #7. O `vinculos.json` registra o
   motivo em `sem_cnv`. Nas fixtures, `cnaer` é `000` em todas as linhas e o `gestor_cod`
   do RJ vem em branco; o `gestor_cod` do RD é relacionado a `DBF/LIBGESTOR.DBF`.
+- No RJ, `nat_jur` tem os rótulos do `natjurc.cnv` e `cnaer` os do `CNAE.CNV`, as
+  escolhas da issue #7. No `natjurc.cnv` da edição do `TAB_SIH.zip` lida em 2026-11-27
+  (`sih-tab-2491e8d4f2db`), cada rótulo traz o código antes do nome e vem sem acento
+  (`1244` "124-4 Municipio"). O `CNAE.CNV` não lista `000`, que as fixtures do RJ
+  publicam em todas as linhas: o código fica sem rótulo, com a issue
+  `cnaer-000-sem-fonte`.
 - Os demais campos que o `RD2008.DEF` e o `RJ2008.DEF` ligam a um CNV e que ficam sem
   mapa (19 no RD, 18 no RJ) também estão em `sem_cnv`, com as linhas do DEF e o motivo:
   agrupamento do código (capítulo e grupo da CID, ano e mês das datas, região e UF do
