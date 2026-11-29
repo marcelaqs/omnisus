@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1992_1997
 title: "SIHSUS: AIH reduzida (RD), 1992-01 a 1997-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.2.0
+x-version: 1.2.1
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -71,6 +71,20 @@ schema:
     type: string
   - name: nasc
     type: string
+    x-metadata:
+      issues:
+      - id: data-aammdd-sem-seculo
+        status: open
+        description: >-
+          A coluna grava a data com 6 algarismos (aammdd): o censo
+          (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá NASC C6 em todos os
+          arquivos de 1992-01 a 1997-12, e todo valor de sih_rd_rr_1994_12_mini e
+          sih_rd_rr_1997_09_mini tem 6 algarismos. Nenhuma fonte registrada dá o século, e
+          o RD.DEF dos três pacotes da era não tem linha para NASC: o campo fica string,
+          sem x-format. Lido como 19aa, o nasc '941227' do RDRR9412 é posterior ao dt_inter
+          '941222' do mesmo registro, que tem idade 99; o mesmo vale para '941202' e
+          '941201', também com idade 99. De 1998-01 em diante, o campo é C8 e se lê como
+          yyyyMMdd em sih_aih_reduzida_1998_2007 (issue #12, decisão 2).
   - name: sexo
     type: string
     x-decode:
@@ -123,8 +137,36 @@ schema:
     type: number
   - name: dt_inter
     type: string
+    x-metadata:
+      issues:
+      - id: data-aammdd-sem-seculo
+        status: open
+        description: >-
+          A coluna grava a data com 6 algarismos (aammdd): o censo
+          (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá DT_INTER C6 em todos os
+          arquivos de 1992-01 a 1997-12, e todo valor de sih_rd_rr_1994_12_mini e
+          sih_rd_rr_1997_09_mini tem 6 algarismos. O RD.DEF dos três pacotes da era liga o
+          ano (ANO.CNV) à posição 1 e o mês (MESES.CNV) à posição 3 de DT_INTER nas linhas
+          "Ano intern (92-97)" e "Mês intern (92-97)" (sih_199201_199712/RD.DEF, linhas
+          237-238); nenhuma linha dá o dia, e nenhuma fonte registrada dá o século: o campo
+          fica string, sem x-format. De 1998-01 em diante, o campo é C8 e se lê como
+          yyyyMMdd em sih_aih_reduzida_1998_2007 (issue #12, decisão 2).
   - name: dt_saida
     type: string
+    x-metadata:
+      issues:
+      - id: data-aammdd-sem-seculo
+        status: open
+        description: >-
+          A coluna grava a data com 6 algarismos (aammdd): o censo
+          (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá DT_SAIDA C6 em todos os
+          arquivos de 1992-01 a 1997-12, e todo valor de sih_rd_rr_1994_12_mini e
+          sih_rd_rr_1997_09_mini tem 6 algarismos. O RD.DEF dos três pacotes da era liga o
+          ano (ANO.CNV) à posição 1 e o mês (MESES.CNV) à posição 3 de DT_SAIDA nas linhas
+          "Ano saída (92-97)" e "Mês saída (92-97)" (sih_199201_199712/RD.DEF, linhas
+          241-242); nenhuma linha dá o dia, e nenhuma fonte registrada dá o século: o campo
+          fica string, sem x-format. De 1998-01 em diante, o campo é C8 e se lê como
+          yyyyMMdd em sih_aih_reduzida_1998_2007 (issue #12, decisão 2).
   - name: diag_princ
     type: string
     x-metadata:

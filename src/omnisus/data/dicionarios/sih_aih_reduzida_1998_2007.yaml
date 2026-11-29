@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1998_2007
 title: "SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.2.0
+x-version: 1.3.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -75,7 +75,56 @@ schema:
   - name: munic_res
     type: string
   - name: nasc
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sihsus-f6084d22de30
+          pages: [1]
+          locator: 'ARQUIVO REDUZIDA - SIHD, linha NASC C 8: "DATA DE NASCIMENTO DO PACIENTE (AAAAMMDD)"'
+        note: Medido, não lido, de 1998-01 a 2006-03 (issue formato-sem-documento). O Layout_REDUZIDA.pdf dá AAAAMMDD só ao layout 19 (2006-04 a 2007-12); o RD.DEF dos três pacotes da era não tem linha para NASC.
+      observations:
+      - file: RDRR0407.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0407.dbc
+        sha256: 8960203d29ae9b0ed7ab84fc3587d5a2b068ea402c7265f3bc36fc86f6735138
+        data_period: '2004-07'
+        uf: RR
+        field_name: nasc
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2004_07_excerpt, os 91 registros do excerto de RDRR0407 (a partir do registro 481 de 1.314).
+        observed:
+          pattern: yyyyMMdd
+          filled: 91
+          valid: 91
+          valid_min: '1959-11-24'
+          valid_max: '1990-07-23'
+          also_valid_as_ddMMyyyy: 0
+      - file: RDRR0712.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0712.dbc
+        sha256: d6c5838ec19f4cd595f44835cbc3468bf8691299fccdbdbde13ae4d9292d3371
+        data_period: '2007-12'
+        uf: RR
+        field_name: nasc
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2007_12_mini, os 1.496 registros de RDRR0712 (GESTOR_CPF em branco).
+        observed:
+          pattern: yyyyMMdd
+          filled: 1496
+          valid: 1496
+          valid_min: '1909-09-20'
+          valid_max: '2007-12-11'
+          also_valid_as_ddMMyyyy: 296
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 1, dá NASC como C 8, "DATA DE NASCIMENTO DO PACIENTE (AAAAMMDD)", mas o documento é o layout 19 do censo, o dos arquivos de 2006-04 a 2007-12 (evidence/2026-11-18-layout-reduzida-sihd/); de 1998-01 a 2006-03 nenhuma fonte registrada dá o formato. O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá NASC C8 em todos os arquivos de 1998-01 a 2007-12. O formato yyyyMMdd foi medido nas 91 linhas do excerto de RDRR0407 e nas 1.496 do RDRR0712, todas com 8 dígitos e data válida; não vale como documento. O RD.DEF dos três pacotes da era não tem linha para NASC.'
   - name: sexo
     type: string
     x-decode:
@@ -161,9 +210,125 @@ schema:
   - name: us_tot
     type: number
   - name: dt_inter
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sihsus-f6084d22de30
+          pages: [1]
+          locator: 'ARQUIVO REDUZIDA - SIHD, linha DT_INTER C 8: "DATA DA INTERNACAO (AAAAMMDD)"'
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF, linhas 235-236: XAno de internação, DT_INTER, 3, ANO.CNV; XMês de internação, DT_INTER, 5, MESES.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF, linhas 237-238: XAno de internação, DT_INTER, 3, ANO.CNV; XMês de internação, DT_INTER, 5, MESES.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF, linhas 236-237: XAno de internação, DT_INTER, 3, ANO.CNV; XMês de internação, DT_INTER, 5, MESES.CNV'
+        note: Medido, não lido, de 1998-01 a 2006-03 (issue formato-sem-documento). O Layout_REDUZIDA.pdf dá AAAAMMDD só ao layout 19 (2006-04 a 2007-12); o RD.DEF dos três pacotes da era põe o ano na posição 3 e o mês na 5 de DT_INTER, e nenhuma fonte lida dá a posição do dia.
+      observations:
+      - file: RDRR0407.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0407.dbc
+        sha256: 8960203d29ae9b0ed7ab84fc3587d5a2b068ea402c7265f3bc36fc86f6735138
+        data_period: '2004-07'
+        uf: RR
+        field_name: dt_inter
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2004_07_excerpt, os 91 registros do excerto de RDRR0407 (a partir do registro 481 de 1.314).
+        observed:
+          pattern: yyyyMMdd
+          filled: 91
+          valid: 91
+          valid_min: '2004-04-13'
+          valid_max: '2004-07-06'
+          also_valid_as_ddMMyyyy: 91
+      - file: RDRR0712.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0712.dbc
+        sha256: d6c5838ec19f4cd595f44835cbc3468bf8691299fccdbdbde13ae4d9292d3371
+        data_period: '2007-12'
+        uf: RR
+        field_name: dt_inter
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2007_12_mini, os 1.496 registros de RDRR0712 (GESTOR_CPF em branco).
+        observed:
+          pattern: yyyyMMdd
+          filled: 1496
+          valid: 1496
+          valid_min: '2007-01-01'
+          valid_max: '2007-12-29'
+          also_valid_as_ddMMyyyy: 1496
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 1, dá DT_INTER como C 8, "DATA DA INTERNACAO (AAAAMMDD)", mas o documento é o layout 19 do censo, o dos arquivos de 2006-04 a 2007-12 (evidence/2026-11-18-layout-reduzida-sihd/); de 1998-01 a 2006-03 nenhuma fonte registrada dá o formato. O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá DT_INTER C8 em todos os arquivos de 1998-01 a 2007-12. O formato yyyyMMdd foi medido nas 91 linhas do excerto de RDRR0407 e nas 1.496 do RDRR0712, todas com 8 dígitos e data válida; não vale como documento. O RD.DEF dos três pacotes da era (sih-tab-b433310785e0, sih-tab-171271844c06, sih-tab-80582969071f) liga o ano (ANO.CNV) à posição 3 e o mês (MESES.CNV) à posição 5 de DT_INTER; não tem linha para o dia, e ANO.CNV e MESES.CNV não estão empacotados, então a largura de cada parte não foi lida.'
   - name: dt_saida
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sihsus-f6084d22de30
+          pages: [1]
+          locator: 'ARQUIVO REDUZIDA - SIHD, linha DT_SAIDA C 8: "DATA DA SAIDA (AAAAMMDD)"'
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF, linhas 239-240: XAno de saída, DT_SAIDA, 3, ANO.CNV; XMês de saída, DT_SAIDA, 5, MESES.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF, linhas 241-242: XAno de saída, DT_SAIDA, 3, ANO.CNV; XMês de saída, DT_SAIDA, 5, MESES.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF, linhas 240-241: XAno de saída, DT_SAIDA, 3, ANO.CNV; XMês de saída, DT_SAIDA, 5, MESES.CNV'
+        note: Medido, não lido, de 1998-01 a 2006-03 (issue formato-sem-documento). O Layout_REDUZIDA.pdf dá AAAAMMDD só ao layout 19 (2006-04 a 2007-12); o RD.DEF dos três pacotes da era põe o ano na posição 3 e o mês na 5 de DT_SAIDA, e nenhuma fonte lida dá a posição do dia.
+      observations:
+      - file: RDRR0407.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0407.dbc
+        sha256: 8960203d29ae9b0ed7ab84fc3587d5a2b068ea402c7265f3bc36fc86f6735138
+        data_period: '2004-07'
+        uf: RR
+        field_name: dt_saida
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2004_07_excerpt, os 91 registros do excerto de RDRR0407 (a partir do registro 481 de 1.314).
+        observed:
+          pattern: yyyyMMdd
+          filled: 91
+          valid: 91
+          valid_min: '2004-04-15'
+          valid_max: '2004-07-29'
+          also_valid_as_ddMMyyyy: 91
+      - file: RDRR0712.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0712.dbc
+        sha256: d6c5838ec19f4cd595f44835cbc3468bf8691299fccdbdbde13ae4d9292d3371
+        data_period: '2007-12'
+        uf: RR
+        field_name: dt_saida
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2007_12_mini, os 1.496 registros de RDRR0712 (GESTOR_CPF em branco).
+        observed:
+          pattern: yyyyMMdd
+          filled: 1496
+          valid: 1496
+          valid_min: '2007-07-01'
+          valid_max: '2007-12-31'
+          also_valid_as_ddMMyyyy: 1496
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 1, dá DT_SAIDA como C 8, "DATA DA SAIDA (AAAAMMDD)", mas o documento é o layout 19 do censo, o dos arquivos de 2006-04 a 2007-12 (evidence/2026-11-18-layout-reduzida-sihd/); de 1998-01 a 2006-03 nenhuma fonte registrada dá o formato. O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá DT_SAIDA C8 em todos os arquivos de 1998-01 a 2007-12. O formato yyyyMMdd foi medido nas 91 linhas do excerto de RDRR0407 e nas 1.496 do RDRR0712, todas com 8 dígitos e data válida; não vale como documento. O RD.DEF dos três pacotes da era (sih-tab-b433310785e0, sih-tab-171271844c06, sih-tab-80582969071f) liga o ano (ANO.CNV) à posição 3 e o mês (MESES.CNV) à posição 5 de DT_SAIDA; não tem linha para o dia, e ANO.CNV e MESES.CNV não estão empacotados, então a largura de cada parte não foi lida.'
   - name: diag_princ
     type: string
   - name: diag_secun
