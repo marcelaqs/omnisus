@@ -1,4 +1,4 @@
-"""Cut a real DATASUS DBC down to a run of its records, or blank columns, as a valid DBC.
+"""Cut a real DATASUS DBC down to some of its records, or blank columns, as a valid DBC.
 
 Used to build small real fixtures from files too large to commit
 (AGENTS.md, zero-assumption policy, rule 2). The output keeps the original
@@ -8,6 +8,12 @@ tests/fixtures/FIXTURES.md.
 
     uv run python scripts/dbc_excerpt.py SOURCE.dbc OUT.dbc --records 200
     uv run python scripts/dbc_excerpt.py SOURCE.dbc OUT.dbc --records 5 --first 152398
+
+``--where COLUMN=V1,V2`` keeps instead every record whose ``COLUMN`` holds one of the
+values, in file order, and stops if a value is in no record. A source or an output named
+``.dbf`` is read or written as a plain DBF, without the DBC wrapping.
+
+    uv run python scripts/dbc_excerpt.py tb_municip.dbf OUT.dbf --where CO_MUNICIP=150475,220672
 
 ``--blank COLUMN`` fills a column with spaces in every record, and
 ``--blank COLUMN:FLAG=VALUE`` only in the records whose ``FLAG`` column holds
@@ -153,6 +159,28 @@ def excerpt_dbf(dbf: bytes, records: int, first: int = 0) -> bytes:
     return header + body + _END_OF_FILE
 
 
+def select_dbf(dbf: bytes, column: str, values: list[str]) -> bytes:
+    """The DBF header (record count changed) and, in file order, every record whose
+    ``column`` holds one of ``values`` (compared without the padding spaces)."""
+    offset, width = _columns(dbf)[column]
+    available = int.from_bytes(dbf[4:8], "little")
+    header_length = int.from_bytes(dbf[8:10], "little")
+    record_length = int.from_bytes(dbf[10:12], "little")
+    kept: list[bytes] = []
+    found: set[str] = set()
+    for index in range(available):
+        start = header_length + index * record_length
+        record = dbf[start : start + record_length]
+        cell = record[offset : offset + width].decode("latin-1").strip()
+        if cell in values:
+            kept.append(record)
+            found.add(cell)
+    if missing := [v for v in values if v not in found]:
+        raise ValueError(f"no record with {column} {', '.join(missing)}")
+    header = dbf[:4] + len(kept).to_bytes(4, "little") + dbf[8:header_length]
+    return header + b"".join(kept) + _END_OF_FILE
+
+
 def _columns(dbf: bytes) -> dict[str, tuple[int, int]]:
     """Column name -> (offset in the record, width); offset 0 is the deletion flag."""
     header_length = int.from_bytes(dbf[8:10], "little")
@@ -200,16 +228,24 @@ def main() -> None:
     parser.add_argument("output", type=Path)
     parser.add_argument("--records", type=int, help="records to keep; all when omitted")
     parser.add_argument("--first", type=int, default=0, help="0-based index of the first record")
+    parser.add_argument("--where", help="COLUMN=V1,V2: keep the records holding one of the values")
     parser.add_argument(
         "--blank", action="append", default=[], help="COLUMN or COLUMN:FLAG=VALUE to blank"
     )
     args = parser.parse_args()
-    if args.records is None and not args.blank:
-        parser.error("give --records, --blank or both")
-    dbf = decompress_bytes(args.source.read_bytes())
+    if args.records is not None and args.where:
+        parser.error("give --records or --where, not both")
+    if args.records is None and not args.where and not args.blank:
+        parser.error("give --records, --where, --blank or a pair of them")
+    raw = args.source.read_bytes()
+    dbf = raw if args.source.suffix.lower() == ".dbf" else decompress_bytes(raw)
     if args.records is not None:
         dbf = excerpt_dbf(dbf, args.records, args.first)
-    args.output.write_bytes(dbc_from_dbf(blank_dbf(dbf, args.blank)))
+    if args.where:
+        column, _, values = args.where.partition("=")
+        dbf = select_dbf(dbf, column, values.split(","))
+    dbf = blank_dbf(dbf, args.blank)
+    args.output.write_bytes(dbf if args.output.suffix.lower() == ".dbf" else dbc_from_dbf(dbf))
     print(f"wrote {args.output} ({int.from_bytes(dbf[4:8], 'little')} records)")
 
 

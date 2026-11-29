@@ -12,6 +12,7 @@ from scripts.dbc_excerpt import (
     excerpt_dbc,
     excerpt_dbf,
     implode,
+    select_dbf,
 )
 
 from omnisus.sources.datasus_ftp.dbc import _python_decompress, decompress_bytes
@@ -133,3 +134,36 @@ def test_blank_with_a_condition_keeps_the_other_records() -> None:
     )
     for sexo, before, after in pairs:
         assert after == (b" " * len(before) if sexo.strip() == b"1" else before)
+
+
+def _record(dbf: bytes, index: int) -> bytes:
+    _, header_length, record_length = _geometry(dbf)
+    start = header_length + index * record_length
+    return dbf[start : start + record_length]
+
+
+def test_where_keeps_the_chosen_records_in_file_order() -> None:
+    """Three municipalities of occurrence that occur once each in the real file (#163)."""
+    original = decompress_bytes(REAL.read_bytes())
+    cells = [cell.decode("latin-1").strip() for cell in _cells(original, "CODMUNOCOR")]
+    chosen = ["510622", "130185", "330455"]
+    indexes = sorted(cells.index(code) for code in chosen)
+    assert [cells.count(code) for code in chosen] == [1, 1, 1]
+    selected = select_dbf(original, "CODMUNOCOR", chosen)
+    _, header_length, record_length = _geometry(original)
+    assert _geometry(selected) == (3, header_length, record_length)
+    assert selected[12:header_length] == original[12:header_length]
+    assert selected[header_length:] == b"".join(_record(original, i) for i in indexes) + b"\x1a"
+
+
+def test_where_keeps_every_record_with_a_repeated_value() -> None:
+    original = decompress_bytes(REAL.read_bytes())
+    cells = [cell.decode("latin-1").strip() for cell in _cells(original, "SEXO")]
+    selected = select_dbf(original, "SEXO", ["2"])
+    assert _geometry(selected)[0] == cells.count("2") > 1
+
+
+def test_where_a_value_the_file_lacks_fails() -> None:
+    original = decompress_bytes(REAL.read_bytes())
+    with pytest.raises(ValueError, match="no record with CODMUNOCOR 999999"):
+        select_dbf(original, "CODMUNOCOR", ["510622", "999999"])
