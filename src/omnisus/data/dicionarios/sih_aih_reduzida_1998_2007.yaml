@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1998_2007
 title: "SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.2.0
+x-version: 1.5.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -74,8 +74,59 @@ schema:
     type: string
   - name: munic_res
     type: string
+    foreignKeys:
+    - { fields: munic_res, reference: { resource: aux_municipios, fields: codigo_6 } }
   - name: nasc
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sihsus-f6084d22de30
+          pages: [1]
+          locator: 'ARQUIVO REDUZIDA - SIHD, linha NASC C 8: "DATA DE NASCIMENTO DO PACIENTE (AAAAMMDD)"'
+        note: Medido, não lido, de 1998-01 a 2006-03 (issue formato-sem-documento). O Layout_REDUZIDA.pdf dá AAAAMMDD só ao layout 19 (2006-04 a 2007-12); o RD.DEF dos três pacotes da era não tem linha para NASC.
+      observations:
+      - file: RDRR0407.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0407.dbc
+        sha256: 8960203d29ae9b0ed7ab84fc3587d5a2b068ea402c7265f3bc36fc86f6735138
+        data_period: '2004-07'
+        uf: RR
+        field_name: nasc
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2004_07_excerpt, os 91 registros do excerto de RDRR0407 (a partir do registro 481 de 1.314).
+        observed:
+          pattern: yyyyMMdd
+          filled: 91
+          valid: 91
+          valid_min: '1959-11-24'
+          valid_max: '1990-07-23'
+          also_valid_as_ddMMyyyy: 0
+      - file: RDRR0712.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0712.dbc
+        sha256: d6c5838ec19f4cd595f44835cbc3468bf8691299fccdbdbde13ae4d9292d3371
+        data_period: '2007-12'
+        uf: RR
+        field_name: nasc
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2007_12_mini, os 1.496 registros de RDRR0712 (GESTOR_CPF em branco).
+        observed:
+          pattern: yyyyMMdd
+          filled: 1496
+          valid: 1496
+          valid_min: '1909-09-20'
+          valid_max: '2007-12-11'
+          also_valid_as_ddMMyyyy: 296
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 1, dá NASC como C 8, "DATA DE NASCIMENTO DO PACIENTE (AAAAMMDD)", mas o documento é o layout 19 do censo, o dos arquivos de 2006-04 a 2007-12 (evidence/2026-11-18-layout-reduzida-sihd/); de 1998-01 a 2006-03 nenhuma fonte registrada dá o formato. O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá NASC C8 em todos os arquivos de 1998-01 a 2007-12. O formato yyyyMMdd foi medido nas 91 linhas do excerto de RDRR0407 e nas 1.496 do RDRR0712, todas com 8 dígitos e data válida; não vale como documento. O RD.DEF dos três pacotes da era não tem linha para NASC.'
   - name: sexo
     type: string
     x-decode:
@@ -118,6 +169,126 @@ schema:
     type: integer
   - name: marca_uti
     type: string
+    x-decode:
+      '00': UTI tipo I ou não utilizou UTI
+      '01': UTI adulto nível II
+      '02': UTI adulto nível III
+      '03': UTI neonatal nível III
+      '04': UTI transplante pediatria
+      '05': UTI transplante adulto
+      '06': UTI neonatal nível II
+      '07': UTI pediátrica nível II
+      '08': UTI pediátrica nível III
+      '09': UTI de queimados
+      '10': Ignorado
+      '11': Ignorado
+      '12': Ignorado
+      '13': Ignorado
+      '14': Ignorado
+      '15': Ignorado
+      '16': Ignorado
+      '17': Ignorado
+      '18': Ignorado
+      '19': Ignorado
+      '20': Ignorado
+      '21': Ignorado
+      '22': Ignorado
+      '23': Ignorado
+      '24': Ignorado
+      '25': Ignorado
+      '26': Ignorado
+      '27': Ignorado
+      '28': Ignorado
+      '29': Ignorado
+      '30': Ignorado
+      '31': Ignorado
+      '32': Ignorado
+      '33': Ignorado
+      '34': Ignorado
+      '35': Ignorado
+      '36': Ignorado
+      '37': Ignorado
+      '38': Ignorado
+      '39': Ignorado
+      '40': Ignorado
+      '41': Ignorado
+      '42': Ignorado
+      '43': Ignorado
+      '44': Ignorado
+      '45': Ignorado
+      '46': Ignorado
+      '47': Ignorado
+      '48': Ignorado
+      '49': Ignorado
+      '50': Ignorado
+      '51': Ignorado
+      '52': Ignorado
+      '53': Ignorado
+      '54': Ignorado
+      '55': Ignorado
+      '56': Ignorado
+      '57': Ignorado
+      '58': Ignorado
+      '59': Ignorado
+      '60': Ignorado
+      '61': Ignorado
+      '62': Ignorado
+      '63': Ignorado
+      '64': Ignorado
+      '65': Ignorado
+      '66': Ignorado
+      '67': Ignorado
+      '68': Ignorado
+      '69': Ignorado
+      '70': Ignorado
+      '71': Ignorado
+      '72': Ignorado
+      '73': Ignorado
+      '74': Ignorado
+      '75': Ignorado
+      '76': Ignorado
+      '77': Ignorado
+      '78': Ignorado
+      '79': Ignorado
+      '80': Ignorado
+      '81': Ignorado
+      '82': Ignorado
+      '83': Ignorado
+      '84': Ignorado
+      '85': Ignorado
+      '86': Ignorado
+      '87': Ignorado
+      '88': Ignorado
+      '89': Ignorado
+      '90': Ignorado
+      '91': Ignorado
+      '92': Ignorado
+      '93': Ignorado
+      '94': Ignorado
+      '95': Ignorado
+      '96': Ignorado
+      '97': Ignorado
+      '98': Ignorado
+      '99': Ignorado
+    x-metadata:
+      claims:
+      - target: /field/codes
+        value_sha256: 93e2322e021011274207fa5d915f553281a36f8d456cd7cff2cad5112eb4e639
+        status: verified_in_source
+        checked_at: '2026-09-29'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: XTipo de UTI, MARCA_UTI, 1, MARCAUTI.CNV; MARCAUTI.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: XTipo de UTI, MARCA_UTI, 1, MARCAUTI.CNV; MARCAUTI.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF: XTipo de UTI, MARCA_UTI, 1, MARCAUTI.CNV; MARCAUTI.CNV'
+        note: Mapa do CNV.
   - name: uti_int_in
     type: integer
   - name: uti_int_an
@@ -161,13 +332,133 @@ schema:
   - name: us_tot
     type: number
   - name: dt_inter
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sihsus-f6084d22de30
+          pages: [1]
+          locator: 'ARQUIVO REDUZIDA - SIHD, linha DT_INTER C 8: "DATA DA INTERNACAO (AAAAMMDD)"'
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF, linhas 235-236: XAno de internação, DT_INTER, 3, ANO.CNV; XMês de internação, DT_INTER, 5, MESES.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF, linhas 237-238: XAno de internação, DT_INTER, 3, ANO.CNV; XMês de internação, DT_INTER, 5, MESES.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF, linhas 236-237: XAno de internação, DT_INTER, 3, ANO.CNV; XMês de internação, DT_INTER, 5, MESES.CNV'
+        note: Medido, não lido, de 1998-01 a 2006-03 (issue formato-sem-documento). O Layout_REDUZIDA.pdf dá AAAAMMDD só ao layout 19 (2006-04 a 2007-12); o RD.DEF dos três pacotes da era põe o ano na posição 3 e o mês na 5 de DT_INTER, e nenhuma fonte lida dá a posição do dia.
+      observations:
+      - file: RDRR0407.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0407.dbc
+        sha256: 8960203d29ae9b0ed7ab84fc3587d5a2b068ea402c7265f3bc36fc86f6735138
+        data_period: '2004-07'
+        uf: RR
+        field_name: dt_inter
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2004_07_excerpt, os 91 registros do excerto de RDRR0407 (a partir do registro 481 de 1.314).
+        observed:
+          pattern: yyyyMMdd
+          filled: 91
+          valid: 91
+          valid_min: '2004-04-13'
+          valid_max: '2004-07-06'
+          also_valid_as_ddMMyyyy: 91
+      - file: RDRR0712.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0712.dbc
+        sha256: d6c5838ec19f4cd595f44835cbc3468bf8691299fccdbdbde13ae4d9292d3371
+        data_period: '2007-12'
+        uf: RR
+        field_name: dt_inter
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2007_12_mini, os 1.496 registros de RDRR0712 (GESTOR_CPF em branco).
+        observed:
+          pattern: yyyyMMdd
+          filled: 1496
+          valid: 1496
+          valid_min: '2007-01-01'
+          valid_max: '2007-12-29'
+          also_valid_as_ddMMyyyy: 1496
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 1, dá DT_INTER como C 8, "DATA DA INTERNACAO (AAAAMMDD)", mas o documento é o layout 19 do censo, o dos arquivos de 2006-04 a 2007-12 (evidence/2026-11-18-layout-reduzida-sihd/); de 1998-01 a 2006-03 nenhuma fonte registrada dá o formato. O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá DT_INTER C8 em todos os arquivos de 1998-01 a 2007-12. O formato yyyyMMdd foi medido nas 91 linhas do excerto de RDRR0407 e nas 1.496 do RDRR0712, todas com 8 dígitos e data válida; não vale como documento. O RD.DEF dos três pacotes da era (sih-tab-b433310785e0, sih-tab-171271844c06, sih-tab-80582969071f) liga o ano (ANO.CNV) à posição 3 e o mês (MESES.CNV) à posição 5 de DT_INTER; não tem linha para o dia, e ANO.CNV e MESES.CNV não estão empacotados, então a largura de cada parte não foi lida.'
   - name: dt_saida
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sihsus-f6084d22de30
+          pages: [1]
+          locator: 'ARQUIVO REDUZIDA - SIHD, linha DT_SAIDA C 8: "DATA DA SAIDA (AAAAMMDD)"'
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF, linhas 239-240: XAno de saída, DT_SAIDA, 3, ANO.CNV; XMês de saída, DT_SAIDA, 5, MESES.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF, linhas 241-242: XAno de saída, DT_SAIDA, 3, ANO.CNV; XMês de saída, DT_SAIDA, 5, MESES.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF, linhas 240-241: XAno de saída, DT_SAIDA, 3, ANO.CNV; XMês de saída, DT_SAIDA, 5, MESES.CNV'
+        note: Medido, não lido, de 1998-01 a 2006-03 (issue formato-sem-documento). O Layout_REDUZIDA.pdf dá AAAAMMDD só ao layout 19 (2006-04 a 2007-12); o RD.DEF dos três pacotes da era põe o ano na posição 3 e o mês na 5 de DT_SAIDA, e nenhuma fonte lida dá a posição do dia.
+      observations:
+      - file: RDRR0407.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0407.dbc
+        sha256: 8960203d29ae9b0ed7ab84fc3587d5a2b068ea402c7265f3bc36fc86f6735138
+        data_period: '2004-07'
+        uf: RR
+        field_name: dt_saida
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2004_07_excerpt, os 91 registros do excerto de RDRR0407 (a partir do registro 481 de 1.314).
+        observed:
+          pattern: yyyyMMdd
+          filled: 91
+          valid: 91
+          valid_min: '2004-04-15'
+          valid_max: '2004-07-29'
+          also_valid_as_ddMMyyyy: 91
+      - file: RDRR0712.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/199201_200712/Dados/RDRR0712.dbc
+        sha256: d6c5838ec19f4cd595f44835cbc3468bf8691299fccdbdbde13ae4d9292d3371
+        data_period: '2007-12'
+        uf: RR
+        field_name: dt_saida
+        checked_at: '2026-11-29'
+        scope: Fixture sih_rd_rr_2007_12_mini, os 1.496 registros de RDRR0712 (GESTOR_CPF em branco).
+        observed:
+          pattern: yyyyMMdd
+          filled: 1496
+          valid: 1496
+          valid_min: '2007-07-01'
+          valid_max: '2007-12-31'
+          also_valid_as_ddMMyyyy: 1496
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 1, dá DT_SAIDA como C 8, "DATA DA SAIDA (AAAAMMDD)", mas o documento é o layout 19 do censo, o dos arquivos de 2006-04 a 2007-12 (evidence/2026-11-18-layout-reduzida-sihd/); de 1998-01 a 2006-03 nenhuma fonte registrada dá o formato. O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá DT_SAIDA C8 em todos os arquivos de 1998-01 a 2007-12. O formato yyyyMMdd foi medido nas 91 linhas do excerto de RDRR0407 e nas 1.496 do RDRR0712, todas com 8 dígitos e data válida; não vale como documento. O RD.DEF dos três pacotes da era (sih-tab-b433310785e0, sih-tab-171271844c06, sih-tab-80582969071f) liga o ano (ANO.CNV) à posição 3 e o mês (MESES.CNV) à posição 5 de DT_SAIDA; não tem linha para o dia, e ANO.CNV e MESES.CNV não estão empacotados, então a largura de cada parte não foi lida.'
   - name: diag_princ
     type: string
+    foreignKeys:
+    - { fields: diag_princ, reference: { resource: aux_cid10, fields: codigo } }
   - name: diag_secun
     type: string
+    foreignKeys:
+    - { fields: diag_secun, reference: { resource: aux_cid10, fields: codigo } }
   - name: cobranca
     type: string
   - name: natureza
@@ -332,6 +623,8 @@ schema:
     type: string
   - name: munic_mov
     type: string
+    foreignKeys:
+    - { fields: munic_mov, reference: { resource: aux_municipios, fields: codigo_6 } }
   - name: cod_idade
     type: string
   - name: idade
@@ -410,6 +703,8 @@ schema:
         note: Mapa do CNV.
   - name: cid_notif
     type: string
+    foreignKeys:
+    - { fields: cid_notif, reference: { resource: aux_cid10, fields: codigo } }
   - name: contracep1
     type: string
   - name: contracep2
@@ -492,6 +787,8 @@ schema:
     type: string
   - name: cid_asso
     type: string
+    foreignKeys:
+    - { fields: cid_asso, reference: { resource: aux_cid10, fields: codigo } }
     x-metadata:
       issues:
       - id: cid-zero-a-esquerda
@@ -503,6 +800,8 @@ schema:
           existe de 2006-04 a 2007-12 (evidence/2026-10-01-rd-1992-2007-layouts/census.csv).
   - name: cid_morte
     type: string
+    foreignKeys:
+    - { fields: cid_morte, reference: { resource: aux_cid10, fields: codigo } }
     x-metadata:
       issues:
       - id: cid-zero-a-esquerda
