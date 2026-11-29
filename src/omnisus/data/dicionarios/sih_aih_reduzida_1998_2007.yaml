@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1998_2007
 title: "SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.3.0
+x-version: 1.4.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -74,6 +74,8 @@ schema:
     type: string
   - name: munic_res
     type: string
+    foreignKeys:
+    - { fields: munic_res, reference: { resource: aux_municipios, fields: codigo_6 } }
   - name: nasc
     type: date
     x-format: yyyyMMdd
@@ -331,8 +333,12 @@ schema:
         description: 'O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 1, dá DT_SAIDA como C 8, "DATA DA SAIDA (AAAAMMDD)", mas o documento é o layout 19 do censo, o dos arquivos de 2006-04 a 2007-12 (evidence/2026-11-18-layout-reduzida-sihd/); de 1998-01 a 2006-03 nenhuma fonte registrada dá o formato. O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá DT_SAIDA C8 em todos os arquivos de 1998-01 a 2007-12. O formato yyyyMMdd foi medido nas 91 linhas do excerto de RDRR0407 e nas 1.496 do RDRR0712, todas com 8 dígitos e data válida; não vale como documento. O RD.DEF dos três pacotes da era (sih-tab-b433310785e0, sih-tab-171271844c06, sih-tab-80582969071f) liga o ano (ANO.CNV) à posição 3 e o mês (MESES.CNV) à posição 5 de DT_SAIDA; não tem linha para o dia, e ANO.CNV e MESES.CNV não estão empacotados, então a largura de cada parte não foi lida.'
   - name: diag_princ
     type: string
+    foreignKeys:
+    - { fields: diag_princ, reference: { resource: aux_cid10, fields: codigo } }
   - name: diag_secun
     type: string
+    foreignKeys:
+    - { fields: diag_secun, reference: { resource: aux_cid10, fields: codigo } }
   - name: cobranca
     type: string
   - name: natureza
@@ -497,6 +503,8 @@ schema:
     type: string
   - name: munic_mov
     type: string
+    foreignKeys:
+    - { fields: munic_mov, reference: { resource: aux_municipios, fields: codigo_6 } }
   - name: cod_idade
     type: string
   - name: idade
@@ -575,6 +583,8 @@ schema:
         note: Mapa do CNV.
   - name: cid_notif
     type: string
+    foreignKeys:
+    - { fields: cid_notif, reference: { resource: aux_cid10, fields: codigo } }
   - name: contracep1
     type: string
   - name: contracep2
@@ -657,6 +667,8 @@ schema:
     type: string
   - name: cid_asso
     type: string
+    foreignKeys:
+    - { fields: cid_asso, reference: { resource: aux_cid10, fields: codigo } }
     x-metadata:
       issues:
       - id: cid-zero-a-esquerda
@@ -668,6 +680,8 @@ schema:
           existe de 2006-04 a 2007-12 (evidence/2026-10-01-rd-1992-2007-layouts/census.csv).
   - name: cid_morte
     type: string
+    foreignKeys:
+    - { fields: cid_morte, reference: { resource: aux_cid10, fields: codigo } }
     x-metadata:
       issues:
       - id: cid-zero-a-esquerda
