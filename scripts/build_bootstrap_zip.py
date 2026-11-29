@@ -10,6 +10,9 @@ have, from ``tb_municip.dbf`` of the DATASUS territorial base, and every CID-10 
 ``tb_cid.txt`` of the SIGTAP that ``CID10.DBF`` does not have. Each download, and each
 packaged member, must match its registered SHA-256, else the build stops. The zip carries
 one Parquet file per table and ``manifest.json`` (table -> rows and sources).
+
+``main`` reads the sources from the server; :func:`assemble` builds the zip from sources
+already read, which is what the tests run on the fixtures.
 """
 
 from __future__ import annotations
@@ -77,15 +80,20 @@ def download(name: str, into: Path) -> tuple[list[dict[str, Any]], dict[str, str
 
 
 def territorial_municipalities(into: Path) -> tuple[list[dict[str, Any]], dict[str, str]]:
-    """Records of ``NEW_MUNICIPALITIES`` in tb_municip.dbf of the territorial base."""
+    """Records of tb_municip.dbf of the territorial base."""
     raw, source = fetch(TERRITORIAL)
     path = into / "tb_municip.dbf"
     with zipfile.ZipFile(io.BytesIO(raw)) as zf:
         path.write_bytes(zf.read("tb_municip.dbf"))
-    rows = [dict(r) for r in DBF(path, encoding="cp1252") if r["CO_MUNICIP"] in NEW_MUNICIPALITIES]
+    return [dict(r) for r in DBF(path, encoding="cp1252")], source
+
+
+def new_municipalities(territorial: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The tb_municip records of ``NEW_MUNICIPALITIES``; the build stops if one is missing."""
+    rows = [r for r in territorial if r["CO_MUNICIP"] in NEW_MUNICIPALITIES]
     if sorted(r["CO_MUNICIP"] for r in rows) != sorted(NEW_MUNICIPALITIES):
         raise SystemExit(f"tb_municip.dbf lacks some of {NEW_MUNICIPALITIES}")
-    return rows, source
+    return rows
 
 
 def parse_tb_cid(layout: list[str], lines: list[str]) -> dict[str, str]:
@@ -319,12 +327,21 @@ def _entry(name: str) -> zipfile.ZipInfo:
     return info
 
 
-def main() -> None:
-    with tempfile.TemporaryDirectory() as tmp:
-        into = Path(tmp)
-        read = {name: download(name, into) for name in ENCODING}
-        territorial, territorial_source = territorial_municipalities(into)
-    layout, lines, sigtap_source = sigtap_tb_cid()
+Read = tuple[list[dict[str, Any]], dict[str, str]]
+"""Records of one source and the source the manifest names."""
+
+
+def assemble(
+    read: dict[str, Read],
+    territorial_read: Read,
+    tb_cid: tuple[list[str], list[str], dict[str, str]],
+    out_path: Path,
+) -> None:
+    """Write the zip to ``out_path`` from sources already read: ``read`` maps each TABELAS
+    file to its records, ``territorial_read`` holds the records of tb_municip.dbf and
+    ``tb_cid`` the layout and lines of the SIGTAP tb_cid.txt."""
+    territorial, territorial_source = new_municipalities(territorial_read[0]), territorial_read[1]
+    layout, lines, sigtap_source = tb_cid
     sigtap = sigtap_cid10(layout, lines, {r["CID10"] for r in read["CID10.DBF"][0]})
     ocupacoes, cbo_source = aux_ocupacoes(read["TABOCUP.DBF"][0])
     blocks, blocks_source = cid10_blocks()
@@ -347,8 +364,8 @@ def main() -> None:
         ),
     }
     manifest: dict[str, Any] = {}
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(OUT_PATH, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for table, (frame, names) in tables.items():
             buf = io.BytesIO()
             frame.write_parquet(buf, compression="zstd")
@@ -365,7 +382,15 @@ def main() -> None:
         zf.writestr(
             _entry("manifest.json"), json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
         )
-    print(f"wrote {OUT_PATH} ({OUT_PATH.stat().st_size / 1024:.1f} KB)")
+    print(f"wrote {out_path} ({out_path.stat().st_size / 1024:.1f} KB)")
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        into = Path(tmp)
+        read = {name: download(name, into) for name in ENCODING}
+        territorial = territorial_municipalities(into)
+    assemble(read, territorial, sigtap_tb_cid(), OUT_PATH)
 
 
 if __name__ == "__main__":

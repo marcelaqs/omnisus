@@ -13,26 +13,27 @@ downloaded also records the server URL and the file's ``MDTM``; a file the calle
 passes in has no known origin, so those two stay empty.
 
 The zip is about 576 MB (202312), more than ``fetch_dbc_bytes`` keeps in memory, so it
-goes to disk through the connection primitives of ``datasus_ftp._ftp``: the host
-override, the retry on transient errors and the transient ``550`` of a dropped data
-connection.
+goes to disk, through the same retry loop and ``RETR`` as ``fetch_dbc_bytes``
+(``datasus_ftp.fetch.with_retries`` and ``retrieve``): the host override, the retry on
+transient errors and the transient ``550`` of a dropped data connection.
 """
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import csv
 import ftplib
 import hashlib
 import io
 import re
-import time
 import zipfile
 from pathlib import Path
 from typing import NamedTuple
 
 import structlog
 
+from omnisus._loop import run_sync
 from omnisus.lake import Lake
 from omnisus.sources.cnes.importers.master import (
     _contains_cpf,
@@ -43,13 +44,8 @@ from omnisus.sources.cnes.importers.master import (
     _prepare_master_rows,
     _upsert_master,
 )
-from omnisus.sources.datasus_ftp._ftp import (
-    TRANSIENT_FTP_ERRORS,
-    DataConnectionLost,
-    ftp_host,
-    is_missing,
-)
-from omnisus.sources.datasus_ftp.fetch import FtpFileNotFound, FtpUnavailable, _still_there
+from omnisus.sources.datasus_ftp._ftp import ftp_host
+from omnisus.sources.datasus_ftp.fetch import retrieve, with_retries
 
 logger = structlog.get_logger(__name__)
 
@@ -83,12 +79,7 @@ def _fetch_to_disk(name: str, partial: Path, timeout_seconds: float) -> str:
         ftp.cwd(FTP_DIR)
         stamp = ftp.sendcmd(f"MDTM {name}").split()[-1]
         with partial.open("wb") as fh:
-            try:
-                ftp.retrbinary(f"RETR {name}", fh.write)
-            except ftplib.error_perm as exc:
-                if is_missing(exc) and _still_there(ftp, name):
-                    raise DataConnectionLost(str(exc)) from exc
-                raise
+            retrieve(ftp, name, fh.write)
     return f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}T{stamp[8:10]}:{stamp[10:12]}"
 
 
@@ -115,22 +106,17 @@ def download_base(
     final = dest_dir / name
     partial = final.with_suffix(".ZIP.part")
     url = f"ftp://{ftp_host()}{FTP_DIR}/{name}"
-    last_exc: BaseException | None = None
     try:
-        for attempt in range(max_retries):
-            try:
-                modificado_em = _fetch_to_disk(name, partial, timeout_seconds)
-            except TRANSIENT_FTP_ERRORS as exc:
-                if is_missing(exc):
-                    raise FtpFileNotFound(f"{url}: {exc}") from exc
-                last_exc = exc
-                if attempt + 1 < max_retries:
-                    time.sleep(backoff_seconds * (2**attempt))
-                continue
-            partial.replace(final)
-            logger.info("cnes_master_ftp.downloaded", url=url, attempt=attempt)
-            return Download(final, url, modificado_em)
-        raise FtpUnavailable(f"{url}: {max_retries} attempts failed") from last_exc
+        modificado_em = run_sync(
+            lambda: with_retries(
+                lambda: asyncio.to_thread(_fetch_to_disk, name, partial, timeout_seconds),
+                path=url,
+                max_retries=max_retries,
+                backoff_seconds=backoff_seconds,
+            )
+        )
+        partial.replace(final)
+        return Download(final, url, modificado_em)
     finally:
         partial.unlink(missing_ok=True)
 
