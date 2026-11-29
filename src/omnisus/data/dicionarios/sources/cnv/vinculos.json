@@ -553,7 +553,8 @@
     "sih/CNV/natjurc.cnv": {
       "fonte": "sih-tab-2491e8d4f2db",
       "membro": "CNV/natjurc.cnv",
-      "sha256": "c9946a2e0ec5864a8820a01f29be7191137718a02bdc61d241f1f35c64ec0fc6"
+      "sha256": "c9946a2e0ec5864a8820a01f29be7191137718a02bdc61d241f1f35c64ec0fc6",
+      "mesmo_que": "sia/CNV/natjurc.cnv"
     },
     "sih/CNV/sitbloqueio.cnv": {
       "fonte": "sih-tab-f05b32f32908",
