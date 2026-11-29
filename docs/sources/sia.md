@@ -363,7 +363,16 @@ dos testes (AD de RR e SP, PS de RR e SP, AM e ATD de RR, AN do PA, SAD do MA), 
 outras 487 têm `0000`. `sia_bpa_individualizado` declara referência em `cidpri`, o único
 campo de CID do BPA-I. O `TAB_SIA.zip` não tem DEF do BPA-I; `cidpri` é C(4) nas quatro
 fixtures (BI de RR de 2022-01 e 2024-01 e os dois trechos do BI de MG de 2024-12), onde
-o único valor sem linha na `aux_cid10` é o `0000`. Ficam sem referência, porque as
-fixtures só publicam `0000` nos campos de CID, `sia_apac_acompanhamento_bariatrica`
-(`AB`), `sia_apac_fistula_arteriovenosa` (`ACF`) e
-`sia_apac_acompanhamento_multiprofissional` (`AMP`) (#175).
+o único valor sem linha na `aux_cid10` é o `0000`.
+
+`sia_apac_fistula_arteriovenosa` (`ACF`) declara referência em `ap_cidpri`, `ap_cidsec` e
+`ap_cidcas`, os três campos que o seu DEF relaciona a `S_CID.DBF`. São C(4) no `ACFRR2401`
+e no `ACFSP2401`; no `ACFSP2401` inteiro (581 linhas), `ap_cidcas` tem 73 códigos com
+linha na `aux_cid10` e `0000` nas outras, e `ap_cidpri` e `ap_cidsec` são `0000` em todas.
+`sia_apac_acompanhamento_multiprofissional` (`AMP`), que não tem DEF, declara referência
+só em `ap_cidcas`: no `AMPSP2401` inteiro (681 linhas), 83 têm código com linha na
+`aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todas as
+linhas do `AMPDF2401` e do `AMPSP2401` e ficam sem referência. Também fica sem referência
+`sia_apac_acompanhamento_bariatrica` (`AB`): os três campos de CID são `0000` em todas as
+linhas do `ABSE2507` (5) e do `ABSP2507` (993) (#175). As contagens dos arquivos de SP
+inteiros estão em `evidence/2026-11-29-sia-cid-ab-acf-amp/`.
