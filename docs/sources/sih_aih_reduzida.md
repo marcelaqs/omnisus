@@ -628,6 +628,11 @@ with sus.LakeReader(alvo) as leitor:
     print(leitor.connect().sql("SELECT ano, mes, count(*) AS aih FROM lake.sih_aih_reduzida GROUP BY ALL").pl())
 ```
 
+O nome do procedimento (`proc_rea`, `proc_solic`) vem do SIGTAP da competência do mês
+de internação, que você importa com `sus.import_sigtap`; `sus.reference_join_sql` monta
+a junção. É uma escolha da biblioteca (issue #8), e a competência não importada fica sem
+nome: veja [Vocabulários](vocabularios.md#juntar-os-procedimentos-do-sih).
+
 Passo a passo com análise e procedência:
 [notebooks/sih_aih_reduzida.py](https://github.com/raphaelfh/omnisus/blob/main/notebooks/sih_aih_reduzida.py)
 [![Open in molab](https://molab.marimo.io/molab-shield.svg)](https://molab.marimo.io/github/raphaelfh/omnisus/blob/main/notebooks/sih_aih_reduzida.py).
