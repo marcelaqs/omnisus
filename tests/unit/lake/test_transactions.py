@@ -108,6 +108,33 @@ def test_failed_rollback_preserves_original_cause(tmp_path):
         assert lake.is_usable is False
 
 
+def test_a_caller_tells_a_rollback_from_a_failed_rollback_with_public_names(tmp_path):
+    """#253: an error the ROLLBACK undid comes out unchanged and the handle stays
+    usable; a failed ROLLBACK comes out as TransactionStateError, which a caller
+    that imports only ``omnisus`` can catch."""
+    import omnisus as sus
+    from omnisus.lake import TransactionStateError
+
+    assert sus.TransactionStateError is TransactionStateError
+    assert "TransactionStateError" in sus.__all__
+
+    with Lake.local(f"ducklake:{tmp_path}/undone.ducklake") as lake:
+        original = ValueError("bad input")
+        with pytest.raises(ValueError) as caught, lake.transaction():
+            lake.connect().execute("CREATE TABLE lake.sample(i INTEGER)")
+            raise original
+        assert caught.value is original
+        assert not isinstance(caught.value, sus.TransactionStateError)
+        assert lake.is_usable
+        assert "sample" not in lake.tables()
+
+        with pytest.raises(KeyboardInterrupt), lake.transaction():
+            lake.connect().execute("CREATE TABLE lake.sample(i INTEGER)")
+            raise KeyboardInterrupt
+        assert lake.is_usable, "the rollback ran, so the handle says so"
+        assert "sample" not in lake.tables()
+
+
 def test_begin_failure_stops_the_handle(tmp_path):
     from omnisus.lake import TransactionStateError
 

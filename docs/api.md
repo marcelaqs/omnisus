@@ -252,8 +252,12 @@ latest edition, so there is no floor year.
 
 ## Errors
 
-A `WriterBusyError` means another handle already has the lake open for writing. A
-`CommitOutcomeUnknown` means the COMMIT raised and the handle is unusable;
+A `WriterBusyError` means another handle already has the lake open for writing. Inside
+`Lake.transaction()`, an exception from the body that the ROLLBACK undid comes out
+unchanged and the handle stays usable, so the work can be retried. A
+`TransactionStateError` means the state is not known: the transaction could not begin,
+or the ROLLBACK failed too (the body's exception is its `__cause__`). Its subclass
+`CommitOutcomeUnknown` means the COMMIT raised. Either way the handle is unusable;
 inspect the catalog before retrying. The FTP runner wraps transaction state
 failures in the top-level `ImportAbortedError` with partial progress.
 `CatalogAttachError` means the catalog could not be opened at all: `.stage`
@@ -264,6 +268,6 @@ carries the connection string.
 ::: omnisus.CatalogAttachError
 ::: omnisus.WriterBusyError
 ::: omnisus.CommitOutcomeUnknown
-::: omnisus.lake.TransactionStateError
+::: omnisus.TransactionStateError
 ::: omnisus.FtpPathNotFound
 ::: omnisus.FtpUnavailable

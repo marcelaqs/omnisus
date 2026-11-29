@@ -77,6 +77,7 @@ Confira `relatorio.failed`, não o valor verdadeiro ou falso do relatório
 | `publication_id` | identificador único (UUID) da publicação | `publication.py`, `uuid4()` |
 | `dataset` | a tabela do lake, por exemplo `sim_obitos` | `publication.py` |
 | `scope` | o escopo (UF, ano, mês) lido de `scope_json` | `publication.py`, `publications` |
+| `scope_json` | as colunas que selecionam as linhas do escopo, em JSON com chaves em ordem e sem espaços (`{"ano":2023,"uf":"RR"}`, com `"mes"` num escopo mensal, ou `{"_source_ano":2023}` num nacional); `sus.SourceContext.from_publication` lê a linha inteira | `publication.py`, `scope_fields` |
 | `release` | `final` ou `prelim`, deduzido de `source_uri` | `publication.py`, `publications` |
 | `source_uri` | o endereço do arquivo de origem | `publication.py` |
 | `source_sha256` | o SHA-256 do arquivo comprimido baixado | [reprocessing and maintenance](../guides/reprocessing-and-maintenance.md#choose-a-replay-policy) |
@@ -85,9 +86,10 @@ Confira `relatorio.failed`, não o valor verdadeiro ou falso do relatório
 | `published_at` | o instante UTC em que a publicação foi gravada | `publication.py`, `datetime.now(UTC)` |
 | `rows` | as linhas publicadas | `publication.py` |
 | `active` | `false` depois de um `replace` ou de `delete_scope` | [reprocessing and maintenance](../guides/reprocessing-and-maintenance.md#remove-a-scope) |
+| `managed` | `true` quando, no momento da publicação, toda linha que já estava no escopo vinha de publicações ativas e gerenciadas; fica fixo: uma escrita posterior fora do manifesto (`Lake.ingest`, SQL) não o muda, então compare `rows` com a tabela para saber como o escopo está hoje | `publication.py`, `publish_scope` |
 | `sources` | um item por arquivo, em ordem (`ordinal`, `source_uri`, `source_sha256`, `source_bytes`, `source_modified`); tamanho e horário ficam vazios em publicações que não os registraram | `publication.py`, `publications` |
 
-O manifesto também guarda `batch_id` e `managed` (`src/omnisus/lake/publication.py`).
+O manifesto também guarda `batch_id`, o lote da transação (`src/omnisus/lake/publication.py`).
 
 ```python
 with sus.LakeReader(alvo) as leitor:
