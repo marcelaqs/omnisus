@@ -7,11 +7,17 @@ profile: tabular-data-resource
 encoding: latin-1
 description: |
   Cadastro Nacional de Estabelecimentos de Saúde (CNES) — arquivo ST.
-  Os arquivos públicos CNES-ST do DATASUS NÃO carregam o nome do
-  estabelecimento (RAZAO_SOCIAL/NOMEFANT) — esses campos foram retirados na
-  anonimização. Para obter o nome, é necessário a API CNES
-  (``cnes.datasus.gov.br/services/estabelecimentos/{cnes}``), que é outro
-  pipeline. Este YAML reflete apenas o que o DBF público carrega.
+  Lista, na ordem do arquivo, os 208 campos de STRR2401 e STSP2212; nenhum
+  deles é o nome do estabelecimento (RAZAO_SOCIAL/NOMEFANT). O nome vem de
+  outro pipeline, o ``cnes_master`` (API CNES ou base completa do CNES).
+x-evidence:
+  physical_schema: cnes_rr_2024_01_mini.dbc and cnes_st_sp_2022_12_excerpt.dbc, 208 fields
+    each, same names, types and order; observed 2026-11-29
+  semantic_status: Physical inventory. Category maps only where a TabWin CNV binds the
+    field and decodes every non-blank value of the fixture (vinculos.json); no inferred
+    mappings.
+  dictionary_url: ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Doc/IT_CNES_1706.pdf
+  source_url: ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/STRR2401.dbc
 schema:
   fields:
     - name: cnes
@@ -25,9 +31,132 @@ schema:
       x-normalization-hint: lpad_6
       foreignKeys:
         - { fields: codufmun, reference: { resource: aux_municipios, fields: codigo_6 } }
+    - name: cod_cep
+      type: string
+    - name: cpf_cnpj
+      type: string
+    - name: pf_pj
+      type: string
+    - name: niv_dep
+      type: string
+      x-decode:
+        '1': Individual
+        '3': Mantido
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 06b79bb2766644cc147b887eabea3057c02a6c51d20d3d3391cb42571c53cf13
+          status: verified_in_source
+          checked_at: '2026-09-21'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: cnes-tab-50988af5d88b
+            pages: []
+            locator: 'Estabelecimento.def: XMantida/Individual, NIV_DEP, 1, CNV\NIVELDEP.CNV; CNV/NIVELDEP.CNV'
+          note: Mapa do CNV.
     - name: cnpj_man
       type: string
       label: CNPJ da mantenedora
+    - name: cod_ir
+      type: string
+    - name: regsaude
+      type: string
+    - name: micr_reg
+      type: string
+    - name: distrsan
+      type: string
+    - name: distradm
+      type: string
+    - name: vinc_sus
+      type: string
+      x-decode:
+        '0': Estabelecimento SEM vínculo SUS
+        '1': Estabelecimento COM vínculo SUS
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 8a2ae79f475d7a43237fb2fbbd595510ee4eb4a93b0bee6399e0fff73e963e86
+          status: verified_in_source
+          checked_at: '2026-09-21'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: cnes-tab-50988af5d88b
+            pages: []
+            locator: 'Estabelecimento.def: XVínculos com SUS, VINC_SUS, 1, CNV\VINC_SUS.CNV; CNV/Vinc_SUS.cnv'
+          note: Mapa do CNV.
+    - name: tpgestao
+      type: string
+      x-decode:
+        ' -Z': NÃO INFORMADO
+        D: DUPLA
+        E: ESTADUAL
+        M: MUNICIPAL
+        S: SEM GESTÃO
+        Z: SEM GESTÃO
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 4e19874712cc932b3dcb5c72ef3152e133de422bc5c73fa8ed6ede2a1a049b9f
+          status: verified_in_source
+          checked_at: '2026-09-21'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: cnes-tab-50988af5d88b
+            pages: []
+            locator: 'Estabelecimento.def: XTipo de Gestão, TPGESTAO, 1, CNV\TPGESTAO.CNV; CNV/TPGESTAO.CNV'
+          note: Mapa do CNV.
+    - name: esfera_a
+      type: string
+    - name: retencao
+      type: string
+    - name: atividad
+      type: string
+      x-decode:
+        '  -99': Atividade Ensino não informada
+        '01': Unidade Universitária
+        '02': Unidade Escola Superior Isolada
+        '03': Unidade Auxiliar de Ensino
+        '04': Unidade SEM atividade de Ensino
+        '05': Hospital de Ensino
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 452f208feb79f719f41403bc4ca413a72002a1adccc147f1c0d23d129ceeff38
+          status: verified_in_source
+          checked_at: '2026-09-21'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: cnes-tab-50988af5d88b
+            pages: []
+            locator: 'Estabelecimento.def: XAtividade Ensino/Pesquisa, ATIVIDAD, 1, CNV\Ativ_Ens.CNV; CNV/Ativ_Ens.CNV'
+          note: Mapa do CNV.
+    - name: natureza
+      type: string
+    - name: clientel
+      type: string
+      x-decode:
+        '  -99': Fluxo de Clientela não informado
+        '00': Fluxo de Clientela não exigido
+        '01': Atendimento de demanda espontânea
+        '02': Atendimento de demanda referenciada
+        '03': Atendimento de demanda espontânea e referenciada
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 0df38183c1f4e5cda27b486d63e6d35ed05cb8c4f099e95e46c9db09c868936f
+          status: verified_in_source
+          checked_at: '2026-09-21'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: cnes-tab-50988af5d88b
+            pages: []
+            locator: 'Estabelecimento.def: XFluxo Clientela, CLIENTEL, 1, CNV\FLUX_CLI.CNV; CNV/Flux_Cli.CNV'
+          note: Mapa do CNV.
     - name: tp_unid
       type: string
       label: Tipo de unidade
@@ -128,9 +257,6 @@ schema:
             E DISTRIB DE ORGAOS ESTADUAL''; ''83'' era ''Polo de Prevenção de Doenças e Promoção da Saúde'',
             CNV ''POLO DE PREVENCAO DE DOENCAS E AGRAVOS E PROMOCAO DA SAUDE''; ''84'' era ''Central de Abastecimento'',
             CNV ''CENTRAL DE ABASTECIMENTO'''
-    - name: nat_jur
-      type: string
-      label: Natureza jurídica (CONCLA)
     - name: turno_at
       type: string
       label: Turno de atendimento
@@ -163,15 +289,384 @@ schema:
             ''2'' era ''Tarde'', CNV não lista; ''3'' era ''Manhã / Tarde'', CNV não lista; ''4'' era ''Manhã
             / Tarde / Noite'', CNV não lista; ''5'' era ''Manhã / Noite'', CNV não lista; ''6'' era ''Tarde
             / Noite'', CNV não lista; ''7'' era ''Atendimento contínuo (24h)'', CNV não lista'
+    - name: niv_hier
+      type: string
+    - name: tp_prest
+      type: string
+    - name: co_banco
+      type: string
+    - name: co_agenc
+      type: string
+    - name: c_corren
+      type: string
+    - name: contratm
+      type: string
+    - name: dt_publm
+      type: string
+    - name: contrate
+      type: string
+    - name: dt_puble
+      type: string
+    - name: alvara
+      type: string
+    - name: dt_exped
+      type: string
+    - name: orgexped
+      type: string
+    - name: av_acred
+      type: string
+    - name: clasaval
+      type: string
+    - name: dt_acred
+      type: string
+    - name: av_pnass
+      type: string
+    - name: dt_pnass
+      type: string
+    - name: gesprg1e
+      type: string
+    - name: gesprg1m
+      type: string
+    - name: gesprg2e
+      type: string
+    - name: gesprg2m
+      type: string
+    - name: gesprg4e
+      type: string
+    - name: gesprg4m
+      type: string
     - name: nivate_a
       type: string
       label: Nível de atenção
+    - name: gesprg3e
+      type: string
+    - name: gesprg3m
+      type: string
+    - name: gesprg5e
+      type: string
+    - name: gesprg5m
+      type: string
+    - name: gesprg6e
+      type: string
+    - name: gesprg6m
+      type: string
+    - name: nivate_h
+      type: string
+    - name: qtleitp1
+      type: integer
+    - name: qtleitp2
+      type: integer
+    - name: qtleitp3
+      type: integer
+    - name: leithosp
+      type: string
+    - name: qtinst01
+      type: integer
+    - name: qtinst02
+      type: integer
+    - name: qtinst03
+      type: integer
+    - name: qtinst04
+      type: integer
+    - name: qtinst05
+      type: integer
+    - name: qtinst06
+      type: integer
+    - name: qtinst07
+      type: integer
+    - name: qtinst08
+      type: integer
+    - name: qtinst09
+      type: integer
+    - name: qtinst10
+      type: integer
+    - name: qtinst11
+      type: integer
+    - name: qtinst12
+      type: integer
+    - name: qtinst13
+      type: integer
+    - name: qtinst14
+      type: integer
+    - name: urgemerg
+      type: string
+    - name: qtinst15
+      type: integer
+    - name: qtinst16
+      type: integer
+    - name: qtinst17
+      type: integer
+    - name: qtinst18
+      type: integer
+    - name: qtinst19
+      type: integer
+    - name: qtinst20
+      type: integer
+    - name: qtinst21
+      type: integer
+    - name: qtinst22
+      type: integer
+    - name: qtinst23
+      type: integer
+    - name: qtinst24
+      type: integer
+    - name: qtinst25
+      type: integer
+    - name: qtinst26
+      type: integer
+    - name: qtinst27
+      type: integer
+    - name: qtinst28
+      type: integer
+    - name: qtinst29
+      type: integer
+    - name: qtinst30
+      type: integer
+    - name: atendamb
+      type: string
+    - name: qtinst31
+      type: integer
+    - name: qtinst32
+      type: integer
+    - name: qtinst33
+      type: integer
+    - name: centrcir
+      type: string
+    - name: qtinst34
+      type: integer
+    - name: qtinst35
+      type: integer
+    - name: qtinst36
+      type: integer
+    - name: qtinst37
+      type: integer
+    - name: centrobs
+      type: string
+    - name: qtleit05
+      type: integer
+    - name: qtleit06
+      type: integer
+    - name: qtleit07
+      type: integer
+    - name: qtleit08
+      type: integer
+    - name: qtleit09
+      type: integer
+    - name: qtleit19
+      type: integer
+    - name: qtleit20
+      type: integer
+    - name: qtleit21
+      type: integer
+    - name: qtleit22
+      type: integer
+    - name: qtleit23
+      type: integer
+    - name: qtleit32
+      type: integer
+    - name: qtleit34
+      type: integer
+    - name: qtleit38
+      type: integer
+    - name: qtleit39
+      type: integer
+    - name: qtleit40
+      type: integer
+    - name: centrneo
+      type: string
+    - name: atendhos
+      type: string
+    - name: serap01p
+      type: string
+    - name: serap01t
+      type: string
+    - name: serap02p
+      type: string
+    - name: serap02t
+      type: string
+    - name: serap03p
+      type: string
+    - name: serap03t
+      type: string
+    - name: serap04p
+      type: string
+    - name: serap04t
+      type: string
+    - name: serap05p
+      type: string
+    - name: serap05t
+      type: string
+    - name: serap06p
+      type: string
+    - name: serap06t
+      type: string
+    - name: serap07p
+      type: string
+    - name: serap07t
+      type: string
+    - name: serap08p
+      type: string
+    - name: serap08t
+      type: string
+    - name: serap09p
+      type: string
+    - name: serap09t
+      type: string
+    - name: serap10p
+      type: string
+    - name: serap10t
+      type: string
+    - name: serap11p
+      type: string
+    - name: serap11t
+      type: string
+    - name: serapoio
+      type: string
+    - name: res_biol
+      type: string
+    - name: res_quim
+      type: string
+    - name: res_radi
+      type: string
+    - name: res_comu
+      type: string
+    - name: coletres
+      type: string
+    - name: comiss01
+      type: string
+    - name: comiss02
+      type: string
+    - name: comiss03
+      type: string
+    - name: comiss04
+      type: string
+    - name: comiss05
+      type: string
+    - name: comiss06
+      type: string
+    - name: comiss07
+      type: string
+    - name: comiss08
+      type: string
+    - name: comiss09
+      type: string
+    - name: comiss10
+      type: string
+    - name: comiss11
+      type: string
+    - name: comiss12
+      type: string
+    - name: comissao
+      type: string
+    - name: ap01cv01
+      type: string
+    - name: ap01cv02
+      type: string
+    - name: ap01cv03
+      type: string
+    - name: ap01cv04
+      type: string
+    - name: ap01cv05
+      type: string
+    - name: ap01cv06
+      type: string
+    - name: ap01cv07
+      type: string
+    - name: ap02cv01
+      type: string
+    - name: ap02cv02
+      type: string
+    - name: ap02cv03
+      type: string
+    - name: ap02cv04
+      type: string
+    - name: ap02cv05
+      type: string
+    - name: ap02cv06
+      type: string
+    - name: ap02cv07
+      type: string
+    - name: ap03cv01
+      type: string
+    - name: ap03cv02
+      type: string
+    - name: ap03cv03
+      type: string
+    - name: ap03cv04
+      type: string
+    - name: ap03cv05
+      type: string
+    - name: ap03cv06
+      type: string
+    - name: ap03cv07
+      type: string
+    - name: ap04cv01
+      type: string
+    - name: ap04cv02
+      type: string
+    - name: ap04cv03
+      type: string
+    - name: ap04cv04
+      type: string
+    - name: ap04cv05
+      type: string
+    - name: ap04cv06
+      type: string
+    - name: ap04cv07
+      type: string
+    - name: ap05cv01
+      type: string
+    - name: ap05cv02
+      type: string
+    - name: ap05cv03
+      type: string
+    - name: ap05cv04
+      type: string
+    - name: ap05cv05
+      type: string
+    - name: ap05cv06
+      type: string
+    - name: ap05cv07
+      type: string
+    - name: ap06cv01
+      type: string
+    - name: ap06cv02
+      type: string
+    - name: ap06cv03
+      type: string
+    - name: ap06cv04
+      type: string
+    - name: ap06cv05
+      type: string
+    - name: ap06cv06
+      type: string
+    - name: ap06cv07
+      type: string
+    - name: ap07cv01
+      type: string
+    - name: ap07cv02
+      type: string
+    - name: ap07cv03
+      type: string
+    - name: ap07cv04
+      type: string
+    - name: ap07cv05
+      type: string
+    - name: ap07cv06
+      type: string
+    - name: ap07cv07
+      type: string
+    - name: atend_pr
+      type: string
     - name: dt_atual
       type: string
       label: Data de atualização
     - name: competen
       type: string
       label: Competência (YYYYMM)
+    - name: nat_jur
+      type: string
+      label: Natureza jurídica (CONCLA)
     - name: ano
       type: integer
       label: Ano
@@ -219,4 +714,4 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: ST
-x-version: "2.3.0"
+x-version: "2.4.0"

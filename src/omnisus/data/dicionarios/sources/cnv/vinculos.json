@@ -1140,8 +1140,13 @@
         "cnes/Estabelecimento.def"
       ],
       "campos": {
+        "atividad": "cnes/CNV/Ativ_Ens.CNV",
+        "clientel": "cnes/CNV/Flux_Cli.CNV",
+        "niv_dep": "cnes/CNV/NIVELDEP.CNV",
         "tp_unid": "cnes/CNV/TP_ESTAB.CNV",
-        "turno_at": "cnes/CNV/TurnosAt.CNV"
+        "tpgestao": "cnes/CNV/TPGESTAO.CNV",
+        "turno_at": "cnes/CNV/TurnosAt.CNV",
+        "vinc_sus": "cnes/CNV/Vinc_SUS.cnv"
       }
     },
     "sia_apac_cirurgia_bariatrica": {
