@@ -58,6 +58,12 @@ que não resolve (`tests/unit/test_references.py`).
   build só aceita os quatro do enum do dicionário (`ATIVO`, `EXTIN`, `IGNOR`, `TRANS`),
   parando diante de `REG ADM`, `IGNR` ou outro valor. `NU_AREA` vem vazio em Nazária,
   Pescaria Brava e Balneário Rincão, e a `area` fica nula nesses três.
+- **`510183` Boa Esperança do Norte (MT) não está na tabela.** A base territorial tem 74
+  códigos que o CADMUN não tem, 7 deles `ATIVO`: os seis acima e `510183`, com
+  `DT_INSTAL` 2024. Ele é o único dos sete fora do `br_municgestor.cnv` do SIH, e três
+  arquivos do RD de MT de 2025 e 2026 não o gravam
+  (`evidence/2026-11-29-tb-municip-fora-do-cadmun/`, com a lista dos 74). A issue #180
+  decide se ele entra.
 - **Coordenadas nulas em 91 municípios.** O CADMUN grava 0 e 0 nas linhas de ignorado
   (27), transferidos (60) e em 4 ativos; o lake guarda nulo, porque 0°, 0° fica no
   Atlântico.
@@ -199,3 +205,37 @@ valores ficam inteiros como publicados; o layout não declara casas decimais.
 
 Fonte: `ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/`, um
 `TabelaUnificada_AAAAMM[_vNNNNNNNNNN].zip` por mês desde 2008-01.
+
+### Juntar os procedimentos do SIH
+
+`proc_rea` e `proc_solic` do RD de 2008 em diante (`sih_aih_reduzida`) declaram a
+referência a `aux_sigtap_procedimentos`, que tem uma linha por código **e** competência.
+A junção usa a competência do mês de internação, os seis primeiros caracteres de
+`dt_inter`:
+
+```python
+join = sus.reference_join_sql("sih_aih_reduzida", "proc_rea", alias="d")
+# LEFT JOIN "lake"."aux_sigtap_procedimentos" AS "ref_proc_rea"
+#   ON d."proc_rea" = "ref_proc_rea"."co_procedimento"
+#   AND ("ref_proc_rea".dt_competencia = left(d.dt_inter, 6))
+```
+
+- **É escolha da biblioteca, não fato publicado.** Nenhum documento registrado diz qual
+  competência do SIGTAP valida a AIH, e o RD publica só a de processamento (`ano_cmpt`,
+  `mes_cmpt`). O mantenedor escolheu o mês de internação na issue #8 (2026-11-16); o
+  issue `sigtap-pela-competencia-de-internacao` dos dois campos diz o mesmo.
+- **Um arquivo RD pede várias competências.** `RDRR2503`, processado em 2025-03, tem
+  internações de 2024-12 a 2025-02. A competência que você não importou dá `NULL` no nome
+  do procedimento; o código fica como publicado. Esta consulta lista as que faltam:
+
+```sql
+SELECT DISTINCT left(d.dt_inter, 6) AS competencia
+FROM lake.sih_aih_reduzida AS d
+WHERE NOT EXISTS (
+    SELECT 1 FROM lake.aux_sigtap_procedimentos AS s
+    WHERE s.dt_competencia = left(d.dt_inter, 6)
+)
+ORDER BY 1
+```
+
+O RD de 1992 a 2007 não tem essa referência.

@@ -2,7 +2,7 @@ name: sim_obitos_infantis
 title: SIM — Óbitos infantis (DOINF), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.11.1
+x-version: 1.11.2
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_doinf_br_2023_excerpt.dbc, 87 fields; observed 2026-09-22
@@ -122,19 +122,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 1
-          locator: 'Linha DTOBITO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -264,19 +259,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 1
-          locator: 'Linha DTNASC, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -339,19 +329,14 @@ schema:
       physical_name: IDADE
       unit: encoded
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-anterior-13cabba0b9a1
-          pages:
-          - 1
-          locator: 'Linha 07 IDADE: unidade/quantidade e exemplos000,400,505'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
   - name: sexo
     type: string
     label: Sexo
@@ -379,19 +364,14 @@ schema:
         F: not_missing
         I: ignored
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 2
-          locator: Linha10 SEXO
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/physical_type
         value_sha256: 848e3f778dde84f2e0e943a8a871c439e45d31d3688547d85fcdb5b3987d2266
@@ -1807,19 +1787,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 5
-          locator: 'Linha DTATESTADO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -2085,19 +2060,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 6
-          locator: 'Linha DTINVESTIG, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -2174,19 +2144,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 6
-          locator: 'Linha DTCADASTRO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -2500,19 +2465,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 6
-          locator: 'Linha DTRECEBIM, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -2583,19 +2543,14 @@ schema:
         type: string
         length: null
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 6
-          locator: 'Linha DTRECORIGA, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -2932,19 +2887,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 7
-          locator: 'Linha DTCADINV, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -3053,19 +3003,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 7
-          locator: 'Linha DTCONINV, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -3282,19 +3227,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 8
-          locator: 'Linha DTCADINF, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
@@ -3387,19 +3327,14 @@ schema:
         type: string
         length: 8
       applicability:
-        status: confirmed
+        status: unknown
         data_period: null
         valid_from: null
         valid_until: null
-        conditions:
-        - Only the exact source identities in dataset.analytics.validated_sources.
-        reason: Documented rule compared with snapshot5 and the complete-file audit of 2026-09-14; no applicability
-          to other source hashes is inferred.
-        evidence:
-        - source_id: sim-b4195ac8e0f8
-          pages:
-          - 8
-          locator: 'Linha DTCONCASO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        conditions: []
+        reason: sim_obitos confirms this field only for the files in its validated_sources; this subset
+          has no x-analytics, so no validated source (ADR 0003).
+        evidence: []
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74

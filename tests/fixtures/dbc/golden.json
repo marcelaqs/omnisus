@@ -69,7 +69,8 @@
   "sinan_dengue_br_2013_excerpt.dbc": {"length": 50178, "sha256": "d1e8f80a3e817dcb88e17a1140200a68ed0a0fceaa45e074c60dcf49d270bd65"},
   "sinan_dengue_br_2017_excerpt.dbc": {"length": 1633906, "sha256": "197bf1b0e8042dc2e9d04e0081d55d9cfe3aa620ab8984948c4b10c8b4f12f8e"},
   "sinan_hanseniase_br_2026.dbc": {"length": 2704444, "sha256": "51e9fba5eaa6d999a11086d0f1987b96ba0f5acf8572b6e5cc5e4e5db5863bf6"},
-  "sinan_tuberculose_br_2020_excerpt.dbc": {"length": 783042, "sha256": "2b2e12a45fc70ec2cfe593fc27356d5f74b22291c89c222e3d651bc817d57a22"},
+  "sinan_tuberculose_br_2019_excerpt.dbc": {"length": 81042, "sha256": "cc2563796bbbc298ec8d3e559c656b999d2cf41fa07be3c1e9dec6d4b98b4d26"},
+  "sinan_tuberculose_br_2020_excerpt.dbc":{"length": 783042, "sha256": "2b2e12a45fc70ec2cfe593fc27356d5f74b22291c89c222e3d651bc817d57a22"},
   "sinasc_rr_1995_mini.dbc": {"length": 1678773, "sha256": "a6fb41f837bef98ece2b8ada76d0f326ba15ecafac6705bdf4fa042702881ee0"},
   "sinasc_rr_2022_mini.dbc": {"length": 2934370, "sha256": "d6d6cdc3fc35f2e3b4c2cad2ed7781fee40941e08c158b4e50f2eb7a03155e24"}
 }

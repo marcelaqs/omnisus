@@ -949,3 +949,157 @@ def test_espec_17_takes_the_label_of_portaria_245(
         (ROOT / "src/omnisus/data/dicionarios/sources/cnv/vinculos.json").read_text("utf-8")
     )["datasets"][dataset]
     assert "espec" not in vinculos["campos"] and "LEITOS.CNV" in vinculos["sem_cnv"]["espec"]
+
+
+LAYOUT_6_REFERENCE = ROOT / "evidence/2026-11-29-validacao-sih-rd-rr-2025-03"
+LAYOUT_5_BATCH = ROOT / "evidence/2026-10-07-validacao-sih_aih_reduzida-2020-01-2025-02"
+
+
+def test_the_first_rd_of_layout_6_is_validated_by_hand():
+    """#86, item 2: RDRR2503 (RR 2025-03), the first month of layout 6, is validated by hand
+    (ADR 0003) as the reference of that layout. The audit of the whole file (3,459
+    records) stages the schema of the layout 5 reference plus fonte_orc, and every age,
+    sex and date the rule reads is valid (gestor_dt is blank, as in the 2020-01 to 2025-02
+    batch). The validated identity is the file the excerpt sih_rd_rr_2025_03_excerpt was
+    cut from."""
+    import json
+
+    (manifest,) = json.loads((LAYOUT_6_REFERENCE / "manifest.json").read_text("utf-8"))
+    audit = json.loads((LAYOUT_6_REFERENCE / "auditoria.json").read_text("utf-8"))
+    layout_5 = json.loads((LAYOUT_5_BATCH / "referencia.json").read_text("utf-8"))
+    assert manifest["url"].endswith("/SIHSUS/200801_/Dados/RDRR2503.dbc")
+    assert manifest["scope"] == {"uf": "RR", "ano": 2025, "mes": 3}
+    with (ROOT / "tests/fixtures/FIXTURES.md").open(encoding="utf-8") as f:
+        (row,) = [line for line in f if line.startswith("| dbc/sih_rd_rr_2025_03_excerpt.dbc ")]
+    assert manifest["sha256"] in row
+    schema, reference = audit["schema"], layout_5["schema"]
+    assert schema.keys() - reference.keys() == {"fonte_orc"}
+    assert reference.items() <= schema.items()
+    assert audit["rows"] == 3459 and audit["uninterpreted_age_codes"] == []
+    assert audit["states"] == {
+        "idade_status": [{"status": "valid", "n": 3459}],
+        "sexo_status": [{"status": "valid", "n": 3459}],
+        "nasc_data_status": [{"status": "valid", "n": 3459}],
+        "dt_inter_data_status": [{"status": "valid", "n": 3459}],
+        "dt_saida_data_status": [{"status": "valid", "n": 3459}],
+        "gestor_dt_data_status": [{"status": "missing", "n": 3459}],
+    }
+    validated = sus.describe_dataset(DATASET)["analytics"]["validated_sources"]
+    assert {
+        "uf": "RR",
+        "ano": 2025,
+        "mes": 3,
+        "release": "final",
+        "source_sha256": manifest["sha256"],
+    } in validated
+
+
+def _rd_def_lines(field: str) -> list[tuple[int, tuple[str, ...]]]:
+    """The lines of RD2008.DEF that bind `field`, with the field, start and table."""
+    text = RD2008_DEF.read_text(encoding="latin-1")
+    return [
+        (n, tuple(part.strip() for part in line.split(",")[1:]))
+        for n, line in enumerate(text.splitlines(), 1)
+        if f",{field}," in line.replace(" ", "").upper()
+    ]
+
+
+def _rd_binding(field: str) -> tuple[str, dict]:
+    """The member `vinculos.json` binds to `field` of the RD, and its entry."""
+    import json
+
+    vinculos = json.loads(
+        (ROOT / "src/omnisus/data/dicionarios/sources/cnv/vinculos.json").read_text("utf-8")
+    )
+    spec = vinculos["datasets"][DATASET]
+    assert field not in spec["sem_cnv"]
+    member = spec["campos"][field]
+    return member, vinculos["membros"][member]
+
+
+def test_nat_jur_takes_the_labels_of_natjurc(dbc_fixture):
+    """#7, decision 5 (2026-11-16): NAT_JUR takes CNV/natjurc.cnv, which RD2008.DEF binds
+    at position 1 on lines 169-170 and the CNV reader reads as published. The member of
+    sih-tab-2491e8d4f2db has 11,578 bytes, the bytes of sia/CNV/natjurc.cnv, and is not
+    the one the decision read in sih-tab-f05b32f32908 (5,621 bytes, 85 keys): it lists 98
+    keys and writes each label after the code with its check digit ("123-6 Estado ou
+    Distrito Federal"), without accents. RDRR2401 publishes 1236, 1244 and 2062, each a
+    key."""
+    assert _rd_def_lines("NAT_JUR") == [
+        (168, ("NAT_JUR", "1", "CNV\\NATJUR.CNV")),
+        (169, ("NAT_JUR", "1", "CNV\\NATJURC.CNV")),
+        (170, ("NAT_JUR", "1", "CNV\\NATJURC.CNV")),
+        (171, ("NAT_JUR", "1", "CNV\\ESFERAJUR.CNV")),
+        (172, ("NAT_JUR", "1", "CNV\\ESFERAJURC.CNV")),
+        (173, ("NAT_JUR", "1", "CNV\\ESFERAJURC.CNV")),
+    ]
+    raw = dbc_fixture("sih_rr_2024_01_mini").read_bytes()
+    frame = dbc_bytes_to_lazyframe(raw, dataset=DATASET).collect().select("nat_jur")
+    assert dict(frame["nat_jur"].value_counts().rows()) == {"1236": 2792, "1244": 794, "2062": 128}
+    labelled = sus.label(DATASET, frame, columns=["nat_jur"])
+    assert dict(labelled.unique().rows()) == {
+        "1236": "123-6 Estado ou Distrito Federal",
+        "1244": "124-4 Municipio",
+        "2062": "206-2 Sociedade Empresaria Limitada",
+    }
+    field = load_dicionario(DATASET).field_def("nat_jur")
+    assert len(field["x-decode"]) == 98
+    assert field["x-decode"]["    -zzzz"] == "--- Não especificado ou ignorado"
+    (claim,) = (c for c in field["x-metadata"]["claims"] if c["target"] == "/field/codes")
+    assert (claim["method"], claim["status"]) == ("cnv-parse", "verified_in_source")
+    assert "NAT_JUR, 1, CNV\\NATJURC.CNV" in claim["evidence"][0]["locator"]
+    assert claim["evidence"][0]["locator"].endswith("CNV/natjurc.cnv")
+    member, entry = _rd_binding("nat_jur")
+    assert member == "sih/CNV/natjurc.cnv"
+    assert entry == {
+        "fonte": "sih-tab-2491e8d4f2db",
+        "membro": "CNV/natjurc.cnv",
+        "sha256": "c9946a2e0ec5864a8820a01f29be7191137718a02bdc61d241f1f35c64ec0fc6",
+        "mesmo_que": "sia/CNV/natjurc.cnv",
+    }
+    packaged = ROOT / "src/omnisus/data/dicionarios/sources/cnv/sia/CNV/natjurc.cnv"
+    assert len(packaged.read_bytes()) == 11578
+
+
+def test_cnaer_takes_the_labels_of_cnae_and_000_has_none(dbc_fixture):
+    """#7, decision 2 (2026-11-16): CNAER takes CNV/CNAE.CNV (lines 223-224, L and S), the
+    class of the economic activity; CNV/CNAEG.CNV (line 222, X) would give each code the
+    name of its section. CNAE.CNV lists 217 codes of 3 digits, all explicit, and no 000.
+    Every RD fixture of 2008 on publishes 000 in every row, so the map labels none of
+    them, and the issue of the field says so."""
+    assert _rd_def_lines("CNAER") == [
+        (222, ("CNAER", "1", "CNV\\CNAEG.CNV")),
+        (223, ("CNAER", "1", "CNV\\CNAE.CNV")),
+        (224, ("CNAER", "1", "CNV\\CNAE.CNV")),
+    ]
+    published = []
+    for fixture in (
+        "sih_rr_2024_01_mini",
+        "sih_rd_rr_2025_01_excerpt",
+        "sih_rd_rr_2025_03_excerpt",
+        "sih_rd_sp_2022_01_excerpt",
+        "sih_rd_sp_2023_08_excerpt",
+        "sih_rd_ac_2009_09_excerpt",
+    ):
+        raw = dbc_fixture(fixture).read_bytes()
+        published += dbc_bytes_to_lazyframe(raw, dataset=DATASET).collect()["cnaer"].to_list()
+    assert (set(published), len(published)) == ({"000"}, 3757)
+    field = load_dicionario(DATASET).field_def("cnaer")
+    assert len(field["x-decode"]) == 217
+    assert {len(code) for code in field["x-decode"]} == {3}
+    assert "000" not in field["x-decode"]
+    (claim,) = (c for c in field["x-metadata"]["claims"] if c["target"] == "/field/codes")
+    assert (claim["method"], claim["status"]) == ("cnv-parse", "verified_in_source")
+    assert "CNAER, 1, CNV\\CNAE.CNV" in claim["evidence"][0]["locator"]
+    assert claim["evidence"][0]["locator"].endswith("CNV/CNAE.CNV")
+    (issue,) = field["x-metadata"]["issues"]
+    assert (issue["id"], issue["status"]) == ("cnaer-000-sem-fonte", "open")
+    for cited in ("CNAE.CNV", "CNAEG.CNV", "'000'", "3.714", "sih_rr_2024_01_mini"):
+        assert cited in issue["description"], cited
+    member, entry = _rd_binding("cnaer")
+    assert member == "sih/CNV/CNAE.CNV"
+    assert entry == {
+        "fonte": "sih-tab-2491e8d4f2db",
+        "membro": "CNV/CNAE.CNV",
+        "sha256": "090cff7f6b1282427e7654c187fd56e94c514c4d7daef4d712f94db03cf41472",
+    }

@@ -144,7 +144,39 @@ def test_age_derivation_output_is_what_the_harmonisation_creates():
         if not expected:  # no age rule, so `sus.load` creates no age column (ADR 0003)
             assert not listed, dataset
             continue
-        if listed:
-            age_datasets.append(dataset)
+        assert listed, dataset
+        age_datasets.append(dataset)
         assert all(output == expected for output in listed), dataset
-    assert len(age_datasets) == 10
+    assert age_datasets  # the loop checked something
+
+
+def test_applicability_cites_validated_sources_only_where_the_dataset_has_them():
+    """A dictionary without `x-analytics` has no `validated_sources`, so no field of it is
+    confirmed for "the exact source identities in dataset.analytics.validated_sources"; the
+    SIM subsets copied that text from sim_obitos (#177)."""
+    condition = "Only the exact source identities in dataset.analytics.validated_sources."
+    wrong = []
+    for path in sorted(Path(sus.__file__).parent.glob("data/dicionarios/*.yaml")):
+        raw = load_dicionario(path.stem).raw
+        if raw.get("x-analytics"):
+            continue
+        for field in raw["schema"]["fields"]:
+            applicability = field.get("x-metadata", {}).get("applicability", {})
+            if condition in applicability.get("conditions", []):
+                wrong.append(f"{path.stem}.{field['name']}")
+    assert wrong == []
+
+
+def test_ibge_population_names_its_base_table_and_manifest():
+    # Issue #252: a reader pinned to a snapshot reads the base table, not the view.
+    storage = sus.describe_dataset("ibge_populacao")["storage"]
+    assert storage["canonical_table"] == "ibge_population"
+    assert storage["canonical_key"] == ["publication_id", "codigo_ibge", "ano"]
+    assert storage["manifest_table"] == "ibge_population_manifest"
+    assert storage["provenance"] == "ibge_population_manifest"
+
+
+def test_ftp_dataset_storage_names_no_base_table():
+    storage = sus.describe_dataset("sim_obitos")["storage"]
+    assert "canonical_table" not in storage
+    assert storage["provenance"] == "LakeReader.publications()"

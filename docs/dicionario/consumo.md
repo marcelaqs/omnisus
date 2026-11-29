@@ -90,9 +90,10 @@ No SINASC, `idade_anos_completos` interpreta `idademae` e se refere à mãe
 com domínio 1–65 anos e estados explícitos para valores fora desse suporte.
 A regra do SIM 1.2.0 cobre as 27 UFs de 2020 a 2024
 ([evidência](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-07-validacao-sim_obitos-2020-2024/README.md));
-a do SIH 1.3.0 cobre as 27 UFs de 2020-01 a 2025-02
-([evidência](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-07-validacao-sih_aih_reduzida-2020-01-2025-02/README.md)).
-Os dois lotes foram validados por uma regra de aceite escrita (ADR 0003, Consequences); um
+a do SIH 1.5.0 cobre as 27 UFs de 2020-01 a 2026-07
+([evidência de 2020-01 a 2025-02](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-07-validacao-sih_aih_reduzida-2020-01-2025-02/README.md);
+[de 2025-03 a 2026-07, o layout 6](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-validacao-sih_aih_reduzida-2025-03-2026-07/README.md)).
+Os lotes foram validados por uma regra de aceite escrita (ADR 0003, Consequences); um
 escopo bloqueado por ela tem issue própria e fica de fora. As regras do SIA 1.0.0 cobrem o BPA-I
 de RR/2022-01 e RR/2024-01, a RAAS psicossocial de RR/2024-01 e a atenção domiciliar de
 MA/2018-10 (`x-analytics.validated_sources` de cada dicionário).

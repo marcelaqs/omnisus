@@ -1,0 +1,12 @@
+11 2
+      1  UTI tipo I ou não utilizou UTI                     00
+      2  UTI adulto nível II                                01
+      3  UTI adulto nível III                               02
+      4  UTI neonatal nível III                             03
+      5  UTI neonatal nível II                              06
+      6  UTI pediátrica nível II                            07
+      7  UTI pediátrica nível III                           08
+      8  UTI transplante pediatria                          04
+      9  UTI transplante adulto                             05
+     10  UTI de queimados                                   09
+     11  Ignorado                                           10-99

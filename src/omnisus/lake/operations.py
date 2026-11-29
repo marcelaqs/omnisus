@@ -134,10 +134,22 @@ class Lake(Session):
         Yields:
             A receipt whose ``snapshot_id`` is set once the context commits.
 
+        When the body raises an ``Exception`` and the ``ROLLBACK`` succeeds, that
+        exception comes out unchanged and :attr:`is_usable` stays ``True``: nothing
+        was written, so the work can be retried. When the ``ROLLBACK`` itself fails,
+        the body's exception comes out as the ``__cause__`` of a
+        :class:`~omnisus.TransactionStateError`. An interruption (``KeyboardInterrupt``,
+        ``SystemExit``, ``asyncio.CancelledError``) is never wrapped; after one,
+        :attr:`is_usable` says whether the rollback ran.
+
         Raises:
             RuntimeError: already inside a transaction on this handle.
-            TransactionStateError: the transaction could not begin or end cleanly;
-                the handle becomes unusable, so close it and inspect the catalog.
+            TransactionStateError: the transaction could not begin, or the
+                ``ROLLBACK`` after a failed body also failed (the body's exception
+                is the ``__cause__``); the lake's state is not known, so close the
+                handle and inspect the catalog.
+            CommitOutcomeUnknown: the ``COMMIT`` raised; a subclass of
+                ``TransactionStateError``. Read :meth:`publications` before retrying.
 
         Examples:
             >>> import omnisus as sus

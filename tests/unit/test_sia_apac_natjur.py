@@ -94,7 +94,8 @@ def test_the_common_def_binds_the_published_name_to_four_tables() -> None:
     """Lines 203-208: NATJUR.CNV (L) and NATJURC.CNV (C and S) under AP_NATJUR, and the two
     ESFERAJUR tables under AP_NAT_JUR. The reader refuses the NATJUR.CNV of the zip ("CNV
     line outside the column layout"; #7 discusses that layout for the SIH), so the map is
-    NATJURC.CNV's: a choice of the table the reader reads, which #7 leaves open for the SIH."""
+    NATJURC.CNV's: a choice of the table the reader reads, the one #7 (decision 5) also made
+    for the SIH."""
     lines = CNV.joinpath(COMMON).read_bytes().decode("latin-1").splitlines()
     assert lines[2] == "ADADOS\\A?*.DBC"
     bound = [parse_def(lines[n - 1])[0] for n in range(203, 209)]

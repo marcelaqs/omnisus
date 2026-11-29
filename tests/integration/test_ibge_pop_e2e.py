@@ -8,6 +8,7 @@ import pytest
 import respx
 
 from omnisus.lake import Lake
+from omnisus.metadata import describe_dataset
 from omnisus.sources.ibge.importers.pop import import_pop_year
 
 FIXTURES = Path(__file__).parents[1] / "unit/sources/ibge/fixtures"
@@ -49,6 +50,8 @@ async def test_import_ibge_pop_e2e(tmp_path):
         assert len(records[0][2]) == 64 and records[0][3] == "07/05/2026"
         assert records[0][4:6] == (2, 2)
         assert json.loads(records[0][6])["universe"]["codes"] == ["1100015", "1100023"]
+        storage = describe_dataset("ibge_populacao")["storage"]
+        assert {storage["canonical_table"], storage["manifest_table"]} <= set(lake.tables())
     finally:
         lake.close()
 

@@ -111,6 +111,21 @@ def test_sim_and_sih_are_validated_in_every_uf_from_2020(table: pl.DataFrame) ->
     assert {str(s) for s in esperados} - sih == set()
 
 
+def test_sih_layout_6_is_validated_in_every_uf_to_2026_07(table: pl.DataFrame) -> None:
+    """#86: the RD of layout 6, 2025-03 to 2026-07, in every UF, against the reference
+    RR_2025_03 validated by hand (ADR 0003, Consequences). 2026-08 and 2026-09 are left
+    out: the server did not yet list every UF for them on 2026-11-29."""
+    sih = set(_row(table, "sih_aih_reduzida")["validated_scopes"])
+    esperados = [
+        s
+        for s in sus.scopes_for("sih_aih_reduzida", years=range(2025, 2027), ufs=sus.ALL_UFS)
+        if (2025, 3) <= (s.ano, s.mes) <= (2026, 7)
+    ]
+    assert len(esperados) == 459
+    assert {str(s) for s in esperados} - sih == set()
+    assert not {s for s in sih if s.endswith(("_2026_08", "_2026_09"))}
+
+
 def test_a_field_derivation_names_the_rules_edition_of_its_dataset(table: pl.DataFrame) -> None:
     """``derivation.rule_version`` of a field is its dictionary's ``x-analytics.version``:
     the edition ``analytical_projection(rule_version=...)`` accepts (#85 bumped both)."""
