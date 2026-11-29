@@ -16354,7 +16354,7 @@ schema:
     - name: nat_jur
       type: string
       label: Natureza jurídica (CONCLA)
-      description: 'Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA'
+      description: Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA
       x-metadata:
         physical_name: NAT_JUR
         physical_type:
@@ -16371,8 +16371,10 @@ schema:
           - source_id: sihsus-1e89d5f2cc41
             pages:
             - 2
-            locator: 'Tabela 1, linha 45, NAT_JUR char(4)'
-          note: 'O layout oficial dá o mesmo tipo. O cabeçalho DBF declara NAT_JUR C(4) nos 205 arquivos RD lidos que têm o campo, de 2011-01 a 2026-07 (evidence/2026-10-06-rd-2008-layouts: um arquivo de RR, ou AP, por mês, mais SP e MG nos meses de troca de layout).'
+            locator: Tabela 1, linha 45, NAT_JUR char(4)
+          note: 'O layout oficial dá o mesmo tipo. O cabeçalho DBF declara NAT_JUR C(4) nos 205 arquivos RD
+            lidos que têm o campo, de 2011-01 a 2026-07 (evidence/2026-10-06-rd-2008-layouts: um arquivo de
+            RR, ou AP, por mês, mais SP e MG nos meses de troca de layout).'
         - target: /field/description
           value_sha256: 875bbfc991de08da2a4e50ff54298b18f18e0c790362bfc38845adf573d661f8
           status: verified_in_source
@@ -16383,8 +16385,119 @@ schema:
           - source_id: sihsus-1e89d5f2cc41
             pages:
             - 2
-            locator: 'Tabela 1, linha 45, NAT_JUR char(4): "Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA"'
+            locator: 'Tabela 1, linha 45, NAT_JUR char(4): "Natureza jurídica do Estabelecimento, conforme
+              a Comissão Nacional de Classificação - CONCLA"'
           note: Transcrição da coluna Descrição/Observações.
+        - target: /field/codes
+          value_sha256: e5ddeebf2ebf9fe3590aa6fb78d748d9f643e8ada5a062c95562117972d870bc
+          status: verified_in_source
+          checked_at: '2026-11-27'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: sih-tab-2491e8d4f2db
+            pages: []
+            locator: 'RD2008.DEF: CNatureza Jurídica, NAT_JUR, 1, CNV\NATJURC.CNV; CNV/natjurc.cnv'
+          note: Mapa do CNV.
+      x-decode:
+        '    -zzzz': '--- Não especificado ou ignorado'
+        '1015': 101-5 Orgao Publico do Poder Executivo Federal
+        '1023': 102-3 Orgao Publico do Poder Executivo Estadual ou do Distrito Federal
+        '1031': 103-1 Orgao Publico do Poder Executivo Municipal
+        '1040': 104-0 Orgao Publico do Poder Legislativo Federal
+        '1058': 105-8 Orgao Publico do Poder Legislativo Estadual ou do Distrito Federal
+        '1066': 106-6 Orgao Publico do Poder Legislativo Municipal
+        '1074': 107-4 Orgao Publico do Poder Judiciario Federal
+        '1082': 108-2 Orgao Publico do Poder Judiciario Estadual
+        '1104': 110-4 Autarquia Federal
+        '1112': 111-2 Autarquia Estadual ou do Distrito Federal
+        '1120': 112-0 Autarquia Municipal
+        '1139': 113-9 Fundacao Publica de Direito Publico Federal
+        '1147': 114-7 Fundacao Publica de Direito Publico Estadual ou do Distrito Federal
+        '1155': 115-5 Fundacao Publica de Direito Publico Municipal
+        '1163': 116-3 Orgao Publico Autonomo Federal
+        '1171': 117-1 Orgao Publico Autonomo Estadual ou do Distrito Federal
+        '1180': 118-0 Orgao Publico Autonomo Municipal
+        '1198': 119-8 Comissao Polinacional
+        '1201': (exc) 120-1 Fundo Publico
+        '1210': 121-0 Consorcio Publico de Direito Publico (Associacao Publica)
+        '1228': 122-8 Consorcio Publico de Direito Privado
+        '1236': 123-6 Estado ou Distrito Federal
+        '1244': 124-4 Municipio
+        '1252': 125-2 Fundacao Publica de Direito Privado Federal
+        '1260': 126-0 Fundacao Publica de Direito Privado Estadual ou do Distrito Federal
+        '1279': 127-9 Fundacao Publica de Direito Privado Municipal
+        '1287': 128-7 - Fundo Publico da Administracao Indireta Federal
+        '1295': 129-5 - Fundo Publico da Administracao Indireta Estadual ou do Distrito Federal
+        '1309': 130-9 - Fundo Publico da Administracao Indireta Municipal
+        '1317': 131-7 - Fundo Publico da Administracao Direta Federal
+        '1325': 132-5 - Fundo Publico da Administracao Direta Estadual ou do Distrito Federal
+        '1333': 133-3 - Fundo Publico da Administracao Direta Municipal
+        '1341': 134-1 - Uniao
+        '2011': 201-1 Empresa Publica
+        '2038': 203-8 Sociedade de Economia Mista
+        '2046': 204-6 Sociedade Anonima Aberta
+        '2054': 205-4 Sociedade Anonima Fechada
+        '2062': 206-2 Sociedade Empresaria Limitada
+        '2070': 207-0 Sociedade Empresaria em Nome Coletivo
+        '2089': 208-9 Sociedade Empresaria em Comandita Simples
+        '2097': 209-7 Sociedade Empresaria em Comandita por Acoes
+        '2100': (exc) 210-0 Sociedade Mercantil de Capital e Industria
+        '2127': 212-7 Sociedade em Conta de Participacao
+        '2135': 213-5 Empresario (Individual)
+        '2143': 214-3 Cooperativa
+        '2151': 215-1 Consorcio de Sociedades
+        '2160': 216-0 Grupo de Sociedades
+        '2178': 217-8 Estabelecimento, no Brasil, de Sociedade Estrangeira
+        '2194': 219-4 Estabelecimento, no Brasil, de Empresa Binacional Argentino-Brasileira
+        '2216': 221-6 Empresa Domiciliada no Exterior
+        '2224': 222-4 Clube/Fundo de Investimento
+        '2232': 223-2 Sociedade Simples Pura
+        '2240': 224-0 Sociedade Simples Limitada
+        '2259': 225-9 Sociedade Simples em Nome Coletivo
+        '2267': 226-7 Sociedade Simples em Comandita Simples
+        '2275': 227-5 Empresa Binacional
+        '2283': 228-3 Consorcio de Empregadores
+        '2291': 229-1 Consorcio Simples
+        '2305': 230-5 Empresa Individual de Responsabilidade Limitada (de Natureza Empresaria)
+        '2313': 231-3 Empresa Individual de Responsabilidade Limitada (de Natureza Simples)
+        '2321': 232-1 Sociedade Unipessoal de Advogados
+        '2330': 233-0 Cooperativas de Consumo
+        '2348': 234-8   Empresa Simples de Inovacao - Inova Simples
+        '2356': 235-6   Investidor Nao Residente
+        '3034': 303-4 Servico Notarial e Registral (Cartorio)
+        '3069': 306-9 Fundacao Privada
+        '3077': 307-7 Servico Social Autonomo
+        '3085': 308-5 Condominio Edilicio
+        '3107': 310-7 Comissao de Conciliacao Previa
+        '3115': 311-5 Entidade de Mediacao e Arbitragem
+        '3123': (exc) 312-3 Partido Politico
+        '3131': 313-1 Entidade Sindical
+        '3204': 320-4 Estabelecimento, no Brasil, de Fundacao ou Associacao Estrangeiras
+        '3212': 321-2 Fundacao ou Associacao Domiciliada no Exterior
+        '3220': 322-0 Organizacao Religiosa
+        '3239': 323-9 Comunidade Indigena
+        '3247': 324-7 Fundo Privado
+        '3255': 325-5 Orgao de Direcao Nacional de Partido Politico
+        '3263': 326-3 Orgao de Direcao Regional de Partido Politico
+        '3271': 327-1 Orgao de Direcao Local de Partido Politico
+        '3280': 328-0 Comite Financeiro de Partido Politico
+        '3298': 329-8 Frente Plebiscitaria ou Referendaria
+        '3301': 330-1 - Organizacao Social (OS)
+        '3310': 331-0 Demais Condominios
+        '3328': 332-8 - Plano de Beneficios de Previdencia Complementar Fechada
+        '3999': 399-9 Associacao Privada
+        '4000': 4000 Pessoa Fisica (registrada no CNES)
+        '4014': 401-4 Empresa Individual Imobiliaria
+        '4022': 402-2 Segurado Especial
+        '4081': 408-1 Contribuinte individual
+        '4090': 409-0 Candidato a Cargo Politico Eletivo
+        '4111': 411-1 Leiloeiro
+        '4120': 412-0 - Produtor Rural (Pessoa Fisica)
+        '4124': (exc) 412-4 Produtor Rural (Pessoa Fisica)
+        '5010': 501-0 Organizacao Internacional
+        '5029': 502-9 Representacao Diplomatica Estrangeira
+        '5037': 503-7 Outras Instituicoes Extraterritoriais
     - name: gestao
       type: string
       label: Tipo de gestão
@@ -30348,7 +30461,7 @@ schema:
     - name: cnaer
       type: string
       label: Código de acidente de trabalho
-      description: 'Código de acidente de trabalho.'
+      description: Código de acidente de trabalho.
       x-metadata:
         physical_name: CNAER
         physical_type:
@@ -30366,7 +30479,8 @@ schema:
             pages:
             - 3
             locator: 'Tabela 1, linha 69, CNAER char(3): "Código de acidente de trabalho."'
-          note: 'A descrição do documento, sem o ponto final. A primeira linha do RD2008.DEF que cita o campo é a 222: "XGrupo ativ.econômica, CNAER, 1, CNV\CNAEG.CNV".'
+          note: 'A descrição do documento, sem o ponto final. A primeira linha do RD2008.DEF que cita o campo
+            é a 222: "XGrupo ativ.econômica, CNAER, 1, CNV\CNAEG.CNV".'
         - target: /field/physical_type
           value_sha256: 15e0d976f802a4752f598e8353b384949828c50d0f377d3f552d01ca3d148ed9
           status: verified_in_source
@@ -30377,8 +30491,10 @@ schema:
           - source_id: sihsus-1e89d5f2cc41
             pages:
             - 3
-            locator: 'Tabela 1, linha 69, CNAER char(3)'
-          note: 'O layout oficial dá o mesmo tipo. O cabeçalho DBF declara CNAER C(3) nos 243 arquivos RD lidos que têm o campo, de 2008-01 a 2026-07 (evidence/2026-10-06-rd-2008-layouts: um arquivo de RR, ou AP, por mês, mais SP e MG nos meses de troca de layout).'
+            locator: Tabela 1, linha 69, CNAER char(3)
+          note: 'O layout oficial dá o mesmo tipo. O cabeçalho DBF declara CNAER C(3) nos 243 arquivos RD
+            lidos que têm o campo, de 2008-01 a 2026-07 (evidence/2026-10-06-rd-2008-layouts: um arquivo de
+            RR, ou AP, por mês, mais SP e MG nos meses de troca de layout).'
         - target: /field/description
           value_sha256: fd1ed367239c4e2ee3b8f2556c4b54c74b685943bc8a60e62653152453296acb
           status: verified_in_source
@@ -30391,6 +30507,245 @@ schema:
             - 3
             locator: 'Tabela 1, linha 69, CNAER char(3): "Código de acidente de trabalho."'
           note: Transcrição da coluna Descrição/Observações.
+        - target: /field/codes
+          value_sha256: 641ce02d2f10a65401f64ae0119a8c9942400bda878c2676d091d808713b388f
+          status: verified_in_source
+          checked_at: '2026-11-27'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: sih-tab-2491e8d4f2db
+            pages: []
+            locator: 'RD2008.DEF: LAtividade  econômica, CNAER, 1, CNV\CNAE.CNV; CNV/CNAE.CNV'
+          note: Mapa do CNV.
+        issues:
+        - id: cnaer-000-sem-fonte
+          status: open
+          description: 'Sem rótulo: o CNAE.CNV (TAB_SIH.zip, sih-tab-2491e8d4f2db), que o RD2008.DEF
+            liga ao campo nas linhas 223 e 224, lista 217 códigos de 3 dígitos, todos explícitos e
+            nenhum deles ''000''. As fixtures do RD de 2008 em diante publicam ''000'' em todas as
+            linhas (sih_rr_2024_01_mini, RDRR2401: 3.714 de 3.714; RDRR2501: 2 de 2; RDRR2503: 30
+            de 30; RDSP2201: 1 de 1; RDSP2308: 5 de 5; RDAC0909: 5 de 5). Hoje o mapa não rotula
+            nenhuma linha das fixtures. O RD2008.DEF também liga CNAER ao CNAEG.CNV (linha 222),
+            não empacotado, que dá o nome da seção e não o da classe (issue 7, decisão 2).'
+      x-decode:
+        '011': 011 Produção de Lavouras Temporárias
+        '012': 012 Horticultura e Produtos de Viveiro
+        '013': 013 Produção de Lavouras Permanentes
+        '014': 014 Pecuária
+        '015': '015 Produção Mista: Lavoura e Pecuária'
+        '016': 016 Ativ Serv Relac Agric/Pecuária, Exc Ativ Veter
+        '021': 021 Silvicultur, Exploração Florestal e Serv Relac
+        '051': 051 Pesca, Aqüicultura e Ativ Serv Relac
+        '100': 100 Extração De Carvão Mineral
+        '111': 111 Extração de Petróleo e Gás Natural
+        '112': 112 Serv Relac Extr Petról/Gás, exc Prosp Real Ter
+        '131': 131 Extração de Minério de Ferro
+        '132': 132 Extração de Minérios Metálicos Não-Ferrosos
+        '141': 141 Extração de Pedra, Areia e Argila
+        '142': 142 Extração De Outros Minerais Não-Metálicos
+        '151': 151 Abate e Preparação Produtos de Carne e Pescado
+        '152': 152 Process, Preserv e Prod de Conservas
+        '153': 153 Produção Óleos e Gorduras Vegetais e Animais
+        '154': 154 Laticínios
+        '155': 155 Moagem, Fabr Prod Amilác Rações Balanc p/Anim
+        '156': 156 Fabricação e Refino de Açúcar
+        '157': 157 Torrefação e Moagem de Café
+        '158': 158 Fabricação de Outros Produtos Alimentícios
+        '159': 159 Fabricação de Bebidas
+        '160': 160 Fabricação de Produtos do Fumo
+        '171': 171 Beneficiamento de Fibras Têxteis Naturais
+        '172': 172 Fiação
+        '173': 173 Tecelagem - inclusive Fiação e Tecelagem
+        '174': 174 Fabricação de Artefatos Têxteis Incl Tecelagem
+        '175': 175 Serv Acab em Fios, Tecidos e Artigos Têxteis
+        '176': 176 Fabr Artef Têxteis Excl Vest e Outr Art Têxt
+        '177': 177 Fabr Tecidos e Artigos de Malhas de Vestuário
+        '181': 181 Confecção de artigo do vestuário e acessórios
+        '182': 182 Fabr Acessórios Vestuário e Segurança Profiss
+        '191': 191 Curtimento e outras Preparações de Couro
+        '192': 192 Fabr Artigos Viagem e Artefatos Diversos Couro
+        '193': 193 Fabricação de Calçados
+        '201': 201 Desdobramento de Madeira
+        '202': 202 Fabr Prod Madeira, Cortiça e Material Trançado
+        '211': 211 Fabr Celulose e Outras Pastas para fabr papel
+        '212': 212 Fabr Papel, Papelão Liso, Cartolina e Cartão
+        '213': 213 Fabricação de Embalagens de Papel ou Papelão
+        '214': 214 Fabr Artef Div Papel, Papelão, Cartolin Cartão
+        '221': 221 Edição e Impressão
+        '222': 222 Impressão e Serviços Conexos para Terceiros
+        '223': 223 Reprodução de Materiais Gravados
+        '231': 231 Coquerias
+        '232': 232 Refino de Petróleo
+        '233': 233 Elaboração de Combustíveis Nucleares
+        '234': 234 Produção de Álcool
+        '241': 241 Fabricação de Produtos Químicos Inorgânicos
+        '242': 242 Fabricação de Produtos Químicos Orgânicos
+        '243': 243 Fabr Resinas Termoplást e Termofixas e Elastôm
+        '244': 244 Fabr Fibras Fios Cabos e Filam Cont Artif/Sint
+        '245': 245 Fabricação de Produtos Farmacêuticos
+        '246': 246 Fabricação de Defensivos Agrícolas (Agrotóx)
+        '247': 247 Fabr Sabões Detergent Prod Limpeza Art Perfum
+        '248': 248 Fabr Tintas Verniz Esmalt Lacas Solvent Afins
+        '249': 249 Fabr Produtos e Preparados Químicos Diversos
+        '251': 251 Fabr Art Borracha Pneumáticos e Câmaras-de-ar
+        '252': 252 Fabricação de Produtos de Plástico
+        '261': 261 Fabricação de Vidro e de Produtos do Vidro
+        '262': 262 Fabricação de Cimento
+        '263': 263 Fabr Artef Concr Cimento Fibrocim Gesso Estuq
+        '264': 264 Fabricação de Produtos Cerâmicos
+        '269': 269 Aparelh Pedras Fabr Cal e Outr Prod Min ñ Met
+        '271': 271 Siderúrgicas Integradas
+        '272': 272 Fabricação de Produtos Siderúrgicos
+        '273': 273 Fabricação de Tubos
+        '274': 274 Metalurgia de Metais Não-Ferrosos
+        '275': 275 Fundição
+        '281': 281 Fabr Estrut Metálicas e Obras Caldeirar Pesada
+        '282': 282 Fabr Tanques, Caldeiras e Reserv Metálicos
+        '283': 283 Forj, Estamp, Metalurg Pó e Serv Trat Metais
+        '284': 284 Fabr Art Cutelaria Serralheria Ferram Manuais
+        '289': 289 Fabricação de Produtos Diversos de Metal
+        '291': 291 Fabr Motores Bombas Compress e Equip Transm
+        '292': 292 Fabr Máquinas e Equipamentos de Uso Geral
+        '293': 293 Fabr Trator Máq Equip Agric, Avic e Prod Anim
+        '294': 294 Fabricação de Máquinas-Ferramenta
+        '295': 295 Fabr Máq Equip Indústr Extr Mineral Construção
+        '296': 296 Fabr Outr Máq Equipamentos de Uso Específico
+        '297': 297 Fabr Armas, Munições e Equi Militares e Bélico
+        '298': 298 Fabricação de Eletrodomésticos
+        '301': 301 Fabricação de Máquinas para Escritório
+        '302': 302 Fabr Máq Equip Sist Eletr Process de Dados
+        '311': 311 Fabr Geradores, Transform e Motores Elétricos
+        '312': 312 Fabr Equip Distrib e Contr de Energia Elétrica
+        '313': 313 Fabr Fios, Cabos e Condutores Elétr Isolados
+        '314': 314 Fabr Pilhas, Baterias e Acumuladores Elétricos
+        '315': 315 Fabr Lâmpadas e Luminárias e Equip Iluminação
+        '316': 316 Fabr Material Elétrico para Veículos
+        '319': 319 Fabr Outros Equipamentos e Aparelhos Elétricos
+        '321': 321 Fabricação de Material Eletrônico Básico
+        '322': 322 Fabr Apar Equip Telef Radiotel Transm TV Rádio
+        '323': 323 Fabr Apar Rec Rád TV e Repr Grav Ampl Som/Víd
+        '331': 331 Fabr Apar Instr Méd-Hosp Odont Labor Ap Ortop
+        '332': 332 Fabr Apar Instr de Medida, Testes e Controle
+        '333': 333 Fabr Máq Apar Equip Autom Industr Cont Proces
+        '334': 334 Fabr Apar Instr Mat Óticos, Fotogr e Cinemat
+        '335': 335 Fabricação de Cronômetros e Relógios
+        '341': 341 Fabr Automóveis, Camionetas e Utilitários
+        '342': 342 Fabricação de Caminhões e Ônibus
+        '343': 343 Fabricação de Cabines, Carrocerias e Reboques
+        '344': 344 Fabr Peças e Acessórios Veículos Automotores
+        '345': 345 Recond ou Recup de Motores Veíc Automotores
+        '351': 351 Constr repar embarcações e estrut flutuantes
+        '352': 352 Constr Montag Repar Veículos Ferroviários
+        '353': 353 Construção, Montagem e Reparação de Aeronaves
+        '359': 359 Fabricação Outros Equipamentos de Transporte
+        '361': 361 Fabricação de Artigos do Mobiliário
+        '369': 369 Fabricação de Produtos Diversos
+        '371': 371 Reciclagem de Sucatas Metálicas
+        '372': 372 Reciclagem de Sucatas Não-Metálicas
+        '401': 401 Produção e Distribuição de Energia Elétrica
+        '402': 402 Produção e Distrib Gás Através de Tubulações
+        '403': 403 Produção e Distribuição de Vapor e Água Quente
+        '410': 410 Captação, Tratamento e Distribuição de Água
+        '451': 451 Preparação do Terreno
+        '452': 452 Constr Edifícios e Obras de Engenharia Civil
+        '453': 453 Obras Infra-Estr Engenh Elétr, Eletrôn Ambient
+        '454': 454 Obras de Instalações
+        '455': 455 Obras de Acabamentos e Serv Aux da Construção
+        '456': 456 Aluguel Equip Constr e Demolição com Operários
+        '501': 501 Comércio Varejo Atacado Veículos Automotores
+        '502': 502 Manutenção e Reparação de Veículos Automotores
+        '503': 503 Comérc Varejo Atac Peças Acess Veíc Automotor
+        '504': 504 Comércio Manut Repar Motocicl Part Peças Acess
+        '505': 505 Comércio a Varejo de Combustíveis
+        '511': 511 Intermediários do Comércio
+        '512': 512 Comércio Atac Prod Agropecuários "In Natura"
+        '513': 513 Comércio Atac Prod Alimentícios Bebidas e Fumo
+        '514': 514 Comércio Atac Art Usos Pessoal e Doméstico
+        '515': 515 Comérc Atac Prod Interm ñ Agropec Resíd Sucat
+        '516': 516 Comércio Atac Máquinas, Aparelhos e Equip
+        '519': 519 Com Atac Mercad em Geral ñ compreen Grup Anter
+        '521': 521 Comércio Varejista Não Especializado
+        '522': 522 Com Varej Prod Alim Bebidas Fumo Lojas Espec
+        '523': 523 Com Varej Tecid  Vest compl em Lojas Espec
+        '524': 524 Comércio Varejista Outr Prod, em Lojas Espec
+        '525': 525 Comércio Varejista de Artigos Usados, em Lojas
+        '526': 526 Comércio Varejista Não Realizado em Lojas
+        '527': 527 Reparação de Objetos Pessoais e Domésticos
+        '551': 551 Estab Hoteleiros e Outr Tip Aloj Temporário
+        '552': 552 Restaurantes e Outr Estab Serviços Alimentação
+        '601': 601 Transporte Ferroviário Interurbano
+        '602': 602 Outros Transportes Terrestres
+        '603': 603 Transporte Dutoviário
+        '611': 611 Transporte Marítimo de Cabotagem e Longo Curso
+        '612': 612 Outros Transporte Aquaviários
+        '621': 621 Transporte Aéreo, Regular
+        '622': 622 Transporte Aéreo, Não-Regular
+        '623': 623 Transporte Espacial
+        '631': 631 Movim e Armazenam e depósitos Cargas descarga
+        '632': 632 Ativ Aux Transp terrestres aquaviários aéreos
+        '633': 633 Ativ Agências de Viagens e Organiz de Viagem
+        '634': 634 Ativ Relac à Organização Transporte de Cargas
+        '641': 641 Correio
+        '642': 642 Telecomunicações
+        '651': 651 Banco Central
+        '652': 652 Intermediação Monetária - Depósitos à Vista
+        '653': 653 Intermed Monetária - Outros Tipos de Depósitos
+        '654': 654 Arrendamento Mercantil
+        '655': 655 Outras Atividades de Concessão de Crédito
+        '659': 659 Outras Atividades de Intermediação Financeira
+        '661': 661 Seguros de Vida e Não-Vida e resseguros
+        '662': 662 Previdência Privada fechada e aberta
+        '663': 663 Planos de Saúde
+        '671': 671 Ativ Aux Intermediação Financeira
+        '672': 672 Ativ Aux Seguros e da Previdência Privada
+        '701': 701 Incorporação de Imóveis por Conta Própria
+        '702': 702 Aluguel de Imóveis
+        '703': 703 Atividades Imobiliárias por Conta de Terceiros
+        '704': 704 Condomínios Prediais
+        '711': 711 Aluguel de Automóveis
+        '712': 712 Aluguel Outr Meios Transp terr, embarc e aeron
+        '713': 713 Aluguel de Máquinas e Equipamentos
+        '714': 714 Aluguel de Objetos Pessoais e Domésticos
+        '721': 721 Consultoria em Sistemas de Informática
+        '722': 722 Desenvolvimento de Programas de Informática
+        '723': 723 Processamento de Dados
+        '724': 724 Atividades de Banco de Dados
+        '725': 725 Manut e Reparação Máq Escrit e de Informática
+        '729': 729 Outr Ativ Informática, Não Espec Anteriormente
+        '731': 731 Pesq e Desenvolv Ciências Físicas e Naturais
+        '732': 732 Pesq e Desenvolv Ciências Sociais e Humanas
+        '741': 741 Ativ Jurídicas, Contábeis e Assess Empresarial
+        '742': 742 Serv Arquit e Engenharia e Assess Técn Espec
+        '743': 743 Ensaios de Materiais e Prod  Análise de Qualid
+        '744': 744 Publicidade
+        '745': 745 Seleç, Agenc e Locaç Mão-de-Obra p/ Serv Temp
+        '746': 746 Ativ de Investigação, Vigilância e Segurança
+        '747': 747 Atividades de Limpeza em Prédios e Domicílios
+        '749': 749 Outras Ativ de Serv Prest Princip às Empresas
+        '751': 751 Administr de Estado e Política Econôm e Social
+        '752': 752 Serviços Coletivos Prestados Administr Pública
+        '753': 753 Seguridade Social
+        '801': 801 Educação Pré-Escolar e Fundamental
+        '802': 802 Educação Média de Form Geral, Profiss Técnica
+        '803': 803 Educação Superior
+        '809': 809 Formação Permanente e Outras Ativ de Ensino
+        '851': 851 Atividades de Atenção à Saúde
+        '852': 852 Serviços Veterinários
+        '853': 853 Serviços Sociais com ou sem alojamento
+        '900': 900 Limpeza Urbana e Esgoto e Atividades Conexas
+        '911': 911 Ativ Organ Empresariais, Patron e Profiss
+        '912': 912 Atividades de Organizações Sindicais
+        '919': 919 Outras Atividades Associativas
+        '921': 921 Atividades Cinematográficas e de Vídeo
+        '922': 922 Atividades de Rádio e de Televisão
+        '923': 923 Outras Atividades Artísticas e de Espetáculos
+        '924': 924 Atividades de Agências de Notícias
+        '925': 925 Ativ Bibliot, Arquiv, Museus e Outr Ativ Cult
+        '926': 926 Atividades Desportivas e Outras Relac ao Lazer
+        '930': 930 Serviços Pessoais
+        '950': 950 Serviços Domésticos
+        '990': 990 Organ Internac e Outras Instit Extraterritor
     - name: vincprev
       type: string
       label: Vínculo previdenciário
@@ -31924,7 +32279,7 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: RD
-x-version: "2.34.0"
+x-version: "2.35.0"
 
 x-analytics:
   version: 1.5.0
