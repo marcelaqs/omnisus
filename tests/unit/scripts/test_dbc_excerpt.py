@@ -142,13 +142,14 @@ def _record(dbf: bytes, index: int) -> bytes:
     return dbf[start : start + record_length]
 
 
-def test_where_keeps_the_chosen_records_in_file_order() -> None:
+def test_where_keeps_the_chosen_records_in_the_order_of_the_values() -> None:
     """Three municipalities of occurrence that occur once each in the real file (#163)."""
     original = decompress_bytes(REAL.read_bytes())
     cells = [cell.decode("latin-1").strip() for cell in _cells(original, "CODMUNOCOR")]
     chosen = ["510622", "130185", "330455"]
-    indexes = sorted(cells.index(code) for code in chosen)
+    indexes = [cells.index(code) for code in chosen]
     assert [cells.count(code) for code in chosen] == [1, 1, 1]
+    assert indexes != sorted(indexes)
     selected = select_dbf(original, "CODMUNOCOR", chosen)
     _, header_length, record_length = _geometry(original)
     assert _geometry(selected) == (3, header_length, record_length)

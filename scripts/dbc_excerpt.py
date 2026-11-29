@@ -10,7 +10,8 @@ tests/fixtures/FIXTURES.md.
     uv run python scripts/dbc_excerpt.py SOURCE.dbc OUT.dbc --records 5 --first 152398
 
 ``--where COLUMN=V1,V2`` keeps instead every record whose ``COLUMN`` holds one of the
-values, in file order, and stops if a value is in no record. A source or an output named
+values, in the order of the values (file order among records with the same value), and
+stops if a value is in no record. A source or an output named
 ``.dbf`` is read or written as a plain DBF, without the DBC wrapping.
 
     uv run python scripts/dbc_excerpt.py tb_municip.dbf OUT.dbf --where CO_MUNICIP=150475,220672
@@ -160,25 +161,24 @@ def excerpt_dbf(dbf: bytes, records: int, first: int = 0) -> bytes:
 
 
 def select_dbf(dbf: bytes, column: str, values: list[str]) -> bytes:
-    """The DBF header (record count changed) and, in file order, every record whose
-    ``column`` holds one of ``values`` (compared without the padding spaces)."""
+    """The DBF header (record count changed) and every record whose ``column`` holds one
+    of ``values`` (compared without the padding spaces), in the order of ``values``."""
     offset, width = _columns(dbf)[column]
     available = int.from_bytes(dbf[4:8], "little")
     header_length = int.from_bytes(dbf[8:10], "little")
     record_length = int.from_bytes(dbf[10:12], "little")
-    kept: list[bytes] = []
-    found: set[str] = set()
+    kept: dict[str, list[bytes]] = {value: [] for value in values}
     for index in range(available):
         start = header_length + index * record_length
         record = dbf[start : start + record_length]
         cell = record[offset : offset + width].decode("latin-1").strip()
-        if cell in values:
-            kept.append(record)
-            found.add(cell)
-    if missing := [v for v in values if v not in found]:
+        if cell in kept:
+            kept[cell].append(record)
+    if missing := [value for value, records in kept.items() if not records]:
         raise ValueError(f"no record with {column} {', '.join(missing)}")
-    header = dbf[:4] + len(kept).to_bytes(4, "little") + dbf[8:header_length]
-    return header + b"".join(kept) + _END_OF_FILE
+    records = [record for chosen in kept.values() for record in chosen]
+    header = dbf[:4] + len(records).to_bytes(4, "little") + dbf[8:header_length]
+    return header + b"".join(records) + _END_OF_FILE
 
 
 def _columns(dbf: bytes) -> dict[str, tuple[int, int]]:
