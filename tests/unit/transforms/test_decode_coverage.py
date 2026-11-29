@@ -25,7 +25,8 @@ VINCULOS = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
 # Counted on 2026-09-21 after gerar_decode_cnv.py. What remains are fields no CNV binds
 # (hand maps kept) or fields listed in vinculos.json `sem_cnv`.
 REMAINING = {
-    ("cnes_estabelecimentos", "cnes_rr_2024_01_mini"): [],
+    # Flux_Cli.CNV names no blank code; STRR2401 leaves clientel blank in 4 rows (#70).
+    ("cnes_estabelecimentos", "cnes_rr_2024_01_mini"): [("clientel", "", 4)],
     ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini"): [],
     ("sia_apac_laudos_diversos", "sia_ad_rr_2024_01_mini"): [],
     ("sia_apac_medicamentos", "sia_am_rr_2024_01_mini"): [],

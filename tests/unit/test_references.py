@@ -51,6 +51,24 @@ UNRESOLVED: dict[tuple[str, str, int, str], list[tuple[str, str, int]]] = {
         ("cid_asso", "0000", 2),
         ("cid_morte", "0000", 2),
     ],
+    # RD 1992-2007 (issue #12, decision 4): municipalities in both eras, CID-10 from
+    # 1998-01. cid_asso and cid_morte also write the category with a leading 0 (issue
+    # cid-zero-a-esquerda of each field).
+    ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1994_12_mini", 1994, "RR"): [],
+    ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1997_09_mini", 1997, "RR"): [],
+    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2004_07_excerpt", 2004, "RR"): [
+        ("cid_notif", "0000", 90),
+    ],
+    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2007_12_mini", 2007, "RR"): [
+        ("cid_notif", "0000", 1488),
+        ("cid_asso", "0000", 1494),
+        ("cid_asso", "0I10", 1),
+        ("cid_morte", "0000", 1458),
+        ("cid_morte", "0B24", 2),
+        ("cid_morte", "0D77", 1),
+        ("cid_morte", "0I10", 3),
+        ("cid_morte", "0I64", 6),
+    ],
     ("sim_obitos", "sim_rr_2023_mini", 2023, "RR"): [],
     ("sinasc_nascidos_vivos", "sinasc_rr_2022_mini", 2022, "RR"): [],
     ("sia_producao_ambulatorial", "sia_pa_rr_2024_01_mini", 2024, "RR"): [

@@ -7,7 +7,9 @@ DORR do ano; em 1996, 2005, 2015 e 2017 só difere `CONTADOR`, a numeração do 
 mesmo rótulo nos dois dicionários. O DOFET fica de fora: é outro registro, não cópia do DO.
 
 A `derivation` que lista colunas harmonizadas (`output`) não é copiada: os subconjuntos
-não têm `x-analytics`, então o `sus.load` não cria essas colunas neles (ADR 0003).
+não têm `x-analytics`, então o `sus.load` não cria essas colunas neles (ADR 0003). Pelo
+mesmo motivo, a `applicability` que o `sim_obitos` confirma só para os arquivos do seu
+`validated_sources` vira `unknown` no subconjunto, que não tem `validated_sources` (#177).
 
 Só os campos físicos, os que o DBF publica, são copiados: as colunas que o import acrescenta
 (`gerar_colunas_lib.py`) são de cada subconjunto.
@@ -33,12 +35,30 @@ from omnisus.sources.datasus_ftp.library_columns import is_library_field
 SUBCONJUNTOS = ("sim_obitos_infantis", "sim_obitos_maternos", "sim_obitos_externos")
 
 
+VALIDATED_ONLY = "Only the exact source identities in dataset.analytics.validated_sources."
+NOT_VALIDATED = {
+    "status": "unknown",
+    "data_period": None,
+    "valid_from": None,
+    "valid_until": None,
+    "conditions": [],
+    "reason": "sim_obitos confirms this field only for the files in its validated_sources; this"
+    " subset has no x-analytics, so no validated source (ADR 0003).",
+    "evidence": [],
+}
+
+
 def sem_saidas_harmonizadas(definition: dict[str, Any]) -> dict[str, Any]:
-    """The field without a derivation that lists harmonised columns, which no subset creates."""
-    meta = definition.get("x-metadata", {})
-    if "output" not in meta.get("derivation", {}):
+    """The field without what only a dataset with validated sources has: the derivation that
+    lists harmonised columns, and an applicability confirmed for those sources."""
+    meta = dict(definition.get("x-metadata", {}))
+    if "output" in meta.get("derivation", {}):
+        del meta["derivation"]
+    if VALIDATED_ONLY in meta.get("applicability", {}).get("conditions", []):
+        meta["applicability"] = NOT_VALIDATED
+    if meta == definition.get("x-metadata", {}):
         return definition
-    return {**definition, "x-metadata": {k: v for k, v in meta.items() if k != "derivation"}}
+    return {**definition, "x-metadata": meta}
 
 
 def physical(fields: list[dict]) -> list[dict]:

@@ -53,6 +53,16 @@ nacional por ano: 2001 a 2019 no diretório final e 2020 a 2025 no preliminar
 - `POP_SAUDE` e `POP_IMIG` trazem `3` (304 e 51 linhas no recorte de 3.000 de
   `TUBEBR20`), código fora da lista 1, 2, 9 do dicionário (pp. 2–3).
 - `SITUA_ENCE` tem dois caracteres no arquivo; 10 = Abandono Primário (pp. 19–20).
+- `TUBEBR19` (2019) grava os códigos de um caractere alinhados à direita, com espaço à
+  esquerda: `situa_ence` é `' 2'`, não `'2'`, em 92.504 dos 95.849 registros, e o mesmo
+  vale para `cs_escol_n`, `tpuninot`, `id_pais`, `id_regiona`, `id_rg_resi`,
+  `extrapu2_n` e `situa_9_m`. O lake guarda o código como publicado; o rótulo tira o
+  espaço, mas um filtro por código não: em SQL, compare `trim(situa_ence)`. `TUBEBR17`,
+  `TUBEBR18` e `TUBEBR20` não têm espaço à esquerda
+  (`evidence/2026-11-29-sinan-codigos-alinhados/`, issue #146).
+- `TUBEBR18` traz `situa_ence` `'03'` (150 registros) e `'04'` (66), ao lado de `'3'` e
+  `'4'`. O dicionário só lista `'3'` e `'4'`, então os dois ficam sem rótulo; nenhum
+  documento lido diz se `'03'` é o `'3'`.
 - A idade (`nu_idade_n`) só é interpretada para o `TUBEBR20` preliminar auditado
   (`x-analytics.validated_sources`).
 

@@ -1,0 +1,439 @@
+[
+ {
+  "arquivo": "BASE_DE_DADOS_CNES_201701.ZIP",
+  "bytes": 329628395,
+  "sha256": "469c92b31034ac78467c523c62c051568ded58da2be900b212a7593775ea46e3",
+  "bytes_zero_no_fim": 260160235,
+  "zip_erro": "File is not a zip file",
+  "membro": "tbEstabelecimento201701.csv",
+  "membro_bytes": 134743384,
+  "membro_sha256": "cb04ce5851e753637e743a67f1001d58ac64d9f4827e16e3f32a52b70fdfdfe4",
+  "membro_utf8": true,
+  "membro_bytes_por_faixa": {
+   "0x00-0x7F": 134725012,
+   "0x80-0x9F": 527,
+   "0xA0-0xFF": 17845
+  },
+  "colunas": [
+   "CO_UNIDADE",
+   "CO_CNES",
+   "NU_CNPJ_MANTENEDORA",
+   "TP_PFPJ",
+   "NIVEL_DEP",
+   "NO_RAZAO_SOCIAL",
+   "NO_FANTASIA",
+   "NO_LOGRADOURO",
+   "NU_ENDERECO",
+   "NO_COMPLEMENTO",
+   "NO_BAIRRO",
+   "CO_CEP",
+   "CO_REGIAO_SAUDE",
+   "CO_MICRO_REGIAO",
+   "CO_DISTRITO_SANITARIO",
+   "CO_DISTRITO_ADMINISTRATIVO",
+   "NU_TELEFONE",
+   "NU_FAX",
+   "NO_EMAIL",
+   "NU_CPF",
+   "NU_CNPJ",
+   "CO_ATIVIDADE",
+   "CO_CLIENTELA",
+   "NU_ALVARA",
+   "DT_EXPEDICAO",
+   "TP_ORGAO_EXPEDIDOR",
+   "DT_VAL_LIC_SANI",
+   "TP_LIC_SANI",
+   "TP_UNIDADE",
+   "CO_TURNO_ATENDIMENTO",
+   "CO_ESTADO_GESTOR",
+   "CO_MUNICIPIO_GESTOR",
+   "TO_CHAR(DT_ATUALIZACAO,'DD/MM/YYYY')",
+   "CO_USUARIO",
+   "CO_CPFDIRETORCLN",
+   "REG_DIRETORCLN",
+   "ST_ADESAO_FILANTROP",
+   "CO_MOTIVO_DESAB",
+   "NO_URL",
+   "NU_LATITUDE",
+   "NU_LONGITUDE",
+   "TO_CHAR(DT_ATU_GEO,'DD/MM/YYYY')",
+   "NO_USUARIO_GEO",
+   "CO_NATUREZA_JUR",
+   "TP_ESTAB_SEMPRE_ABERTO",
+   "ST_GERACREDITO_GERENTE_SGIF",
+   "ST_CONEXAO_INTERNET",
+   "CO_TIPO_UNIDADE",
+   "NO_FANTASIA_ABREV",
+   "TP_GESTAO",
+   "TO_CHAR(DT_ATUALIZACAO_ORIGEM,'DD/MM/YYYY')",
+   "CO_TIPO_ESTABELECIMENTO",
+   "CO_ATIVIDADE_PRINCIPAL",
+   "ST_CONTRATO_FORMALIZADO",
+   "CO_TIPO_ABRANGENCIA",
+   "ST_COWORKING"
+  ],
+  "linhas": 329811,
+  "linhas_sem_nenhum_nome": 0,
+  "co_cnes_repetidos": 0,
+  "tp_pfpj": {
+   "1": 119112,
+   "3": 210699
+  },
+  "pj_com_byte_nao_ascii_em_nome": 0,
+  "pj_com_cpf": 103,
+  "pj_com_cpf_por_natureza": {
+   "2062": {
+    "com_cpf": 1,
+    "pj_da_natureza": 58714
+   },
+   "2135": {
+    "com_cpf": 101,
+    "pj_da_natureza": 9950
+   },
+   "2305": {
+    "com_cpf": 1,
+    "pj_da_natureza": 3377
+   }
+  },
+  "pj_com_cpf_por_coluna": {
+   "NO_FANTASIA": 3,
+   "NO_RAZAO_SOCIAL": 103
+  },
+  "cpf_por_forma": {
+   "ddddddddddd": 95,
+   "ddd ddd ddd dd": 9,
+   "ddddddddd dd": 2
+  },
+  "pj_com_cpf_so_na_regra_frouxa_por_natureza": {},
+  "read_base": {
+   "erro": "BadZipFile: File is not a zip file"
+  }
+ },
+ {
+  "arquivo": "BASE_DE_DADOS_CNES_201901.ZIP",
+  "bytes": 382237622,
+  "sha256": "d3ab34e6365effb4ac28fdf2604f10db06a052bac45e0a6f789c005e8a38c92d",
+  "bytes_zero_no_fim": 2,
+  "zip_erro": null,
+  "membro": "tbEstabelecimento201901.csv",
+  "membro_bytes": 155459510,
+  "membro_sha256": "11ae1a3f59ec8bf6dd9c4e4a4c12cb9b5add562747c0e1195258e4ffe58b45d3",
+  "membro_utf8": true,
+  "membro_bytes_por_faixa": {
+   "0x00-0x7F": 155439334,
+   "0x80-0x9F": 712,
+   "0xA0-0xFF": 19464
+  },
+  "colunas": [
+   "CO_UNIDADE",
+   "CO_CNES",
+   "NU_CNPJ_MANTENEDORA",
+   "TP_PFPJ",
+   "NIVEL_DEP",
+   "NO_RAZAO_SOCIAL",
+   "NO_FANTASIA",
+   "NO_LOGRADOURO",
+   "NU_ENDERECO",
+   "NO_COMPLEMENTO",
+   "NO_BAIRRO",
+   "CO_CEP",
+   "CO_REGIAO_SAUDE",
+   "CO_MICRO_REGIAO",
+   "CO_DISTRITO_SANITARIO",
+   "CO_DISTRITO_ADMINISTRATIVO",
+   "NU_TELEFONE",
+   "NU_FAX",
+   "NO_EMAIL",
+   "NU_CPF",
+   "NU_CNPJ",
+   "CO_ATIVIDADE",
+   "CO_CLIENTELA",
+   "NU_ALVARA",
+   "DT_EXPEDICAO",
+   "TP_ORGAO_EXPEDIDOR",
+   "DT_VAL_LIC_SANI",
+   "TP_LIC_SANI",
+   "TP_UNIDADE",
+   "CO_TURNO_ATENDIMENTO",
+   "CO_ESTADO_GESTOR",
+   "CO_MUNICIPIO_GESTOR",
+   "TO_CHAR(DT_ATUALIZACAO,'DD/MM/YYYY')",
+   "CO_USUARIO",
+   "CO_CPFDIRETORCLN",
+   "REG_DIRETORCLN",
+   "ST_ADESAO_FILANTROP",
+   "CO_MOTIVO_DESAB",
+   "NO_URL",
+   "NU_LATITUDE",
+   "NU_LONGITUDE",
+   "TO_CHAR(DT_ATU_GEO,'DD/MM/YYYY')",
+   "NO_USUARIO_GEO",
+   "CO_NATUREZA_JUR",
+   "TP_ESTAB_SEMPRE_ABERTO",
+   "ST_GERACREDITO_GERENTE_SGIF",
+   "ST_CONEXAO_INTERNET",
+   "CO_TIPO_UNIDADE",
+   "NO_FANTASIA_ABREV",
+   "TP_GESTAO",
+   "TO_CHAR(DT_ATUALIZACAO_ORIGEM,'DD/MM/YYYY')",
+   "CO_TIPO_ESTABELECIMENTO",
+   "CO_ATIVIDADE_PRINCIPAL"
+  ],
+  "linhas": 371733,
+  "linhas_sem_nenhum_nome": 0,
+  "co_cnes_repetidos": 0,
+  "tp_pfpj": {
+   "1": 129723,
+   "3": 242010
+  },
+  "pj_com_byte_nao_ascii_em_nome": 0,
+  "pj_com_cpf": 239,
+  "pj_com_cpf_por_natureza": {
+   "2062": {
+    "com_cpf": 4,
+    "pj_da_natureza": 71211
+   },
+   "2135": {
+    "com_cpf": 234,
+    "pj_da_natureza": 14194
+   },
+   "2305": {
+    "com_cpf": 1,
+    "pj_da_natureza": 7399
+   }
+  },
+  "pj_com_cpf_por_coluna": {
+   "NO_FANTASIA": 7,
+   "NO_RAZAO_SOCIAL": 239
+  },
+  "cpf_por_forma": {
+   "ddddddddddd": 225,
+   "ddd ddd ddd dd": 19,
+   "ddddddddd dd": 2
+  },
+  "pj_com_cpf_so_na_regra_frouxa_por_natureza": {},
+  "read_base": {
+   "registros": 241771,
+   "codigos_sem_nome_publico": 129723
+  }
+ },
+ {
+  "arquivo": "BASE_DE_DADOS_CNES_202101.ZIP",
+  "bytes": 452749084,
+  "sha256": "6af842c52d1162a6492ca8ffc9ca892e8dc746da8b189fd3874f4ad7e8056bfe",
+  "bytes_zero_no_fim": 2,
+  "zip_erro": null,
+  "membro": "tbEstabelecimento202101.csv",
+  "membro_bytes": 191032664,
+  "membro_sha256": "bf0fb70fea0926dfd4ade683702085da0d5b2ebed1394a73a3bf2d1133b0b720",
+  "membro_utf8": true,
+  "membro_bytes_por_faixa": {
+   "0x00-0x7F": 191010554,
+   "0x80-0x9F": 824,
+   "0xA0-0xFF": 21286
+  },
+  "colunas": [
+   "CO_UNIDADE",
+   "CO_CNES",
+   "NU_CNPJ_MANTENEDORA",
+   "TP_PFPJ",
+   "NIVEL_DEP",
+   "NO_RAZAO_SOCIAL",
+   "NO_FANTASIA",
+   "NO_LOGRADOURO",
+   "NU_ENDERECO",
+   "NO_COMPLEMENTO",
+   "NO_BAIRRO",
+   "CO_CEP",
+   "CO_REGIAO_SAUDE",
+   "CO_MICRO_REGIAO",
+   "CO_DISTRITO_SANITARIO",
+   "CO_DISTRITO_ADMINISTRATIVO",
+   "NU_TELEFONE",
+   "NU_FAX",
+   "NO_EMAIL",
+   "NU_CPF",
+   "NU_CNPJ",
+   "CO_ATIVIDADE",
+   "CO_CLIENTELA",
+   "NU_ALVARA",
+   "DT_EXPEDICAO",
+   "TP_ORGAO_EXPEDIDOR",
+   "DT_VAL_LIC_SANI",
+   "TP_LIC_SANI",
+   "TP_UNIDADE",
+   "CO_TURNO_ATENDIMENTO",
+   "CO_ESTADO_GESTOR",
+   "CO_MUNICIPIO_GESTOR",
+   "TO_CHAR(DT_ATUALIZACAO,'DD/MM/YYYY')",
+   "CO_USUARIO",
+   "CO_CPFDIRETORCLN",
+   "REG_DIRETORCLN",
+   "ST_ADESAO_FILANTROP",
+   "CO_MOTIVO_DESAB",
+   "NO_URL",
+   "NU_LATITUDE",
+   "NU_LONGITUDE",
+   "TO_CHAR(DT_ATU_GEO,'DD/MM/YYYY')",
+   "NO_USUARIO_GEO",
+   "CO_NATUREZA_JUR",
+   "TP_ESTAB_SEMPRE_ABERTO",
+   "ST_GERACREDITO_GERENTE_SGIF",
+   "ST_CONEXAO_INTERNET",
+   "CO_TIPO_UNIDADE",
+   "NO_FANTASIA_ABREV",
+   "TP_GESTAO",
+   "TO_CHAR(DT_ATUALIZACAO_ORIGEM,'DD/MM/YYYY')",
+   "CO_TIPO_ESTABELECIMENTO",
+   "CO_ATIVIDADE_PRINCIPAL",
+   "ST_CONTRATO_FORMALIZADO"
+  ],
+  "linhas": 420530,
+  "linhas_sem_nenhum_nome": 0,
+  "co_cnes_repetidos": 0,
+  "tp_pfpj": {
+   "1": 140501,
+   "3": 280029
+  },
+  "pj_com_byte_nao_ascii_em_nome": 0,
+  "pj_com_cpf": 373,
+  "pj_com_cpf_por_natureza": {
+   "2062": {
+    "com_cpf": 16,
+    "pj_da_natureza": 88012
+   },
+   "2135": {
+    "com_cpf": 352,
+    "pj_da_natureza": 18554
+   },
+   "2305": {
+    "com_cpf": 5,
+    "pj_da_natureza": 11681
+   }
+  },
+  "pj_com_cpf_por_coluna": {
+   "NO_FANTASIA": 14,
+   "NO_RAZAO_SOCIAL": 370
+  },
+  "cpf_por_forma": {
+   "ddddddddddd": 341,
+   "ddd ddd ddd dd": 42,
+   "ddddddddd dd": 1
+  },
+  "pj_com_cpf_so_na_regra_frouxa_por_natureza": {},
+  "read_base": {
+   "registros": 279656,
+   "codigos_sem_nome_publico": 140501
+  }
+ },
+ {
+  "arquivo": "BASE_DE_DADOS_CNES_202312.ZIP",
+  "bytes": 576187912,
+  "sha256": "b7933bb5af98e594d3b39652d28c1129b03844c2715594138cb264cc8d51bd42",
+  "bytes_zero_no_fim": 2,
+  "zip_erro": null,
+  "membro": "tbEstabelecimento202312.csv",
+  "membro_bytes": 233372582,
+  "membro_sha256": "e58b27ca69d1c2a0d938d8841df3359db3420ffae4571e8c194f1c9e1c7dcf9c",
+  "membro_utf8": false,
+  "membro_bytes_por_faixa": {
+   "0x00-0x7F": 233360528,
+   "0xA0-0xFF": 12054
+  },
+  "colunas": [
+   "CO_UNIDADE",
+   "CO_CNES",
+   "NU_CNPJ_MANTENEDORA",
+   "TP_PFPJ",
+   "NIVEL_DEP",
+   "NO_RAZAO_SOCIAL",
+   "NO_FANTASIA",
+   "NO_LOGRADOURO",
+   "NU_ENDERECO",
+   "NO_COMPLEMENTO",
+   "NO_BAIRRO",
+   "CO_CEP",
+   "CO_REGIAO_SAUDE",
+   "CO_MICRO_REGIAO",
+   "CO_DISTRITO_SANITARIO",
+   "CO_DISTRITO_ADMINISTRATIVO",
+   "NU_TELEFONE",
+   "NU_FAX",
+   "NO_EMAIL",
+   "NU_CPF",
+   "NU_CNPJ",
+   "CO_ATIVIDADE",
+   "CO_CLIENTELA",
+   "NU_ALVARA",
+   "DT_EXPEDICAO",
+   "TP_ORGAO_EXPEDIDOR",
+   "DT_VAL_LIC_SANI",
+   "TP_LIC_SANI",
+   "TP_UNIDADE",
+   "CO_TURNO_ATENDIMENTO",
+   "CO_ESTADO_GESTOR",
+   "CO_MUNICIPIO_GESTOR",
+   "TO_CHAR(DT_ATUALIZACAO,'DD/MM/YYYY')",
+   "CO_USUARIO",
+   "CO_CPFDIRETORCLN",
+   "REG_DIRETORCLN",
+   "ST_ADESAO_FILANTROP",
+   "CO_MOTIVO_DESAB",
+   "NO_URL",
+   "NU_LATITUDE",
+   "NU_LONGITUDE",
+   "TO_CHAR(DT_ATU_GEO,'DD/MM/YYYY')",
+   "NO_USUARIO_GEO",
+   "CO_NATUREZA_JUR",
+   "TP_ESTAB_SEMPRE_ABERTO",
+   "ST_GERACREDITO_GERENTE_SGIF",
+   "ST_CONEXAO_INTERNET",
+   "CO_TIPO_UNIDADE",
+   "NO_FANTASIA_ABREV",
+   "TP_GESTAO",
+   "TO_CHAR(DT_ATUALIZACAO_ORIGEM,'DD/MM/YYYY')",
+   "CO_TIPO_ESTABELECIMENTO",
+   "CO_ATIVIDADE_PRINCIPAL",
+   "ST_CONTRATO_FORMALIZADO"
+  ],
+  "linhas": 509875,
+  "linhas_sem_nenhum_nome": 0,
+  "co_cnes_repetidos": 0,
+  "tp_pfpj": {
+   "1": 155143,
+   "3": 354732
+  },
+  "pj_com_byte_nao_ascii_em_nome": 0,
+  "pj_com_cpf": 600,
+  "pj_com_cpf_por_natureza": {
+   "2062": {
+    "com_cpf": 62,
+    "pj_da_natureza": 148478
+   },
+   "2135": {
+    "com_cpf": 535,
+    "pj_da_natureza": 23976
+   },
+   "2305": {
+    "com_cpf": 3,
+    "pj_da_natureza": 2931
+   }
+  },
+  "pj_com_cpf_por_coluna": {
+   "NO_FANTASIA": 24,
+   "NO_RAZAO_SOCIAL": 595
+  },
+  "cpf_por_forma": {
+   "ddddddddddd": 562,
+   "ddd ddd ddd dd": 51,
+   "ddddddddd dd": 6
+  },
+  "pj_com_cpf_so_na_regra_frouxa_por_natureza": {
+   "2240": 1
+  },
+  "read_base": {
+   "registros": 354132,
+   "codigos_sem_nome_publico": 155143
+  }
+ }
+]

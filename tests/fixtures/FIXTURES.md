@@ -1,16 +1,22 @@
 # Fixture provenance
 
 Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
-`tests/fixtures/cnv/`, `tests/fixtures/sigtap/` and `tests/fixtures/cnes_base/` has one row here (AGENTS.md, zero-assumption policy, rule 2).
+`tests/fixtures/cnv/`, `tests/fixtures/sigtap/`, `tests/fixtures/cnes_base/` and
+`tests/fixtures/auxiliares/` has one row here (AGENTS.md, zero-assumption policy, rule 2).
 `tests/unit/test_fixture_provenance.py` enforces it.
 
 - `whole`: the unchanged server file; `source_sha256` is its digest.
 - `excerpt`: `records` consecutive records of the server file named in `source`,
   re-wrapped by `scripts/dbc_excerpt.py`; `source_sha256` is the digest of the
   full server file. They are the first records unless `note` names the first one
-  kept (0-based, `--first`). A CSV excerpt from a zip (`cnes_base/`) keeps the
-  header line and the records `note` names, byte for byte, re-zipped under the
-  member's name. A SIGTAP excerpt (`sigtap/*_excerpt.zip`) keeps
+  kept (0-based, `--first`) or the filter `--where COLUMN=V1,V2` that kept every
+  record holding one of the values, in the order of the values. A `.dbf` excerpt is a plain DBF,
+  not re-wrapped as a DBC; when its source is a member of an archive, `source` is
+  `<archive URL>#<member>`, `source_sha256` the archive's digest and `note` gives the
+  member's. A CSV excerpt from a zip (`cnes_base/`) keeps the
+  header line and the records `note` names, byte for byte and in that order, re-zipped
+  under the member's name; `scripts/csv_excerpt.py --where` cuts it again from the
+  server file, and `blanked:` there means emptied (`""`). A SIGTAP excerpt (`sigtap/*_excerpt.zip`) keeps
   `tb_procedimento_layout.txt` unchanged and the lines of `tb_procedimento.txt` whose
   `CO_PROCEDIMENTO` `note` names, byte for byte, re-zipped under the members' names and
   dates. A `blanked:` list in `note` names the columns
@@ -34,6 +40,13 @@ zone), or `unknown`.
 
 | file | kind | source | server_modified | source_sha256 | records | note |
 | --- | --- | --- | --- | --- | --- | --- |
+| auxiliares/CADMUN_excerpt.dbf | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CADMUN.DBF | 2011-08-24T12:31 | 1bdd0ac2bdaeb8c410b08bcce2ae1890786fd996ebf60e1cc85564b67d7db8b8 | 20 | of 5652 records; read by the build of auxiliares-bootstrap.zip |
+| auxiliares/CID10_excerpt.dbf | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CID10.DBF | 2020-05-11T16:41 | 5c755bcdabc5396cfa1eff2aa3f6189aa7256b01eb10ce6ca890be0dda4dd717 | 30 | of 14257 records; read by the build of auxiliares-bootstrap.zip |
+| auxiliares/CIDCAP10.DBF | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CIDCAP10.DBF | 2020-05-11T16:41 | 8dea0a2454b775123c92bfa6eef0c4b0a0a9a4656a7d84ae8f7528bf38555684 | 22 | |
+| auxiliares/TABOCUP_excerpt.dbf | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABOCUP.DBF | 2011-08-24T12:31 | 9b41fe5684f6907880fef30326de106b3b806909a31d93392f088c405640bade | 20 | of 3564 records; read by the build of auxiliares-bootstrap.zip |
+| auxiliares/TABPAIS.DBF | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABPAIS.DBF | 2011-08-24T12:31 | 47b761a2ad78aec83c1f0008e75a0a5ae677d0f9da5474237b03e1f6ef3733a0 | 264 | |
+| auxiliares/TABUF.DBF | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/TABUF.DBF | 2011-08-24T12:31 | 273f7e756a1aeb76dfd3d164fbdaef5215aeebdf69f1977c60de4f8fd3dbf6d7 | 27 | |
+| auxiliares/tb_municip_excerpt.dbf | excerpt | ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip#tb_municip.dbf | 2026-06-24T10:46 | f6e06a674cf7c83693df6a230b2068ea2e257c27970050ca320353e42688316a | 6 | --where CO_MUNICIP=150475,220672,421265,422000,431454,500627, the six municipalities CADMUN.DBF lacks; member SHA-256 a99e4594fcfa824212536b589cf6ebe2adec9a9f3c18047b88fb836a6fce20f3, 5725 records |
 | cnes_base/BASE_DE_DADOS_CNES_202312.ZIP | excerpt | ftp://ftp.datasus.gov.br/cnes/BASE_DE_DADOS_CNES_202312.ZIP#tbEstabelecimento202312.csv | 2024-01-12T21:27 | b7933bb5af98e594d3b39652d28c1129b03844c2715594138cb264cc8d51bd42 | 6 | records with CO_CNES 2320886, 2319659, 0860638, 6185177, 4339517, 3107981 (the only one with TP_PFPJ=1, a pessoa física); blanked: NU_TELEFONE, NU_FAX, NO_EMAIL, NU_CPF, CO_USUARIO, CO_CPFDIRETORCLN, REG_DIRETORCLN, NO_USUARIO_GEO, NO_RAZAO_SOCIAL:TP_PFPJ=1, NO_FANTASIA:TP_PFPJ=1, NO_LOGRADOURO:TP_PFPJ=1, NU_ENDERECO:TP_PFPJ=1, NO_COMPLEMENTO:TP_PFPJ=1, NO_BAIRRO:TP_PFPJ=1, CO_CEP:TP_PFPJ=1, NU_ALVARA:TP_PFPJ=1, DT_EXPEDICAO:TP_PFPJ=1, DT_VAL_LIC_SANI:TP_PFPJ=1, NO_URL:TP_PFPJ=1, NU_LATITUDE:TP_PFPJ=1, NU_LONGITUDE:TP_PFPJ=1, NO_FANTASIA_ABREV:TP_PFPJ=1 |
 | cnv/DNNOVA.CNV | member | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Auxiliar/Arq_Para_Tabulacao_A_Partir_1996.zip#Arquivos Auxiliares para Tabulação a partir de 1996/DNNOVA.CNV | 2026-07-09T19:46 | c8ea069a96007e047ac47b5b8594b5d3b5a0ec92a81616e47cf7ff91ac425b33 | | archive SHA-256 de43d0c99630e3229d0c23e00ceca7b13eb41d80b5108da769d61c248aed1ab6; code written in column 60, outside the TabWin layout |
 | cnv/IDADEDET.CNV | member | ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Auxiliar/TAB_SIA.zip#CNV/IDADEDET.CNV | 2026-09-15T23:18 | 47e02370f68924ac1748e526215b95a12a2942a97ea216e96f4ad9c562954d6e | | archive SHA-256 e5812b51d802b2fe3d0c7988a24d694b97a7998a9f2f5cff390b0b4103e74d98; the same bytes as TAB_SIH `CNV/IDADEDET.CNV` |
@@ -108,6 +121,7 @@ zone), or `unknown`.
 | dbc/sinan_dengue_br_2013_excerpt.dbc | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/FINAIS/DENGBR13.dbc | 2026-07-20T09:27 | 479efeb0939ffa00f36f2805bcfc69b1004f24c02bb00796d66c26c26e333b41 | 200 | 67-field layout of 2013: NU_IDADE_N is N 4 and PLAQ_MENOR N 18 |
 | dbc/sinan_dengue_br_2017_excerpt.dbc | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/FINAIS/DENGBR17.dbc | 2026-05-12T15:32 | ec341731d6bbae5a6c2bcc4c349b6e3ee4f66b34469663fa45c15214912afce0 | 5000 | smallest file of the 121-field layout (2014-2026) |
 | dbc/sinan_hanseniase_br_2026.dbc | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/PRELIM/HANSBR26.dbc | 2026-07-06T10:59 | 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62 | 10354 | |
+| dbc/sinan_tuberculose_br_2019_excerpt.dbc | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/FINAIS/TUBEBR19.dbc | 2025-10-15T16:57 | 7a00e29a5a309b794e21f1a650d3b04b9d3cb05fcc6ef8c9feefab3a961c9144 | 300 | first 300 records; one-character codes right-aligned (`SITUA_ENCE` ' 2') |
 | dbc/sinan_tuberculose_br_2020_excerpt.dbc | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/DADOS/PRELIM/TUBEBR20.dbc | 2026-05-07T16:08 | 9ecf487348b6196c7af143376e10ad70bdb9ef5ecc6ed9026cfa52f39b0b0edc | 3000 | smallest file of the 94-field layout (2019-2025) |
 | dbc/sinasc_rr_1995_mini.dbc | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1994_1995/Dados/DNRES/DNRRR1995.dbc | 2020-01-27T11:56 | bb06e2c576acbc036fd392e0c29005b4e7cb4e99b5b44ad0972586d57e5b4a99 | 7020 | |
 | dbc/sinasc_rr_2022_mini.dbc | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Dados/DNRES/DNRR2022.dbc | 2024-01-11T17:54 | 55edaa6508cb58cc35e8ce7a74d5950198d91dd3c5c4c64d9e0c8199667601db | 13091 | both NOV/DNRES and 1996_/Dados/DNRES hold identical bytes; 1996_/Dados/DNRES preferred (registry moves there in W1) |
