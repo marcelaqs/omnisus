@@ -145,7 +145,9 @@ def read_base(
         with zf.open(members[0]) as raw:
             # latin-1, not cp1252: 202312 has no byte in 0x80-0x9F, so both read it the
             # same, and latin-1 cannot fail on a later month
-            # (evidence/2026-10-31-cnes-tbestabelecimento-encoding.md).
+            # (evidence/2026-10-31-cnes-tbestabelecimento-encoding.md). 201701, 201901 and
+            # 202101 are UTF-8, but no pessoa jurídica name in them has a byte above 0x7F,
+            # so the names read the same (evidence/2026-11-29-cnes-base-completa-meses).
             reader = csv.DictReader(
                 io.TextIOWrapper(raw, encoding="latin-1", newline=""), delimiter=";"
             )

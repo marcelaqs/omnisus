@@ -26,10 +26,15 @@ _TYPES = {"C": "string", "D": "date", "L": "boolean", "M": "string", "F": "numbe
 
 
 def fields_of(dbf: bytes) -> list[dict[str, str]]:
-    """Field name and Frictionless type for every descriptor in the DBF header."""
+    """Field name and Frictionless type for every descriptor in the DBF header.
+
+    The descriptors end at the 0x0D terminator or at the header length the file
+    declares, whichever comes first: CNES files leave 0x00 where the 0x0D should be.
+    """
     out: list[dict[str, str]] = []
+    header_length = int.from_bytes(dbf[8:10], "little")
     pos = 32
-    while dbf[pos] != 0x0D:
+    while pos + 32 < header_length and dbf[pos] != 0x0D:
         name = dbf[pos : pos + 11].split(b"\0")[0].decode("latin-1").lower()
         kind, decimals = chr(dbf[pos + 11]), dbf[pos + 17]
         if kind == "N":
