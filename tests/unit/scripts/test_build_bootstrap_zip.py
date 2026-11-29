@@ -220,7 +220,7 @@ def test_the_built_aux_cid10_holds_every_sigtap_code_cid10_lacks(
 
 def test_the_built_aux_municipios_appends_the_six(built: zipfile.ZipFile) -> None:
     codes = list(_table(built, "aux_municipios")["codigo_6"])
-    assert len(codes) == 20 + 6
+    assert len(codes) == 20 + len(NEW_MUNICIPALITIES)  # CADMUN_excerpt.dbf has 20
     assert sorted(codes[20:]) == sorted(NEW_MUNICIPALITIES)
 
 
