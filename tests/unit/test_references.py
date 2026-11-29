@@ -101,6 +101,21 @@ UNRESOLVED: dict[tuple[str, str, int, str], list[tuple[str, str, int]]] = {
         ("ap_cidpri", "0000", 358),
         ("ap_cidsec", "0000", 358),
     ],
+    ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini", 2024, "SP"): [
+        ("ap_cidcas", "0000", 487),
+    ],
+    ("sia_bpa_individualizado", "sia_bi_mg_2024_12_part1_excerpt", 2024, "MG"): [
+        ("cidpri", "0000", 187),
+    ],
+    ("sia_bpa_individualizado", "sia_bi_mg_2024_12_part2_excerpt", 2024, "MG"): [
+        ("cidpri", "0000", 156),
+    ],
+    ("sia_bpa_individualizado", "sia_bi_rr_2022_01_mini", 2022, "RR"): [
+        ("cidpri", "0000", 13457),
+    ],
+    ("sia_bpa_individualizado", "sia_bi_rr_2024_01_mini", 2024, "RR"): [
+        ("cidpri", "0000", 8751),
+    ],
     ("sia_atencao_domiciliar", "sia_sad_ma_2018_10_mini", 2018, "MA"): [],
     ("sia_psicossocial", "sia_ps_rr_2024_01_mini", 2024, "RR"): [],
     ("sia_psicossocial", "sia_ps_sp_2022_12_a_excerpt", 2022, "SP"): [],
@@ -340,15 +355,41 @@ SIA_CID = {
         "cidpri": (17, 17),
         "cidassoc": (2, 2),
     },
+    # ABOSP2401, the whole file (#175). The DEF relates AP_CIDPRI, AP_CIDSEC and AP_CIDCAS
+    # to S_CID.DBF; the file has AP_CIDCAS and, instead of the other two, CO_CIDPRIM and
+    # CO_CIDSEC, which the DEF does not name (DEF_FIELDS_NOT_PUBLISHED).
+    ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini", 2024, "SP"): {
+        "ap_cidcas": (844, 357),
+    },
+    # BIRR2401, BIRR2201 and the two excerpts of BIMG2412 (#175).
+    ("sia_bpa_individualizado", "sia_bi_rr_2024_01_mini", 2024, "RR"): {
+        "cidpri": (12099, 3348),
+    },
+    ("sia_bpa_individualizado", "sia_bi_rr_2022_01_mini", 2022, "RR"): {
+        "cidpri": (16594, 3137),
+    },
+    ("sia_bpa_individualizado", "sia_bi_mg_2024_12_part1_excerpt", 2024, "MG"): {
+        "cidpri": (200, 13),
+    },
+    ("sia_bpa_individualizado", "sia_bi_mg_2024_12_part2_excerpt", 2024, "MG"): {
+        "cidpri": (200, 44),
+    },
 }
+
+# Fields a DEF relates to S_CID.DBF that the dataset's files do not publish: the test
+# checks they are missing from the fixture's header instead of expecting a reference.
+DEF_FIELDS_NOT_PUBLISHED = {"sia_apac_cirurgia_bariatrica": {"ap_cidpri", "ap_cidsec"}}
 
 
 # Datasets with no archived DEF, so no DEF line says which fields relate to S_CID.DBF:
 # the DEFs of 1994-07 to 2007-12 are in SIASUS/200801_/Auxiliar/TAB_SIA_199407-199910.zip
 # and the two archives after it, which the repo has not read (docs/sources/sia.md). Their
 # SIA_CID fields are the CID fields of the census instead
-# (evidence/2026-10-07-sia-cid-widths/README.md: PA_CIDPRI and PA_CIDSEC).
-NO_ARCHIVED_DEF = {"sia_producao_ambulatorial_1994_2007"}
+# (evidence/2026-10-07-sia-cid-widths/README.md: PA_CIDPRI and PA_CIDSEC). The BPA-I has
+# no DEF in TAB_SIA.zip: none of its 13 DEF files, all packaged, reads BI*.DBC
+# (evidence/2026-11-28-tab-sia-republicado/README.md); its one CID field is CIDPRI,
+# C(4) in its four fixtures, the only field whose name holds "CID" (#175).
+NO_ARCHIVED_DEF = {"sia_producao_ambulatorial_1994_2007", "sia_bpa_individualizado"}
 
 
 @pytest.mark.parametrize(("dataset", "fixture", "ano", "uf"), sorted(SIA_CID))
@@ -363,7 +404,11 @@ def test_sia_cid_fields_declare_the_cid10_reference(con, dbc_fixture, dataset, f
         vinculos = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
         assert dataset not in vinculos["datasets"]
     else:
-        assert s_cid_fields(dataset) == set(expected)
+        absent = DEF_FIELDS_NOT_PUBLISHED.get(dataset, set())
+        assert s_cid_fields(dataset) == set(expected) | absent
+        dbf = decompress_bytes(dbc_fixture(fixture).read_bytes())
+        header = {f.name.strip().lower() for f in _read_field_descriptors(dbf)}
+        assert absent.isdisjoint(header) and set(expected) <= header
     assert set(referenced_fields(dataset)) == set(expected)
     dictionary = load_dicionario(dataset)
     assert {f: dictionary.field_def(f)["foreignKeys"] for f in expected} == {

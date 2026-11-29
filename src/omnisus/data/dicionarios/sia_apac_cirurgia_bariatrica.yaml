@@ -9,7 +9,7 @@ profile: tabular-data-resource
 # NOTA: o header real tem 86 campos; 8 sem nome sao
 # descartados pelo dbfread2 e ficam fora do dicionario.
 encoding: latin-1
-x-version: "0.6.1"
+x-version: "0.7.0"
 schema:
   fields:
     - name: ap_mvm
@@ -553,6 +553,8 @@ schema:
     - name: ap_cidcas
       type: string
       label: CID-10 causas associadas
+      foreignKeys:
+        - { fields: ap_cidcas, reference: { resource: aux_cid10, fields: codigo } }
     - name: co_cidprim
       type: string
       label: CID-10 principal (variante ABO)

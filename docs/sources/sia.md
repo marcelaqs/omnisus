@@ -354,3 +354,16 @@ Também declaram referência a `aux_cid10.codigo` os campos de CID-10 de
 dos testes (AD de RR e SP, PS de RR e SP, AM e ATD de RR, AN do PA, SAD do MA), onde o
 único valor sem linha na `aux_cid10` é o `0000`. No ATD de RR de 2024-01, `ap_cidpri`
 é `0000` em todas as 358 linhas.
+
+`sia_apac_cirurgia_bariatrica` (`ABO`) declara referência a `aux_cid10.codigo` só em
+`ap_cidcas`. O DEF pós-cirurgia relaciona `AP_CIDPRI`, `AP_CIDSEC` e `AP_CIDCAS` a
+`S_CID.DBF`, mas o `ABOSP2401` não tem os dois primeiros: publica `CO_CIDPRIM` e
+`CO_CIDSEC`, que o DEF não nomeia e que ficam sem referência. No `ABOSP2401`,
+`ap_cidcas` é C(4), 357 das 844 linhas têm um código com linha na `aux_cid10`, e as
+outras 487 têm `0000`. `sia_bpa_individualizado` declara referência em `cidpri`, o único
+campo de CID do BPA-I. O `TAB_SIA.zip` não tem DEF do BPA-I; `cidpri` é C(4) nas quatro
+fixtures (BI de RR de 2022-01 e 2024-01 e os dois trechos do BI de MG de 2024-12), onde
+o único valor sem linha na `aux_cid10` é o `0000`. Ficam sem referência, porque as
+fixtures só publicam `0000` nos campos de CID, `sia_apac_acompanhamento_bariatrica`
+(`AB`), `sia_apac_fistula_arteriovenosa` (`ACF`) e
+`sia_apac_acompanhamento_multiprofissional` (`AMP`) (#175).
