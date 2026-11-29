@@ -96,7 +96,8 @@ def test_harmonised_categories_name_only_the_rules_the_dictionary_defines():
     assert _system_row("sinan_chagas")["Categorias harmonizadas"] == "idade em Brasil, 2023"
     assert _system_row("sinasc_nascidos_vivos")["Categorias harmonizadas"] == "idade em RR, 2023"
     assert _system_row("sih_aih_reduzida")["Categorias harmonizadas"] == (
-        "idade, sexo e datas em 27 UFs, 2020-01 a 2025-02"
+        "idade, sexo e datas em AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB,"
+        " PE, PI, PR, RJ, RN, RO, RS, SC, SE, SP, TO, 2020-01 a 2025-02; RR, 2020-01 a 2025-03"
     )
 
 

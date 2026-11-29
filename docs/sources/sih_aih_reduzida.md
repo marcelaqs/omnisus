@@ -857,7 +857,14 @@ A regra 1.3.0 cobre os 1.674 arquivos `RD{UF}{AAMM}.dbc` das 27 UFs, das compet�
 2020-01 a 2025-02, cada um identificado pelo SHA-256 em `validated_sources`. Os arquivos
 foram auditados um a um, com uma regra de aceite escrita (ADR 0003, Consequences), e
 nenhum foi bloqueado. Ficam sem idade interpretada 9.158 registros com a composta `230` e
-12 com a `000`, como a regra documenta. A partir de 2025-03 o RD está no layout 6, ainda
-não validado (#86). Um arquivo republicado depois perde as categorias harmonizadas até
-uma nova validação.
+12 com a `000`, como a regra documenta. A partir de 2025-03 o RD está no layout 6, que
+acrescenta `fonte_orc` (#86). Um arquivo republicado depois perde as categorias
+harmonizadas até uma nova validação.
 Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-07-validacao-sih_aih_reduzida-2020-01-2025-02/README.md).
+
+### Referência do layout 6 (2026-11-29)
+
+`RDRR2503.dbc`, o primeiro mês do layout 6, foi validado à mão (regra 1.4.0): os 3.459
+registros têm idade, sexo e datas válidas, e o schema é o da referência do layout 5 mais
+`fonte_orc`. É a referência do lote do layout 6.
+Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-validacao-sih-rd-rr-2025-03/README.md).

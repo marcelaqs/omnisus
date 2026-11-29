@@ -97,7 +97,7 @@ Perfil: [SIH · AIH reduzida (`sih_aih_reduzida`)](sources/sih_aih_reduzida.md)
 
 | Base | O que é | Publicação | Cobertura | Colunas com rótulo | Categorias harmonizadas |
 | --- | --- | --- | --- | ---: | --- |
-| `sih_aih_reduzida` | SIHSUS — AIH Reduzida (RD) | por UF, mensal | 2008-01 em diante | [36](https://github.com/raphaelfh/omnisus/blob/v0.5.1/src/omnisus/data/dicionarios/sih_aih_reduzida.yaml) | idade, sexo e datas em 27 UFs, 2020-01 a 2025-02 |
+| `sih_aih_reduzida` | SIHSUS — AIH Reduzida (RD) | por UF, mensal | 2008-01 em diante | [36](https://github.com/raphaelfh/omnisus/blob/v0.5.1/src/omnisus/data/dicionarios/sih_aih_reduzida.yaml) | idade, sexo e datas em AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RS, SC, SE, SP, TO, 2020-01 a 2025-02; RR, 2020-01 a 2025-03 |
 | `sih_aih_reduzida_1992_1997` | SIHSUS: AIH reduzida (RD), 1992-01 a 1997-12 | por UF, mensal | 1992-01 a 1997-12 | [5](https://github.com/raphaelfh/omnisus/blob/v0.5.1/src/omnisus/data/dicionarios/sih_aih_reduzida_1992_1997.yaml) | — |
 | `sih_aih_reduzida_1998_2007` | SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12 | por UF, mensal | 1998-01 a 2007-12 | [7](https://github.com/raphaelfh/omnisus/blob/v0.5.1/src/omnisus/data/dicionarios/sih_aih_reduzida_1998_2007.yaml) | — |
 | `sih_aih_rejeitada` | SIHSUS — AIH rejeitada (RJ) | por UF, mensal | 2008-01 em diante | [28](https://github.com/raphaelfh/omnisus/blob/v0.5.1/src/omnisus/data/dicionarios/sih_aih_rejeitada.yaml) | — |
