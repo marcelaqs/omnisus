@@ -170,6 +170,12 @@ Os dicionários dessas linhas partem do inventário físico do descritor DBF de 
   O arquivo é lido como `latin-1`: o de 202312 não tem nenhum byte entre `0x80` e `0x9F`, a
   faixa em que `latin-1` e `cp1252` diferem, então as duas leituras coincidem
   ([medição](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-31-cnes-tbestabelecimento-encoding.md)).
+  O servidor lista uma base por mês de 201701 a 202610. Em 201701, 201901, 202101 e 202312,
+  `TP_PFPJ` só tem 1 e 3, o CPF em nome aparece nas mesmas naturezas (2135, 2062, 2305) e
+  formas, e nenhum nome de pessoa jurídica tem byte fora do ASCII; o arquivo de 201701, 201901 e 202101
+  é UTF-8, o que não muda esses nomes. O ZIP de 201701 do servidor termina em zeros e não
+  abre: `import_cnes_master_ftp("201701")` para com `BadZipFile`
+  ([medição](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-cnes-base-completa-meses/README.md)).
 - `aux_cnes` mostra `tp_unid` e `codufmun` da competência mais recente de cada CNES,
   não os da competência que você analisa
   (`src/omnisus/lake/operations.py`, `ensure_aux_cnes_view`).
