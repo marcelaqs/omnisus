@@ -1147,7 +1147,7 @@
         "munic_res": "RD2008.DEF (linhas 194-218) liga MUNIC_RES a 13 tabelas, entre elas br_regiao.cnv e br_regiaouf.cnv; nenhuma está empacotada. É agrupamento do código: o DEF chama as linhas de 'Região de Residência', 'Região/UF de Residência' e 'Unid da Federação de Resid.'. O código tem rótulo pela referência a aux_municipios. Issue 137.",
         "n_aih": "RD2008.DEF (linha 230) liga N_AIH a IDENTIFIC.CNV a partir da posição 5; não está empacotado. Issue 137.",
         "num_filhos": "RD2008.DEF (linha 521) liga NUM_FILHOS a NUMFILH.CNV; não está empacotado. Issue 137.",
-        "proc_rea": "RD2008.DEF (linhas 281-283) liga PROC_REA a PROCOBS2b.CNV; as linhas trazem um nome de campo no lugar da coluna inicial (IP_DSCR), forma que as pp. 87-88 do TabWin.pdf não documentam para CNV; não está empacotado. Issue 137.",
+        "proc_rea": "RD2008.DEF (linhas 281-283) liga PROC_REA a PROCOBS2b.CNV; as linhas trazem um nome de campo no lugar da coluna inicial (IP_DSCR), forma que as pp. 87-88 do TabWin.pdf não documentam para CNV; não está empacotado. O código tem rótulo pela referência a aux_sigtap_procedimentos. Issue 137.",
         "seq_aih5": "RD2008.DEF (linha 232) liga SEQ_AIH5 a SEQAIH.CNV; não está empacotado. Issue 137.",
         "uti_mes_to": "RD2008.DEF (linha 236) liga UTI_MES_TO a DIARIASUTI.CNV; não está empacotado. Issue 137."
       }

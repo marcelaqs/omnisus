@@ -11,6 +11,7 @@ import io
 import json
 import zipfile
 from importlib.resources import files
+from pathlib import Path
 
 import duckdb
 import polars as pl
@@ -463,6 +464,76 @@ def test_mother_occupation_joins_cbo2002_from_2006_only(con, dbc_fixture):
         f"SELECT count(ref_ocupmae.codigo) FROM d {join} WHERE d.ocupmae <> ''"
     ).fetchone() == (0,)
     con.unregister("d")
+
+
+SIGTAP_EXCERPTS = Path(__file__).resolve().parents[1] / "fixtures" / "sigtap"
+
+
+def _load_sigtap(con: duckdb.DuckDBPyConnection, competencias: list[str]) -> None:
+    """``lake.aux_sigtap_procedimentos`` as ``import_sigtap`` reads these competências."""
+    from omnisus.sources.sigtap import read_procedimentos
+
+    frame = pl.concat(
+        read_procedimentos((SIGTAP_EXCERPTS / f"TabelaUnificada_{c}_excerpt.zip").read_bytes())
+        for c in competencias
+    )
+    con.execute("DROP TABLE IF EXISTS lake.aux_sigtap_procedimentos")
+    con.register("staged", frame.to_arrow())
+    con.execute("CREATE TABLE lake.aux_sigtap_procedimentos AS SELECT * FROM staged")
+    con.unregister("staged")
+
+
+@pytest.mark.parametrize("field", ["proc_rea", "proc_solic"])
+def test_procedures_join_the_sigtap_of_the_month_of_admission(con, dbc_fixture, field):
+    """#8: PROC_REA and PROC_SOLIC join aux_sigtap_procedimentos on the code and the
+    competência of the month of admission (``dt_inter``), as the maintainer decided on
+    2026-11-16: a choice of the library, since no registered document says which SIGTAP
+    validates an AIH. aux_sigtap_procedimentos holds one row per code and competência, so
+    a join on the code alone multiplies rows once two competências are imported. RDRR2503
+    is processed in 2025-03 and admits 3 AIH in 2024-12, 6 in 2025-01 and 21 in 2025-02.
+    With the four competências imported, each AIH finds the row of its month of
+    admission; with only the processing competência, none does: a competência not
+    imported gives NULL, and the field's issue says so."""
+    frame = dbc_bytes_to_lazyframe(
+        dbc_fixture("sih_rd_rr_2025_03_excerpt").read_bytes(),
+        dataset="sih_aih_reduzida",
+        ano=2025,
+        uf="RR",
+    ).collect()
+    assert set(zip(frame["ano_cmpt"], frame["mes_cmpt"], strict=True)) == {("2025", "03")}
+    admitted = dict(frame["dt_inter"].str.slice(0, 6).value_counts().rows())
+    assert admitted == {"202412": 3, "202501": 6, "202502": 21}
+    definition = load_dicionario("sih_aih_reduzida").field_def(field) or {}
+    assert definition["foreignKeys"] == [
+        {
+            "fields": field,
+            "reference": {"resource": "aux_sigtap_procedimentos", "fields": "co_procedimento"},
+            "x-join-rule": "{r}.dt_competencia = left({d}.dt_inter, 6)",
+        }
+    ]
+    (issue,) = [
+        i
+        for i in definition["x-metadata"]["issues"]
+        if i["id"] == "sigtap-pela-competencia-de-internacao"
+    ]
+    assert issue["status"] == "open"
+    for cited in ("dt_inter", "issue #8", "NULL", "ano_cmpt"):
+        assert cited in issue["description"], cited
+    con.register("d", frame.to_arrow())
+    join = sus.reference_join_sql("sih_aih_reduzida", field, alias="d")
+    ref = f"ref_{field}"
+    try:
+        _load_sigtap(con, ["202412", "202501", "202502", "202503"])
+        rows = con.execute(f"SELECT left(d.dt_inter, 6), {ref}.dt_competencia FROM d {join}")
+        assert sorted(rows.fetchall()) == sorted((m, m) for m in frame["dt_inter"].str.slice(0, 6))
+        _load_sigtap(con, ["202503"])
+        resolved = f"SELECT count({ref}.co_procedimento) FROM d {join}"
+        assert con.execute(resolved).fetchone() == (0,)
+        _load_sigtap(con, ["202502"])
+        assert con.execute(resolved).fetchone() == (21,)
+    finally:
+        con.execute("DROP TABLE IF EXISTS lake.aux_sigtap_procedimentos")
+        con.unregister("d")
 
 
 def test_reference_join_sql_names_the_resource_and_rule():

@@ -10,7 +10,10 @@ Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
   full server file. They are the first records unless `note` names the first one
   kept (0-based, `--first`). A CSV excerpt from a zip (`cnes_base/`) keeps the
   header line and the records `note` names, byte for byte, re-zipped under the
-  member's name. A `blanked:` list in `note` names the columns
+  member's name. A SIGTAP excerpt (`sigtap/*_excerpt.zip`) keeps
+  `tb_procedimento_layout.txt` unchanged and the lines of `tb_procedimento.txt` whose
+  `CO_PROCEDIMENTO` `note` names, byte for byte, re-zipped under the members' names and
+  dates. A `blanked:` list in `note` names the columns
   `--blank` filled with spaces because they hold a CPF or CNS in clear
   (AGENTS.md, "Never commit"); `COLUMN:FLAG=VALUE` blanks only the records whose
   `FLAG` holds `VALUE`. Every other byte of those records is as published.
@@ -122,6 +125,10 @@ zone), or `unknown`.
 | listings/sinasc_1994_1995_dnres.txt.gz | listing | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1994_1995/Dados/DNRES | 2026-09-23T01:50 | 3db523d4a86f269aacfa9f2d1a6c83c8c0f45c39434116ed301e0efebbeb8638 | 56 | |
 | listings/sinasc_1996_dados_dnres.txt.gz | listing | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Dados/DNRES | 2026-09-21T14:07 | c3ff1d409dcec1335846e29ceed963c57b4f1028e95fe7e6fea7a14609490b81 | 823 | |
 | listings/sinasc_prelim_dnres.txt.gz | listing | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/PRELIM/DNRES | 2026-09-21T14:07 | cc19149e203355266873469f06b24bde62bc5e1b307c9522391b2c2d00a61b61 | 59 | |
+| sigtap/TabelaUnificada_202412_excerpt.zip | excerpt | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202412_v2501172121.zip | 2025-01-17T17:30 | 9e5eb87364c0b8b9149b53b254cdd145c20dbd6c92d7c8b90704bf39978b5df9 | 18 | server_modified from MDTM; the 18 PROC_REA and PROC_SOLIC codes of sih_rd_rr_2025_03_excerpt (0303010061 0303010193 0303060212 0303070072 0303070110 0303080078 0303080094 0303090316 0303100044 0303140151 0303160047 0303160055 0304100013 0305020056 0308020022 0310010039 0411010034 0411010042); #8 |
+| sigtap/TabelaUnificada_202501_excerpt.zip | excerpt | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202501_v2501172128.zip | 2025-01-17T17:37 | 11e0e2bd132b9fa38810cf749c5ad1bbaed5ebfe1be8945b772f7ff187475265 | 18 | server_modified from MDTM; the codes of TabelaUnificada_202412_excerpt.zip; #8 |
+| sigtap/TabelaUnificada_202502_excerpt.zip | excerpt | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202502_v2502131336.zip | 2025-02-13T09:46 | f4909b7da7073896134c691adfa501a9c0fa3a64d275b45ae8eab2b8debc2847 | 18 | server_modified from MDTM; the codes of TabelaUnificada_202412_excerpt.zip; #8 |
+| sigtap/TabelaUnificada_202503_excerpt.zip | excerpt | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202503_v2503101901.zip | 2025-03-10T16:11 | 6f66966aceab3c338654fcbc3dd4a6c0b7f0d4834295d7dce88a2d34ebf22989 | 18 | server_modified from MDTM; the codes of TabelaUnificada_202412_excerpt.zip; the processing competência of RDRR2503; #8 |
 | sigtap/TabelaUnificada_200801.zip | whole | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_200801.zip | 2009-01-08T00:00 | 96665399381c081ea7922d745b4489e4c022734070c86e1463234ed90a6774d9 | 4190 | server_modified from MDTM; records are tb_procedimento.txt lines |
 | sigtap/tb_procedimento_layout_202609.txt | member | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202609_v2609171117.zip#tb_procedimento_layout.txt | 2026-09-17T11:17 | b1d967812f0895f6a4f0206d902e16d59213aa64cfa08b00dffb878aea179c5b | | archive SHA-256 19d612f6997b5c6fdf32d7d1f8186d110880b658c4776f6a7c22771a2d3f605f; the layout of the newest competência |
 | sigtap/tb_cid_202610.txt | member | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202610_v2610271043.zip#tb_cid.txt | 2026-10-27T09:44 | 611805b5e14c3495c0e28780b13d86c68cdd047c0668c614ef770160212a508d | | archive SHA-256 525e5ef197da5133ed3177f42b56cb341057668af8da2fdc7f6674bcc25af5cd; 14246 CID-10 codes, read with the layout below |
