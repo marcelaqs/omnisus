@@ -6,7 +6,7 @@ or has no line for it, so ``vinculos.json`` names the common DEF for this one fi
 ``def_do_campo``. ``evidence/2026-11-19-apac-ap-natjur/`` holds what was read on
 2026-11-19 from 9,527 files of the nine other APAC datasets: none has a field named
 ``AP_NAT_JUR``, and every filled ``AP_NATJUR`` is a code of the table. The census files
-are not committed; nine of them are fixtures, and their SHA-256 ties the tables to
+are not committed; eleven of them are sources of fixtures, and their SHA-256 ties the tables to
 ``tests/fixtures/FIXTURES.md``. Only the parametrised test reads published bytes; the
 others check the committed tables and what the dictionaries say of them.
 """
@@ -59,7 +59,7 @@ def _table() -> dict[str, str]:
     return cnv_map(parse_cnv(CNV.joinpath("sia/CNV/natjurc.cnv").read_bytes().decode("latin-1")))
 
 
-def test_the_census_rows_of_nine_fixtures_are_the_files_fixtures_md_records() -> None:
+def test_the_census_rows_of_eleven_fixtures_are_the_files_fixtures_md_records() -> None:
     census = {r["file"]: r for r in _rows("files.csv")}
     assert len(census) == 9527
     checked = 0
@@ -69,7 +69,7 @@ def test_the_census_rows_of_nine_fixtures_are_the_files_fixtures_md_records() ->
             assert census[name]["sha256"] == row["source_sha256"], name
             assert census[name]["listed"] == row["server_modified"], name
             checked += 1
-    assert checked == 9
+    assert checked == 11
 
 
 def test_no_census_file_names_the_field_as_the_seven_defs_do() -> None:
