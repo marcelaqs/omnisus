@@ -37,6 +37,8 @@ def test_decode_coverage_lists_uncovered_values_per_dataset(tmp_path, dbc_fixtur
 
     report = json.loads((tmp_path / "out" / "decode-coverage.json").read_text(encoding="utf-8"))
     assert report["snapshot_id"] == snapshot
+    # CNAE.CNV has no '000' (issue cnaer-000-sem-fonte); TP_DIAGSEC.CNV has no '0'.
     assert [(u["field"], u["value"]) for u in report["datasets"]["sih_aih_reduzida"]] == [
-        (f"tpdisec{n}", "0") for n in range(1, 10)
+        ("cnaer", "000"),
+        *[(f"tpdisec{n}", "0") for n in range(1, 10)],
     ]

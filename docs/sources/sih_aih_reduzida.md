@@ -581,12 +581,22 @@ Em `sih_aih_reduzida` e `sih_aih_rejeitada`, `CONTRAC.CNV` (`contracep1` e `cont
   `largura-difere-do-documento` de cada um dos seis campos.
 - Se o layout vale para arquivos processados depois de 2016-03: o documento é o informe
   desse processamento (p. 1).
-- `nat_jur` e `cnaer` (no RD e no RJ) e `gestor_cod` (no RJ) ficam sem rótulo: o DEF
-  liga cada um a tabelas do `TAB_SIH.zip` que ainda não estão empacotadas (`NATJUR.CNV`,
-  `NATJURC.CNV`, `ESFERAJUR.CNV` e `ESFERAJURC.CNV`; `CNAEG.CNV` e `CNAE.CNV`;
-  `AUTORIZ.CNV`), e a escolha do vínculo está na issue #7. O `vinculos.json` registra o
-  motivo em `sem_cnv`. Nas fixtures, `cnaer` é `000` em todas as linhas e o `gestor_cod`
-  do RJ vem em branco; o `gestor_cod` do RD é relacionado a `DBF/LIBGESTOR.DBF`.
+- `gestor_cod` (no RJ) fica sem rótulo: o `RJ2008.DEF` liga o campo a `AUTORIZ.CNV`,
+  que ainda não está empacotado, e as fixtures do RJ trazem o campo em branco (issue #7,
+  decisão 6). O `vinculos.json` registra o motivo em `sem_cnv`. O `gestor_cod` do RD é
+  relacionado a `DBF/LIBGESTOR.DBF`.
+- No RD e no RJ, `nat_jur` tem os rótulos do `natjurc.cnv` e `cnaer` os do `CNAE.CNV`,
+  as escolhas da issue #7 (decisões 5 e 2). O DEF liga `nat_jur` também a `NATJUR.CNV`,
+  `ESFERAJUR.CNV` e `ESFERAJURC.CNV`, e `cnaer` a `CNAEG.CNV`, que dá o nome da seção e
+  não o da classe; nenhum deles está empacotado. O `natjurc.cnv` da edição do
+  `TAB_SIH.zip` lida em 2026-11-27 (`sih-tab-2491e8d4f2db`) tem 11.578 bytes e 98 chaves,
+  os mesmos bytes do `natjurc.cnv` do `TAB_SIA`, e por isso é guardado uma vez só. Cada
+  rótulo traz o código com o dígito verificador antes do nome e vem sem acento (`1244`
+  "124-4 Municipio"); a edição lida antes na issue #7 tinha 5.621 bytes e 85 chaves. As
+  fixtures publicam só códigos que a tabela lista (`1236`, `1244` e `2062` no RD de RR
+  2024-01; `1236`, `1244` e `3999` no RJ). O `CNAE.CNV` lista 217 códigos de 3 dígitos e
+  não lista `000`, que as fixtures do RD e do RJ publicam em todas as linhas: o código
+  fica sem rótulo, com a issue `cnaer-000-sem-fonte`.
 - Os demais campos que o `RD2008.DEF` e o `RJ2008.DEF` ligam a um CNV e que ficam sem
   mapa (19 no RD, 18 no RJ) também estão em `sem_cnv`, com as linhas do DEF e o motivo:
   agrupamento do código (capítulo e grupo da CID, ano e mês das datas, região e UF do
