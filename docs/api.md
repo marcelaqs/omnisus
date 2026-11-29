@@ -76,6 +76,12 @@ The FTP importers return `ImportReport`; inspect `report.failed`, `report.skippe
 and `report.ok`. `import_ibge_populacao` returns `list[ImportResult]`, while
 `import_cnes_master` and `import_cnes_master_ftp` return the number of records written.
 
+`import_ibge_populacao` writes the base table `ibge_population` (one row per
+`publication_id`, `codigo_ibge` and `ano`) and its manifest `ibge_population_manifest`;
+`ibge_populacao` is a view over the base table that refuses an ambiguous value. Read
+the base table when you pin a snapshot with `AT (VERSION => N)`.
+`describe_dataset("ibge_populacao")["storage"]` names both tables.
+
 `import_research` is the researcher door: it requires `run_id` and defaults to
 `policy="skip_same"`. It refuses `append`. `import_dataset` remains the operator
 API and still appends unless a policy is set.
@@ -239,7 +245,8 @@ family except SIGTAP: the FTP datasets and the two families outside the registry
 policies, how an interrupted run is reconciled and whether `available()` applies. A
 product's `name` is also the relation it writes in the lake. Year rules for IBGE are
 `CENSUS_YEARS` and `ESTIMATE_UNAVAILABLE_YEARS`; an estimate is importable only as its
-latest edition, so there is no floor year.
+latest edition, so there is no floor year. `latest_estimate_edition()` asks the IBGE
+which year that is, before importing.
 
 ::: omnisus.Dataset
 ::: omnisus.resolve
@@ -249,6 +256,7 @@ latest edition, so there is no floor year.
 ::: omnisus.Product
 ::: omnisus.CENSUS_YEARS
 ::: omnisus.ESTIMATE_UNAVAILABLE_YEARS
+::: omnisus.latest_estimate_edition
 
 ## Errors
 
@@ -271,3 +279,4 @@ carries the connection string.
 ::: omnisus.TransactionStateError
 ::: omnisus.FtpPathNotFound
 ::: omnisus.FtpUnavailable
+::: omnisus.IbgeUnavailable

@@ -165,3 +165,18 @@ def test_applicability_cites_validated_sources_only_where_the_dataset_has_them()
             if condition in applicability.get("conditions", []):
                 wrong.append(f"{path.stem}.{field['name']}")
     assert wrong == []
+
+
+def test_ibge_population_names_its_base_table_and_manifest():
+    # Issue #252: a reader pinned to a snapshot reads the base table, not the view.
+    storage = sus.describe_dataset("ibge_populacao")["storage"]
+    assert storage["canonical_table"] == "ibge_population"
+    assert storage["canonical_key"] == ["publication_id", "codigo_ibge", "ano"]
+    assert storage["manifest_table"] == "ibge_population_manifest"
+    assert storage["provenance"] == "ibge_population_manifest"
+
+
+def test_ftp_dataset_storage_names_no_base_table():
+    storage = sus.describe_dataset("sim_obitos")["storage"]
+    assert "canonical_table" not in storage
+    assert storage["provenance"] == "LakeReader.publications()"
