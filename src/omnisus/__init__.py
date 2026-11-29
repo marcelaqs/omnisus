@@ -11,7 +11,13 @@ import polars as pl
 
 from omnisus._loop import run_sync
 from omnisus._version import __version__
-from omnisus.lake import CatalogAttachError, CommitOutcomeUnknown, Lake, LakeReader
+from omnisus.lake import (
+    CatalogAttachError,
+    CommitOutcomeUnknown,
+    Lake,
+    LakeReader,
+    TransactionStateError,
+)
 from omnisus.lake.catalog import set_lake_dir
 from omnisus.lake.locking import WriterBusyError
 from omnisus.lake.publication import DeletionResult, ImportPolicy, scope_filter
@@ -816,6 +822,7 @@ __all__ = [
     "ScopeKey",
     "ScopeOutcome",
     "SourceContext",
+    "TransactionStateError",
     "UnavailableField",
     "WriterBusyError",
     "__version__",
