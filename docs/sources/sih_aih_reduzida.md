@@ -868,3 +868,11 @@ Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/
 registros têm idade, sexo e datas válidas, e o schema é o da referência do layout 5 mais
 `fonte_orc`. É a referência do lote do layout 6.
 Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-validacao-sih-rd-rr-2025-03/README.md).
+
+### Validação em lote do layout 6 (2026-11-29)
+
+A regra 1.5.0 cobre também os 459 arquivos das 27 UFs de 2025-03 a 2026-07, auditados
+contra essa referência com a mesma regra de aceite; nenhum foi bloqueado. Ficam sem idade
+interpretada 2.947 registros com a composta `230` e 2 com a `000`. 2026-08 e 2026-09 ficam
+de fora: em 2026-11-29 o servidor ainda não listava esses meses para todas as UFs.
+Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-validacao-sih_aih_reduzida-2025-03-2026-07/README.md).
