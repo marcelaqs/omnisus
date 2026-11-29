@@ -55,6 +55,7 @@ from omnisus.sources.datasus_ftp.inventory import (
     list_sources,
 )
 from omnisus.sources.datasus_ftp.inventory import crawl as _crawl
+from omnisus.sources.ibge.fetch import IbgeUnavailable
 from omnisus.sources.ibge.products import CENSUS_YEARS, ESTIMATE_UNAVAILABLE_YEARS
 from omnisus.transforms.analytics import (
     AnalyticalProjection,
@@ -533,6 +534,30 @@ def import_ibge_populacao(
     return run_sync(run)
 
 
+def latest_estimate_edition() -> int:
+    """The year of the IBGE estimate's latest edition, asked of the IBGE now.
+
+    It is the only year ``import_ibge_populacao(years=[...], census=False)``
+    accepts: the newest period that the IBGE lists for aggregate 6579. The import
+    checks it again, so an edition published in between is refused, not mixed in.
+
+    Returns:
+        The year, e.g. ``2026``.
+
+    Raises:
+        IbgeUnavailable: the IBGE did not answer or answered with an HTTP error.
+        ValueError: the periods response is malformed.
+
+    Examples:
+        >>> import omnisus as sus
+        >>> sus.latest_estimate_edition()  # doctest: +SKIP
+        2026
+    """
+    from omnisus.sources.ibge.fetch import latest_estimate_edition as _impl
+
+    return run_sync(_impl)
+
+
 def import_sigtap(
     *,
     years: Iterable[int],
@@ -806,6 +831,7 @@ __all__ = [
     "FtpEntry",
     "FtpPathNotFound",
     "FtpUnavailable",
+    "IbgeUnavailable",
     "ImportAbortedError",
     "ImportPolicy",
     "ImportReport",
@@ -838,6 +864,7 @@ __all__ = [
     "import_research",
     "import_sigtap",
     "label",
+    "latest_estimate_edition",
     "latest_snapshot_id",
     "load",
     "municipality_join_key",

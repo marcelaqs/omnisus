@@ -245,7 +245,8 @@ family except SIGTAP: the FTP datasets and the two families outside the registry
 policies, how an interrupted run is reconciled and whether `available()` applies. A
 product's `name` is also the relation it writes in the lake. Year rules for IBGE are
 `CENSUS_YEARS` and `ESTIMATE_UNAVAILABLE_YEARS`; an estimate is importable only as its
-latest edition, so there is no floor year.
+latest edition, so there is no floor year. `latest_estimate_edition()` asks the IBGE
+which year that is, before importing.
 
 ::: omnisus.Dataset
 ::: omnisus.resolve
@@ -255,6 +256,7 @@ latest edition, so there is no floor year.
 ::: omnisus.Product
 ::: omnisus.CENSUS_YEARS
 ::: omnisus.ESTIMATE_UNAVAILABLE_YEARS
+::: omnisus.latest_estimate_edition
 
 ## Errors
 
@@ -273,3 +275,4 @@ carries the connection string.
 ::: omnisus.lake.TransactionStateError
 ::: omnisus.FtpPathNotFound
 ::: omnisus.FtpUnavailable
+::: omnisus.IbgeUnavailable
