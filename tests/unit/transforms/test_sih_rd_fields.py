@@ -949,3 +949,46 @@ def test_espec_17_takes_the_label_of_portaria_245(
         (ROOT / "src/omnisus/data/dicionarios/sources/cnv/vinculos.json").read_text("utf-8")
     )["datasets"][dataset]
     assert "espec" not in vinculos["campos"] and "LEITOS.CNV" in vinculos["sem_cnv"]["espec"]
+
+
+LAYOUT_6_REFERENCE = ROOT / "evidence/2026-11-29-validacao-sih-rd-rr-2025-03"
+LAYOUT_5_BATCH = ROOT / "evidence/2026-10-07-validacao-sih_aih_reduzida-2020-01-2025-02"
+
+
+def test_the_first_rd_of_layout_6_is_validated_by_hand():
+    """#86, item 2: RDRR2503 (RR 2025-03), the first month of layout 6, is validated by hand
+    (ADR 0003) as the reference of that layout. The audit of the whole file (3,459
+    records) stages the schema of the layout 5 reference plus fonte_orc, and every age,
+    sex and date the rule reads is valid (gestor_dt is blank, as in the 2020-01 to 2025-02
+    batch). The validated identity is the file the excerpt sih_rd_rr_2025_03_excerpt was
+    cut from."""
+    import json
+
+    (manifest,) = json.loads((LAYOUT_6_REFERENCE / "manifest.json").read_text("utf-8"))
+    audit = json.loads((LAYOUT_6_REFERENCE / "auditoria.json").read_text("utf-8"))
+    layout_5 = json.loads((LAYOUT_5_BATCH / "referencia.json").read_text("utf-8"))
+    assert manifest["url"].endswith("/SIHSUS/200801_/Dados/RDRR2503.dbc")
+    assert manifest["scope"] == {"uf": "RR", "ano": 2025, "mes": 3}
+    with (ROOT / "tests/fixtures/FIXTURES.md").open(encoding="utf-8") as f:
+        (row,) = [line for line in f if line.startswith("| dbc/sih_rd_rr_2025_03_excerpt.dbc ")]
+    assert manifest["sha256"] in row
+    schema, reference = audit["schema"], layout_5["schema"]
+    assert schema.keys() - reference.keys() == {"fonte_orc"}
+    assert reference.items() <= schema.items()
+    assert audit["rows"] == 3459 and audit["uninterpreted_age_codes"] == []
+    assert audit["states"] == {
+        "idade_status": [{"status": "valid", "n": 3459}],
+        "sexo_status": [{"status": "valid", "n": 3459}],
+        "nasc_data_status": [{"status": "valid", "n": 3459}],
+        "dt_inter_data_status": [{"status": "valid", "n": 3459}],
+        "dt_saida_data_status": [{"status": "valid", "n": 3459}],
+        "gestor_dt_data_status": [{"status": "missing", "n": 3459}],
+    }
+    validated = sus.describe_dataset(DATASET)["analytics"]["validated_sources"]
+    assert {
+        "uf": "RR",
+        "ano": 2025,
+        "mes": 3,
+        "release": "final",
+        "source_sha256": manifest["sha256"],
+    } in validated

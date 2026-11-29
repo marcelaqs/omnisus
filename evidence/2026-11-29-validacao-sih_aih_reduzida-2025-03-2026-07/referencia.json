@@ -1,0 +1,252 @@
+{
+  "audited_at": "2026-11-29T08:33:40.184568+00:00",
+  "library_version": "0.5.1",
+  "script_sha256": "36cd4776b4334c31d6113b974df411b78e16a710a77529e56ea2514b969e1323",
+  "manifest_sha256": "3448cf64dab31c9a39f18f6b7636d73572e5898f8f8b484f424fc7bf72533a63",
+  "backends": {
+    "OMNISUS_DBC_BACKEND": "auto",
+    "OMNISUS_DBF_BACKEND": "auto"
+  },
+  "referencia": "RR_2025_03",
+  "rule_version": "1.4.0",
+  "metadata_hash": "3d3e8f1ee7e9a2735886a7a964efcf7ff54b81b747b0b7159d107f8073c5cd5e",
+  "schema": {
+    "uf_zi": "VARCHAR",
+    "ano_cmpt": "VARCHAR",
+    "mes_cmpt": "VARCHAR",
+    "espec": "VARCHAR",
+    "cgc_hosp": "VARCHAR",
+    "n_aih": "VARCHAR",
+    "ident": "VARCHAR",
+    "cep": "VARCHAR",
+    "munic_res": "VARCHAR",
+    "nasc": "VARCHAR",
+    "sexo": "VARCHAR",
+    "uti_mes_in": "BIGINT",
+    "uti_mes_an": "BIGINT",
+    "uti_mes_al": "BIGINT",
+    "uti_mes_to": "BIGINT",
+    "marca_uti": "VARCHAR",
+    "uti_int_in": "BIGINT",
+    "uti_int_an": "BIGINT",
+    "uti_int_al": "BIGINT",
+    "uti_int_to": "BIGINT",
+    "diar_acom": "BIGINT",
+    "qt_diarias": "BIGINT",
+    "proc_solic": "VARCHAR",
+    "proc_rea": "VARCHAR",
+    "val_sh": "DOUBLE",
+    "val_sp": "DOUBLE",
+    "val_sadt": "DOUBLE",
+    "val_rn": "DOUBLE",
+    "val_acomp": "DOUBLE",
+    "val_ortp": "DOUBLE",
+    "val_sangue": "DOUBLE",
+    "val_sadtsr": "DOUBLE",
+    "val_transp": "DOUBLE",
+    "val_obsang": "DOUBLE",
+    "val_ped1ac": "DOUBLE",
+    "val_tot": "DOUBLE",
+    "val_uti": "DOUBLE",
+    "us_tot": "DOUBLE",
+    "dt_inter": "VARCHAR",
+    "dt_saida": "VARCHAR",
+    "diag_princ": "VARCHAR",
+    "diag_secun": "VARCHAR",
+    "cobranca": "VARCHAR",
+    "natureza": "VARCHAR",
+    "nat_jur": "VARCHAR",
+    "gestao": "VARCHAR",
+    "rubrica": "BIGINT",
+    "ind_vdrl": "VARCHAR",
+    "munic_mov": "VARCHAR",
+    "cod_idade": "VARCHAR",
+    "idade": "BIGINT",
+    "dias_perm": "BIGINT",
+    "morte": "BIGINT",
+    "nacional": "VARCHAR",
+    "num_proc": "VARCHAR",
+    "car_int": "VARCHAR",
+    "tot_pt_sp": "BIGINT",
+    "cpf_aut": "VARCHAR",
+    "homonimo": "VARCHAR",
+    "num_filhos": "BIGINT",
+    "instru": "VARCHAR",
+    "cid_notif": "VARCHAR",
+    "contracep1": "VARCHAR",
+    "contracep2": "VARCHAR",
+    "gestrisco": "VARCHAR",
+    "insc_pn": "VARCHAR",
+    "seq_aih5": "VARCHAR",
+    "cbor": "VARCHAR",
+    "cnaer": "VARCHAR",
+    "vincprev": "VARCHAR",
+    "gestor_cod": "VARCHAR",
+    "gestor_tp": "VARCHAR",
+    "gestor_cpf": "VARCHAR",
+    "gestor_dt": "VARCHAR",
+    "cnes": "VARCHAR",
+    "cnpj_mant": "VARCHAR",
+    "infehosp": "VARCHAR",
+    "cid_asso": "VARCHAR",
+    "cid_morte": "VARCHAR",
+    "complex": "VARCHAR",
+    "financ": "VARCHAR",
+    "faec_tp": "VARCHAR",
+    "regct": "VARCHAR",
+    "raca_cor": "VARCHAR",
+    "etnia": "VARCHAR",
+    "sequencia": "BIGINT",
+    "remessa": "VARCHAR",
+    "aud_just": "VARCHAR",
+    "sis_just": "VARCHAR",
+    "val_sh_fed": "DOUBLE",
+    "val_sp_fed": "DOUBLE",
+    "val_sh_ges": "DOUBLE",
+    "val_sp_ges": "DOUBLE",
+    "val_uci": "DOUBLE",
+    "marca_uci": "VARCHAR",
+    "diagsec1": "VARCHAR",
+    "diagsec2": "VARCHAR",
+    "diagsec3": "VARCHAR",
+    "diagsec4": "VARCHAR",
+    "diagsec5": "VARCHAR",
+    "diagsec6": "VARCHAR",
+    "diagsec7": "VARCHAR",
+    "diagsec8": "VARCHAR",
+    "diagsec9": "VARCHAR",
+    "tpdisec1": "VARCHAR",
+    "tpdisec2": "VARCHAR",
+    "tpdisec3": "VARCHAR",
+    "tpdisec4": "VARCHAR",
+    "tpdisec5": "VARCHAR",
+    "tpdisec6": "VARCHAR",
+    "tpdisec7": "VARCHAR",
+    "tpdisec8": "VARCHAR",
+    "tpdisec9": "VARCHAR",
+    "fonte_orc": "VARCHAR",
+    "ano": "USMALLINT",
+    "uf": "VARCHAR",
+    "mes": "UTINYINT",
+    "_source_release": "VARCHAR"
+  },
+  "unavailable": [],
+  "expressions": [
+    {
+      "name": "idade_anos_completos",
+      "sql_type": "INTEGER",
+      "expression": "CAST(CASE WHEN ((trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '') OR (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '')) OR (NOT regexp_full_match(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR NOT regexp_full_match(trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 99 AND (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) || lpad(CAST(TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) AS VARCHAR), 2, '0')) IN ('000', '999'))) OR ((FALSE) OR (FALSE)) THEN NULL WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '2' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 29) THEN 0 WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '3' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 11) THEN (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) // 12) WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '4' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 99) THEN (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) + 0) WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '5' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 30) THEN (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) + 100) ELSE NULL END AS INTEGER)"
+    },
+    {
+      "name": "idade_status",
+      "sql_type": "VARCHAR",
+      "expression": "CASE WHEN (trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '') OR (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '') THEN 'missing' WHEN NOT regexp_full_match(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR NOT regexp_full_match(trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 99 AND (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) || lpad(CAST(TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) AS VARCHAR), 2, '0')) IN ('000', '999')) THEN 'invalid' WHEN (FALSE) OR (FALSE) THEN 'ignored' WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '2' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 29) THEN 'valid' WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '3' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 11) THEN 'valid' WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '4' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 99) THEN 'valid' WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '5' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 30) THEN 'valid' ELSE 'unsupported' END"
+    },
+    {
+      "name": "idade_quantidade",
+      "sql_type": "INTEGER",
+      "expression": "CAST(CASE WHEN ((trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '') OR (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '')) OR (NOT regexp_full_match(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR NOT regexp_full_match(trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 99 AND (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) || lpad(CAST(TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) AS VARCHAR), 2, '0')) IN ('000', '999'))) OR ((FALSE) OR (FALSE)) THEN NULL WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '2' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 29) THEN TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '3' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 11) THEN TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '4' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 99) THEN (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) + 0) WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '5' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 30) THEN (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) + 100) ELSE NULL END AS INTEGER)"
+    },
+    {
+      "name": "idade_unidade",
+      "sql_type": "VARCHAR",
+      "expression": "CAST(CASE WHEN ((trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '') OR (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) IS NULL OR trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '')) OR (NOT regexp_full_match(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR NOT regexp_full_match(trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))), '[0-9]+') OR (TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 99 AND (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) || lpad(CAST(TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) AS VARCHAR), 2, '0')) IN ('000', '999'))) OR ((FALSE) OR (FALSE)) THEN NULL WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '2' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 29) THEN 'day' WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '3' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 11) THEN 'month' WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '4' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 1 AND 99) THEN 'year' WHEN (trim(CAST((\"cod_idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) = '5' AND TRY_CAST(trim(CAST((\"idade\") AS VARCHAR), (decode(unhex('20090a0d0b0c1c1d1e1fc285c2a0e19a80e28080e28081e28082e28083e28084e28085e28086e28087e28088e28089e2808ae280a8e280a9e280afe2819fe38080')))) AS BIGINT) BETWEEN 0 AND 30) THEN 'year' ELSE NULL END AS VARCHAR)"
+    },
+    {
+      "name": "sexo_categoria",
+      "sql_type": "VARCHAR",
+      "expression": "CASE WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '1' THEN 'male' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '2' THEN 'female' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '3' THEN 'female' ELSE NULL END"
+    },
+    {
+      "name": "sexo_status",
+      "sql_type": "VARCHAR",
+      "expression": "CASE WHEN trim(CAST(\"sexo\" AS VARCHAR)) IS NULL OR trim(CAST(\"sexo\" AS VARCHAR)) = '' THEN 'missing' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '1' THEN 'valid' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '2' THEN 'valid' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '0' THEN 'ignored' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '9' THEN 'ignored' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '3' THEN 'valid' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '4' THEN 'ignored' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '5' THEN 'ignored' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '6' THEN 'ignored' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '7' THEN 'ignored' WHEN trim(CAST(\"sexo\" AS VARCHAR)) = '8' THEN 'ignored' ELSE 'unsupported' END"
+    },
+    {
+      "name": "nasc_data",
+      "sql_type": "DATE",
+      "expression": "CASE WHEN regexp_full_match(trim(CAST(\"nasc\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"nasc\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END"
+    },
+    {
+      "name": "nasc_data_status",
+      "sql_type": "VARCHAR",
+      "expression": "CASE WHEN trim(CAST(\"nasc\" AS VARCHAR)) IS NULL OR trim(CAST(\"nasc\" AS VARCHAR)) = '' THEN 'missing' WHEN (CASE WHEN regexp_full_match(trim(CAST(\"nasc\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"nasc\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END) IS NULL THEN 'invalid' ELSE 'valid' END"
+    },
+    {
+      "name": "dt_inter_data",
+      "sql_type": "DATE",
+      "expression": "CASE WHEN regexp_full_match(trim(CAST(\"dt_inter\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"dt_inter\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END"
+    },
+    {
+      "name": "dt_inter_data_status",
+      "sql_type": "VARCHAR",
+      "expression": "CASE WHEN trim(CAST(\"dt_inter\" AS VARCHAR)) IS NULL OR trim(CAST(\"dt_inter\" AS VARCHAR)) = '' THEN 'missing' WHEN (CASE WHEN regexp_full_match(trim(CAST(\"dt_inter\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"dt_inter\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END) IS NULL THEN 'invalid' ELSE 'valid' END"
+    },
+    {
+      "name": "dt_saida_data",
+      "sql_type": "DATE",
+      "expression": "CASE WHEN regexp_full_match(trim(CAST(\"dt_saida\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"dt_saida\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END"
+    },
+    {
+      "name": "dt_saida_data_status",
+      "sql_type": "VARCHAR",
+      "expression": "CASE WHEN trim(CAST(\"dt_saida\" AS VARCHAR)) IS NULL OR trim(CAST(\"dt_saida\" AS VARCHAR)) = '' THEN 'missing' WHEN (CASE WHEN regexp_full_match(trim(CAST(\"dt_saida\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"dt_saida\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END) IS NULL THEN 'invalid' ELSE 'valid' END"
+    },
+    {
+      "name": "gestor_dt_data",
+      "sql_type": "DATE",
+      "expression": "CASE WHEN regexp_full_match(trim(CAST(\"gestor_dt\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"gestor_dt\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END"
+    },
+    {
+      "name": "gestor_dt_data_status",
+      "sql_type": "VARCHAR",
+      "expression": "CASE WHEN trim(CAST(\"gestor_dt\" AS VARCHAR)) IS NULL OR trim(CAST(\"gestor_dt\" AS VARCHAR)) = '' THEN 'missing' WHEN (CASE WHEN regexp_full_match(trim(CAST(\"gestor_dt\" AS VARCHAR)), '[0-9]{8}') THEN TRY_STRPTIME(trim(CAST(\"gestor_dt\" AS VARCHAR)), '%Y%m%d')::DATE ELSE NULL END) IS NULL THEN 'invalid' ELSE 'valid' END"
+    }
+  ],
+  "queries": [
+    {
+      "name": "rows",
+      "sql": "SELECT count(*) AS n FROM projected"
+    },
+    {
+      "name": "idade_status",
+      "sql": "SELECT \"idade_status\" AS status, count(*) AS n FROM projected GROUP BY ALL ORDER BY 1"
+    },
+    {
+      "name": "sexo_status",
+      "sql": "SELECT \"sexo_status\" AS status, count(*) AS n FROM projected GROUP BY ALL ORDER BY 1"
+    },
+    {
+      "name": "nasc_data_status",
+      "sql": "SELECT \"nasc_data_status\" AS status, count(*) AS n FROM projected GROUP BY ALL ORDER BY 1"
+    },
+    {
+      "name": "dt_inter_data_status",
+      "sql": "SELECT \"dt_inter_data_status\" AS status, count(*) AS n FROM projected GROUP BY ALL ORDER BY 1"
+    },
+    {
+      "name": "dt_saida_data_status",
+      "sql": "SELECT \"dt_saida_data_status\" AS status, count(*) AS n FROM projected GROUP BY ALL ORDER BY 1"
+    },
+    {
+      "name": "gestor_dt_data_status",
+      "sql": "SELECT \"gestor_dt_data_status\" AS status, count(*) AS n FROM projected GROUP BY ALL ORDER BY 1"
+    },
+    {
+      "name": "uninterpreted_age_codes",
+      "sql": "SELECT \"idade\" AS value, \"cod_idade\" AS unit, idade_status AS status, count(*) AS n FROM projected WHERE idade_status IN ('unsupported', 'invalid') GROUP BY ALL ORDER BY ALL"
+    },
+    {
+      "name": "age_groups",
+      "sql": "SELECT \"cod_idade\" AS unit, idade_status AS status, min(idade_anos_completos) AS minimum, max(idade_anos_completos) AS maximum, count(*) AS n FROM projected GROUP BY ALL ORDER BY ALL"
+    },
+    {
+      "name": "sex",
+      "sql": "SELECT sexo_categoria, sexo_status, count(*) AS n FROM projected GROUP BY ALL ORDER BY ALL"
+    },
+    {
+      "name": "date_consistency",
+      "sql": "WITH dates AS (SELECT idade_anos_completos AS age,\n                    CASE WHEN regexp_full_match(\"nasc\", '[0-9]{8}') THEN try_strptime(\"nasc\", '%Y%m%d')::DATE END AS birth,\n                    CASE WHEN regexp_full_match(\"dt_inter\", '[0-9]{8}') THEN try_strptime(\"dt_inter\", '%Y%m%d')::DATE END AS event FROM projected),\n                    compared AS (SELECT *, date_diff('year', birth, event) - (strftime(event,'%m%d') < strftime(birth,'%m%d'))::INTEGER AS calculated FROM dates)\n                    SELECT count(*) AS total, count(*) FILTER (WHERE age IS NOT NULL AND birth IS NOT NULL AND event >= birth) AS comparable,\n                    count(*) FILTER (WHERE event >= birth AND age = calculated) AS equal,\n                    count(*) FILTER (WHERE event >= birth AND age <> calculated) AS different FROM compared"
+    }
+  ]
+}

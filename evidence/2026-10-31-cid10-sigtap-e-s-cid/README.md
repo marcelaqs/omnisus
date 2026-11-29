@@ -44,3 +44,16 @@ Lido com `dbfread2`, coluna `CD_COD`:
 completadas com zero no SIA (`docs/sources/vocabularios.md`): marca que a tabela do
 TabWin não tem nome para o código, não é um nome de doença. O `tb_cid.txt` dá nome a
 `N182` e `N185`; a `aux_cid10` usa esse nome.
+
+## Releitura em 2026-11-29
+
+Os dois arquivos que a `aux_cid10` usa continuam sem `N181` e `O987` (issue #151):
+
+| Arquivo | SHA-256 |
+| --- | --- |
+| `SIM/CID10/TABELAS/CID10.DBF` (841.389 bytes, 2020-05-11 no servidor) | `5c755bcdabc5396cfa1eff2aa3f6189aa7256b01eb10ce6ca890be0dda4dd717`, o registrado |
+| `TabelaUnificada_202611_v2611051737.zip`, a competência mais nova em `ftp2.datasus.gov.br/pub/sistemas/tup/downloads` (2.173.129 bytes, 2026-11-05) | `06c074c360b0d3cdb814f19a3cdb169d9456946ba691a117982fb495505dad45` |
+| `tb_cid.txt` desse zip | `611805b5e14c3495c0e28780b13d86c68cdd047c0668c614ef770160212a508d`, o mesmo de 202610 |
+
+No `tb_cid.txt` de 202611, `N18` tem `N180`, `N182` a `N185`, `N188` e `N189` (sem `N181`) e `O98` tem
+`O980` a `O986`, `O988` e `O989` (sem `O987`).

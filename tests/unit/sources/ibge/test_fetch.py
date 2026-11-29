@@ -132,3 +132,41 @@ async def test_metadata_contract_is_enforced(kind):
     routes["metadados"].respond(200, json=metadata)
     with pytest.raises(ValueError):
         await fetch_pop_by_year(2010, product="census")
+
+
+@respx.mock
+def test_latest_estimate_edition_is_the_newest_period_of_aggregate_6579():
+    # Issue #249: the year import_ibge_populacao(census=False) accepts, before importing.
+    # 6579-periodos.json is the server's list on 2026-09-10; its newest period is 2026.
+    import omnisus as sus
+
+    respx.get(f"{BASE}/6579/periodos").respond(
+        200, content=(FIXTURES / "6579-periodos.json").read_bytes()
+    )
+    assert sus.latest_estimate_edition() == 2026
+
+
+@respx.mock
+@pytest.mark.parametrize(
+    "response", [httpx.Response(503), httpx.ConnectError("refused")], ids=["503", "connect"]
+)
+def test_latest_estimate_edition_raises_ibge_unavailable(response):
+    import omnisus as sus
+
+    route = respx.get(f"{BASE}/6579/periodos")
+    if isinstance(response, Exception):
+        route.mock(side_effect=response)
+    else:
+        route.mock(return_value=response)
+    with pytest.raises(sus.IbgeUnavailable):
+        sus.latest_estimate_edition()
+
+
+@respx.mock
+def test_latest_estimate_edition_refuses_malformed_periods():
+    # Synthetic body: a malformed periods response, which the server has not been seen to send.
+    import omnisus as sus
+
+    respx.get(f"{BASE}/6579/periodos").respond(200, json=[{"id": "20x6"}])
+    with pytest.raises(ValueError, match="malformed"):
+        sus.latest_estimate_edition()

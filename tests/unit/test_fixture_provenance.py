@@ -9,7 +9,7 @@ import re
 import zipfile
 from pathlib import Path
 
-from scripts.dbc_excerpt import _columns, blank_dbf
+from scripts.dbc_excerpt import _columns, blank_dbf, select_dbf
 
 from omnisus.sources.datasus_ftp.dbc import decompress_bytes
 from omnisus.transforms.dictionaries import load_dicionario
@@ -19,7 +19,14 @@ TABLE = FIXTURES / "FIXTURES.md"
 COLUMNS = ["file", "kind", "source", "server_modified", "source_sha256", "records", "note"]
 KINDS = {"whole", "excerpt", "listing", "synthetic", "vector", "member"}
 PINNED_URL = r"https://github\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/\S+"
-DATA_GLOBS = ["dbc/**/*.dbc", "listings/*.txt.gz", "cnv/*", "sigtap/*", "cnes_base/*"]
+DATA_GLOBS = [
+    "dbc/**/*.dbc",
+    "listings/*.txt.gz",
+    "cnv/*",
+    "sigtap/*",
+    "cnes_base/*",
+    "auxiliares/*",
+]
 
 
 def load_fixture_rows() -> list[dict[str, str]]:
@@ -70,6 +77,23 @@ def test_excerpts_record_how_many_records_they_keep() -> None:
     for row in load_fixture_rows():
         if row["kind"] in ("excerpt", "listing"):
             assert row["records"].isdigit() and int(row["records"]) > 0, row
+
+
+def test_a_where_excerpt_holds_only_the_records_its_filter_names() -> None:
+    """A note's ``--where COLUMN=V1,V2`` is what the file holds: every value is in a
+    record, and selecting them again changes nothing (#163)."""
+    checked = 0
+    for row in load_fixture_rows():
+        where = re.search(r"--where ([A-Z0-9_]+)=([^ ;,]+(?:,[^ ;,]+)*)", row["note"])
+        if not where:
+            continue
+        path = FIXTURES / row["file"]
+        raw = path.read_bytes()
+        dbf = raw if path.suffix.lower() == ".dbf" else decompress_bytes(raw)
+        assert select_dbf(dbf, where.group(1), where.group(2).split(",")) == dbf, row["file"]
+        assert int.from_bytes(dbf[4:8], "little") == int(row["records"]), row["file"]
+        checked += 1
+    assert checked >= 1
 
 
 def _cpf(digits: str) -> bool:

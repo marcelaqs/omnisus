@@ -319,6 +319,56 @@ def test_publications_expose_release_from_source_uri(tmp_path):
     assert rows == {2025: "prelim", 2024: "final", 2023: None}
 
 
+def test_every_key_publications_returns_is_documented(tmp_path):
+    """#248: the app reads ``managed`` and ``scope_json``; a key outside the
+    docstring could change without an upgrade note."""
+    import inspect
+
+    from omnisus.lake.session import Session
+
+    returns = inspect.getdoc(Session.publications).split("Returns:")[1].split("Raises:")[0]
+    with Lake.local(f"ducklake:{tmp_path}/k.ducklake") as lake:
+        _publish(lake, tmp_path)
+        (row,) = lake.publications()
+    undocumented = sorted(key for key in row if f"``{key}``" not in returns)
+    assert undocumented == []
+
+
+def test_managed_says_whether_the_scope_held_only_manifest_rows_when_published(tmp_path):
+    """#248: ``managed`` is fixed at publication time. It is False when rows
+    written outside the manifest were already in the scope, and a later write
+    outside the manifest does not turn it False."""
+    with Lake.local(f"ducklake:{tmp_path}/m.ducklake") as lake:
+        _publish(lake, tmp_path, uf="SP")
+        lake.ingest("t", pl.DataFrame({"ano": [2024], "mes": [1], "uf": ["RJ"], "v": [9]}).lazy())
+        _publish(lake, tmp_path, uf="RJ", value=2)
+        managed = {r["scope"].uf: r["managed"] for r in lake.publications()}
+        assert managed == {"SP": True, "RJ": False}
+
+        lake.ingest("t", pl.DataFrame({"ano": [2024], "mes": [1], "uf": ["SP"], "v": [8]}).lazy())
+        (sp,) = [r for r in lake.publications() if r["scope"].uf == "SP"]
+        assert sp["managed"] is True
+        count = lake.connect().execute("SELECT count(*) FROM lake.t WHERE uf = 'SP'").fetchone()
+        assert count[0] == sp["rows"] + 1
+
+
+def test_a_publications_row_is_what_source_context_reads(tmp_path):
+    """#248: ``SourceContext.from_publication`` takes a ``publications()`` row as is;
+    ``scope_json`` is the canonical JSON of the scope's columns."""
+    import json
+
+    import omnisus as sus
+
+    with Lake.local(f"ducklake:{tmp_path}/c.ducklake") as lake:
+        _publish(lake, tmp_path)
+        _publish_national(lake, tmp_path)
+        rows = {r["dataset"]: r for r in lake.publications()}
+    assert rows["t"]["scope_json"] == '{"ano":2024,"mes":1,"uf":"SP"}'
+    assert json.loads(rows["n"]["scope_json"]) == {"_source_ano": 2023}
+    for row in rows.values():
+        assert sus.SourceContext.from_publication(row).scope == row["scope"]
+
+
 def test_scope_from_fields_rejects_shapes_this_version_never_writes():
     from omnisus.lake.publication import scope_from_fields
 

@@ -16,6 +16,8 @@ CENSUS_YEARS: tuple[int, ...] = tuple(sorted(_CENSUS_REFERENCE_SOURCES))
 """Census editions with a verified municipal population product, ascending."""
 ESTIMATE_UNAVAILABLE_YEARS: tuple[int, ...] = (2007, 2010, 2022, 2023)
 """Years without an estimate edition; census years are never substituted."""
+ESTIMATE_AGGREGATE = 6579
+"""The IBGE aggregate of the municipal population estimate."""
 
 
 @dataclass(frozen=True)
@@ -37,7 +39,7 @@ def resolve_product(product: str, year: int) -> PopulationProduct:
             raise ValueError(f"estimate unavailable for {year}; no automatic census substitution")
         return PopulationProduct(
             "estimate",
-            6579,
+            ESTIMATE_AGGREGATE,
             9324,
             date(year, 7, 1),
             _ESTIMATE_REFERENCE_SOURCE,
