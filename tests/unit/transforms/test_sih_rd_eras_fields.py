@@ -70,8 +70,11 @@ def census(dataset: str) -> dict[str, set[tuple[str, int]]]:
 
 
 def declared(dataset: str) -> dict[str, str]:
+    """The type staging writes: a `date` field is staged as text, like a `string` (#12)."""
     return {
-        f["name"]: f["type"] for f in load_dicionario(dataset).fields if not is_library_field(f)
+        f["name"]: "string" if f["type"] == "date" else f["type"]
+        for f in load_dicionario(dataset).fields
+        if not is_library_field(f)
     }
 
 

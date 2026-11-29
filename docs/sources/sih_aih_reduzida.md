@@ -179,7 +179,17 @@ Os dicionários dessas linhas partem do inventário físico do descritor DBF de 
 
 Em `sih_aih_rejeitada_erro`, `co_erro` tem 398 valores distintos nas 14.656.815 linhas dos 4.931 arquivos `ER` que o servidor listava em 2026-09-23 (2011-01 a 2026-07); 15 deles, em 8.048 linhas, não estão em `DBF/MOTERRO.dbf` do `TAB_SIH.zip` e ficam sem rótulo (`evidence/2026-09-23-er-co-erro/`; issue `co_erro-fora-da-tabela` do campo).
 
+Em `sih_aih_rejeitada_erro`, `dt_inter` e `dt_saida` são datas `yyyyMMdd` medidas, não
+lidas em documento (issue `formato-sem-documento` de cada campo). Nos 4.984 arquivos `ER`
+que o servidor listava em 2026-11-29 (2011-01 a 2026-09), os 12 `ERAP` de 2011 não têm
+os dois campos; nos outros 4.972 eles são C(10), e cada um dos 14.847.209 valores é uma
+data válida em `yyyyMMdd` seguida de brancos (`evidence/2026-11-29-er-datas/`).
+
 De 1992-01 a 2007-12, os arquivos `RD` lidos (um de RR por mês, AP onde RR falta, e SP e MG nos meses de troca) têm 19 layouts DBF: 7 até 1997-12 e 12 de 1998-01 em diante. O dataset é separado em 1998-01, um dicionário por era (issue #12, decisão 1): `sih_aih_reduzida_1992_1997` declara os 43 campos dos 7 primeiros layouts e `sih_aih_reduzida_1998_2007`, os 80 dos 12 últimos (89 no total). Cada tabela do lake só tem as colunas da sua era; antes da separação, os 46 campos que só os layouts de 1998-01 em diante têm eram colunas vazias da tabela única em 1992-1997. Colunas aparecem e somem: `us_sh`, `us_sp`, `us_sadt`, `us_ortp` e `us_sangue` existem até 1997-12 (`us_rn`, de 1994-01 a 1997-12); `uti_total`, até 1999-12; `cod_arq` e `cont`, até 2006-03, menos em 2001; `semiplen`, de 1995-01 a 1997-12; `diag_sec`, só em 1997; `val_sang`, só em 1994-12, mês que não tem `val_sangue`; `cgc_mant`, só em 2004-07; `cod_seg`, de 2004-07 a 2006-03. Numa tabela com vários meses da mesma era, a coluna que falta num mês fica NULL nas linhas desse mês. O `RD.DEF` dos três pacotes liga `semiplen` ("Gestão (95-97)") a `GESTAO.CNV`, de onde vêm os rótulos, e `diag_sec` a tabelas CID-9; `diag_sec` fica sem rótulo, como `diag_princ`. `num_proc` (era 1992-1997) é numérico (N) de 1996-01 a 1996-07, e `insc_pn` e `seq_aih5` (era 1998-2007), de 2004-07 a 2006-03; nos outros meses em que existem são texto (C), o tipo que o dicionário declara. A importação grava os meses N como texto, o número sem zeros à esquerda ([issue #40](https://github.com/raphaelfh/omnisus/issues/40)): nos 264 registros de `RDRR9602` e nos 5 da fixture de `RDRR9603`, `num_proc` sai `364` e `368`, e nos 794 de `RDRR9709`, `0489`; nos 91 da fixture de `RDRR0407`, `insc_pn` e `seq_aih5` saem `0`, e nos 1.496 de `RDRR0712`, `0000000000` e `000`. Quem quiser unir as duas formas faz isso na consulta; a issue `sem-zeros-a-esquerda` de cada um dos três campos, no dicionário da sua era, lista os meses. Um lake em que uma dessas colunas já é número, porque começou por um mês N numa versão anterior, recusa os arquivos gravados como texto com `UnsafeSchemaError`, também com `replace`; a biblioteca não tem operação que troque o tipo de uma coluna, e a tabela precisa ser importada de novo num lake novo. Os arquivos lidos, com data, tamanho, SHA-256 e layout, estão em `evidence/2026-10-01-rd-1992-2007-layouts/`. O cabeçalho DBF dos 5.165 arquivos `RD` do diretório, lido em 2026-11-19 (`evidence/2026-11-19-sih-cabecalhos/`), tem os mesmos 19 layouts e nenhum outro, em todas as UFs; `num_proc` é N nos 188 arquivos de 1996-01 a 1996-07, e `insc_pn` e `seq_aih5`, nos 567 de 2004-07 a 2006-03.
+
+As datas `nasc`, `dt_inter` e `dt_saida` mudam de forma no corte de 1998-01 (issue #12, decisão 2). Até 1997-12 são C(6), `aammdd` (`970609`), em todos os arquivos do censo; nenhuma fonte registrada dá o século, e em `sih_aih_reduzida_1992_1997` os três campos ficam texto, sem `x-format`, com a issue `data-aammdd-sem-seculo`. Lido como 19aa, o `nasc` `941227` de um registro do `RDRR9412` com idade 99 cai depois do `dt_inter` `941222` do mesmo registro. De 1998-01 em diante são C(8) e, em `sih_aih_reduzida_1998_2007`, `type: date` com `x-format: yyyyMMdd`: o `Layout_REDUZIDA.pdf` dá AAAAMMDD só ao layout dos arquivos de 2006-04 a 2007-12, e para os meses anteriores o formato foi medido nas fixtures de `RDRR0407` e `RDRR0712`, não lido (issue `formato-sem-documento`). `gestor_dt` continua texto: os 91 registros da fixture de `RDRR0407` têm `00000000`.
+
+Os CNVs de agrupamento que o `RD.DEF` dos três pacotes liga a município, UF, região e capítulo da CID não viram rótulo (issue #12, decisão 4): `munic_res` e `munic_mov` das duas eras declaram referência a `aux_municipios`, e `diag_princ`, `diag_secun`, `cid_notif`, `cid_asso` e `cid_morte` de `sih_aih_reduzida_1998_2007`, a `aux_cid10` (`sus.reference_join_sql`). Até 1997-12, `diag_princ` e `diag_sec` gravam CID-9 e não têm referência. Nas fixtures de `RDRR9412`, `RDRR9709`, `RDRR0407` e `RDRR0712`, todo município acha sua linha; o que não acha CID-10 é `0000` e as categorias com um `0` à frente de `cid_asso` e `cid_morte` (issue `cid-zero-a-esquerda`). Todo campo que o `RD.DEF` de um dos três pacotes liga a um CNV e que fica sem rótulo tem o motivo em `sem_cnv` de `vinculos.json`, no dataset da sua era (issue #12, decisão 5): as linhas do DEF, os CNVs, nenhum deles empacotado, e o que falta (empacotar `COBRANCA.CNV`, `IDADEBAS.CNV` e os outros CNVs da era; decidir se um mapa une chaves de larguras diferentes, para `espec`, `car_int` e `gestor_cod` de 1998-2007). `marca_uti` de 1998-2007 tem o mapa do `MARCAUTI.CNV` da era, com os mesmos bytes nos três pacotes (`evidence/2026-11-29-rd-1992-2007-cnv-da-era/`); não é o mapa de 2008: na era, `00` é "UTI tipo I ou não utilizou UTI".
 
 De 2008-01 em diante, os arquivos `RD` lidos (um de RR por mês, AP onde RR falta, e SP e MG nos meses de troca) têm 6 layouts (`evidence/2026-10-06-rd-2008-layouts/`). O cabeçalho DBF dos 6.072 arquivos `RD` que o servidor listava em 2026-11-19 (`evidence/2026-11-19-sih-cabecalhos/`) tem um desses 6 layouts em 6.071; o outro é `RDAC0909.dbc` (ver "Em aberto"). O layout 6, de 2025-03 em diante, acrescenta `fonte_orc` (C(2)). O `RD2008.DEF` liga o campo a `CNV/fonterem.CNV`, e os rótulos vêm dele: `01` a `04` (também escritos `1` e ` 1`) e a chave literal `  -zz`, "Branco Ignorado" (#24). No excerto de RDRR2503 (`sih_rd_rr_2025_03_excerpt`, 30 registros) ele vale `00` em todas as linhas, e `00` não é chave da tabela: fica sem rótulo, e a issue `fonte_orc-00-sem-fonte` do campo diz isso.
 
@@ -628,6 +638,11 @@ with sus.LakeReader(alvo) as leitor:
     print(leitor.connect().sql("SELECT ano, mes, count(*) AS aih FROM lake.sih_aih_reduzida GROUP BY ALL").pl())
 ```
 
+O nome do procedimento (`proc_rea`, `proc_solic`) vem do SIGTAP da competência do mês
+de internação, que você importa com `sus.import_sigtap`; `sus.reference_join_sql` monta
+a junção. É uma escolha da biblioteca (issue #8), e a competência não importada fica sem
+nome: veja [Vocabulários](vocabularios.md#juntar-os-procedimentos-do-sih).
+
 Passo a passo com análise e procedência:
 [notebooks/sih_aih_reduzida.py](https://github.com/raphaelfh/omnisus/blob/main/notebooks/sih_aih_reduzida.py)
 [![Open in molab](https://molab.marimo.io/molab-shield.svg)](https://molab.marimo.io/github/raphaelfh/omnisus/blob/main/notebooks/sih_aih_reduzida.py).
@@ -852,7 +867,22 @@ A regra 1.3.0 cobre os 1.674 arquivos `RD{UF}{AAMM}.dbc` das 27 UFs, das compet�
 2020-01 a 2025-02, cada um identificado pelo SHA-256 em `validated_sources`. Os arquivos
 foram auditados um a um, com uma regra de aceite escrita (ADR 0003, Consequences), e
 nenhum foi bloqueado. Ficam sem idade interpretada 9.158 registros com a composta `230` e
-12 com a `000`, como a regra documenta. A partir de 2025-03 o RD está no layout 6, ainda
-não validado (#86). Um arquivo republicado depois perde as categorias harmonizadas até
-uma nova validação.
+12 com a `000`, como a regra documenta. A partir de 2025-03 o RD está no layout 6, que
+acrescenta `fonte_orc` (#86). Um arquivo republicado depois perde as categorias
+harmonizadas até uma nova validação.
 Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-07-validacao-sih_aih_reduzida-2020-01-2025-02/README.md).
+
+### Referência do layout 6 (2026-11-29)
+
+`RDRR2503.dbc`, o primeiro mês do layout 6, foi validado à mão (regra 1.4.0): os 3.459
+registros têm idade, sexo e datas válidas, e o schema é o da referência do layout 5 mais
+`fonte_orc`. É a referência do lote do layout 6.
+Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-validacao-sih-rd-rr-2025-03/README.md).
+
+### Validação em lote do layout 6 (2026-11-29)
+
+A regra 1.5.0 cobre também os 459 arquivos das 27 UFs de 2025-03 a 2026-07, auditados
+contra essa referência com a mesma regra de aceite; nenhum foi bloqueado. Ficam sem idade
+interpretada 2.947 registros com a composta `230` e 2 com a `000`. 2026-08 e 2026-09 ficam
+de fora: em 2026-11-29 o servidor ainda não listava esses meses para todas as UFs.
+Veja [relatório e reprodução](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-validacao-sih_aih_reduzida-2025-03-2026-07/README.md).

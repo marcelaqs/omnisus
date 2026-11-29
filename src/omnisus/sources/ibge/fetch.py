@@ -6,14 +6,18 @@ import hashlib
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
 from omnisus.sources.ibge.parse import municipal_codes
-from omnisus.sources.ibge.products import PopulationProduct, resolve_product
+from omnisus.sources.ibge.products import ESTIMATE_AGGREGATE, PopulationProduct, resolve_product
 
 BASE = "https://servicodados.ibge.gov.br/api/v3/agregados"
+
+
+class IbgeUnavailable(Exception):  # noqa: N818
+    """The IBGE aggregates API did not answer, or answered with an HTTP error."""
 
 
 @dataclass(frozen=True)
@@ -56,24 +60,48 @@ def _validate_metadata(metadata: object, spec: PopulationProduct) -> None:
         raise ValueError("malformed population metadata") from exc
 
 
-def _period(periods: object, year: int) -> tuple[str, int]:
+def _latest(periods: object) -> int:
+    """The newest period of an aggregate's ``/periodos`` list: its latest edition."""
     if not isinstance(periods, list) or not periods:
         raise ValueError("requested year unavailable: empty periods response")
     try:
         ids = [p["id"] for p in periods]
-        if any(
-            not isinstance(p, str) or len(p) != 4 or not p.isascii() or not p.isdecimal()
-            for p in ids
-        ) or len(set(ids)) != len(ids):
-            raise ValueError("malformed or duplicate periods")
-        selected = [p for p in periods if p["id"] == str(year)]
+    except (KeyError, TypeError) as exc:
+        raise ValueError("malformed population periods or revision") from exc
+    if any(
+        not isinstance(p, str) or len(p) != 4 or not p.isascii() or not p.isdecimal() for p in ids
+    ) or len(set(ids)) != len(ids):
+        raise ValueError("malformed or duplicate periods")
+    return max(map(int, ids))
+
+
+def _period(periods: object, year: int) -> tuple[str, int]:
+    latest = _latest(periods)  # Also checks that periods is a non-empty list.
+    try:
+        selected = [p for p in cast(list, periods) if p["id"] == str(year)]
         if len(selected) != 1:
             raise ValueError(f"year {year} unavailable for selected population product")
         revision = selected[0]["modificacao"]
         datetime.strptime(revision, "%d/%m/%Y")
-        return revision, max(map(int, ids))
+        return revision, latest
     except (KeyError, TypeError) as exc:
         raise ValueError("malformed population periods or revision") from exc
+
+
+async def latest_estimate_edition() -> int:
+    """The year of the estimate's latest edition, the only one the importer accepts."""
+    url = f"{BASE}/{ESTIMATE_AGGREGATE}/periodos"
+    try:
+        async with httpx.AsyncClient(timeout=120, follow_redirects=True) as client:
+            response = await client.get(url)
+            response.raise_for_status()
+    except httpx.HTTPError as exc:
+        raise IbgeUnavailable(f"IBGE did not answer {url}: {exc}") from exc
+    try:
+        periods = json.loads(response.content)
+    except (ValueError, UnicodeError) as exc:
+        raise ValueError("invalid JSON in IBGE periods") from exc
+    return _latest(periods)
 
 
 async def fetch_pop_by_year(year: int, *, product: str) -> PopulationPublication:

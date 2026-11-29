@@ -17044,7 +17044,7 @@ schema:
           inputs:
           - idade
           - cod_idade
-          rule_version: 1.3.0
+          rule_version: 1.5.0
           output:
           - idade_anos_completos
           - idade_status
@@ -28162,6 +28162,10 @@ schema:
       type: string
       label: Procedimento solicitado
       description: 'Procedimento solicitado.'
+      foreignKeys:
+        - fields: proc_solic
+          reference: { resource: aux_sigtap_procedimentos, fields: co_procedimento }
+          x-join-rule: "{r}.dt_competencia = left({d}.dt_inter, 6)"
       x-metadata:
         physical_name: PROC_SOLIC
         physical_type:
@@ -28204,10 +28208,26 @@ schema:
             - 2
             locator: 'Tabela 1, linha 23, PROC_SOLIC char(10): "Procedimento solicitado."'
           note: Transcrição da coluna Descrição/Observações.
+        issues:
+        - id: sigtap-pela-competencia-de-internacao
+          status: open
+          description: 'A referência a aux_sigtap_procedimentos junta pelo código e pela
+            competência do mês de internação (os seis primeiros caracteres de dt_inter). É
+            escolha da biblioteca, decidida pelo mantenedor na issue #8 em 2026-11-16, e não
+            fato publicado: nenhum documento registrado diz qual competência do SIGTAP
+            valida a AIH, e o RD publica só a de processamento (ano_cmpt e mes_cmpt, "Ano
+            processamento" e "Mês processamento" no RD2008.DEF, linhas 179 e 180). Um
+            arquivo RD pede várias competências do SIGTAP: RDRR2503, processado em 2025-03,
+            tem internações de 2024-12 a 2025-02. A competência que não foi importada
+            (sus.import_sigtap) dá NULL no rótulo; o código fica como publicado.'
     - name: proc_rea
       type: string
       label: Procedimento realizado
       description: 'Procedimento realizado.'
+      foreignKeys:
+        - fields: proc_rea
+          reference: { resource: aux_sigtap_procedimentos, fields: co_procedimento }
+          x-join-rule: "{r}.dt_competencia = left({d}.dt_inter, 6)"
       x-metadata:
         physical_name: PROC_REA
         physical_type:
@@ -28250,6 +28270,18 @@ schema:
             - 2
             locator: 'Tabela 1, linha 24, PROC_REA char(10): "Procedimento realizado."'
           note: Transcrição da coluna Descrição/Observações.
+        issues:
+        - id: sigtap-pela-competencia-de-internacao
+          status: open
+          description: 'A referência a aux_sigtap_procedimentos junta pelo código e pela
+            competência do mês de internação (os seis primeiros caracteres de dt_inter). É
+            escolha da biblioteca, decidida pelo mantenedor na issue #8 em 2026-11-16, e não
+            fato publicado: nenhum documento registrado diz qual competência do SIGTAP
+            valida a AIH, e o RD publica só a de processamento (ano_cmpt e mes_cmpt, "Ano
+            processamento" e "Mês processamento" no RD2008.DEF, linhas 179 e 180). Um
+            arquivo RD pede várias competências do SIGTAP: RDRR2503, processado em 2025-03,
+            tem internações de 2024-12 a 2025-02. A competência que não foi importada
+            (sus.import_sigtap) dá NULL no rótulo; o código fica como publicado.'
 
     # ========================================================================
     # Diagnósticos CID-10
@@ -31892,10 +31924,10 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: RD
-x-version: "2.31.1"
+x-version: "2.34.0"
 
 x-analytics:
-  version: 1.3.0
+  version: 1.5.0
   applicability_policy: exact_audited_source_identity
   validated_sources:
   - uf: RR
@@ -40268,6 +40300,2301 @@ x-analytics:
     mes: 2
     release: final
     source_sha256: a8ab21e95af2a736ae3c6f2751e7aa5fbd0722a677e9542b838ee0a83ce3eb7b
+  - uf: RR
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 6e163b2f3989fc7186a8a1a34f5c7163c7b46cb81846bcbd734cd1f98d97b909
+  - uf: AC
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 61ab97d89ebfb5a8c9521886c29ad5bc7804c28e8d28bda2cd68149726d3dac6
+  - uf: AC
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: b844a9b10a95052614ebefeb603884c560c171f5e4d5be3444c53c5d75e2a88c
+  - uf: AC
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: fad9bf911fd02559783ae9cfdc24f642e2b3fcf0afdbd2d5baad934d1dacb37a
+  - uf: AC
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: cbb832e09ba874fe7ca49607bef068231dd3bc8ec64b7d0d4eaaa9692359dd9f
+  - uf: AC
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 167743f1a11fb6a2cea2afd8d00e02c25dab6eb67f290ce08af70fc9609dfd13
+  - uf: AC
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: e2c429720a6cc72bb85e76ce1403308f9891073fa7d2088ff93f8e8e79e4ff47
+  - uf: AC
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: a2753d263db9f0c1cadd13b9621abf3af7e1922a481bc5c238829196f8075242
+  - uf: AC
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 660a2be0bb2a34973ab7407f7837b2b68cbdc5514a7c79b2245a16b5e419f271
+  - uf: AC
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 067e7680fdaa88345aadcbc7b0a2e84d55b04825228e964bea9459e72df19a48
+  - uf: AC
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 0866ca3264e1fef1431de70e0f857b65bccea6c050163f3cfa99871604f68fd8
+  - uf: AL
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 059eca06ce7b68385cedea9bc076c3276e7f0f0fcba94b272705500e3495e41b
+  - uf: AL
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: f2819ae37d7ad211d733cb8acc66311cc739d6937e044ca42ce2bc58cfbe1b41
+  - uf: AL
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 5d738f25f6f380cf2e8dfed00a1b6f19c7874638d28937fab87702ded8770805
+  - uf: AL
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 6daa51353e3c637d927be6570e26a7066d69ad4f8e5bc564365d9b37f0a167f7
+  - uf: AL
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: fd4263e45b1462ae94a8fc79740c86df18039df5b7c21fe8d02d8da4467b4759
+  - uf: AL
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 35e75cea2b88064058124bbf8f54e1336e0beadbee5dc525659b77a704104eac
+  - uf: AL
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: ccad32373f990b7512b11952f278d1e0f75a736d1b0bebfe2003b0c2ed77b14e
+  - uf: AL
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: bb97ae41c8a813ea95fa6417ddb3f900d8b3ccd366e01fb8615bc8735fe7fa5a
+  - uf: AL
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 790bc041f5efa638eeab91c3c3e8f5a9b87128a87f71cb1c996f429595c1afe1
+  - uf: AL
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: e4ef6f7f2a578fccd9909de8e9d56aeb6b6948ed34dc4b02f26c4d45082ba5ca
+  - uf: AP
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 7cb8a79296cd4c0522ea92f57eaea08d3492e4b4a67d35de713d7d7d8be203da
+  - uf: AP
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 353dd11435be39439e58281493d351daa551e4c4b4f84806d6f64200cd33a0fb
+  - uf: AP
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 26f2ed252690ddff6353b60456bb74a6612f174d80f73229b52400631be49831
+  - uf: AP
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: ce48ddcb116eae9122ddb028bde694a9ede1e91b204f416e2164fdd6e9910d56
+  - uf: AP
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 2b7402518fad5582cd9b17a998f4e8192dfc971a63926425da0f83f666f1e8b6
+  - uf: AP
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: dffcaec988226ce23add0d211d1cd705cc759bee20207b0eee3f203817287a90
+  - uf: AP
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 96a0c2bd50eda5254fe3dc2a8cd9999516a491ee7722d8add8312af875868cc7
+  - uf: AP
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: e0406138daa1962da459d73ba77cc0a9be37e5aa8a136241597a834b397255d9
+  - uf: AP
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: f5326871dcabe035b736d659dc7adb7fe7360ac09b4ca4a457137cb71eb1796c
+  - uf: AP
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: a530c43b1cca7995011c9121fa8be834c0022866c7446bbfd041f0f28b29c79e
+  - uf: AM
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 47042c495b12139693bfe62d6b63723c2e5518021c0e8e8e20afb0bcc73d1c79
+  - uf: AM
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 4e1575b310f203218cc83e2c7c72fa001a13e6bc9f6cedb3a3a0b628ec2b859d
+  - uf: AM
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: a3395c8742ce93f5bd028ba508a424b17bc1444187b135e085f2a094bec306e0
+  - uf: AM
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 54d92e4cf45f76d49e832d3611bd7dc006c763e55817e3cc4641d3ee968f5411
+  - uf: AM
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 6fbeedb25746d80a4a9ad1708b2087571825744b5c7b86d50cbd09174540e629
+  - uf: AM
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 182ddbd0930602c6223e611713da8d1f39867e50e7b26c8896dc3e7ba0722fad
+  - uf: AM
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: e99aad808567880b23796ebb4e0a3dc6b28be08bb8ca99c6919eea39f9d3674e
+  - uf: AM
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 7ad2e61caa12d5c52297c5deaf611b129992e5c565e7d2a2ef5850279297c6c2
+  - uf: AM
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: afcd3cc48cf3f18078e2a270252149f913d9be5e2a7032632afb7c4bcff865dc
+  - uf: AM
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: b41cf5ca53da64b4481f57662072357327bb9925280e3d0cd73addbb44a201da
+  - uf: BA
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: a5af296ed60c85e6282d5a8e24df588367364f533e66a27345b48072336044eb
+  - uf: BA
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 4d5001ffb4dbf21491e92cbc9f2014976e453548cbd811162103cee590f62765
+  - uf: BA
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: c6ab52735629bc4a4a68566a985b76235216c6b8fcc61ad1b36f38e4001407fa
+  - uf: BA
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: dda9672074a6813ce72eb136e2cc878a20791c21aa5574bd18871c27ea19e5ca
+  - uf: BA
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: d2b8c30c33c87033bbd1484a36b9a0a63c05405166dbb0237a16dd686c7c02a8
+  - uf: BA
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: fd659c25546060e0e339fde4dc9a433a5c8b76fb6cd2a1645faac82e69bc87bf
+  - uf: BA
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: f716dbf96f255f9c8d1ff905e8b3e735e1ed7009f0025f2af5bb497855fea0a3
+  - uf: BA
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 19311c82723bd90d5e8f9c885384093f2d7bed6810958726e6d224e81d803900
+  - uf: BA
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: fe661e65d8be39c60a5b2d0433d1f7e2b2ab4d0831d40ce4f0d59e92cc8b4b66
+  - uf: BA
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 0e7c0ab9b4631c47f5a2f89f84bbc8f4880e9dd1d18392295b9b20647fc50619
+  - uf: CE
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 8cd24ab3583143bb152b3f5d215fc68ba763ec50fd7823acbb6387c8aff51373
+  - uf: CE
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: dde50b588e335dba3244d08ef18e0b85e2aafffdcd69824757dfcd752c70553d
+  - uf: CE
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 3d81771dba7052e3a09dd0badc04be8acf65950b76632b534a867ea48d14eabc
+  - uf: CE
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 403136c9dfb71ca6728faa255ee0a1f392a84fe3253996de6dc455dc2cfe2326
+  - uf: CE
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: e895236fb89d7685deea39897453dc687e66411081ae4d248b582f217cb1d65a
+  - uf: CE
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: c2e3e6e94f4571c99d8ac9efac6f7e089ebf451bd74f67e836c68e9896d47d66
+  - uf: CE
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: a4a5fbf78ea23ecba7196c46d22be13d86652c2eabbdd0eb713a863f62115116
+  - uf: CE
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 867c36099cc8fe35174afa9b6246c98a7c23c7dd4920347bfa5d8fd352f56547
+  - uf: CE
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 14de150a6c008f3847c29914e866e0bc3fada5fe56b5e64681842996e03bf326
+  - uf: CE
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: c06b42d30e7f0607330e16b3b7229a0b21cfdec1e01623dfe7b36d68c21e0c66
+  - uf: DF
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: a27f771f0422df5d280bf7a9ab12cb4d87405de9dea0e1ed7ac48db306c3e5fd
+  - uf: DF
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 1aae3819e62c41c33207457bcd7dbf53b5a1a95a3f960d25ba189c25c556b27b
+  - uf: DF
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 80b8376c876560e0efebf4875217333cfbd3188798b0075537991ec484058419
+  - uf: DF
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 434bd87904739e470fc9a82e1ef3a7ceeac8dd26b2c89e4c5f21fc3cfa0954a3
+  - uf: DF
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 71fbe4d244b7a222612508af95840d75e6b06ef33937934db2575f749c3c635c
+  - uf: DF
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 3cf9eaf2e46d2291a718690c3ad175d918d0a25b42c9b6f26174c39b85ac7804
+  - uf: DF
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 5ca95c527350fb0a9315350ca9bcd1b8bb01d3a653bf651498558812caece1f6
+  - uf: DF
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 94a715421490600ac4f573fb4bfecad1167306605eaf4a5d24dddfe754b272a8
+  - uf: DF
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 3c8272b3abcc9d34afb68bc8dd4f9e7b377e5f4bdfdc2dea0dafccb43bdcb1cf
+  - uf: DF
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: d4c111a1fd34debe6b793aeec306e0f38cfd729d8326beba6d162f234c3e8730
+  - uf: ES
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 6916220311cdb702a1b89c792b1249800574c9c264b2c7e9b202cfee0692377f
+  - uf: ES
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: c18c5489211acb52f2c081d1f49ba068a13139bc1f7dbadbf689be7036568408
+  - uf: ES
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: c1fe463e3cc4007a1cc8faca3b6e2a76224d92f6fa4a441e1eb25d0395966f5a
+  - uf: ES
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 28da24f74a7406bbc2be73de37882c1173976f83a39e9349ce346ff5740ec404
+  - uf: ES
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: bd743430e5f030de22d3cc91209f9ec3216443bd201ea0ce4b2e73e475610b09
+  - uf: ES
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 4439451c42191a934a661a563321103efdda8df0d55779469195eecb7a4959e8
+  - uf: ES
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 54b6d775250184148b52d2c109f016c66046f25001b9244438f7d043e9b1c6bc
+  - uf: ES
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 6533e1b6888f7da328bf505280e45e7f66fbd47b7450dd84173fd9d439a793d2
+  - uf: ES
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 87d18866f14c1f2bccfd2c7ac115d11e5292500dae40138320b2ddda6e6dfeca
+  - uf: ES
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: ac8c7142b1133ee6c44adf0fa867fc9335d0d1077d43cd74f1f2a7a6430ff8e3
+  - uf: GO
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 4d5a26a7196c9a40500ee9f18763b316904b692d61aaad3390b43bb36d414b27
+  - uf: GO
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 5406696cfd8c82063aa3658bc466d929a5019df220fb57b05147575d2f9c3a08
+  - uf: GO
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: e0bb6f1d0a2694c3ea8baade8fb0b9ffa88be714b9852292f51495181bf0ea51
+  - uf: GO
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 5e8a78f237451f8748683523ae64e8b717d56058d737e198dbe2b0ce51126b31
+  - uf: GO
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 0b2acecbcba3acb7536c8edab3274acddb204cf3f242cf482b07e51a2c72fcd4
+  - uf: GO
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: f66ae50c5072d651c65cb490bec0b85597fff6fe3bfd2c0c89b9b62a6a68f653
+  - uf: GO
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 154cde66d68dfee1d3d6515d63fdf96b0d4543ffd76db8898d85d8277a9e6778
+  - uf: GO
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: ba912cafaafd3a6541ab9156338db6b3110dfd2370ca8d61df84b85733ec22e6
+  - uf: GO
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: c5dd60ae37282fd787336e4569bdf1d4ca7f3f136b28ddd545739431f51dfbe4
+  - uf: GO
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: fe36a273314aafd24e755f12e012ea98b16796466e717758c32b07312bcf303d
+  - uf: MA
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 7535278addccd0decfc3a6d7d16474c346742ea740baab9cd214d5fd2922e2be
+  - uf: MA
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: dd131cc05afa7835b39363870ff6750aca0548c0bcf230401afbe2f231d80613
+  - uf: MA
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 2352153fadbf5ddd186c8685257bb5439a1324ce54102f18aaac7dd272574f3a
+  - uf: MA
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 37934e030ae9dc8f8b8de535fcec281c1e44b7d23f5a28204e4e67bd98e37a84
+  - uf: MA
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: d8c8ccf89fd1e831f9dab19092fbd98d6a7f3c1a7767fc9a0ef7ac5ce871360a
+  - uf: MA
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 0f45e8cbb2568dff82c3b9a92ed321149ca18e9224f61a81d90ac5887635d562
+  - uf: MA
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 65629495203f0a75c17627f59ef934c009e6d13275cc1a7dba216d4157b3387e
+  - uf: MA
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 44e04aad469102fcfb3ee2a4ac286d3be4bff6449e140b78cfc952870f60be71
+  - uf: MA
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: e4727e49dba5dfb52fb08e477e9bef51bca04e502ce284f058f1b131d3032419
+  - uf: MA
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: f63141a68a291ceee339b892790835574c5d388a5b05ffeab6ca5fc4c5491925
+  - uf: MT
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 16d3bc10e24972359889cade100036f070828de054a796eeba97d4aa95d232b2
+  - uf: MT
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 99f0f288b5be184ffe16702c1a0d99819f5b9a041b4c80e051280bcaa44438ff
+  - uf: MT
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 775755011e366bdc72fd077a02dc0995aaa2021a33f17ae71c99161e4b15c8eb
+  - uf: MT
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 8d65e3d439cafe94ffc40654c95987c7604522b4c74eb0e41cc532f8b2800db1
+  - uf: MT
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: f968326a5e0689858fa7e8e9d1a106a9eddbea7424403862b2153037ca422aa1
+  - uf: MT
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: d42ba4922820ecfc1c43dbd989e75f5b7afe9978053b7e9e29930ade41835c0a
+  - uf: MT
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: e125becce17f7ed2bd50566cc7559c75b89b686a00c1d513fc02bc2c92ce491b
+  - uf: MT
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 83aac1667c3dd3267469a29f0943ed3266c17100609ebd528c7e16b6e4b87b2c
+  - uf: MT
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 26c5eb1aec220c343d1a1198aaffbf2ac528d934b83cc608d7cf1dc4a500c262
+  - uf: MT
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: c8444a494d944eaabe1f9af9793dc8b7e2057091b9ed2fe667b855f033019c94
+  - uf: MS
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 4142305302a96ab7aa973eb4c8cf6a3eb2b46a6e1a4370633a6eb93227bad74b
+  - uf: MS
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 9ab15feff296e6f7faba273b52b0f443bff34c409edb32dc7dfc2cfd6990fc09
+  - uf: MS
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 1268160b3278cd8550b39511a9499687146fc3049db6fac374f3b55bfc8abcee
+  - uf: MS
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 1528c8d3033959a2dccf4de5de0a1ec0350f730a8e4fa1d649af2b03bc35dee4
+  - uf: MS
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 397987ba3cd2017c238f8625aec040f7f260214a32bf8418364605a744aa13ea
+  - uf: MS
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: fbe50e35646ccc4f141955a8c7062b9a57cf56956ee2001699622fafd73d0256
+  - uf: MS
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 003ffe1f7339fbe58a8d5050403a03e451836a8c3fe2b5a31e5940f7beafdc97
+  - uf: MS
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 44f19629a28b6f721e0205bc5e5fc787889540c7de1f8557c3cda4255d389afb
+  - uf: MS
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 87e87927017d5cbc42e9a8724f9ed4fd4f6ec4ae8d7a4c0030edddf7c287c146
+  - uf: MS
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: a9956bdae4dd6abaed71e37dfc25eda719571a8c52356fd0f4e021cd17240f50
+  - uf: MG
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 983bc92deb5c3c05ef8c7c8e62100d380a0717fd8f5958af26409b8ae7f48b1d
+  - uf: MG
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 84ed43b84dfd1f06548e9a491b66c34e8e8a3ba48d9b5c28b4696f900f2816d9
+  - uf: MG
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 70e4a8219da5c364f58867679020277160a3f36f5710d2be55e6365c159d29e0
+  - uf: MG
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: ffdcea4846ae1bf86b93c80914ffd1865132261d475cf1f2306da9e43078a3ea
+  - uf: MG
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 5e1e7b7a7eec7eae4e885eadf87d8f28db6bc43df8c0c7e685af29d4e97b5ffb
+  - uf: MG
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 678955e6c06dab67452c0f98c9987f1f2cc520ebc99de7154ba8096323353e13
+  - uf: MG
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 1f6f06e9232a02816b1557edd7df1cc017b5b4a67ebbbbfd17e9519d0eb8aa68
+  - uf: MG
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: b5279960732631eb1a342e65acf2a5e1aee8a96be1c0aa5b33121e819d9cda42
+  - uf: MG
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 07e6cb3b18edb1882449ea3aa9a43aa767d308e7180dcd0c41d298c6b22c607f
+  - uf: MG
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 1f8e56e7aee39a4a0e2486f03413386061f197252ecd25000c48a423fc368cd8
+  - uf: PA
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 19ab654dc7807cbf16481f078db3b0e3859cd44d411a47ba2475fbdffa5ef35f
+  - uf: PA
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 6ec62f9f9ded280bf9341e967c2c138bdb548699af2f26ba66738f3be7acffb7
+  - uf: PA
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 0259fe0cc00933bf15207020d97749126b81b3a70d8d1cc44f74e831f312038b
+  - uf: PA
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 333d66e95b3b8e6e74a33489433e301eafa65a5fe671d7a35e17bcfc0b8cffc3
+  - uf: PA
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: b0e14d34dbb9b933ec8cccf019cb9ca89a1adfa9bdaac6e324e5dc30f06f4a58
+  - uf: PA
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 81b3b3bb5b8897af2ea0df9e29d91938b06f1bda82c583e5c097ab8b7979f866
+  - uf: PA
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 6ace2ddf2b6f2b24d15447a3f9e12af11721522da44e4e5857dcbfe86a5dd432
+  - uf: PA
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 80651219e3c34dc9728a1033c09aaa3d2285ac50e7d20ef9c48ed24f549ad628
+  - uf: PA
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 98d420d6daa69efed72c8f93f78cf13b9fca3323226ee62c9e6d8a57730a96c8
+  - uf: PA
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 6d5896f3f5f6adf9524166a834500f4789e08792fb0c34bf805f5ad0713d0c51
+  - uf: PB
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 45141b99727ff3dd8e3883a2b8c4b24a2306e74c1138667ca274e717faa78d8e
+  - uf: PB
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: fad80878b4d82431900ff978b50c3135ec96420f6c40f02ce99f78756a3c99e7
+  - uf: PB
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: a44c6bd263387e98672d0c712bd1b25950222e7180175708be305139227b2370
+  - uf: PB
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 54392635058a951d187b4bae812ee906c0cb09291223983da522582d9dff97f4
+  - uf: PB
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 5ed347794675b2cd672048aa0fc2a3453ff33020cffe880eafcd0a4208938381
+  - uf: PB
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 1c892addba9e8410c2f1782f395f2b76e8cbe44a440f05c2b082b50aec4069bb
+  - uf: PB
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: fc185391f76f1a248f52500fd2334888b8eea894410e0976847e1382971db2a1
+  - uf: PB
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: e636dfce8d309abeb17ccca20d91e2287ea57c016c39b72bf397e98c133047ee
+  - uf: PB
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 90a87be8c66680bf45d61640deae444b024a195af9091831f5f8415fd9e18d6e
+  - uf: PB
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 989bb9fcaf953703d40269b500f13dd3508604ed92c1f001d4e50be4e1b14546
+  - uf: PR
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: bda1dda801fdfff55365504c2d272118f8d44fd0056a20cee3503a8666a36ee8
+  - uf: PR
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 905def539c7cf1af97e149f9f06da2412f8ff0da6f9d843b560a0834b7bf498b
+  - uf: PR
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 0dd64214a1c4863c81cdb3cced7c1d9a591465cb0e41a1afa2758926885b2442
+  - uf: PR
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: d2841dcbcefe3065fe17ada795f775a2e8009f90db45a19b4f61ce3d74318aa5
+  - uf: PR
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: bd6246e235aee8c2eeead89013cd9254c6eeb4ce7d3c5663cfcb61c09dbd6e92
+  - uf: PR
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: a8a5c076fc515d33593b57251138657921228e0dee87c4cfdc2beb7fd4cde93a
+  - uf: PR
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: cddca37be3d0aaa0204fd5a7c3aec48e34f4ed2dc6f3528f8caebfa68153ee5c
+  - uf: PR
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 02189d10944322c3b20b0ab50ad450c76cd13d3bc1d0e0b37bfdd5e5c4f4208d
+  - uf: PR
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 2f94ce48ae128879ab13498a82e1a0a1e1f133539dda3ae3dab68a57b69d0aac
+  - uf: PR
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: df5e4ede0d85f9fe7a4605445b11333cec5a6d0b1b4f2680713e16b84a9c8101
+  - uf: PE
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: e7a1fe33fec2012b9cfa52bc9cfaf39372a63e60253610f03a9fdd2dac9cef44
+  - uf: PE
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: bf87e6bb03b9eec33b03e8ce0bf70fe7ed49375c1c2dc93e63c9d9a193039dee
+  - uf: PE
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: c704a633c418cd9fe78ab527fa0c9826cd01104bd1ba58b9f109b88f42546dcf
+  - uf: PE
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 72d2724959e7286f56ca83fb09c08647b2d87fac96cd8e1989e023617856cacd
+  - uf: PE
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: b3add583bc668eac74d921a17744d4c0ddee587e2245142f772e0d33940d62f1
+  - uf: PE
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: bc30a41a8c9b5c6fc081a62dfdf605c3705d75ec11e5b1d39f7494a3a40297db
+  - uf: PE
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 002b28b56f452d56c456eeaa959fe6bb81edc5f4a58c7e6e20a11d21c1f31a75
+  - uf: PE
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 674567e270755fb5eea717901972a0d91327ed1d47d33be953b9c94805e08dd9
+  - uf: PE
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 7faeb03f8f6cd618ed5c2827a3c34c8c9c3f5e29b44ad09d2c017ee27274bb3a
+  - uf: PE
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 6e73e0169857423e23c5c7b2b8634a4c048cdbd019b1ceae61e31bb9a4e69d2b
+  - uf: PI
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 3ede2c7f995c6341e417fa58f40eced7b3a9080080639039899acfeac5bfca0b
+  - uf: PI
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 29643f25282f4471df3e3034bb880d17b51e9ddd24c5c837861bd0ed904c52eb
+  - uf: PI
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: a2405da3b3d111ede1b282b59d9fe42d925e00b17628fb3eb3bc5d39ed4875f9
+  - uf: PI
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 024ea4d929a645145ca6ca1bc0d5bf4885263836b8f9cdfc3b84e5ba42a220eb
+  - uf: PI
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 72a539b9e12998258cef1a50478433af1dd90e7038ca3257e60cd1cd9970bbc0
+  - uf: PI
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: fd49db45d14befabaf0572da2f32db039bbf0a798e3e9749ce598bfc29618af7
+  - uf: PI
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: cc9a8fa9a9bd138eb88cb75fd819bdd49b4fe95d96a432c58a0a1dd6ed95dd17
+  - uf: PI
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 0e626f0d127961fc1ade72884aff81e23adc9251266b993be97fac2cb90ec853
+  - uf: PI
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 79b4b8dcb954a95e06e7a5731d3c7da97b5c592f5ebe0cf4a9caec9e230955c3
+  - uf: PI
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 3720bb785b33df481d572872e861a9e5625de32747ed257ccf5f937251d2bfce
+  - uf: RJ
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: f72208529e6d168cfbe802871a6350ed8d936ead3da82e281c50f71ea00aaeb3
+  - uf: RJ
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 7fb5fee5865832258940880f559e97e625d6d2a5a4d9f5288d765bd33c558927
+  - uf: RJ
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 9f444d2242f86a38620831e197bffd0daec6f01b09d5098e7440f6a192d4fc46
+  - uf: RJ
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 59b54bd547a329dcffe33f00f861fee61796aaa785df0d657882e087a103b90f
+  - uf: RJ
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 0a7265ea9143c649e6b233c4149f2641638f8c5f251f7722c25efec5dfbd780b
+  - uf: RJ
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 3003c559bb5bccc05cb449a9859dc6fa5c1e29b049531ccff00ec1163a2d6e47
+  - uf: RJ
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: c4f1f8e1cf93cd487a815722725a962867f16625e785ec3decf17ae8fe600e8d
+  - uf: RJ
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 34f00cd8b0a0edc4fbf6208b98e761f9ebf7e208a3d125b070fd7da4522aee85
+  - uf: RJ
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 028722fc4ed4608b4642441d821524a1122122138e215cae2d204aa6ea00017c
+  - uf: RJ
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 93d6e196b52c1a5864437e6a97f8a041af71642dfd082179e4247719e61bd36b
+  - uf: RN
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 4a19997c8a608722fca642c92d4b20a0d7b2869e70fa334394c81e8e0b408736
+  - uf: RN
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: b8307f2f849adfea007171d11a693a7ed7d324801e7d01e1c880100cf82ebad3
+  - uf: RN
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: a111ec1d363174e1999cabfb6bb5748f6d19cec4122a6b3dd53a0e76e8dd4750
+  - uf: RN
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: cf9a506fdc8bc08f665e9bf75fe070c72e574d750d492cc79a5492f9ea8be89c
+  - uf: RN
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: a64c9a5641a512e559d1db54ddcb40d010286cf8ed2c84f14abf533f8b169b25
+  - uf: RN
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: bf36fce4b9f6a0589397380f606c66aa8c06ccfb2007b7ed3abea88633b2f6fb
+  - uf: RN
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: fa781984e10a4fab1e3a3655f224c3b3a4c05fb7553e2ce8ee9c731117ecfcdf
+  - uf: RN
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: e2fbcbdeac0631e54346a5400a67ac7d620c3e17de3708705bad98c57c41d98f
+  - uf: RN
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 0862d95826bbc139b98f72837545970443490ee91aa4b9a74a7c265fdc2bbe6a
+  - uf: RN
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 6453c7d81a3d6b5b24cdc548af3e6323b077803665281b5b481f505e1fd5ea3f
+  - uf: RS
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: f96d5ef4eec06e0f2588b135a79b7b9491b6a3c298638ccc1ec54054c6c5e028
+  - uf: RS
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: dafacaa41b301b5ad82a0456ed8d1acc7e4cf492aaa69f99d26f1f67f9996b84
+  - uf: RS
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: e3decb2b47700222507fbeaac046551bfe6b9dedc39f862832f3cd641f44c5cb
+  - uf: RS
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: d19260c10abd739e8976331ec379502291205fdeef575720060186bc8a21ae9c
+  - uf: RS
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: cd44bd090eb042fd60ea128cd79fbd09aef6cbf5d364a15262891147beebf7d0
+  - uf: RS
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: aa6709fc135cd041bd969597f84b1f64c27c65674ff2af63751704f5296b13c0
+  - uf: RS
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 57d11c82341b8424bcff4b368dc36a7bbf892831237d562a345d70d92bb19e8a
+  - uf: RS
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: d75ca920c3c5198f8d517ea98c4e9a51d1f4b694eafb7875ec6dc0bd490650b3
+  - uf: RS
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: fa33a0bb12ccc44b5b43576dabad8e9633855507d0f746359b2716990a1742de
+  - uf: RS
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: baa03998fc041c61b3ad2fcb24c91ff0549f85a628c65a5df60ab7a4d871783e
+  - uf: RO
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 02aed3df4d8bcc5a71edc39ed44f1c50627a594fea2f5534fd2fe03cd46a6a56
+  - uf: RO
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 4ec252a3577f7fed218b93a5f70cc9331c5654634020a2c5d2097ab291189bf0
+  - uf: RO
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 0ea35a92d9f0465166e74b6834562c34f522e4179747c2bd91e0c3c3d58af9e4
+  - uf: RO
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 0f60dfb5cd577a89bec2b777cdd067e8e0e33157ba95e66a0535417a296fddf8
+  - uf: RO
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 113a10f3adfee5ac4961ea93e43938194512513f5561993cbb9b135897e1b879
+  - uf: RO
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 2a3e1892223e97a446c3bcd5cecce4a130c3890f478c6cb53120608fbf3db475
+  - uf: RO
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 73b02fcbfb44b82f702844735804af02e77f5f0f9e5603312ff85795dd85e522
+  - uf: RO
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: b7dce54bf753107cba403b24590a1ba4b86c438c7b104bf5d6574906b42ac7ec
+  - uf: RO
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 6d67cb15a89144b7fa811c9f059709d444aa67788d7afb02726e606a61bcd4fb
+  - uf: RO
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 25fdb0528ed640dd9ebfd32dc0c2907dc66ce47212a3c1da1a270235af5b67e4
+  - uf: RR
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 6a271fdd856f89596e5cd4e752741c382fa22997ca38ee0dadb8d2e8cab7dd0e
+  - uf: RR
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 8ac479b0f7407e2f1b851167b300efa704bcf8aa8d9f691bef63c5c9dcf435ac
+  - uf: RR
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 7321dfe5641ea1930f1a71fd3f23039f9134542c9f901628990b94dca82ae2c0
+  - uf: RR
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: eb0ce86109a72514718214d50bcb8cd960102361a4418d8f648a28a93e3365e0
+  - uf: RR
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 0dfed7ba035acf04d10e749f13af0d35bef896ec78d95b20cb7b8f9431bb7d7f
+  - uf: RR
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: e9d6c820039f03601bb6b3c7761973c236da7686a156b846ac01fcdf86a34c87
+  - uf: RR
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 060921cc7880b0aaff9d364359e3bae3dd0872250d6ebbb0f33d8d6cf7eebb3c
+  - uf: RR
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: afb8b30192e03e0a51b6242d374c7be5edfa2b594d81120e24aa9b94ef304d73
+  - uf: RR
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 75988926198221313d854ca8bf80e23007b2a110c3385d3fb64ab2222aff5df9
+  - uf: SC
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 42031af61bb652b6f3f1c3149ef1d87af60406d65137eda47910ec2750a80c34
+  - uf: SC
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: b20c24f9bbaca45c5179ea77e57908421f6d00aa0829d75b7ca44d5c92384587
+  - uf: SC
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 3c527bcf4d8a72b3be0214e8d1437fe070cfc9717be7080483e5cb05acde3231
+  - uf: SC
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: a52ea9905b6fff2d6abc1410b6fb35fe7f6e85c9dec3aa3c569cf101f694ad31
+  - uf: SC
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 71adbbc3d0f36322223bca5a087b5120c3f7fa6570969164ae6cb0cc6466cc54
+  - uf: SC
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: ebd8b19af4012a5138202c97033a5c892577e19e1742301f397e7df1db76e141
+  - uf: SC
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 9e5bf5ebe0e72cc6117ffdc70acdeef6db844a39f4e5ac21661a9b22ce152c66
+  - uf: SC
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 0427ae38137cbebc4749bc9cb80ac3e2cbb7bf18d14ab4e601711d815789ee30
+  - uf: SC
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 2b601f95cfcf1b1bc42226934355b492d6ede676dc4435683703c728a741bbb8
+  - uf: SC
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 9cc6322a4167d3836a1fc229872a07ae6e8ad20f648bded0052d3242d7349a22
+  - uf: SP
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 825e89ac7c0a4a36f6f90b82ce440ae1b3cd5574b5d59500faa2cbd03ad485a5
+  - uf: SP
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 0cba5355c37c5f956144164101f3c30fd6728821435e63153c2d7252db371859
+  - uf: SP
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: 42f8d710561c97ca6e0bffea294a227fafb0e98a563759e3325e4a3148be328a
+  - uf: SP
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 8494a0626aaf18b55d1f2e3c6cdabcdd8248900c018833d1f53b3829041418f5
+  - uf: SP
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: f3b821a711075819953b68511d55da0d4d5337810a6294a03c5700617cb4c880
+  - uf: SP
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 0b3cf56dd6b2be9071a41b079407e0a540c80043bd9b9a7ca2045fafc4033167
+  - uf: SP
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 6b6af50e25a2ccbfc570bb3491412c8722cb7b05190d40a01c3f58452373d759
+  - uf: SP
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 3bee70097b0bc9d2bef1a4caa9cbfa13cbaa19ec20226555eb83f2bb51307953
+  - uf: SP
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: fe1e7f73e6d2a3ab9421d245347554ee6e671d227638a0cab1d4517d0615ab19
+  - uf: SP
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 976373cd79219b8287dcb3815f5a7b7b85c40ce542dce903e44591bc05159aa5
+  - uf: SE
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: e233fbac0a0617316432f9808b382378ce4c9fa6d2dbb05aceb61b9af6e5ae2c
+  - uf: SE
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 83c3d6eb6f6047ec7027bdee74d327294417a8bcb6482b7538b6d469d1758ccf
+  - uf: SE
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: a03afc085b2ba5f25c358693ea90a35a760ba7d27073c4a0c42e2d630b98872a
+  - uf: SE
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: 4a7aa73af9aa5bd6bd2cda259e2daabf0b669f25b040101643189e0c98c3b5d1
+  - uf: SE
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: e2a547278b6fd4f7b0d2ea544d5d16bef8a544b44d95aab139325073a860abb3
+  - uf: SE
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 19acb35053e0ddf3fb444247c1900696976fa1be060912c1c93bd0e3dca0b7ea
+  - uf: SE
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: b3faa965877594e96e11cd2e5d4852c03b69eb8c83234f7b1215297b410e7c5b
+  - uf: SE
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 86a8a19e0e8f7c12f9f71edd966e8d946938ecb9d15d00db2c2876859b66e7d2
+  - uf: SE
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: fca2e39a28863383254936db1b52f3ed20daa50dd8724fba8e8f7743f67e49df
+  - uf: SE
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 272cb12866dc82443fe21f94ab23699acb60ead0fb223320dabcc66c400f845a
+  - uf: TO
+    ano: 2025
+    mes: 3
+    release: final
+    source_sha256: 30d30b48b6444f9f7441058bc92e1f01f3490d1e5d36236e6c406e13836afe20
+  - uf: TO
+    ano: 2025
+    mes: 4
+    release: final
+    source_sha256: 012cb50d4224ad40fbd9a72eca7ac8b2335093a29b11ff6a85a900939458c368
+  - uf: TO
+    ano: 2025
+    mes: 5
+    release: final
+    source_sha256: b40019e470619f9b69a8182e3a9cee83d52cd31a670cb164f047d66ef53cebfd
+  - uf: TO
+    ano: 2025
+    mes: 6
+    release: final
+    source_sha256: bc1e754181eb8431d2b569d822c7622dcc7f21400bee936290c3d74c367f3c9f
+  - uf: TO
+    ano: 2025
+    mes: 7
+    release: final
+    source_sha256: 189decaba8781b7d0908bb76e41536edbfd43d0d88d5eb8672b7c80ffbdff0fa
+  - uf: TO
+    ano: 2025
+    mes: 8
+    release: final
+    source_sha256: 0be34b21c2607de89377d368ef9a61df25e7cc5c4a91e271f6e553640ffbfb61
+  - uf: TO
+    ano: 2025
+    mes: 9
+    release: final
+    source_sha256: 517c1a8213c4f5058d33479a4a1f63ce6c2961791585be9fa1ba35c2e41593ef
+  - uf: TO
+    ano: 2025
+    mes: 10
+    release: final
+    source_sha256: 1fa2dd249b65cd5e87a1d7532e6548b0c9792fb771853bc447df7aa04bd0c82a
+  - uf: TO
+    ano: 2025
+    mes: 11
+    release: final
+    source_sha256: 900fb56ef1ba5f5026d4ac3f4b233e1688413f1b38d2246d12bc679df52d6153
+  - uf: TO
+    ano: 2025
+    mes: 12
+    release: final
+    source_sha256: 4a21a3a2c3c88ba8e6417eac0147e7f7334e46dd6bfd838d84bd48a1035f4099
+  - uf: AC
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 385882b4dfa475a4823f734afd553622928c5076996e6fec320613bbb0b6d3e0
+  - uf: AC
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: b9fa6502f19ce35e6b6ebd3eef0b40e4985aa402feac2b2e330b69cbfb98bdbe
+  - uf: AC
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: b481c8e3da4ef6f309c34cd69885481bdb193d6ef2beb752bb8116815836c869
+  - uf: AC
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 4d7f8a52e92a2ec43451bc0794a1d047bf2900b62d279ac03601c1ddb2045e8c
+  - uf: AC
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: b93a7847ba821c72d22ab94cd476995eb9be6e51beb8adc5eaae16581228e2b3
+  - uf: AC
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 041f4cac2785804571d0955fb090de01ffb4acafeeb1a0aaeb028a116f5485df
+  - uf: AC
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: a52ef44b19cb11b96f297b6690b211185475630407054ac399551bf7f287745c
+  - uf: AL
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: ee57539c59f069681ac9f70ef7a3c81d9233f1c78e58d157d6a45a18a689145c
+  - uf: AL
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: a70dd7b61df0471d7e64af3b94bc95ab0681f421a7c1df9520ec806afe0ce995
+  - uf: AL
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 7a1e527a72adedc34feae2f8bf856247455dbe3b6d08950a5d1b6ebf80e11980
+  - uf: AL
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 1edb9af049b8591aa23ceff25a40281931def4bc92d6ec9fa0ff7185ba140f17
+  - uf: AL
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 2806f2ff000b08288c20d104720eb3c03ad2bb47e1f54db51fb61ac1d6c2b427
+  - uf: AL
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: f946cdcef44845c0494ffd1f129541004d1830fb996c5e792bfe15d5207e239d
+  - uf: AL
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 21169d2441274c5809747a55fb3f4d7fffa11456ab5513c716e953b7258acc6a
+  - uf: AP
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 6a2f2818f71409f64806c49dc03020f1dd42c2213130a47d52362275f36e923f
+  - uf: AP
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 6a4e0cba6fd27777075e64ad862d7454b12c1a4ccc91be6039196ff0d3a3ae57
+  - uf: AP
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: b4c4f34496b4be1d4b5bfbbac1985464c189628be27e4a5ae333d43485120a1b
+  - uf: AP
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: c5d0b74fd152a073e3e9682c76bcf7e9e3262bad21c6eb74f058fda40fab82a2
+  - uf: AP
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: c13214b45b3f2d1339b04fdfffd7aa39cdcbca24d02f079b4782d1db1ad44a2f
+  - uf: AP
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 342adbcb1b8ba395e0c6c9265517833e10ab82f999905a60c95242f4c4a7a8e3
+  - uf: AP
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 7d1b3f08205fa7f89fc9a88fbe372d50518b14764a9aabd4a82f2ce8c44c51ab
+  - uf: AM
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 7f0b55591a5e30ab3ead7b63f6301888732d1deba89afc0dcc6ed24a66ff53f4
+  - uf: AM
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 4c085aaba8c26ba18357afa8660d7820462f03d86769c2e4225450095176d480
+  - uf: AM
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 67604f18c68e9e1b58e7d6f9712fcf9de66cd63936857a4085bc1292934b6b5b
+  - uf: AM
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: c0994a22f04b076b3b92dd052de9c6e0d3deaffa785b6ceeb33a8cce80a8b76f
+  - uf: AM
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 329e0afe1f3702d58b16a51e110f84fca8f63da8f31e86504c6deb6ab7ab897b
+  - uf: AM
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: b2c18593ef41c238bead981c203e9299e9e7ffcbe51b07cbbd7e17ac7e148410
+  - uf: AM
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 4fed5d6a4482030defbd9a2e99a6e5e6541718559e25b3e132cee064b5f66957
+  - uf: BA
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 80ef9faaf22864ce243d7bef68db1d252996ad56ffeca93ea2823246802e1412
+  - uf: BA
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: ec6f94df64df9b77eb87201ac277eb3a980ceb99a2054ffca665dd65700868f2
+  - uf: BA
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 76395340ed991daf7dc06007562701bce624f4c69fa8a855037fcfc388b6d45c
+  - uf: BA
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: cbd1341c90d7578e44f36b72b0b8ee286a381c7c2860641750059b08abe37a29
+  - uf: BA
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 48a856864fac26c6aa000063957c9cff766ad37014e369d48b60a5a2d9218a78
+  - uf: BA
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 5783e9829e31a87cd100bd8ec24c08a1bc32ab1f9e5d2c9c8cab312fb6b30cfe
+  - uf: BA
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 4478b9012a90b31ffa0d73681439b4b49bdad70591ac084041907903f3259030
+  - uf: CE
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 103a260554e58e39f4b3fddc1f03601905ae47f61e4fd28428f35330a03ec360
+  - uf: CE
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: ad00efbc4cec09e4868ea406630b01cf8fd6652c3be5c8c86014b0c9ab2edb0b
+  - uf: CE
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 1a604c1547e4f358051c2a497e484108e8f144deca0714ae648c77b92e20c495
+  - uf: CE
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: c7e335c61871d08c056f1e6ca4270443083bbd0f634e2c3732954d81e87956f2
+  - uf: CE
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 4442fb61facd869e03a280e0cf33b36648ebf5df92d888aeadebe91a7a3421eb
+  - uf: CE
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 90ed6395e4f95ddbf192d1502ea2c7976b1f00e88bc4bea71b80b628fb302d50
+  - uf: CE
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 47dc73d075440f04388778783be4f4eea13a0f09b4303024bc9bd5716308f348
+  - uf: DF
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: dfd3ab4d948c9aa5b1209ebe243bd4b095374a3f324c149af509e57aee52d870
+  - uf: DF
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: b3f896862ba775b8fcaba4bc1e0274fcb977df567f3f478c1b7f231df11fb1d6
+  - uf: DF
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 77e2bf832e5ca27bcc18627372abc1d46d607d37d832a53a4f0fbc8631458c34
+  - uf: DF
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: e8b79c7553a3a37f84a563c235aee1af74fe31697805ff31810b07879a490f40
+  - uf: DF
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: a9ed36c0b6db064eef46cf10b3f2305a58308c54dac356892f6f9b1147322bbb
+  - uf: DF
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: c108c9bd5e9a0580950b56803e4fa73f5dd64268f203e643366224311f5c75c4
+  - uf: DF
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 9b3f7e1235081ba2fc7d5ae95257a7ad2fed60117f296fca85ee8e245e6d95ad
+  - uf: ES
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 8a3ffdeec0ed48dca4b4f191f5caa4d600f75f28510ee481ee90eb3f58fec225
+  - uf: ES
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 6ca673a24434d106fb10c9d174efd37667c87a7f66170b5ce3e5460e6958d07f
+  - uf: ES
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 49c04eef39d175c08b5b5e12e104498dc5aa38c804049bd0072fb4767dab8f31
+  - uf: ES
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 06462adb42d67ff95831bf68dccd81ae045026d08ca846f22c6012c04e1558df
+  - uf: ES
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 5fef70375959d70084fe6ba7d8d1d888dd4aa88a21eb3ac77e6ebbce25ba7ae0
+  - uf: ES
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: f76e9500dacac474ea05dd766bb82b69ca11adb0ac444f3b1e124c5b8fa45cde
+  - uf: ES
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 20e2107ac1c725e73fa5fbdac330bf857a0f8c0dc3db7cf798867d7e64ab85e8
+  - uf: GO
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: bec9fda3e30754310dd2bb9b4e483effdf02dfa46c1e3d2f1665f9843156b294
+  - uf: GO
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 187a6838ff72f34e03f9bba1404d38259b9f4e2f0067cafb1a3fa850fdaeb3a5
+  - uf: GO
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 0c40df948e56578d1f66000aa677052917243aaadf4fffb2afb89288e0a4811f
+  - uf: GO
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: cf96f3b38f73847cd9fd340d8337485e92b01a04c6f2084c27fcf517821f2023
+  - uf: GO
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 766674fa35b61118cb21a7b6c1016ee500789470b4e08a3269eb00d65a57960f
+  - uf: GO
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 94d9d2a69ba59567517192dc54a9513786364a022abffe727e8cb9449b6cb542
+  - uf: GO
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 36b0c68c060492f741d54a94cf9a2195fdac8865a1f9e48cbdc83cb64f859d3c
+  - uf: MA
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: b5da9e5110c543c7c8e261fadf058f8ba27fedbca0bd5d951b4ff3e795f456f7
+  - uf: MA
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: ecbb9f902dd43aff22be6ccb577b0a666d34f6703996fca0791210803c410c38
+  - uf: MA
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 36cc5eed039cdb94da45b185e6975a0c1e837c1dbc351f082e1339890aee59fa
+  - uf: MA
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 9548f6a227cd5bea3f2bb5cc094242d6c1e1570399a5d3ba712c959fe535d3a0
+  - uf: MA
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: f13abf068376ca4722f627c71d103f5f09295a766b05f7e39ed47fb88caa466c
+  - uf: MA
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 499c3c68b213d7901444234ea4a8134a9eaae351bb09f136ca7be5a2f2070b21
+  - uf: MA
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 5ee112fed53ed297e58f73113b97028de52bdbdb8e7be94a4437ff098f782f18
+  - uf: MT
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 4a775fdce77db63995ee7566dcbf0b4d3c60b11364fc814c5352b09bd8f9bdad
+  - uf: MT
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: c5f756584fded21e175d35ee0c73b1ac67c9eab773c4ec843cbc2231fa31546d
+  - uf: MT
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: b4c6b62204d5693680ece32b89cdc3608d2083c0fe5fa5cdfdadd464b1da43e5
+  - uf: MT
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: ce7042cd18777cedd5a88a7f6f2f1695c94210fca926a4c339058db4881d1bb3
+  - uf: MT
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 38a326373c3f55447791b4fdf0477453e4875d85b35d0d5285c2baab48744fb7
+  - uf: MT
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 86cea24ece430e9c0ce71d59374b7d4817cd4f152e123446c61244664d42177e
+  - uf: MT
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 38790d46912cf32b8df82795abd1bb68e359d38d2b1bc22247098ab5eb0ff925
+  - uf: MS
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 9eef197413e014066d5b70814d80d276e5c77f31358bffbbb6da411412150563
+  - uf: MS
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 9fffcf05183d495eb0df9409b73761571d91b2ba9ed14f22cfd12b6cb9536945
+  - uf: MS
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 272c0048904bca487104bd77bacc9d8b2e61d31121422710ce0323e55f061be6
+  - uf: MS
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 4e38b6236880cfa46136576298a7d2c2aa17a0f32390c5cb6e0ef449623855b7
+  - uf: MS
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 0725bc61f56beca99a07ef23227c3547f47fb7d52c875a933f949da1f81545cf
+  - uf: MS
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 4d389062d37ae6c2d40df089544a51320c3538fdbf1b07a80ac14360e0679719
+  - uf: MS
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 0012a1b2bf3a3c3fc8e9c693079af4d025449b517fabc5b158aa7151a27f4780
+  - uf: MG
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 19cbfd8747b245dff0c113a20cf2f7fe4b4e0d2f2892e58d36fda5d49025e0ea
+  - uf: MG
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 801548e28f13f7136abef7cbbe711f51f6716b9f782ff835b9348f23d2bb670a
+  - uf: MG
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 19dfc00b64261f90f40240afd93b8708c7ed28287075206afd3420d8149847b9
+  - uf: MG
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 4e1370f7d0c23463c0cc2f293f4f7cb55e1d8438f1f766a0a0d75a6b040a0a56
+  - uf: MG
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: feb3f9b888fc73322ccc849924777d20ab27bc2fd88443c3826adee46a84a5cd
+  - uf: MG
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: cc479be0bc4ef00a404b4c1ebe2252022c294d538190d0ea89f9d10390493a03
+  - uf: MG
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 0ebbb0e917a8a315c9b5e06ce1ccac68b0c10075e35721c8d970c5832f18b935
+  - uf: PA
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: f00f7212a67c909f03c2713236a16ab254bfdc6153d680c18281ad3244117532
+  - uf: PA
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 090aedd959df9406573896a08b63c7f3ad25ab9c0f2e86ee5b249c782e7bad12
+  - uf: PA
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: b6104a4c3928357d0095b5050508c7bae7e07df58beb7d82c554871831f84c95
+  - uf: PA
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 33a5980e2f2c86fe289f5f12c5e8b1b783bfc07a8f0dd2bed630363e136b9515
+  - uf: PA
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: ff94114e2c2be5b9a10773a66cc485fa98b4ec673b43ff405a6808596b46ae57
+  - uf: PA
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: cfc0f523bc0fcb74b3dbf1e67e54d9a91f891f754435aa9826c2182773462840
+  - uf: PA
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 3ac5d95df4bcabf62d566598dca97fb1c3606f06b99185218d1552c153e3264b
+  - uf: PB
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: e5bf362674d661744437eb25cde3bd8060e374a88637d22c43c28b21ef54eded
+  - uf: PB
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: ea131970404c321da56fc9182ce199d8cb6331279a40c2d8dce1913bba21a3a0
+  - uf: PB
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 19a3ea1b092677de0337353488d209f349556b05e615b6ae5ed85cde780344e9
+  - uf: PB
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 83aae1c2c174e288216dc92ba5b154c2b75c465831b0adcc5b9c7ac4559865d9
+  - uf: PB
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: be3925f178150ecfeea49c31ba5c2211aaf20bbdcf04ebe8fd7956ef9ef8c3fe
+  - uf: PB
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 7a84b9352aa43edfb20ba14e7b93aefb05d200bbb82a4994cf59097ff034a47b
+  - uf: PB
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: e011690a87ac8e7c7e5b96dff0fd7bc2971fe1a7cedadb025dd74ed53c13a44e
+  - uf: PR
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: e601f158c95ae6972336e88630a76a55aba3c5d732706933131d3066337fa350
+  - uf: PR
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 4fa94cb3c7eeef1f52c48a88acaf9bf7e07002318ac4e01c3569cce5c6ca4bd1
+  - uf: PR
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 2f08bbc0915eccb4cb9ad1553ca7ac3d6d447fcbcdf232051bb4309ec3d61958
+  - uf: PR
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 1f979b50051d26e7fa57596f093ba87fddffdb462430147d7e0ec7b89b7ed1e5
+  - uf: PR
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: a7002facc8ff5ae6e88f9642c25ae464ea837e3f9a31022f943ce26c68daaff5
+  - uf: PR
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: e9f84b95308735fe9767aa89e932c8d22cb8181e30044183b4eb7eba262a9b85
+  - uf: PR
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 61328989bf949817d1544f43ce361fae0e0da367b27f2d76a8d2b5dc21445467
+  - uf: PE
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: a5168fb9e3af97d0ad49a275fac222faea53864590d1516513497cb2f359c9a3
+  - uf: PE
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 529dfdd0811370ee760daab0bd6dbafd4a0a84b9313275dc48684aa836eda8d5
+  - uf: PE
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 6f206771fbc0c2ca3e9a86719565e82b79aa794978926d393fc5dacf38c8c4a7
+  - uf: PE
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 9ac6a906141f0d7ebe5a2e6eb2194afcde835a662c26941278f27e013079fc77
+  - uf: PE
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 5f63df8d8234019647737cb4485e0f5b192459ac08b5dc9ff5cba78a1dc53be1
+  - uf: PE
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: bed6918f296ca741b03f7105add331ac9b1040b12ab90f4776a3d67b3982047a
+  - uf: PE
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: a7979f282e9aeedff25aed5b817f4b5f472aa57eb29ec15b75820f9e9aa03ed2
+  - uf: PI
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: d3dcc4c84bd2c75462a06f9a313b164a30b098e4b3ee9a77bf8fddbe4b874a06
+  - uf: PI
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 20d028987ca91795b51dca9de0aaa524b5bf228ffc1e51b36cc64896d9fdf6c8
+  - uf: PI
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 8d63ff02d15cd208a30a5078deede7a49f3110282feb83896b1e1b64290176f8
+  - uf: PI
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 6639985c4735fb8993ab760062cd4eb2c8b978dda2e69a2942ae2ffabf2219ac
+  - uf: PI
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: b79fb6713407fa2452fbcba65c8004d31111309468ab6af118e078a7747c5a83
+  - uf: PI
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 37daa2dc7b588c6d9eb00ba5a3e61d3716e8fb31c0c4966e9a3e5368d39aa908
+  - uf: PI
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 32f0cb31079c9a2e77b94837539324d94769fce810dcf1bd5efb47a05357f395
+  - uf: RJ
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: b998b3be67511f4238f9e9435590c255dcd68cdcbe2dfd5756e5b3dcf99e9d91
+  - uf: RJ
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 4eb32f8b3eabee29623424ad6161a9d90f05ed9e56c0d322ad11d8bcde0dd1f7
+  - uf: RJ
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 7c78396ea1e52a257d4d433deb68e77a41a2934d184d325e126a39de9a895e6a
+  - uf: RJ
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 030e3b2adca593d4ffa94fc7ea51dd1857195335ca26c2af53054f3c3898b88a
+  - uf: RJ
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 2d1eca12eab0ebe6123ea9f2f6856852f010773332258aa330c798fabf4f7359
+  - uf: RJ
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 4f31b16fada0bc55d150fc10efe0c1b4f38e6f190901d785f4c8a9634ceeb827
+  - uf: RJ
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 6f5cdacb34222efeddcfe774d5e6a0b30840eb7bdc446e3cb17aa390a298c583
+  - uf: RN
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 020b593228e55134ac91d7fe75b042da27b40e1ba9cc43e4c8ce63b0d4d5602f
+  - uf: RN
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 45f7cb51c6d3ff9a5b49d620d91e4c61780940211a15d45deac40fba710108bf
+  - uf: RN
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: e9d761ae79c35180a0b8154495a2a210a5bb47e2b595b8ac7df8d13190d41dfd
+  - uf: RN
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 0d11e6a940f5f35b93867afd7688396767ee995e9d82d83d2878a15b049194b0
+  - uf: RN
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 554b2d1cb654981de98919dfef756c96cb39227bee6fe643a6253bf19b793899
+  - uf: RN
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: a424e5579338610600c578274b8789837a329536628cc392dc48162b3e52118b
+  - uf: RN
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 9b678d988e4ee84e534d784a8a58f29bff339bf1149680f7899dc52631d9073f
+  - uf: RS
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 7189b11433f5a48a2df09f224b1479285711a51f17f6c26edc6d31cdc4254954
+  - uf: RS
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 9da8e23c1556f25b4a5170d67b1610a6045b4482ca3f7334cf732cba35c7695e
+  - uf: RS
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 80dabb06c5314245ef048ec0e2cdf0ab908b9526717016b3c47040da6952f55e
+  - uf: RS
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 0694548bc2e7fc8bc0bf1f00828398130aa3865d181748fe46811bd960ef9e3a
+  - uf: RS
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: b3bf1c094262f77de39a1fc52dfea728f6d79cd986c0d168523a40d438801d7f
+  - uf: RS
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 05f4b0ff81277d60c1f032360a220f93807b206800b88d796739662d0184dbe3
+  - uf: RS
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: e28f697790d8fe09f2b5b3ccfb3d92544d39ee5ccc3b22d8a18059c986dc513e
+  - uf: RO
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 96115b4e48134ceef4f8ec0d598602a165cecf91fdefed56884c23e091c1a514
+  - uf: RO
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: c2aa645423caa6b15e402c8841ae97ce7ca2a15642c5efb3717d1732ce42f1d0
+  - uf: RO
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: ea634df7ad8ebdbd5ac3168f9b795cc36610c1728a24a10a5e69934cfbc19973
+  - uf: RO
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: cb2cf4e967fcfb4d1ee3e936534182d76f2877cd9e61f4460c5d464846eacd68
+  - uf: RO
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 1db1ac3255005581f603f51b4a5a90429b4fc775ab059e4f74518fe51e56e8a0
+  - uf: RO
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 44dbcae82da66e4153fb5705b1a994cf46396535ac908e226f1753933640cc7e
+  - uf: RO
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 4be7f3ffd61f597703abf9764eff94821f8df4a50c79fa8f64b10bd432a1e3bf
+  - uf: RR
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 7ac1ef376ca397d3f30f4fe3e476d7d6b887d8c8f655ebeab6047395a57303ed
+  - uf: RR
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: c932fd3d4a155122fa534324216eec3e07f21066be80203a13dee597fc6031ba
+  - uf: RR
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: 745c688e8181f440d121f9f7d1e3e99322f22c75a1d9816377fa77affb8f7008
+  - uf: RR
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 881694274dff864affb98614e938058f08a5ad269ba10b88851cd2854b32f0af
+  - uf: RR
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 093bfe9bb5fb507662f1350a0331146758018cfffa536070e1e3d141ecae3250
+  - uf: RR
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 27fd0c4f3da3fe1fa3fdd8e4544b50ab50a04a67940270ee74ed1f07fc9a5391
+  - uf: RR
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: a3ade3434a9d1202a5548c24f78e64df78b0da7506e494f9c56129ba0e7de602
+  - uf: SC
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: fe3c7d9e684cd3e9aa75fcc321f4b49bc2b37af429ea05d6f9d38503a20072a5
+  - uf: SC
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: e0ab6928757846a05dde09b9d70509619878e8c18303681b788f9a38b2d25ad7
+  - uf: SC
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: e39ae1ccc9b0d0d0bd71b11c4cce47ff4601982f461177162b02ae3d79dea78a
+  - uf: SC
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 65a8cda2b7c2a920cba5d0ab81241f115e79ef4830eb06f4b594c19b16bb992b
+  - uf: SC
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 7040161c7d9110a0bd477b37f9184f3e36c1c84eefe93de36544db653f60f2d6
+  - uf: SC
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: efffbb95fe2a12e826a46f007d55fbe73ac6f70a57988713cb5b9aaf04144a86
+  - uf: SC
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: f57743bdb3f7b19e494ee749100e01809f94db8887cffe7e1af99fc766a9146a
+  - uf: SP
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 6108352ce6d7e61e4f5d597def662e0dd9f29e3d334cfc3bf4e35f259d23f7ea
+  - uf: SP
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: 39814c757cb5b106955b82787a1fa151ae96324f14484f91c7caabc326c5226c
+  - uf: SP
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: bb12cb352e1ef39a11e49346cfe04b67b0a9450a229896456364704815fb4e44
+  - uf: SP
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 837000d67d4f47417a17f5947e5769ea24fa9903c80c1e1019147c5fbc8734c8
+  - uf: SP
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: d6fe84c91638601ac7aba4277bdbff81518fc374018dc94964788e3160cc6abb
+  - uf: SP
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 0aac21cbfeac42f77c26f3aa1dd52d3d2c13c8d00c26212918bfe5edb99e6077
+  - uf: SP
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: c82ad3db965ae04fc45d364a35a5494a2ce5b92c6fd11ad6e9658573d11a1e12
+  - uf: SE
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 42d5c20fed988ce22843b230fe0faa21dc1ea25ff7fab2689e171c352f34b846
+  - uf: SE
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: d285492b37a07edab9b0bc7145efc7c60601d491073d167ec49c3f2e33548f4f
+  - uf: SE
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: e3f9a7811b3b33c8b9994f931d38250871d34b58efe9df2b90ea5ab1b7c779e7
+  - uf: SE
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: 49aacb2032869c58cec28d1a546c734c6b57210afc0843fe8ea3e80d7dfc07ec
+  - uf: SE
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 688c6ec5118811f5c1d5dad1192a7d99edd2180455cad7599ba239645e8bbcce
+  - uf: SE
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: 35367ee04ddf3c2cce06cc5010bdcce0d4f5962f28d3dae46b5e24b1fd3f62c3
+  - uf: SE
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: b231dd35a0ec48c0c9a6d33319a558a2cd22e24dafe4e521ee03897505cc1050
+  - uf: TO
+    ano: 2026
+    mes: 1
+    release: final
+    source_sha256: 53474d899519be2c4365163c15d04a5fb25c2c14bf942d0737c89914ca6a3943
+  - uf: TO
+    ano: 2026
+    mes: 2
+    release: final
+    source_sha256: d3f5f488d124033011b90679cab34d3f85dbaa00f9cef5574ed601e64733d610
+  - uf: TO
+    ano: 2026
+    mes: 3
+    release: final
+    source_sha256: d42e8ff720d03750aa746a8ed6fcd074e9eb1b028f37b81f9130cec1a07f242b
+  - uf: TO
+    ano: 2026
+    mes: 4
+    release: final
+    source_sha256: ca0a3235140c1ef81d605790ea3fa7e7a2e867d5582ab2a84a614c7c8498831b
+  - uf: TO
+    ano: 2026
+    mes: 5
+    release: final
+    source_sha256: 156681b81dc36a45419b98effa7532a407f3bdbaa6338409d5381e1ed219c092
+  - uf: TO
+    ano: 2026
+    mes: 6
+    release: final
+    source_sha256: e132889d33a05fa4fbae45554b4d69e9e20607e3e6fd27e574aaef3c76f758bb
+  - uf: TO
+    ano: 2026
+    mes: 7
+    release: final
+    source_sha256: 92b7e0fdcf6e34633892cf210ae27df578b6639a234ec7c9d5d8d4fd826e8be4
   age:
     field: idade
     kind: sih

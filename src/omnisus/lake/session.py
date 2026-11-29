@@ -128,9 +128,34 @@ class Session:
                 ``duckdb.InvalidInputException``.
 
         Returns:
-            Dicts with ``dataset``, ``scope`` (a :class:`~omnisus.ScopeKey`),
-            ``active``, ``rows``, ``run_id``, ``release``, ``source_uri``,
-            ``source_sha256`` and ``sources`` (every file with size and server time).
+            One dict per publication, oldest first, with these keys:
+
+            - ``publication_id``: the publication's UUID.
+            - ``dataset``: the lake table, e.g. ``"sim_obitos"``.
+            - ``scope``: the :class:`~omnisus.ScopeKey` read from ``scope_json``,
+              or ``None`` for a shape this version does not write.
+            - ``scope_json``: the columns that select the scope's rows, as JSON with
+              sorted keys and no spaces: ``{"ano":2023,"uf":"RR"}``, plus ``"mes"``
+              for a monthly scope, or ``{"_source_ano":2023}`` for a national one.
+              :meth:`omnisus.SourceContext.from_publication` takes the whole row.
+            - ``active``: ``False`` once a ``replace`` or ``delete_scope`` retired it.
+            - ``managed``: ``True`` when, at the moment of this publication, every
+              row already in the scope belonged to active managed publications, so
+              the scope held only rows written through the manifest. It is fixed
+              then: a later write outside the manifest (``Lake.ingest`` or SQL) does
+              not change it, so compare ``rows`` with the table to check the scope
+              today. Every policy but ``append`` refuses a scope that is not managed.
+            - ``rows``: the rows this publication wrote.
+            - ``run_id`` and ``batch_id``: the import run and the transaction batch.
+            - ``published_at``: UTC time of the write, ISO 8601 text.
+            - ``parser_version``: the parser identity ``skip_same`` compares.
+            - ``release``: ``"final"`` or ``"prelim"`` from the file's directory, or
+              ``None``.
+            - ``source_uri`` and ``source_sha256``: the first file and the
+              publication's digest.
+            - ``sources``: every file, in order, with ``ordinal``, ``source_uri``,
+              ``source_sha256``, ``source_bytes`` and ``source_modified`` (size and
+              server time are ``None`` when not recorded).
 
         Raises:
             RuntimeError: the handle is closed or unusable.

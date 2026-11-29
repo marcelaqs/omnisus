@@ -166,7 +166,9 @@ def describe_dataset(dataset: str) -> dict[str, Any]:
     Returns:
         A new JSON-compatible dict on every call, with ``metadata_hash`` to pin it and
         ``analytics`` (``version``, ``validated_sources``) for the harmonised
-        categories.
+        categories. For ``ibge_populacao``, whose name is a view, ``storage`` also
+        names the base table (``canonical_table``, keyed by ``canonical_key``) and the
+        ``manifest_table`` that holds its publications.
 
     Raises:
         FileNotFoundError: ``dataset`` has no packaged dictionary.
@@ -197,6 +199,19 @@ def describe_dataset(dataset: str) -> dict[str, Any]:
                     raise ValueError(f"Unresolved analytical source: {source_id}")
                 if sources[source_id]["authority"] != "official":
                     raise ValueError(f"Analytical rule requires official evidence: {name}")
+    storage: dict[str, Any] = {
+        "policy": "source_physical_types",
+        "dictionary_types": "applied_to_whole_numbers",
+        "provenance": "LakeReader.publications()",
+        "observed_schema": None,
+    }
+    if "x-canonical-table" in raw:
+        # The dataset's name is a view over this base table; its publications live in
+        # the manifest table, never in LakeReader.publications() (ibge_populacao).
+        storage["canonical_table"] = raw["x-canonical-table"]
+        storage["canonical_key"] = raw["x-canonical-key"]
+        storage["manifest_table"] = raw["x-manifest-table"]
+        storage["provenance"] = raw["x-manifest-table"]
     result = {
         "schema_version": SCHEMA_VERSION,
         "dataset": dictionary.name,
@@ -209,12 +224,7 @@ def describe_dataset(dataset: str) -> dict[str, Any]:
         ],
         "sources": registry["sources"],
         "analytics": raw.get("x-analytics"),
-        "storage": {
-            "policy": "source_physical_types",
-            "dictionary_types": "applied_to_whole_numbers",
-            "provenance": "LakeReader.publications()",
-            "observed_schema": None,
-        },
+        "storage": storage,
     }
     used_sources = {source["id"] for column in result["fields"] for source in column["sources"]}
     if analytics:

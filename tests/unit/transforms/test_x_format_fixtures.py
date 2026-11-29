@@ -8,6 +8,7 @@ APAC de Nefrologia (#183) are read from ``sia_an_pa_2014_10_mini.dbc`` (ANPA1410
 
 from __future__ import annotations
 
+import csv
 import warnings
 from datetime import date
 from importlib.resources import files
@@ -32,6 +33,9 @@ FORMATTED = sorted(
 )
 RJ_DATES = ("nasc", "dt_inter", "dt_saida")
 SP_DATES = ("sp_dtinter", "sp_dtsaida")
+ER = "sih_aih_rejeitada_erro"
+ER_DATES = ("dt_inter", "dt_saida")
+ER_CENSUS = Path(__file__).resolve().parents[3] / "evidence/2026-11-29-er-datas/census.csv"
 AN = "sia_apac_nefrologia"
 AN_DEF_DATES = {"ap_dtinic": 66, "ap_dtfim": 68, "ap_dtsolic": 81, "ap_dtaut": 83}
 AN_DATES = (*AN_DEF_DATES, "an_dtpdr")
@@ -41,7 +45,7 @@ CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
 @pytest.fixture(scope="module")
 def frames(tmp_path_factory) -> dict[str, pl.DataFrame]:
     out = {}
-    for dataset in {*FORMATTED, "sih_aih_rejeitada", "sih_servicos_profissionais", AN}:
+    for dataset in {*FORMATTED, "sih_aih_rejeitada", "sih_servicos_profissionais", ER, AN}:
         fixture, scope = _FIXTURE_FOR[dataset]
         out[dataset] = load_fixture(dataset, fixture, scope, tmp_path_factory.mktemp(dataset))
     return out
@@ -83,6 +87,7 @@ def test_every_x_format_reads_the_fixture_strictly(dataset, frames) -> None:
     [
         ("sih_aih_rejeitada", RJ_DATES),
         ("sih_servicos_profissionais", SP_DATES),
+        (ER, ER_DATES),
         (AN, AN_DEF_DATES),
     ],
 )
@@ -104,6 +109,7 @@ def test_rj_sp_and_an_dates_declare_the_format_the_fixtures_show(dataset, names)
     [
         ("sih_aih_rejeitada", "sih_rj_rr_2024_01_mini", "RR", RJ_DATES),
         ("sih_servicos_profissionais", "sih_sp_rr_2024_01_mini", "RR", SP_DATES),
+        (ER, "sih_er_rr_2024_01_mini", "RR", ER_DATES),
         (AN, "sia_an_pa_2014_10_mini", "PA", AN_DATES),
     ],
 )
@@ -165,6 +171,8 @@ def test_the_def_places_the_year_and_the_month_of_three_dates_and_no_day(
     [
         ("sih_aih_rejeitada", "nasc", "sih/RJ2008.DEF"),
         ("sih_servicos_profissionais", "sp_dtsaida", "sih/SP2008.DEF"),
+        (ER, "dt_inter", "sih/Motivo_de_Erro.DEF"),
+        (ER, "dt_saida", "sih/Motivo_de_Erro.DEF"),
     ],
 )
 def test_the_def_has_no_line_for_the_two_other_dates(dataset, name, member) -> None:
@@ -323,3 +331,40 @@ def test_check_columns_and_the_harmonisation_share_the_eight_digit_guard() -> No
     frame = pl.DataFrame({"dtobito": ["01012023", "1012023", " 02012023 ", "0101202"]})
     report = sus.check_columns("sim_obitos", frame).rows_by_key("column", named=True, unique=True)
     assert report["dtobito"]["pct_invalid_dates"] == 50.0
+
+
+def _br(number: int) -> str:
+    return f"{number:,}".replace(",", ".")
+
+
+@pytest.mark.parametrize("name", ER_DATES)
+def test_the_er_issue_quotes_the_census_of_every_er_file(name) -> None:
+    """``evidence/2026-11-29-er-datas/census.csv`` read every ER file the server listed: each
+    that has the field publishes it as C(10), and every value is a yyyyMMdd date. The issue
+    of the field quotes those counts; this test cannot tell whether they are right, which is
+    what running ``census.py`` again is for."""
+    with ER_CENSUS.open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source))
+    absent = [r for r in rows if r[f"{name}_layout"] == "absent"]
+    present = [r for r in rows if r[f"{name}_layout"] != "absent"]
+    assert {r[f"{name}_layout"] for r in present} == {"C10"}
+    assert sum(int(r[f"{name}_blank"]) + int(r[f"{name}_other"]) for r in present) == 0
+    issue = next(
+        i["description"]
+        for i in _field(ER, name)["x-metadata"]["issues"]
+        if i["id"] == "formato-sem-documento"
+    )
+    counts = (
+        len(rows),
+        sum(int(r["records"]) for r in rows),
+        len(absent),
+        sum(int(r["records"]) for r in absent),
+        len(present),
+        sum(int(r[f"{name}_yyyymmdd"]) for r in present),
+        sum(int(r[f"{name}_also_ddmmyyyy"]) for r in present),
+    )
+    for count in counts:
+        assert _br(count) in issue, (name, count)
+    assert {r["file"][:6] for r in absent} == {"ERAP11"}
+    early = {r["file"].removesuffix(".dbc") for r in present if r[f"{name}_min"] < "1900"}
+    assert all(file in issue for file in early) and (len(early) == 3) == (name == "dt_inter")
