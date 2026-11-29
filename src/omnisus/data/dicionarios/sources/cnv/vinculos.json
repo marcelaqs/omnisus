@@ -598,6 +598,11 @@
       "sha256": "ecdd8359a9fe8a07f77e250e758de9d8a0ac88901527f87d5f7271916a11ab04",
       "mesmo_que": "sih/CNV/INSTRU.CNV"
     },
+    "sih_199201_199712/MARCAUTI.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "MARCAUTI.CNV",
+      "sha256": "72d619bced901033e3259c5f6bd65103b1e6820e004e2947a854860f7ee9b2d9"
+    },
     "sih_199201_199712/MORTES.CNV": {
       "fonte": "sih-tab-b433310785e0",
       "membro": "MORTES.CNV",
@@ -642,6 +647,12 @@
       "membro": "INSTRU.CNV",
       "sha256": "ecdd8359a9fe8a07f77e250e758de9d8a0ac88901527f87d5f7271916a11ab04",
       "mesmo_que": "sih/CNV/INSTRU.CNV"
+    },
+    "sih_199801_200307/MARCAUTI.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "MARCAUTI.CNV",
+      "sha256": "72d619bced901033e3259c5f6bd65103b1e6820e004e2947a854860f7ee9b2d9",
+      "mesmo_que": "sih_199201_199712/MARCAUTI.CNV"
     },
     "sih_199801_200307/MORTES.CNV": {
       "fonte": "sih-tab-171271844c06",
@@ -689,6 +700,12 @@
       "membro": "INSTRU.CNV",
       "sha256": "ecdd8359a9fe8a07f77e250e758de9d8a0ac88901527f87d5f7271916a11ab04",
       "mesmo_que": "sih/CNV/INSTRU.CNV"
+    },
+    "sih_200308_200712/MARCAUTI.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "MARCAUTI.CNV",
+      "sha256": "72d619bced901033e3259c5f6bd65103b1e6820e004e2947a854860f7ee9b2d9",
+      "mesmo_que": "sih_199201_199712/MARCAUTI.CNV"
     },
     "sih_200308_200712/MORTES.CNV": {
       "fonte": "sih-tab-80582969071f",
@@ -1987,6 +2004,7 @@
         "gestao": "sih_199201_199712/GESTAO.CNV",
         "ident": "sih_199201_199712/IDENT.CNV",
         "instru": "sih_199201_199712/INSTRU.CNV",
+        "marca_uti": "sih_199201_199712/MARCAUTI.CNV",
         "morte": "sih_199201_199712/MORTES.CNV",
         "natureza": "sih_199201_199712/NATUREZA.CNV",
         "sexo": "sih_199201_199712/SEXO.CNV",
@@ -2016,7 +2034,6 @@
         "ind_vdrl": "O RD.DEF de sih_199201_199712 (linha 271), de sih_199801_200307 (linha 273) e de sih_200308_200712 (linha 272) liga IND_VDRL a SIMNAO.CNV; não está empacotado. Issue 12.",
         "infehosp": "O RD.DEF de sih_199201_199712 (linha 272), de sih_199801_200307 (linha 274) e de sih_200308_200712 (linha 273) liga INFEHOSP a SIMNAO.CNV; não está empacotado. Issue 12.",
         "insc_pn": "O RD.DEF de sih_199201_199712 (linha 546), de sih_199801_200307 (linha 548) e de sih_200308_200712 (linha 547) liga INSC_PN a INSCPN.CNV; não está empacotado. Issue 12.",
-        "marca_uti": "O RD.DEF de sih_199201_199712 (linha 234), de sih_199801_200307 (linha 236) e de sih_200308_200712 (linha 235) liga MARCA_UTI a MARCAUTI.CNV; não está empacotado. Empacotar MARCAUTI.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
         "mes_cmpt": "O RD.DEF de sih_199201_199712 (linha 181), de sih_199801_200307 (linha 182) e de sih_200308_200712 (linha 181) liga MES_CMPT a MESES.CNV; não está empacotado. Issue 12.",
         "munic_mov": "O RD.DEF de sih_199201_199712 (linhas 31-48), de sih_199801_200307 (linhas 31-48) e de sih_200308_200712 (linhas 31-48) liga MUNIC_MOV a 17 tabelas, entre elas UF.CNV e REGIAO.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_municipios.",
         "munic_res": "O RD.DEF de sih_199201_199712 (linhas 197-214), de sih_199801_200307 (linhas 199-216) e de sih_200308_200712 (linhas 198-215) liga MUNIC_RES a 17 tabelas, entre elas UF.CNV e REGIAO.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_municipios.",
