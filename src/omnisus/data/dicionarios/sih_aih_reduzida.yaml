@@ -28162,6 +28162,10 @@ schema:
       type: string
       label: Procedimento solicitado
       description: 'Procedimento solicitado.'
+      foreignKeys:
+        - fields: proc_solic
+          reference: { resource: aux_sigtap_procedimentos, fields: co_procedimento }
+          x-join-rule: "{r}.dt_competencia = left({d}.dt_inter, 6)"
       x-metadata:
         physical_name: PROC_SOLIC
         physical_type:
@@ -28204,10 +28208,26 @@ schema:
             - 2
             locator: 'Tabela 1, linha 23, PROC_SOLIC char(10): "Procedimento solicitado."'
           note: Transcrição da coluna Descrição/Observações.
+        issues:
+        - id: sigtap-pela-competencia-de-internacao
+          status: open
+          description: 'A referência a aux_sigtap_procedimentos junta pelo código e pela
+            competência do mês de internação (os seis primeiros caracteres de dt_inter). É
+            escolha da biblioteca, decidida pelo mantenedor na issue #8 em 2026-11-16, e não
+            fato publicado: nenhum documento registrado diz qual competência do SIGTAP
+            valida a AIH, e o RD publica só a de processamento (ano_cmpt e mes_cmpt, "Ano
+            processamento" e "Mês processamento" no RD2008.DEF, linhas 179 e 180). Um
+            arquivo RD pede várias competências do SIGTAP: RDRR2503, processado em 2025-03,
+            tem internações de 2024-12 a 2025-02. A competência que não foi importada
+            (sus.import_sigtap) dá NULL no rótulo; o código fica como publicado.'
     - name: proc_rea
       type: string
       label: Procedimento realizado
       description: 'Procedimento realizado.'
+      foreignKeys:
+        - fields: proc_rea
+          reference: { resource: aux_sigtap_procedimentos, fields: co_procedimento }
+          x-join-rule: "{r}.dt_competencia = left({d}.dt_inter, 6)"
       x-metadata:
         physical_name: PROC_REA
         physical_type:
@@ -28250,6 +28270,18 @@ schema:
             - 2
             locator: 'Tabela 1, linha 24, PROC_REA char(10): "Procedimento realizado."'
           note: Transcrição da coluna Descrição/Observações.
+        issues:
+        - id: sigtap-pela-competencia-de-internacao
+          status: open
+          description: 'A referência a aux_sigtap_procedimentos junta pelo código e pela
+            competência do mês de internação (os seis primeiros caracteres de dt_inter). É
+            escolha da biblioteca, decidida pelo mantenedor na issue #8 em 2026-11-16, e não
+            fato publicado: nenhum documento registrado diz qual competência do SIGTAP
+            valida a AIH, e o RD publica só a de processamento (ano_cmpt e mes_cmpt, "Ano
+            processamento" e "Mês processamento" no RD2008.DEF, linhas 179 e 180). Um
+            arquivo RD pede várias competências do SIGTAP: RDRR2503, processado em 2025-03,
+            tem internações de 2024-12 a 2025-02. A competência que não foi importada
+            (sus.import_sigtap) dá NULL no rótulo; o código fica como publicado.'
 
     # ========================================================================
     # Diagnósticos CID-10
@@ -31892,7 +31924,7 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: RD
-x-version: "2.31.1"
+x-version: "2.32.0"
 
 x-analytics:
   version: 1.3.0
