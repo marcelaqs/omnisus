@@ -330,8 +330,12 @@ Em `sih_aih_reduzida` e `sih_aih_rejeitada`, `CONTRAC.CNV` (`contracep1` e `cont
   "despesas previstas com acompanhante". Uma é a do acompanhante "no trabalho de parto,
   parto e pós-parto imediato" (Portaria GM/MS nº 2.418/2005, art. 1º, § 2º); em 2017 o
   texto passou ao art. 92, § 2º, do Anexo II da Portaria de Consolidação GM/MS nº 3/2017
-  (texto registrado, anotado até 2018; a vigência depois disso não foi lida), que revogou
-  a 2.418/2005 "por consolidação" (art. 6º, VII). A outra é a do acompanhante de
+  (texto registrado, anotado até 2018), que revogou a 2.418/2005 "por consolidação"
+  (art. 6º, VII). No texto compilado, os §§ 1º a 3º do art. 92 trazem "Repristinado pela
+  PRT GM/MS nº 13 de 13.01.2023", e o caput, com "Redação dada pela PRT GM/MS n° 5.350 de
+  12.09.2024", cita a Lei nº 14.737/2023 e estende o acompanhante à admissão, internação,
+  alta, consultas, exames e procedimentos; o texto compilado não diz que norma revogou os
+  parágrafos antes de 2023. A outra é a do acompanhante de
   pacientes "maiores de 60 (sessenta) anos de idade, quando internados" (Portaria de
   Consolidação GM/MS nº 2/2017, Anexo 2 do Anexo XI: o art. 1º obriga o hospital a
   viabilizar a presença do acompanhante, e o § 1º do art. 1º autoriza a cobrança). As
@@ -751,7 +755,11 @@ Passo a passo com análise e procedência:
   Atenção à Saúde, na impressão do Saúde Legis hospedada pela SES-DF:
   <https://www.saude.df.gov.br/documents/37101/75753/Portaria+MS+n%C2%BA+1.324_2014_Conceitos+de+diagn%C3%B3stico+utilizados+no+Programa+de+Apoio+%C3%A0+Entrada+de+Dados+das+Autoriza%C3%A7%C3%B5es+de+Interna%C3%A7%C3%A3o+Hospitalar.pdf>
   — consultado em 2026-11-26; SHA-256
-  `d3ae36f17dd0815d67f62d0d1f56fe8d3a57d91085082bf4d94f94e96868aaf3`, 252.775 bytes.
+  `d3ae36f17dd0815d67f62d0d1f56fe8d3a57d91085082bf4d94f94e96868aaf3`, 252.775 bytes. A
+  mesma portaria no Saúde Legis (art. 6º: "efeitos operacionais a partir de Janeiro de
+  2015"): <https://bvsms.saude.gov.br/bvs/saudelegis/sas/2014/prt1324_27_11_2014.html>
+  — consultado em 2026-11-30; SHA-256
+  `2600a2596cdc12972b424fed897ddc883d0e8ab12a5cb99d8f0987ed960afbe5`, 5.343 bytes.
 - Portaria SAS/MS nº 719, de 28 de dezembro de 2007, Ministério da Saúde / Secretaria de
   Atenção à Saúde (Saúde Legis):
   <https://bvsms.saude.gov.br/bvs/saudelegis/sas/2007/prt0719_28_12_2007.html>
@@ -829,6 +837,11 @@ Passo a passo com análise e procedência:
   <https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0003_03_10_2017ARQUIVO.html>
   — consultado em 2026-11-26; SHA-256
   `a93041ba7d74ebc2f287057147a6f3ae1aab9bf8199e403e918d5d4fb0d1534e`, 2.614.946 bytes.
+- Portaria de Consolidação GM/MS nº 3, de 28 de setembro de 2017, texto compilado
+  (Saúde Legis):
+  <https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0003_03_10_2017_comp.html>
+  — consultado em 2026-11-26; SHA-256
+  `da1eed99391e0e9b1ec7152e33c567d713a2234c603165638d0eee7bce3856c2`, 3.201.547 bytes.
 - [Bases e argumentos](../datasets.md#sih), página gerada do registro da biblioteca.
 
 ## Detalhes técnicos
