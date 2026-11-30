@@ -310,7 +310,53 @@ schema:
     - name: alvara
       type: string
     - name: dt_exped
-      type: string
+      type: date
+      x-format: yyyyMMdd
+      x-metadata:
+        claims:
+        - target: /field/format
+          value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+          status: unreviewed
+          checked_at: '2026-11-29'
+          method: fixture-measure
+          reviewer: null
+          evidence: []
+          note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de DT_EXPED.
+        observations:
+        - file: STRR2401.dbc
+          url: ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/STRR2401.dbc
+          sha256: 99352c3b41d3f8f4a38d02b899460dc7b58fa5471e0ffbef83ceab4ededbfb35
+          data_period: '2024-01'
+          uf: RR
+          field_name: dt_exped
+          checked_at: '2026-11-29'
+          scope: Fixture cnes_rr_2024_01_mini, os 1.036 registros de STRR2401 (CPF_CNPJ em branco onde PF_PJ = 1).
+          observed:
+            pattern: yyyyMMdd
+            filled: 325
+            valid: 325
+            valid_min: '2000-01-05'
+            valid_max: '2024-02-09'
+            also_valid_as_ddMMyyyy: 58
+        - file: STSP2212.dbc
+          url: ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/200508_/Dados/ST/STSP2212.dbc
+          sha256: dba6fff68657a6c3272d5be2a12266ee190f5be7355451d71d3ca1c5503bd285
+          data_period: '2022-12'
+          uf: SP
+          field_name: dt_exped
+          checked_at: '2026-11-29'
+          scope: Fixture cnes_st_sp_2022_12_excerpt, os 5 registros do excerto de STSP2212 (a partir do registro 65936 de 85.396).
+          observed:
+            pattern: yyyyMMdd
+            filled: 4
+            valid: 4
+            valid_min: '2017-08-02'
+            valid_max: '2022-08-04'
+            also_valid_as_ddMMyyyy: 0
+        issues:
+        - id: formato-sem-documento
+          status: open
+          description: O IT_CNES_1706.pdf (cnes-71af7438a8cd), que a página do CNES-ST cita, não foi conferido para DT_EXPED, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 325 valores preenchidos de STRR2401 e nos 4 valores preenchidos de STSP2212, todos com 8 dígitos e data válida; 58 também lidos como ddMMyyyy, então o padrão não sai só do parse. Não vale como documento.
     - name: orgexped
       type: string
     - name: av_acred
@@ -714,4 +760,4 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: ST
-x-version: "2.4.0"
+x-version: "2.5.0"

@@ -8,6 +8,20 @@
   SINAN national files no longer fall back to the Python reader. `API_VERSION` stays 2
   (#149).
 
+### Dictionaries
+
+- Date fields declared as text become dates whose format was measured in the fixtures and
+  not read in a document (claim `fixture-measure`, issue `formato-sem-documento`), so
+  `check_columns` now checks them: `sim_obitos_fetais` 1.3.0 (eight `ddMMyyyy` dates),
+  `sia_apac_radioterapia` 1.6.0, `sia_apac_fistula_arteriovenosa` 1.6.0,
+  `sia_apac_acompanhamento_multiprofissional` 1.3.0,
+  `sia_apac_acompanhamento_bariatrica` 1.3.0, `sia_atencao_domiciliar` 1.5.0 and
+  `cnes_estabelecimentos` 2.5.0 (`yyyyMMdd`). The lake stores them as text, as before.
+  Fields with values that are not whole dates stay text with an issue:
+  `sih_aih_reduzida_1998_2007` 1.6.0 `gestor_dt`, `sinasc_1994_1995` 1.2.0 `data_nasc`
+  and `data_cart`, and `sim_obitos_cid9` 1.3.0 `datanasc` (`data-incompleta`),
+  `dataobito` and `datareg` (`data-aammdd-sem-seculo`) (#279).
+
 ## v0.5.2 — 2026-11-29
 
 **Upgrading from 0.5.1:** no parser version changed (the import still reads the same
