@@ -2,7 +2,7 @@ name: sinan_hanseniase
 title: SINAN — Hanseníase, notificações nacionais
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.4.0
+x-version: 1.5.0
 x-source-format: dbc
 x-evidence:
   physical_schema: HANSBR26.dbc, 63 fields; observed 2026-09-12
@@ -241,16 +241,95 @@ schema:
     type: date
   - name: dt_transus
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          85 de 503 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor, e vão
+          até 2026-12-05; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data. Dos
+          418 anteriores, 134 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não provada:
+          nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia antes da
+          data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          os valores posteriores à data do arquivo são: HANSBR24 de 2026-09-29, 28 de 2.297 (todos com dia
+          ≤ 12 e a troca antes); HANSBR25 de 2026-09-29, 187 de 2.235 (todos com dia ≤ 12 e a troca antes);
+          HANSBR26 de 2026-09-29, 135 de 1.074 (todos com dia ≤ 12 e a troca antes). Nos FINAIS, 55 valores
+          de HANSBR07, HANSBR08, HANSBR17, HANSBR18, HANSBR19 são posteriores à data do arquivo (até 2070-02-06),
+          e nenhum cai antes dela com dia e mês trocados. Os valores ficam como publicados.'
   - name: dt_transdm
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          1 de 21 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor, e vão
+          até 2026-11-03; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data. Dos
+          20 anteriores, 7 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não provada:
+          nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia antes da
+          data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          os valores posteriores à data do arquivo são: HANSBR24 de 2026-09-29, 1 de 218 (todos com dia
+          ≤ 12 e a troca antes); HANSBR25 de 2026-09-29, 15 de 212 (todos com dia ≤ 12 e a troca antes);
+          HANSBR26 de 2026-09-29, 3 de 72 (todos com dia ≤ 12 e a troca antes). Os valores ficam como publicados.'
   - name: dt_transsm
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          846 de 4.762 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor,
+          e vão até 2026-12-05; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data.
+          Dos 3.916 anteriores, 1.031 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não
+          provada: nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia
+          antes da data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          os valores posteriores à data do arquivo são: HANSBR26 de 2026-09-29, 1.078 de 10.883 (todos com
+          dia ≤ 12 e a troca antes). Nos FINAIS, 351 valores de HANSBR01, HANSBR02, HANSBR03, HANSBR04,
+          HANSBR05, HANSBR06, HANSBR07, HANSBR08, HANSBR14 são posteriores à data do arquivo (até 2034-03-27),
+          e nenhum cai antes dela com dia e mês trocados. Os valores ficam como publicados.'
   - name: dt_transrm
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          os 4.762 valores preenchidos têm ano entre 4602 e 4616 (4602-07-27 a 4616-08-11). Nenhum dos 26
+          arquivos HANSBR que o servidor listava em 2026-11-29, inclusive o HANSBR26 republicado em 2026-09-29,
+          tem valor preenchido no campo (evidence/2026-11-29-hansbr-datas). Nenhum documento lido explica
+          esses anos. Os valores ficam como publicados.
   - name: dt_transrs
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          4 de 129 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor, e vão
+          até 2026-10-04; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data. Dos
+          125 anteriores, 13 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não provada:
+          nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia antes da
+          data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          os valores posteriores à data do arquivo são: HANSBR24 de 2026-09-29, 5 de 1.111 (todos com dia
+          ≤ 12 e a troca antes); HANSBR25 de 2026-09-29, 17 de 758 (todos com dia ≤ 12 e a troca antes);
+          HANSBR26 de 2026-09-29, 11 de 275 (todos com dia ≤ 12 e a troca antes). Os valores ficam como
+          publicados.'
   - name: dt_transse
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          6 de 68 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor, e vão
+          até 2026-10-04; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data. Dos
+          62 anteriores, 26 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não provada:
+          nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia antes da
+          data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          os valores posteriores à data do arquivo são: HANSBR24 de 2026-09-29, 7 de 629 (todos com dia
+          ≤ 12 e a troca antes); HANSBR25 de 2026-09-29, 55 de 518 (todos com dia ≤ 12 e a troca antes);
+          HANSBR26 de 2026-09-29, 32 de 156 (todos com dia ≤ 12 e a troca antes). Os valores ficam como
+          publicados.'
   - name: nu_lote_v
     type: string
   - name: nu_lote_h
@@ -333,6 +412,18 @@ schema:
     type: string
   - name: dtinictrat
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          1.784 de 10.344 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor,
+          e vão até 2026-12-05; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data.
+          Dos 8.560 anteriores, 2.450 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não
+          provada: nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia
+          antes da data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          nenhum dos três PRELIM, inclusive o HANSBR26 republicado em 2026-09-29, tem valor posterior à
+          data do arquivo. Os valores ficam como publicados.'
   - name: esq_ini_n
     type: string
   - name: contreg
@@ -353,6 +444,18 @@ schema:
     type: string
   - name: dtultcomp
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          1.736 de 10.281 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor,
+          e vão até 2026-12-05; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data.
+          Dos 8.545 anteriores, 2.333 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não
+          provada: nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia
+          antes da data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          nenhum dos três PRELIM, inclusive o HANSBR26 republicado em 2026-09-29, tem valor posterior à
+          data do arquivo. Os valores ficam como publicados.'
   - name: classatual
     type: string
   - name: aval_atu_n
@@ -405,10 +508,37 @@ schema:
         note: Mapa do CNV.
   - name: dtmudesq
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          42 de 290 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor, e vão
+          até 2026-12-05; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data. Dos
+          248 anteriores, 69 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não provada:
+          nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia antes da
+          data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          os valores posteriores à data do arquivo são: HANSBR24 de 2026-09-29, 6 de 3.195 (todos com dia
+          ≤ 12 e a troca antes); HANSBR25 de 2026-09-29, 104 de 3.082 (103 deles com dia ≤ 12 e a troca
+          antes); HANSBR26 de 2026-09-29, 102 de 935 (todos com dia ≤ 12 e a troca antes). Os valores ficam
+          como publicados.'
   - name: contexam
     type: integer
   - name: dtalta_n
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          129 de 755 valores preenchidos são posteriores a 2026-07-06, a data do arquivo no servidor, e
+          vão até 2026-12-05; todos têm dia ≤ 12 e, lidos com dia e mês trocados, caem antes dessa data.
+          Dos 626 anteriores, 191 têm dia ≤ 12. Que parte dos registros grave AAAADDMM é suspeita, não provada:
+          nenhum documento lido do DATASUS trata disso, e a contagem não vê uma troca que caia antes da
+          data do arquivo. Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas),
+          os valores posteriores à data do arquivo são: HANSBR25 de 2026-09-29, 1.121 de 15.672 (todos com
+          dia ≤ 12 e a troca antes); HANSBR26 de 2026-09-29, 206 de 1.967 (todos com dia ≤ 12 e a troca
+          antes). Os valores ficam como publicados.'
   - name: tpalta_n
     type: string
     x-decode:
