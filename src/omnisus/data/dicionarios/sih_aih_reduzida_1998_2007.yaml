@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1998_2007
 title: "SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.5.0
+x-version: 1.6.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -781,6 +781,11 @@ schema:
     type: string
   - name: gestor_dt
     type: string
+    x-metadata:
+      issues:
+      - id: data-incompleta
+        status: open
+        description: O Layout_REDUZIDA.pdf (sihsus-f6084d22de30), p. 2, dá GESTOR_DT como C 8, "DATA DA AUTORIZACAO DADA PELO GESTOR (AAAAMMDD)" (evidence/2026-11-18-layout-reduzida-sihd/layout.csv), mas o documento é o layout 19, o dos arquivos de 2006-04 a 2007-12. Os 91 registros do excerto de RDRR0407 (sih_rd_rr_2004_07_excerpt) gravam '00000000', que não é data; os 74 valores preenchidos de RDRR0712 (sih_rd_rr_2007_12_mini) são datas yyyyMMdd válidas. Com um valor que não é data, o campo continua string, sem x-format.
   - name: cnes
     type: string
   - name: infehosp
