@@ -78,6 +78,14 @@ Sobre as linhas:
 - Na RAAS psicossocial, `dt_process` é a data de processamento e `dt_atend` a data do
   atendimento, AAAAMM, e `inicio` e `fim` são as datas de início e fim do atendimento
   (Informe SIASUS 2019-07, p. 16).
+- Nas APAC AR, ACF, AMP e AB e na atenção domiciliar (SAD), as datas que as fixtures
+  preenchem (`ap_dtinic`, `ap_dtfim`, `ap_dtocor`, `ap_dtsolic`, `ap_dtaut`; no AR também
+  `ar_dtiden`, `ar_dtintr`, `ar_iniar1` e `ar_fimar1`; no AB, `ab_dtcirur`; no SAD,
+  `dtnasc`, `dt_inicio`, `dt_fim`, `inicio` e `fim`) são `date` `yyyyMMdd`: todo valor
+  preenchido de cada fixture é uma data válida nesse padrão. O formato foi medido, não
+  lido; o leiaute dessas bases no Informe não foi conferido campo a campo (issue
+  `formato-sem-documento` de cada campo). `ap_dtocor` do AB segue texto: os 5
+  registros de `ABSE2507` não o preenchem.
 - Na APAC, `ap_munpcn` é UF + município de residência do paciente, com 6 caracteres, e
   `ap_ufmun` é UF + município do estabelecimento (Informe SIASUS 2019-07, p. 6).
 - No BPA-I, `munpac` é UF + município de residência do paciente ou do estabelecimento,

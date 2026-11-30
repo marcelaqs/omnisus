@@ -2,7 +2,7 @@ name: sia_atencao_domiciliar
 title: SIASUS — RAAS Atenção Domiciliar (SAD)
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.4.0
+x-version: 1.5.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sia_sad_ma_2018_10_mini.dbc, 45 fields; observed 2026-09-23
@@ -73,7 +73,38 @@ schema:
   - name: cns_pac
     type: string
   - name: dtnasc
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de DTNASC.
+      observations:
+      - file: SADMA1810.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
+        sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
+        data_period: 2018-10
+        uf: MA
+        field_name: dtnasc
+        checked_at: '2026-11-29'
+        scope: Fixture sia_sad_ma_2018_10_mini, os 33 registros de SADMA1810.
+        observed:
+          pattern: yyyyMMdd
+          filled: 33
+          valid: 33
+          valid_min: '1927-09-14'
+          valid_max: '2016-08-21'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da RAAS Atenção Domiciliar (SAD) nele não foi conferido para DTNASC, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 33 valores preenchidos de SADMA1810, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: tpidadepac
     type: string
   - name: idadepac
@@ -277,9 +308,71 @@ schema:
           locator: 'Atencao_Domiciliar.def: LOrigem Paciente, ORIGEM_PAC, 1, CNV/ORIGEM.CNV; CNV/origem.cnv'
         note: Mapa do CNV.
   - name: dt_inicio
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de DT_INICIO.
+      observations:
+      - file: SADMA1810.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
+        sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
+        data_period: 2018-10
+        uf: MA
+        field_name: dt_inicio
+        checked_at: '2026-11-29'
+        scope: Fixture sia_sad_ma_2018_10_mini, os 33 registros de SADMA1810.
+        observed:
+          pattern: yyyyMMdd
+          filled: 33
+          valid: 33
+          valid_min: '2018-08-01'
+          valid_max: '2018-10-16'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da RAAS Atenção Domiciliar (SAD) nele não foi conferido para DT_INICIO, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 33 valores preenchidos de SADMA1810, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: dt_fim
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de DT_FIM.
+      observations:
+      - file: SADMA1810.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
+        sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
+        data_period: 2018-10
+        uf: MA
+        field_name: dt_fim
+        checked_at: '2026-11-29'
+        scope: Fixture sia_sad_ma_2018_10_mini, os 33 registros de SADMA1810.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2018-10-02'
+          valid_max: '2018-10-02'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da RAAS Atenção Domiciliar (SAD) nele não foi conferido para DT_FIM, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido no único valor preenchido de SADMA1810, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: cob_esf
     type: string
     x-decode:
@@ -344,9 +437,71 @@ schema:
     foreignKeys:
       - { fields: pa_cid, reference: { resource: aux_cid10, fields: codigo } }
   - name: inicio
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de INICIO.
+      observations:
+      - file: SADMA1810.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
+        sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
+        data_period: 2018-10
+        uf: MA
+        field_name: inicio
+        checked_at: '2026-11-29'
+        scope: Fixture sia_sad_ma_2018_10_mini, os 33 registros de SADMA1810.
+        observed:
+          pattern: yyyyMMdd
+          filled: 33
+          valid: 33
+          valid_min: '2018-09-01'
+          valid_max: '2018-10-16'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da RAAS Atenção Domiciliar (SAD) nele não foi conferido para INICIO, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 33 valores preenchidos de SADMA1810, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: fim
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de FIM.
+      observations:
+      - file: SADMA1810.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
+        sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
+        data_period: 2018-10
+        uf: MA
+        field_name: fim
+        checked_at: '2026-11-29'
+        scope: Fixture sia_sad_ma_2018_10_mini, os 33 registros de SADMA1810.
+        observed:
+          pattern: yyyyMMdd
+          filled: 33
+          valid: 33
+          valid_min: '2018-09-30'
+          valid_max: '2018-10-31'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da RAAS Atenção Domiciliar (SAD) nele não foi conferido para FIM, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 33 valores preenchidos de SADMA1810, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: permanen
     type: string
   - name: qtdate
