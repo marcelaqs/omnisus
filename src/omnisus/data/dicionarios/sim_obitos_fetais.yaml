@@ -2,7 +2,7 @@ name: sim_obitos_fetais
 title: SIM — Óbitos fetais (DOFET), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.2.0
+x-version: 1.3.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_dofet_br_2023_excerpt.dbc, 98 fields; observed 2026-09-22
@@ -43,7 +43,42 @@ schema:
           locator: 'Obito_1996_CID10.def: XTipo Obito, TIPOBITO, 1, TIPOBITO.CNV; OBITOS_CID10_TAB/tabdo/TIPOBITO.CNV'
         note: Mapa do CNV.
   - name: dtobito
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 1
+          locator: 'Linha DTOBITO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTOBITO do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtobito
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 1000
+          valid: 1000
+          valid_min: '2023-01-01'
+          valid_max: '2023-01-13'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 1, dá DTOBITO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: horaobito
     type: string
   - name: natural
@@ -330,7 +365,42 @@ schema:
   - name: comunsvoim
     type: string
   - name: dtatestado
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 5
+          locator: 'Linha DTATESTADO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTATESTADO do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtatestado
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 999
+          valid: 999
+          valid_min: '2023-01-01'
+          valid_max: '2024-01-05'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 5, dá DTATESTADO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 999 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: circobito
     type: string
   - name: acidtrab
@@ -360,7 +430,42 @@ schema:
           locator: 'Obito_1996_CID10.def: XObito investigado, TPPOS, 1, INVESTIG.CNV; OBITOS_CID10_TAB/tabdo/INVESTIG.CNV'
         note: Mapa do CNV.
   - name: dtinvestig
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 6
+          locator: 'Linha DTINVESTIG, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTINVESTIG do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtinvestig
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 552
+          valid: 552
+          valid_min: '2023-01-01'
+          valid_max: '2024-11-12'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTINVESTIG como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 552 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: linhaa_o
     type: string
   - name: linhab_o
@@ -374,7 +479,42 @@ schema:
   - name: causabas_o
     type: string
   - name: dtcadastro
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 6
+          locator: 'Linha DTCADASTRO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTCADASTRO do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtcadastro
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 1000
+          valid: 1000
+          valid_min: '2023-01-02'
+          valid_max: '2024-04-11'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTCADASTRO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: atestante
     type: string
     x-decode:
@@ -489,13 +629,83 @@ schema:
           locator: 'Obito_1996_CID10.def: XFonte Investig, FONTEINV, 1, FONTEINV.CNV; OBITOS_CID10_TAB/tabdo/FONTEINV.CNV'
         note: Mapa do CNV.
   - name: dtrecebim
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 6
+          locator: 'Linha DTRECEBIM, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTRECEBIM do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtrecebim
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 997
+          valid: 997
+          valid_min: '2023-01-03'
+          valid_max: '2024-11-19'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECEBIM como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 997 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: atestado
     type: string
   - name: dtrecorig
     type: string
   - name: dtrecoriga
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 6
+          locator: 'Linha DTRECORIGA, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTRECORIGA do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtrecoriga
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 1000
+          valid: 1000
+          valid_min: '2023-01-03'
+          valid_max: '2024-06-10'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECORIGA como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: causamat
     type: string
   - name: escmaeagr1
@@ -588,11 +798,81 @@ schema:
   - name: nudiasinf
     type: string
   - name: dtcadinf
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 8
+          locator: 'Linha DTCADINF, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTCADINF do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtcadinf
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 861
+          valid: 861
+          valid_min: '2023-01-11'
+          valid_max: '2024-11-07'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCADINF como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 861 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: morteparto
     type: string
   - name: dtconcaso
-    type: string
+    type: date
+    x-format: ddMMyyyy
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence:
+        - source_id: sim-b4195ac8e0f8
+          pages:
+          - 8
+          locator: 'Linha DTCONCASO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
+        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTCONCASO do DO; não foi conferido que o documento descreva o DOFET.
+      observations:
+      - file: DOFET23.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
+        sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5
+        data_period: '2023'
+        uf: null
+        field_name: dtconcaso
+        checked_at: '2026-11-29'
+        scope: Fixture sim_dofet_br_2023_excerpt, os 1.000 primeiros registros de DOFET23.
+        observed:
+          pattern: ddMMyyyy
+          filled: 797
+          valid: 797
+          valid_min: '2022-02-16'
+          valid_max: '2024-11-07'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCONCASO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 797 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
   - name: fontesinf
     type: string
   - name: altcausa
