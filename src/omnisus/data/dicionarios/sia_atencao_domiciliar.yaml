@@ -89,7 +89,7 @@ schema:
       - file: SADMA1810.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
         sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
-        data_period: 2018-10
+        data_period: '2018-10'
         uf: MA
         field_name: dtnasc
         checked_at: '2026-11-29'
@@ -324,7 +324,7 @@ schema:
       - file: SADMA1810.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
         sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
-        data_period: 2018-10
+        data_period: '2018-10'
         uf: MA
         field_name: dt_inicio
         checked_at: '2026-11-29'
@@ -357,7 +357,7 @@ schema:
       - file: SADMA1810.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
         sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
-        data_period: 2018-10
+        data_period: '2018-10'
         uf: MA
         field_name: dt_fim
         checked_at: '2026-11-29'
@@ -453,7 +453,7 @@ schema:
       - file: SADMA1810.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
         sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
-        data_period: 2018-10
+        data_period: '2018-10'
         uf: MA
         field_name: inicio
         checked_at: '2026-11-29'
@@ -486,7 +486,7 @@ schema:
       - file: SADMA1810.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/SADMA1810.dbc
         sha256: 09470713cd7e913e690d5c98df63d12282c26c48db241ddc629d293911182f89
-        data_period: 2018-10
+        data_period: '2018-10'
         uf: MA
         field_name: fim
         checked_at: '2026-11-29'

@@ -287,7 +287,7 @@ schema:
       - file: ACFRR2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFRR2401.dbc
         sha256: af758b73b9b8ff4d60aee6f0f28948dbaa73f240c41bb887a356ce342ce935da
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: RR
         field_name: ap_dtinic
         checked_at: '2026-11-29'
@@ -302,7 +302,7 @@ schema:
       - file: ACFSP2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFSP2401.dbc
         sha256: dbce31288b25eb9d8994d0035bea3f7886df36fd2702a2619bd6fa65cc4a65be
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: SP
         field_name: ap_dtinic
         checked_at: '2026-11-29'
@@ -335,7 +335,7 @@ schema:
       - file: ACFRR2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFRR2401.dbc
         sha256: af758b73b9b8ff4d60aee6f0f28948dbaa73f240c41bb887a356ce342ce935da
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: RR
         field_name: ap_dtfim
         checked_at: '2026-11-29'
@@ -350,7 +350,7 @@ schema:
       - file: ACFSP2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFSP2401.dbc
         sha256: dbce31288b25eb9d8994d0035bea3f7886df36fd2702a2619bd6fa65cc4a65be
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: SP
         field_name: ap_dtfim
         checked_at: '2026-11-29'
@@ -536,7 +536,7 @@ schema:
       - file: ACFRR2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFRR2401.dbc
         sha256: af758b73b9b8ff4d60aee6f0f28948dbaa73f240c41bb887a356ce342ce935da
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: RR
         field_name: ap_dtocor
         checked_at: '2026-11-29'
@@ -551,7 +551,7 @@ schema:
       - file: ACFSP2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFSP2401.dbc
         sha256: dbce31288b25eb9d8994d0035bea3f7886df36fd2702a2619bd6fa65cc4a65be
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: SP
         field_name: ap_dtocor
         checked_at: '2026-11-29'
@@ -627,7 +627,7 @@ schema:
       - file: ACFRR2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFRR2401.dbc
         sha256: af758b73b9b8ff4d60aee6f0f28948dbaa73f240c41bb887a356ce342ce935da
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: RR
         field_name: ap_dtsolic
         checked_at: '2026-11-29'
@@ -642,7 +642,7 @@ schema:
       - file: ACFSP2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFSP2401.dbc
         sha256: dbce31288b25eb9d8994d0035bea3f7886df36fd2702a2619bd6fa65cc4a65be
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: SP
         field_name: ap_dtsolic
         checked_at: '2026-11-29'
@@ -675,7 +675,7 @@ schema:
       - file: ACFRR2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFRR2401.dbc
         sha256: af758b73b9b8ff4d60aee6f0f28948dbaa73f240c41bb887a356ce342ce935da
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: RR
         field_name: ap_dtaut
         checked_at: '2026-11-29'
@@ -690,7 +690,7 @@ schema:
       - file: ACFSP2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ACFSP2401.dbc
         sha256: dbce31288b25eb9d8994d0035bea3f7886df36fd2702a2619bd6fa65cc4a65be
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: SP
         field_name: ap_dtaut
         checked_at: '2026-11-29'

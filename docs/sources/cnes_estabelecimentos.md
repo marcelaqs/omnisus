@@ -46,6 +46,9 @@ Arquivo de estabelecimentos (ST) do Cadastro Nacional de Estabelecimentos de Sa�
 - `competen` é o ano e o mês de competência da informação, e o documento grafa
   `DT_ATUA` o ano e o mês de competência da atualização da informação pelo
   estabelecimento, ambos no formato AAAAMM (Informe CNES 2017-06, p. 11).
+- `dt_exped` é `date` `yyyyMMdd`: os 325 valores preenchidos de `STRR2401` e os 4 do
+  excerto de `STSP2212` são datas válidas nesse padrão. O formato foi medido, não lido; o
+  Informe CNES 2017-06 não foi conferido para o campo (issue `formato-sem-documento`).
 - As colunas `ano`, `uf` e `mes` vêm do nome do arquivo (`STRR2401.dbc` → RR, 2024,
   mês 1) (`tests/unit/sources/datasus_ftp/test_filenames_golden.py`;
   `src/omnisus/sources/datasus_ftp/staging.py`).

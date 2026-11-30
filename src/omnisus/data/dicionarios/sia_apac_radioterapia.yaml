@@ -232,7 +232,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ap_dtinic
         checked_at: '2026-11-29'
@@ -247,7 +247,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ap_dtinic
         checked_at: '2026-11-29'
@@ -280,7 +280,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ap_dtfim
         checked_at: '2026-11-29'
@@ -295,7 +295,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ap_dtfim
         checked_at: '2026-11-29'
@@ -482,7 +482,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ap_dtocor
         checked_at: '2026-11-29'
@@ -497,7 +497,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ap_dtocor
         checked_at: '2026-11-29'
@@ -576,7 +576,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ap_dtsolic
         checked_at: '2026-11-29'
@@ -591,7 +591,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ap_dtsolic
         checked_at: '2026-11-29'
@@ -624,7 +624,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ap_dtaut
         checked_at: '2026-11-29'
@@ -639,7 +639,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ap_dtaut
         checked_at: '2026-11-29'
@@ -737,7 +737,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ar_dtiden
         checked_at: '2026-11-29'
@@ -752,7 +752,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ar_dtiden
         checked_at: '2026-11-29'
@@ -823,7 +823,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ar_dtintr
         checked_at: '2026-11-29'
@@ -838,7 +838,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ar_dtintr
         checked_at: '2026-11-29'
@@ -915,7 +915,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ar_iniar1
         checked_at: '2026-11-29'
@@ -930,7 +930,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ar_iniar1
         checked_at: '2026-11-29'
@@ -967,7 +967,7 @@ schema:
       - file: ARAC2401.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
         sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
-        data_period: 2024-01
+        data_period: '2024-01'
         uf: AC
         field_name: ar_fimar1
         checked_at: '2026-11-29'
@@ -982,7 +982,7 @@ schema:
       - file: ARSP2212.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
         sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
-        data_period: 2022-12
+        data_period: '2022-12'
         uf: SP
         field_name: ar_fimar1
         checked_at: '2026-11-29'

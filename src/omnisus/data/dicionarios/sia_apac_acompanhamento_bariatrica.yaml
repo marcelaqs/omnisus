@@ -257,7 +257,7 @@ schema:
       - file: ABSE2507.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ABSE2507.dbc
         sha256: 4eea439d69d0902d209f9bcaac4a66e3eeebc989b03e226a7d6ca3b9ffb62a29
-        data_period: 2025-07
+        data_period: '2025-07'
         uf: SE
         field_name: ap_dtinic
         checked_at: '2026-11-29'
@@ -290,7 +290,7 @@ schema:
       - file: ABSE2507.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ABSE2507.dbc
         sha256: 4eea439d69d0902d209f9bcaac4a66e3eeebc989b03e226a7d6ca3b9ffb62a29
-        data_period: 2025-07
+        data_period: '2025-07'
         uf: SE
         field_name: ap_dtfim
         checked_at: '2026-11-29'
@@ -520,7 +520,7 @@ schema:
       - file: ABSE2507.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ABSE2507.dbc
         sha256: 4eea439d69d0902d209f9bcaac4a66e3eeebc989b03e226a7d6ca3b9ffb62a29
-        data_period: 2025-07
+        data_period: '2025-07'
         uf: SE
         field_name: ap_dtsolic
         checked_at: '2026-11-29'
@@ -553,7 +553,7 @@ schema:
       - file: ABSE2507.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ABSE2507.dbc
         sha256: 4eea439d69d0902d209f9bcaac4a66e3eeebc989b03e226a7d6ca3b9ffb62a29
-        data_period: 2025-07
+        data_period: '2025-07'
         uf: SE
         field_name: ap_dtaut
         checked_at: '2026-11-29'
@@ -598,7 +598,7 @@ schema:
       - file: ABSE2507.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ABSE2507.dbc
         sha256: 4eea439d69d0902d209f9bcaac4a66e3eeebc989b03e226a7d6ca3b9ffb62a29
-        data_period: 2025-07
+        data_period: '2025-07'
         uf: SE
         field_name: ab_dtcirur
         checked_at: '2026-11-29'
