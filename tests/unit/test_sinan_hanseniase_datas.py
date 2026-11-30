@@ -4,8 +4,9 @@ The fixture is the whole file. Read as the import reads it, ten date fields hold
 after the day the server dated the file (``tests/fixtures/FIXTURES.md``): ``dt_transrm``
 in every filled value (years 4602 to 4616), and nine others in part. The values stay as
 published (AGENTS.md rule 1); the dictionary declares the issue ``data-implausivel`` on
-exactly those fields, so a test of date plausibility can read it as the declared
-exception. The counts of this file and of every ``HANSBR`` on the server are in
+exactly those fields, which ``test_every_date_reads_every_fixture_strictly`` reads as
+the declared exception; this test adds the counts and that no other field declares it.
+The counts of this file and of every ``HANSBR`` on the server are in
 ``evidence/2026-11-29-hansbr-datas/``.
 """
 

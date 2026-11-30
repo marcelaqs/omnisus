@@ -1,7 +1,7 @@
 """Date values declared ``string`` in nine dictionaries (#279), decided by the plan of #9 and #12.
 
-Real data: the DBC fixtures named below, each with its server URL and SHA-256 in
-``tests/fixtures/FIXTURES.md``. A field whose every filled value, in every fixture of its
+Real data: every DBC fixture of each dictionary below, as ``FIXTURES_OF`` finds them in
+``tests/fixtures/FIXTURES.md`` with their server URL and SHA-256. A field whose every filled value, in every fixture of its
 dictionary, is a valid date of one pattern becomes ``date`` with that ``x-format``: the format
 is measured, not read (claim ``fixture-measure``, ``unreviewed``; issue
 ``formato-sem-documento``), and each fixture is an observation. A field whose values are not
@@ -11,8 +11,6 @@ whole dates (six digits without the century, the year alone, day ``00``, ``00000
 
 from __future__ import annotations
 
-from datetime import date
-
 import polars as pl
 import pytest
 
@@ -20,13 +18,13 @@ import omnisus as sus
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.dictionaries import DATE_FORMATS, load_dicionario
 from tests.unit.test_fixture_provenance import load_fixture_rows
+from tests.unit.transforms.test_x_format_fixtures import FIXTURES_OF
 
 AP = ("ap_dtinic", "ap_dtfim", "ap_dtocor", "ap_dtsolic", "ap_dtaut")
-# dataset -> (x-format, fixtures in observation order, fields).
+# dataset -> (x-format, fields). Its fixtures, in observation order, are FIXTURES_OF[dataset].
 MEASURED = {
     "sim_obitos_fetais": (
         "ddMMyyyy",
-        ("sim_dofet_br_2023_excerpt",),
         (
             "dtobito",
             "dtatestado",
@@ -40,36 +38,30 @@ MEASURED = {
     ),
     "sia_apac_radioterapia": (
         "yyyyMMdd",
-        ("sia_ar_ac_2024_01_mini", "sia_ar_sp_2022_12_excerpt"),
         (*AP, "ar_dtiden", "ar_dtintr", "ar_iniar1", "ar_fimar1"),
     ),
     "sia_apac_fistula_arteriovenosa": (
         "yyyyMMdd",
-        ("sia_acf_rr_2024_01_mini", "sia_acf_sp_2024_01_excerpt"),
         AP,
     ),
     "sia_apac_acompanhamento_multiprofissional": (
         "yyyyMMdd",
-        ("sia_amp_df_2024_01_mini", "sia_amp_sp_2024_01_excerpt"),
         AP,
     ),
     "sia_apac_acompanhamento_bariatrica": (
         "yyyyMMdd",
-        ("sia_ab_se_2025_07_mini",),
         ("ap_dtinic", "ap_dtfim", "ap_dtsolic", "ap_dtaut", "ab_dtcirur"),
     ),
     "sia_atencao_domiciliar": (
         "yyyyMMdd",
-        ("sia_sad_ma_2018_10_mini",),
         ("dtnasc", "dt_inicio", "dt_fim", "inicio", "fim"),
     ),
     "cnes_estabelecimentos": (
         "yyyyMMdd",
-        ("cnes_rr_2024_01_mini", "cnes_st_sp_2022_12_excerpt"),
         ("dt_exped",),
     ),
 }
-CASES = [(dataset, name) for dataset, (_, _, names) in MEASURED.items() for name in names]
+CASES = [(dataset, name) for dataset, (_, names) in MEASURED.items() for name in names]
 OTHER = {"yyyyMMdd": "ddMMyyyy", "ddMMyyyy": "yyyyMMdd"}
 # (dataset, field) -> (issue id, fixture, the values of the fixture that are not whole dates).
 NOT_WHOLE = {
@@ -119,10 +111,10 @@ def test_the_field_is_a_measured_date_with_an_open_issue(dataset, name) -> None:
 
 @pytest.mark.parametrize(("dataset", "name"), CASES)
 def test_each_fixture_is_an_observation_with_what_it_shows(dataset, name, dbc_fixture) -> None:
-    """Every filled value has eight digits and is a date of the declared pattern, from 1900
-    to ten years ahead, in every fixture of the dictionary, not only the one
-    ``test_every_x_format_reads_the_fixture_strictly`` reads."""
-    pattern, fixtures, _ = MEASURED[dataset]
+    """Every fixture of the dictionary fills the field and is one observation of it.
+    ``test_every_date_reads_every_fixture_strictly`` checks the values themselves."""
+    pattern, _ = MEASURED[dataset]
+    fixtures = [fixture for fixture, _ in FIXTURES_OF[dataset]]
     observations = _field(dataset, name)["x-metadata"]["observations"]
     assert [o["scope"].split(",")[0] for o in observations] == [f"Fixture {f}" for f in fixtures]
     rows = {r["file"]: r for r in load_fixture_rows()}
@@ -132,9 +124,8 @@ def test_each_fixture_is_an_observation_with_what_it_shows(dataset, name, dbc_fi
         assert observation["file"] == row["source"].rsplit("/", 1)[1]
         assert observation["field_name"] == name
         values = _filled(_frame(dbc_fixture, dataset, fixture), name)
-        assert values.len() and values.str.contains(r"^\d{8}$").all(), (fixture, name)
+        assert values.len(), (fixture, name)
         parsed = values.str.strptime(pl.Date, DATE_FORMATS[pattern])
-        assert parsed.min().year >= 1900 and parsed.max().year <= date.today().year + 10
         other = values.str.strptime(pl.Date, DATE_FORMATS[OTHER[pattern]], strict=False)
         assert observation["observed"] == {
             "pattern": pattern,
@@ -148,7 +139,8 @@ def test_each_fixture_is_an_observation_with_what_it_shows(dataset, name, dbc_fi
 
 @pytest.mark.parametrize("dataset", sorted(MEASURED))
 def test_check_columns_now_checks_the_measured_dates(dataset, dbc_fixture) -> None:
-    _, (fixture, *_), names = MEASURED[dataset]
+    _, names = MEASURED[dataset]
+    ((fixture, _), *_) = FIXTURES_OF[dataset]
     frame = _frame(dbc_fixture, dataset, fixture)
     report = sus.check_columns(dataset, frame).rows_by_key("column", named=True, unique=True)
     for name in names:
