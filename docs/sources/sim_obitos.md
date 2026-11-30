@@ -106,6 +106,18 @@ liga o campo e todo valor não branco da fixture é chave do mapa
 (`sources/cnv/vinculos.json`); calendários, cadastros e faixas não são copiados. `sexo`
 fica sem rótulo no DOFET e no CID-9: `SEXO.CNV` rotula só com as letras M, F e I.
 
+No DOFET, `dtobito`, `dtatestado`, `dtinvestig`, `dtcadastro`, `dtrecebim`, `dtrecoriga`,
+`dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO, mas medidas, não lidas: todo valor
+preenchido do excerto de `DOFET23` é uma data válida nesse padrão e nenhum lê como
+`yyyyMMdd`. A Estrutura do SIM 2025 dá o formato para o DO, e não foi conferido que ela
+descreva o DOFET (issue `formato-sem-documento` de cada campo). As outras datas do DOFET
+seguem texto: o excerto não as preenche.
+
+No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
+algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).
+`datanasc` tem 8 algarismos em 911 dos 963 valores preenchidos de `DORRR95` e só os 4 do
+ano em 52, como `1945` (issue `data-incompleta`).
+
 ## Armadilhas
 
 - `idade` não está em anos: são 3 caracteres, o primeiro com a unidade e os dois

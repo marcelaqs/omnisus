@@ -23,6 +23,8 @@ FIXTURES = ("cnes_rr_2024_01_mini", "cnes_st_sp_2022_12_excerpt")
 @pytest.mark.parametrize("fixture", FIXTURES)
 def test_the_dictionary_declares_every_field_of_the_file_in_its_order(dbc_fixture, fixture):
     physical = fields_of(dbc.decompress_bytes(dbc_fixture(fixture).read_bytes()))
+    # DT_EXPED is C(8) in the file; the dictionary reads it as a yyyyMMdd date (#279).
+    physical = [{**f, "type": "date"} if f["name"] == "dt_exped" else f for f in physical]
     declared = [
         {"name": field["name"], "type": field["type"]}
         for field in load_dicionario("cnes_estabelecimentos").fields
