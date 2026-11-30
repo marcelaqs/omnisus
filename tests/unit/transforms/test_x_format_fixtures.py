@@ -1,23 +1,31 @@
-"""Every ``x-format`` against the committed fixtures, and the dates of RJ, SP and ER (#9).
+"""Every date of every dictionary against every DBC fixture, and the dates of RJ, SP and ER (#9).
 
-Real data: ``sih_rj_rr_2024_01_mini.dbc`` (RJRR2401, 30 records), ``sih_sp_rr_2024_01_mini.dbc``
-(SPRR2401, 35.669) and ``sih_er_rr_2024_01_mini.dbc`` (ERRR2401, 31), read back through
-``sus.load``; their server SHA-256 are in ``tests/fixtures/FIXTURES.md``. The dates of the
-APAC de Nefrologia (#183) are read from ``sia_an_pa_2014_10_mini.dbc`` (ANPA1410, 2 records).
+Real data: every DBC fixture of ``tests/fixtures/FIXTURES.md`` whose source is a DATASUS
+file, matched to its dataset by the importer's own name reading (``parse_name`` on the
+row's directory), so no second table says which fixture belongs to which dictionary (#280).
+``sih_rj_rr_2024_01_mini.dbc`` (RJRR2401, 30 records), ``sih_sp_rr_2024_01_mini.dbc``
+(SPRR2401, 35.669) and ``sih_er_rr_2024_01_mini.dbc`` (ERRR2401, 31) are also read back
+through ``sus.load``. The dates of the APAC de Nefrologia (#183) are read from
+``sia_an_pa_2014_10_mini.dbc`` (ANPA1410, 2 records).
 """
 
 from __future__ import annotations
 
 import csv
+import re
 import warnings
 from datetime import date
+from functools import cache
 from importlib.resources import files
 from pathlib import Path
+from urllib.parse import urlparse
 
 import polars as pl
 import pytest
 
 import omnisus as sus
+from omnisus.sources.datasus_ftp.datasets import REGISTRY, release_of
+from omnisus.sources.datasus_ftp.filenames import parse_name
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import parse_def
 from omnisus.transforms.dictionaries import DATE_FORMATS, load_dicionario
@@ -25,17 +33,41 @@ from tests.support.lake_rows import load_fixture
 from tests.unit.test_fixture_provenance import load_fixture_rows
 from tests.unit.test_public_api import _FIXTURE_FOR
 
+ROOT = Path(__file__).resolve().parents[3]
 DICIONARIOS = Path(sus.__file__).parent / "data" / "dicionarios"
-FORMATTED = sorted(
-    dataset
-    for dataset in _FIXTURE_FOR
-    if any(f.get("x-format") for f in load_dicionario(dataset).raw["schema"]["fields"])
-)
+EARLIEST = date(1900, 1, 1)
+# The one dictionary issue that lets a date fall outside EARLIEST..the file's server date.
+OUT_OF_BOUNDS = "data-implausivel"
+# The issues that say why a field whose values look like dates stays a string (#279).
+STRING_DATE = {"data-incompleta", "data-aammdd-sem-seculo"}
+
+
+def _dataset_of(source: str) -> str:
+    directory, name = urlparse(source).path.rsplit("/", 1)
+    (dataset,) = [
+        d.name for d in REGISTRY.values() if release_of(d, directory) and parse_name(d, name)
+    ]
+    return dataset
+
+
+def _fixtures_by_dataset() -> dict[str, list[tuple[str, date]]]:
+    """dataset -> [(fixture, server date of its file)], in the order of FIXTURES.md."""
+    out: dict[str, list[tuple[str, date]]] = {}
+    for row in load_fixture_rows():
+        if row["file"].startswith("dbc/") and row["source"].startswith("ftp://"):
+            fixture = row["file"].removeprefix("dbc/").removesuffix(".dbc")
+            modified = date.fromisoformat(row["server_modified"][:10])
+            out.setdefault(_dataset_of(row["source"]), []).append((fixture, modified))
+    return out
+
+
+FIXTURES_OF = _fixtures_by_dataset()
+DBC_CASES = [(dataset, fixture) for dataset, rows in FIXTURES_OF.items() for fixture, _ in rows]
 RJ_DATES = ("nasc", "dt_inter", "dt_saida")
 SP_DATES = ("sp_dtinter", "sp_dtsaida")
 ER = "sih_aih_rejeitada_erro"
 ER_DATES = ("dt_inter", "dt_saida")
-ER_CENSUS = Path(__file__).resolve().parents[3] / "evidence/2026-11-29-er-datas/census.csv"
+ER_CENSUS = ROOT / "evidence/2026-11-29-er-datas/census.csv"
 AN = "sia_apac_nefrologia"
 AN_DEF_DATES = {"ap_dtinic": 66, "ap_dtfim": 68, "ap_dtsolic": 81, "ap_dtaut": 83}
 AN_DATES = (*AN_DEF_DATES, "an_dtpdr")
@@ -45,7 +77,7 @@ CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
 @pytest.fixture(scope="module")
 def frames(tmp_path_factory) -> dict[str, pl.DataFrame]:
     out = {}
-    for dataset in {*FORMATTED, "sih_aih_rejeitada", "sih_servicos_profissionais", ER, AN}:
+    for dataset in {"sih_aih_rejeitada", "sih_servicos_profissionais", ER, AN}:
         fixture, scope = _FIXTURE_FOR[dataset]
         out[dataset] = load_fixture(dataset, fixture, scope, tmp_path_factory.mktemp(dataset))
     return out
@@ -60,26 +92,129 @@ def _filled(frame: pl.DataFrame, name: str) -> pl.Series:
     return values.filter(values.is_not_null() & (values != ""))
 
 
-@pytest.mark.parametrize("dataset", FORMATTED)
-def test_every_x_format_reads_the_fixture_strictly(dataset, frames) -> None:
-    """Eight digits, a real date, a year from 1900 to ten years ahead (``ap_dtaut`` of the APAC
-    fixture reads 2029-12-29); a value the other pattern also reads
-    is reported, since the format claim then rests on more than the parse."""
+def _open_issues(field: dict) -> set[str]:
+    issues = field.get("x-metadata", {}).get("issues", [])
+    return {i["id"] for i in issues if i["status"] == "open"}
+
+
+@cache
+def _read(dataset: str, fixture: str) -> pl.DataFrame:
+    """The fixture as the import stages it: a DBF ``D`` field arrives as ``Date``."""
+    path = ROOT / "tests" / "fixtures" / "dbc" / f"{fixture}.dbc"
+    return dbc_bytes_to_lazyframe(path.read_bytes(), dataset=dataset).collect()
+
+
+def _dates(field: dict, column: pl.Series, where: str) -> pl.Series:
+    """The filled values of a ``date`` field, read without loss, or the test fails.
+
+    A DBF ``D`` field needs no check: the reader refuses a value that is neither blank
+    nor a calendar date. A text field needs its ``x-format``, eight digits and a date
+    of that pattern in every filled value."""
+    if column.dtype == pl.Date:
+        return column.drop_nulls()
+    assert field.get("x-format"), f"{where}: a date read as {column.dtype} needs an x-format"
+    values = column.cast(pl.String).str.strip_chars()
+    values = values.filter(values.is_not_null() & (values != ""))
+    assert values.str.contains(r"^\d{8}$").all(), where
+    dates = values.str.strptime(pl.Date, DATE_FORMATS[field["x-format"]], strict=False)
+    assert dates.null_count() == 0, where
+    return dates
+
+
+@cache
+def _outside(dataset: str, fixture: str) -> dict[str, str]:
+    """Each ``date`` field of the dictionary with filled values before 1900 or after the
+    day the server dated the fixture's file -> how many, and their range."""
+    frame, upper = _read(dataset, fixture), dict(FIXTURES_OF[dataset])[fixture]
+    out = {}
     for field in load_dicionario(dataset).raw["schema"]["fields"]:
-        if not field.get("x-format"):
+        if field["type"] != "date" or field["name"] not in frame.columns:
             continue
-        values = _filled(frames[dataset], field["name"])
-        where = f"{dataset}.{field['name']}"
-        assert values.str.contains(r"^\d{8}$").all(), where
-        pattern = DATE_FORMATS[field["x-format"]]
+        dates = _dates(field, frame[field["name"]], f"{dataset}.{field['name']} in {fixture}")
+        bad = dates.filter((dates < EARLIEST) | (dates > upper))
+        if bad.len():
+            out[field["name"]] = f"{bad.len()} of {dates.len()}, {bad.min()}..{bad.max()}"
+    return out
+
+
+def _whole_dates(column: pl.Series, upper: date) -> bool:
+    """Every filled value is eight digits and a date of one pattern from 1900 to ``upper``.
+
+    The bounds keep out codes that merely parse: a CEP such as ``15160415`` reads as
+    ddMMyyyy only with the year 1516."""
+    values = column.cast(pl.String).str.strip_chars()
+    values = values.filter(values.is_not_null() & (values != ""))
+    if not values.len() or not values.str.contains(r"^\d{8}$").all():
+        return False
+    for pattern in DATE_FORMATS.values():
         dates = values.str.strptime(pl.Date, pattern, strict=False)
-        assert dates.null_count() == 0, where
-        if values.len():
-            assert dates.min().year >= 1900 and dates.max().year <= date.today().year + 10, where
-        other = DATE_FORMATS["ddMMyyyy" if field["x-format"] == "yyyyMMdd" else "yyyyMMdd"]
-        both = values.str.strptime(pl.Date, other, strict=False).drop_nulls().len()
-        if both:
-            warnings.warn(f"{where}: {both} of {values.len()} also read as {other}", stacklevel=1)
+        if not dates.null_count() and dates.min() >= EARLIEST and dates.max() <= upper:
+            return True
+    return False
+
+
+@pytest.mark.parametrize(("dataset", "fixture"), DBC_CASES)
+def test_every_date_reads_every_fixture_strictly(dataset, fixture) -> None:
+    """Every DBC fixture of every dictionary (#280). A ``date`` field reads without loss
+    (``_dates``) and falls from 1900 to the day the server dated the file
+    (``server_modified`` in FIXTURES.md), unless the field declares the open issue
+    ``data-implausivel``: the values stay as published (AGENTS.md rule 1), and the
+    dictionary says so. A ``string`` field whose filled values are all whole dates in those
+    bounds is a date declared as text (#279), unless an issue says why it stays text. A
+    value the other pattern also reads is reported, since the format claim then rests on
+    more than the parse."""
+    frame, upper = _read(dataset, fixture), dict(FIXTURES_OF[dataset])[fixture]
+    fields = {f["name"]: f for f in load_dicionario(dataset).raw["schema"]["fields"]}
+    outside = {
+        name: found
+        for name, found in _outside(dataset, fixture).items()
+        if OUT_OF_BOUNDS not in _open_issues(fields[name])
+    }
+    assert outside == {}, f"{dataset} in {fixture} (file of {upper})"
+    as_text = [
+        name
+        for name, field in fields.items()
+        if field["type"] == "string"
+        and name in frame.columns
+        and not STRING_DATE & _open_issues(field)
+        and _whole_dates(frame[name], upper)
+    ]
+    assert as_text == [], f"{dataset} in {fixture}: dates declared string"
+    for name, field in fields.items():
+        if field.get("x-format") and name in frame.columns:
+            values = _filled(frame, name)
+            other = DATE_FORMATS["ddMMyyyy" if field["x-format"] == "yyyyMMdd" else "yyyyMMdd"]
+            both = values.str.strptime(pl.Date, other, strict=False).drop_nulls().len()
+            if both:
+                where = f"{dataset}.{name} in {fixture}"
+                warnings.warn(
+                    f"{where}: {both} of {values.len()} also read as {other}", stacklevel=1
+                )
+
+
+DECLARED_OUT_OF_BOUNDS = sorted(
+    (dataset, field["name"])
+    for dataset in FIXTURES_OF
+    for field in load_dicionario(dataset).raw["schema"]["fields"]
+    if field["type"] == "date" and OUT_OF_BOUNDS in _open_issues(field)
+)
+
+
+@pytest.mark.parametrize(("dataset", "name"), DECLARED_OUT_OF_BOUNDS)
+def test_a_declared_out_of_bounds_date_rests_on_a_fixture_or_on_evidence(dataset, name) -> None:
+    """An exception does not outlive its reason: a fixture of the dictionary holds a value
+    of the field outside the bounds, or the issue cites a file of ``evidence/`` that
+    exists (``sia_apac_nefrologia.ap_dtsolic`` rests on the census of every AN file)."""
+    shown = [f for f, _ in FIXTURES_OF[dataset] if name in _outside(dataset, f)]
+    (issue,) = [
+        i for i in _field(dataset, name)["x-metadata"]["issues"] if i["id"] == OUT_OF_BOUNDS
+    ]
+    cited = [
+        path
+        for path in re.findall(r"evidence/[\w./-]*\w", issue["description"])
+        if (ROOT / path).is_file()
+    ]
+    assert shown or cited, f"{dataset}.{name}"
 
 
 @pytest.mark.parametrize(
@@ -325,7 +460,7 @@ def test_check_columns_now_checks_the_rj_sp_and_an_dates(frames) -> None:
 
 def test_check_columns_and_the_harmonisation_share_the_eight_digit_guard() -> None:
     """Synthetic (AGENTS.md rule 2): malformed input the fixtures do not hold, since
-    ``test_every_x_format_reads_the_fixture_strictly`` finds eight digits in every value it
+    ``test_every_date_reads_every_fixture_strictly`` finds eight digits in every value it
     reads. ``'1012023'`` (the 0 of the day lost) parses with a non-strict pattern; the
     guard of ``analytical_projection`` calls it invalid, and so must ``check_columns``."""
     frame = pl.DataFrame({"dtobito": ["01012023", "1012023", " 02012023 ", "0101202"]})

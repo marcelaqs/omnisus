@@ -4,7 +4,7 @@ profile: tabular-data-resource
 # Gerado do header DBF REAL (AMRR2401.dbf), nao do informe tecnico.
 # latin-1 obrigatorio: cifra do CNS usa 0x7B-0x84 (0x81 quebra cp1252).
 encoding: latin-1
-x-version: "0.6.1"
+x-version: "0.7.0"
 schema:
   fields:
     - name: ap_mvm
@@ -393,6 +393,11 @@ schema:
       type: date
       label: Data da autorização
       x-format: yyyyMMdd
+      x-metadata:
+        issues:
+        - id: data-implausivel
+          status: open
+          description: 'AMRR2401 (2024-01, listado pelo servidor em 2025-02-05; fixture sia_am_rr_2024_01_mini, o arquivo inteiro, 2.083 registros) traz 20271229 e 20291229, um registro cada: são datas yyyyMMdd válidas, posteriores à data em que o servidor lista o arquivo. Nos dois registros AP_DTINIC é 20231201 e AP_DTFIM 20240229. Os valores ficam como publicados; nenhum documento lido os explica, e os outros arquivos AM não foram medidos.'
     - name: ap_cidcas
       type: string
       label: CID-10 causas associadas

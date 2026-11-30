@@ -21,6 +21,17 @@
   `sih_aih_reduzida_1998_2007` 1.6.0 `gestor_dt`, `sinasc_1994_1995` 1.2.0 `data_nasc`
   and `data_cart`, and `sim_obitos_cid9` 1.3.0 `datanasc` (`data-incompleta`),
   `dataobito` and `datareg` (`data-aammdd-sem-seculo`) (#279).
+- Three dates that a fixture publishes before 1900 or after the day the server dated
+  the file keep their values and declare the issue `data-implausivel`:
+  `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
+  and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+
+### Tests
+
+- The strict date test reads every DBC fixture of every dictionary, DBF `D` dates
+  included, and bounds each date by 1900 and the server date of the file; a date outside
+  needs the field's `data-implausivel` issue, and a `string` field holding only whole
+  dates needs an issue that says why it stays text (#280).
 
 ## v0.5.2 — 2026-11-29
 

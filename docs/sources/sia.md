@@ -86,6 +86,11 @@ Sobre as linhas:
   lido; o leiaute dessas bases no Informe não foi conferido campo a campo (issue
   `formato-sem-documento` de cada campo). `ap_dtocor` do AB segue texto: os 5
   registros de `ABSE2507` não o preenchem.
+- Três datas das fixtures caem fora de 1900 até a data em que o servidor lista o
+  arquivo, e ficam como publicadas, com a issue `data-implausivel` do campo: `ap_dtaut`
+  do AM (`20271229` e `20291229` em `AMRR2401`, listado em 2025-02-05), `ar_fimar1` do
+  AR (`20270131` em `ARAC2401`, listado em 2025-02-05) e `dtnasc` do BPA-I (`18921105`
+  em 6 registros de `BIRR2201`). Os outros arquivos dessas bases não foram medidos.
 - Na APAC, `ap_munpcn` é UF + município de residência do paciente, com 6 caracteres, e
   `ap_ufmun` é UF + município do estabelecimento (Informe SIASUS 2019-07, p. 6).
 - No BPA-I, `munpac` é UF + município de residência do paciente ou do estabelecimento,

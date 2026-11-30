@@ -4,7 +4,7 @@ profile: tabular-data-resource
 # latin-1 e OBRIGATORIO: o CNS cifrado usa bytes 0x7B-0x84 e 0x81 e
 # indefinido em cp1252 (UnicodeDecodeError). Medido em BIAC2401/BIRR2401.
 encoding: latin-1
-x-version: "0.9.0"
+x-version: "0.10.0"
 schema:
   fields:
     # ========================================================================
@@ -135,6 +135,11 @@ schema:
       type: date
       label: Data de nascimento
       x-format: yyyyMMdd
+      x-metadata:
+        issues:
+        - id: data-implausivel
+          status: open
+          description: 'BIRR2201 (2022-01, listado pelo servidor em 2023-10-12; fixture sia_bi_rr_2022_01_mini, todos os 16.594 registros) traz 18921105 em 6 registros: é uma data yyyyMMdd válida, anterior a 1900. Os 6 registros têm TPIDADEPAC 5 e IDADEPAC 29. O valor fica como publicado; nenhum documento lido o explica, e os outros arquivos BI não foram medidos.'
     - name: tpidadepac
       type: string
       label: Unidade da idade
