@@ -1,10 +1,14 @@
 """`sus.check_columns`: what the dictionary says and what the rows show, per column.
 
 Real data: SIM RR 2023 (`sim_rr_2023_mini`, DORR2023.dbc) and SIA BPA-I RR 2022-01
-(`sia_bi_rr_2022_01_mini`, BIRR2201.dbc), read back through `sus.load`.
+(`sia_bi_rr_2022_01_mini`, BIRR2201.dbc), read back through `sus.load`; and the whole
+SINAN HANSBR26 of 2026-07-06 (`sinan_hanseniase_br_2026`), whose DBF `D` fields reach
+`check_columns` already as dates.
 """
 
 from __future__ import annotations
+
+from datetime import date
 
 import duckdb
 import polars as pl
@@ -12,6 +16,7 @@ import pytest
 
 import omnisus as sus
 from omnisus.sources._base import ScopeKey
+from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.analytics import SourceContext, analytical_projection
 from omnisus.transforms.dictionaries import decode_coverage, load_dicionario
 from tests.support.lake_rows import load_fixture
@@ -196,3 +201,45 @@ def test_a_harmonised_age_names_both_of_its_fields(sia: pl.DataFrame) -> None:
         "idade_unidade",
     ]
     assert set(harmonised["rule"]) == {"harmonised from idadepac, tpidadepac"}
+
+
+@pytest.fixture
+def hanseniase(dbc_fixture) -> pl.DataFrame:
+    return dbc_bytes_to_lazyframe(
+        dbc_fixture("sinan_hanseniase_br_2026").read_bytes(), dataset="sinan_hanseniase"
+    ).collect()
+
+
+def test_a_dbf_date_field_reports_its_range_without_an_x_format(hanseniase: pl.DataFrame) -> None:
+    dates = [name for name, dtype in hanseniase.schema.items() if dtype == pl.Date]
+    assert "dt_transrm" in dates
+    assert not any("x-format" in f for f in load_dicionario("sinan_hanseniase").fields)
+
+    report = sus.check_columns("sinan_hanseniase", hanseniase).rows_by_key(
+        "column", named=True, unique=True
+    )
+
+    # The years 4602 to 4616 of #278: the range is what shows them to the user.
+    assert report["dt_transrm"]["date_min"].year == 4602
+    assert report["dt_transrm"]["date_max"].year == 4616
+    for name in dates:
+        assert report[name]["date_min"] == hanseniase[name].min(), name
+        assert report[name]["date_max"] == hanseniase[name].max(), name
+        # The DBF reader already made the date: there is no text left to fail a format.
+        assert report[name]["pct_invalid_dates"] is None, name
+
+
+def test_an_x_format_on_a_dbf_date_field_does_not_turn_every_date_invalid(
+    hanseniase: pl.DataFrame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # No dictionary declares x-format on a D field today; the declaration is injected
+    # here, the rows are the real file (#287).
+    field = load_dicionario("sinan_hanseniase").field_def("dt_notific")
+    monkeypatch.setitem(field, "x-format", "yyyyMMdd")
+
+    row = sus.check_columns("sinan_hanseniase", hanseniase.select("dt_notific")).row(0, named=True)
+
+    assert row["pct_invalid_dates"] is None
+    assert isinstance(row["date_min"], date)
+    assert row["date_min"] == hanseniase["dt_notific"].min()
+    assert row["date_max"] == hanseniase["dt_notific"].max()
