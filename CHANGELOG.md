@@ -8,6 +8,13 @@
   SINAN national files no longer fall back to the Python reader. `API_VERSION` stays 2
   (#149).
 
+### API
+
+- `check_columns` reports `date_min` and `date_max` for every column that is already a
+  date, such as the DBF `D` fields of SINAN, with or without `x-format`; before, they had
+  no date statistics, which is how the years 4602 to 4616 of `HANSBR26` passed unseen.
+  `pct_invalid_dates` stays `None` for them, because there is no text to convert (#287).
+
 ### Dictionaries
 
 - Date fields declared as text become dates whose format was measured in the fixtures and
