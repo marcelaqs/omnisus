@@ -156,7 +156,7 @@
       "edition": "2020-06-15",
       "published_on": null,
       "retrieved_on": "2026-11-24",
-      "last_checked_on": "2026-11-24"
+      "last_checked_on": "2026-11-30"
     },
     {
       "id": "sim-b4195ac8e0f8",
@@ -870,7 +870,7 @@
       "edition": "2026-11-14",
       "published_on": null,
       "retrieved_on": "2026-11-24",
-      "last_checked_on": "2026-11-24"
+      "last_checked_on": "2026-11-30"
     },
     {
       "id": "sihsus-047d0dc65b9f",
@@ -912,7 +912,7 @@
       "edition": "2023-12-29",
       "published_on": null,
       "retrieved_on": "2026-11-24",
-      "last_checked_on": "2026-11-24"
+      "last_checked_on": "2026-11-30"
     },
     {
       "id": "sihsus-39c190981579",
@@ -926,7 +926,7 @@
       "edition": "2025-12-05",
       "published_on": null,
       "retrieved_on": "2026-11-24",
-      "last_checked_on": "2026-11-24"
+      "last_checked_on": "2026-11-30"
     },
     {
       "id": "sihsus-6eca467db02d",
@@ -954,7 +954,7 @@
       "edition": "2005-12-02",
       "published_on": null,
       "retrieved_on": "2026-11-24",
-      "last_checked_on": "2026-11-24"
+      "last_checked_on": "2026-11-30"
     },
     {
       "id": "sihsus-a93041ba7d74",
@@ -1039,6 +1039,34 @@
       "published_on": null,
       "retrieved_on": "2026-11-28",
       "last_checked_on": "2026-11-28"
+    },
+    {
+      "id": "sihsus-2600a2596cdc",
+      "category": "SIHSUS",
+      "title": "Portaria SAS/MS nº 1.324, de 27 de novembro de 2014",
+      "publisher": "Ministério da Saúde / Secretaria de Atenção à Saúde (Saúde Legis)",
+      "authority": "official",
+      "url": "https://bvsms.saude.gov.br/bvs/saudelegis/sas/2014/prt1324_27_11_2014.html",
+      "sha256": "2600a2596cdc12972b424fed897ddc883d0e8ab12a5cb99d8f0987ed960afbe5",
+      "bytes": 5343,
+      "edition": "2014-11-27",
+      "published_on": null,
+      "retrieved_on": "2026-11-30",
+      "last_checked_on": "2026-11-30"
+    },
+    {
+      "id": "sihsus-da1eed99391e",
+      "category": "SIHSUS",
+      "title": "Portaria de Consolidação GM/MS nº 3, de 28 de setembro de 2017 (texto compilado)",
+      "publisher": "Ministério da Saúde / Gabinete do Ministro (Saúde Legis)",
+      "authority": "official",
+      "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0003_03_10_2017_comp.html",
+      "sha256": "da1eed99391e0e9b1ec7152e33c567d713a2234c603165638d0eee7bce3856c2",
+      "bytes": 3201547,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-11-26",
+      "last_checked_on": "2026-11-30"
     }
   ]
 }
