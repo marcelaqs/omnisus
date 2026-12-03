@@ -137,16 +137,20 @@ DESCRIBED_ELSEWHERE = {
     "nudiasobin": (DICIONARIO_DOM, 2),
 }
 
-# Reviewed by a person against the cited page (#184, block 1): the claim becomes
-# verified_in_source with the reviewer's name. Three texts changed in the review: the
-# "Nome do campo" column says what QTDFILVIVO and QTDFILMORT count, and GESTACAO is
-# marked "(formulário antigo)".
+# Reviewed by a person against the cited page (#184, blocks 1 and 2): the claim becomes
+# verified_in_source with the reviewer's name. Some texts were completed in the review
+# with what another column or field of the same document says (REWORDED); the locator
+# says which.
 REVIEWED = [
     "numerodo", "origem", "tipobito", "dtobito", "horaobito", "natural", "codmunnatu",
     "dtnasc", "idade", "sexo", "racacor", "estciv", "esc", "esc2010", "seriescfal",
     "escfalagr1", "codmunres", "lococor", "codmunocor", "idademae", "escmae2010",
     "seriescmae", "escmae", "escmaeagr1", "ocupmae", "qtdfilvivo", "qtdfilmort",
     "semagestac", "gestacao",
+    # block 2
+    "gravidez", "parto", "obitoparto", "peso", "tpmorteoco", "obitograv", "obitopuerp",
+    "assistmed", "exame", "cirurgia", "necropsia", "linhaii", "causabas", "atestante",
+    "comunsvoim", "dtatestado", "circobito", "acidtrab", "fonte",
 ]  # fmt: skip
 REVIEWER = "marcelaqs"
 REWORDED = {
@@ -154,6 +158,12 @@ REWORDED = {
     "qtdfilmort": "Número de filhos tidos mortos (perdas fetais e abortos). Não incluir a "
     "criança cujo óbito se notifica na respectiva DO.",
     "gestacao": "Faixas de semanas de gestação (formulário antigo).",
+    "fonte": "Fonte de informação utilizada para o preenchimento dos campos 48 e 49 da DO: "
+    "tipo de morte não natural (CIRCOBITO) e acidente de trabalho (ACIDTRAB).",
+    "causabas": "Causa básica da DO, após a resseleção. A causa básica informada antes da "
+    "resseleção está em CAUSABAS_O.",
+    "tpmorteoco": "Situação gestacional ou pós-gestacional em que ocorreu o óbito. Deve ser "
+    "preenchido no óbito de mulher em idade fértil.",
 }
 
 # In no row of the four documents.
@@ -208,13 +218,10 @@ def test_a_described_field_cites_the_page_and_says_who_reviewed_it(name, source,
 
 
 @pytest.mark.parametrize(("name", "text"), sorted(REWORDED.items()))
-def test_a_reworded_description_cites_the_name_column_too(name, text) -> None:
+def test_a_reworded_description_says_where_the_added_words_come_from(name, text) -> None:
     claim = _description_claim(_columns()[name])
     assert _columns()[name]["field"]["description"] == text
-    assert (
-        "Nome do campo" in claim["evidence"][0]["locator"]
-        or "formulário antigo" in (claim["evidence"][0]["locator"])
-    )
+    assert claim["evidence"][0]["locator"] != f"{name.upper()}, coluna Descrição"
 
 
 def test_natural_keeps_the_document_text_with_an_issue() -> None:
