@@ -32,6 +32,16 @@
   the file keep their values and declare the issue `data-implausivel`:
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+- `sinan_hanseniase` 1.6.0: `dt_digita` declares the issue `data-implausivel` from the
+  census of the server alone: ten values in six `HANSBR` files are later than the day the
+  server dated the file (up to 8014-12-24), and none in the fixture (#285).
+
+### Docs
+
+- The `sinan_hanseniase` page and the fixture's row in `tests/fixtures/FIXTURES.md` say
+  that `PRELIM/HANSBR26.dbc` was republished with other content: 10,354 records on
+  2026-07-06 (the fixture, kept as the record of that file) and 18,840 in the file dated
+  2026-09-29 (#286).
 
 ### Tests
 
