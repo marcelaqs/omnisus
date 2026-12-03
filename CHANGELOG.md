@@ -32,6 +32,12 @@
   the file keep their values and declare the issue `data-implausivel`:
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+- Human review (marcelaqs) of five code maps: `sia_bpa_individualizado` 0.10.1
+  `racacor`, `ufdif` and `mndif`, which an agent had compared with the Informe SIASUS
+  2019-07 (pp. 17 and 18), become `verified_in_source`; `cnes_estabelecimentos` 2.5.1
+  `tp_unid` and `turno_at` close the conflict with the older map, which had no claim,
+  and keep the CNV (for `turno_at` the older map gave 1 to 7 other meanings; the CNV
+  gives the 01 to 07 the files write).
 
 ### Tests
 

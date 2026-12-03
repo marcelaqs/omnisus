@@ -210,7 +210,7 @@ schema:
         claims:
         - target: /field/codes
           value_sha256: 69bb9effc85c90811cf4e7ebd21a31189a28aac2b860a92e8488aacf425b8925
-          status: conflicting
+          status: verified_in_source
           checked_at: '2026-09-21'
           method: cnv-parse
           reviewer: scripts/metadados/gerar_decode_cnv.py
@@ -218,10 +218,10 @@ schema:
           - source_id: cnes-tab-50988af5d88b
             pages: []
             locator: 'Estabelecimento.def: XTipo de Estabelecimento, TP_UNID, 1, CNV\TP_ESTAB.CNV; CNV/TP_ESTAB.CNV'
-          note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+          note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-12-03 pela revisora marcelaqs; texto no issue cnv-difere-do-mapa-anterior.
         issues:
         - id: cnv-difere-do-mapa-anterior
-          status: open
+          status: resolved
           description: 'Mapa anterior sem fonte substituído pelo CNV: ''01'' era ''Posto de Saúde'', CNV ''POSTO
             DE SAUDE''; ''02'' era ''Centro de Saúde / UBS'', CNV ''CENTRO DE SAUDE/UNIDADE BASICA''; ''04''
             era ''Policlínica'', CNV ''POLICLINICA''; ''05'' era ''Hospital Geral'', CNV ''HOSPITAL GERAL'';
@@ -256,7 +256,7 @@ schema:
             era ''Central de Notificação, Captação e Distribuição de Órgãos'', CNV ''CENTRAL DE NOTIFICACAO,CAPTACAO
             E DISTRIB DE ORGAOS ESTADUAL''; ''83'' era ''Polo de Prevenção de Doenças e Promoção da Saúde'',
             CNV ''POLO DE PREVENCAO DE DOENCAS E AGRAVOS E PROMOCAO DA SAUDE''; ''84'' era ''Central de Abastecimento'',
-            CNV ''CENTRAL DE ABASTECIMENTO'''
+            CNV ''CENTRAL DE ABASTECIMENTO''. Resolvido em 2026-12-03 pela revisora marcelaqs: o mapa anterior não tinha claim e diz o mesmo que o CNV com outras palavras. Vale o CNV.'
     - name: turno_at
       type: string
       label: Turno de atendimento
@@ -273,7 +273,7 @@ schema:
         claims:
         - target: /field/codes
           value_sha256: 9f63ab7b7e25166ccc2991a16b4235862478859cbbb1226fe0063ce110716eee
-          status: conflicting
+          status: verified_in_source
           checked_at: '2026-09-21'
           method: cnv-parse
           reviewer: scripts/metadados/gerar_decode_cnv.py
@@ -281,14 +281,14 @@ schema:
           - source_id: cnes-tab-50988af5d88b
             pages: []
             locator: 'Estabelecimento.def: XTurno Atendimento, TURNO_AT, 1, CNV\TurnosAt.cnv; CNV/TurnosAt.CNV'
-          note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+          note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-12-03 pela revisora marcelaqs; texto no issue cnv-difere-do-mapa-anterior.
         issues:
         - id: cnv-difere-do-mapa-anterior
-          status: open
+          status: resolved
           description: 'Mapa anterior sem fonte substituído pelo CNV: ''1'' era ''Manhã'', CNV não lista;
             ''2'' era ''Tarde'', CNV não lista; ''3'' era ''Manhã / Tarde'', CNV não lista; ''4'' era ''Manhã
             / Tarde / Noite'', CNV não lista; ''5'' era ''Manhã / Noite'', CNV não lista; ''6'' era ''Tarde
-            / Noite'', CNV não lista; ''7'' era ''Atendimento contínuo (24h)'', CNV não lista'
+            / Noite'', CNV não lista; ''7'' era ''Atendimento contínuo (24h)'', CNV não lista. Resolvido em 2026-12-03 pela revisora marcelaqs: o mapa anterior não tinha claim e dava a 1 a 7 outros significados; o CNV dá 01 a 07, que é o que o arquivo grava. Vale o CNV.'
     - name: niv_hier
       type: string
     - name: tp_prest
@@ -760,4 +760,4 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: ST
-x-version: "2.5.0"
+x-version: "2.5.1"

@@ -415,3 +415,34 @@ def test_am_gestant_stays_conflicting_because_the_cnv_contradicts_itself(dbc_fix
     assert _field("sia_apac_medicamentos", "ap_sexo")["x-decode"]["M"] == "Masculino"
     for quoted in ("2.083 linhas", "'N' em 2.075", "'S' em 8", "1.234", "841"):
         assert quoted in issue["description"]
+
+
+SIA_INFORME_2019_07 = "siasus-70fe69dbd4cf"
+
+
+@pytest.mark.parametrize(("name", "page"), [("racacor", 17), ("ufdif", 18), ("mndif", 18)])
+def test_the_bpai_maps_an_agent_read_were_reviewed_by_a_person(name, page) -> None:
+    """The agent's reading of the Informe SIASUS 2019-07 was checked by a person (#183)."""
+    (claim,) = [
+        c
+        for c in _field("sia_bpa_individualizado", name)["x-metadata"]["claims"]
+        if c["target"] == "/field/codes"
+    ]
+    assert (claim["status"], claim["reviewer"], claim["checked_at"]) == (
+        "verified_in_source",
+        "marcelaqs",
+        "2026-12-03",
+    )
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        (SIA_INFORME_2019_07, [page])
+    ]
+
+
+@pytest.mark.parametrize("name", ["tp_unid", "turno_at"])
+def test_a_cnes_cnv_map_whose_conflict_a_reviewer_closed_is_verified(name) -> None:
+    """The older map had no claim; for turno_at it gave 1 to 7 other meanings than the
+    01 to 07 of TurnosAt.CNV. The CNV stays and the reviewer closed the conflict."""
+    claim, issue = _codes_claim_and_cnv_issue("cnes_estabelecimentos", name)
+    assert (claim["method"], claim["status"]) == ("cnv-parse", "verified_in_source")
+    assert "encerrado em 2026-12-03 pela revisora marcelaqs" in claim["note"]
+    assert issue["status"] == "resolved" and "revisora marcelaqs" in issue["description"]
