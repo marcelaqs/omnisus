@@ -8,7 +8,9 @@ Every source is a file of ``SIM/CID10/TABELAS`` registered in
 TABELAS (CADMUN of 2011, CID10 of 2020) lack: the six municipalities CADMUN does not
 have, from ``tb_municip.dbf`` of the DATASUS territorial base, and every CID-10 code of
 ``tb_cid.txt`` of the SIGTAP that ``CID10.DBF`` does not have. Each download, and each
-packaged member, must match its registered SHA-256, else the build stops. The zip carries
+packaged member, must match its registered SHA-256, else the build stops. A CID-10 code
+that the SIM writes and neither table has enters with the description of a registered
+document, read by a person (``CID10_FROM_PROTOCOLOS``). The zip carries
 one Parquet file per table and ``manifest.json`` (table -> rows and sources).
 
 ``main`` reads the sources from the server; :func:`assemble` builds the zip from sources
@@ -44,6 +46,22 @@ SIGTAP = (
     "ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/"
     "TabelaUnificada_202610_v2610271043.zip"
 )
+PROTOCOLOS = (
+    "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/"
+    "doencas-cronicas-nao-transmissiveis-dcnt/protocolos-de-codificacoes-especiais-em-mortalidade.pdf"
+)
+CID10_FROM_PROTOCOLOS = (
+    (
+        "O987",
+        "Doença causada pelo vírus da imunodeficiência humana [HIV] complicando a gravidez, "
+        "o parto e o puerpério",
+    ),
+)
+"""CID-10 codes the SIM writes that neither CID10.DBF (2020) nor tb_cid.txt has, with the
+description of the Protocolos de codificações especiais em mortalidade of the Ministry of
+Health, 1st revised edition, 2026 (registered, ``PROTOCOLOS``): Quadro 7 of the CID-10
+2019 updates (p. 33 of the PDF) and Annex A (p. 104). Read by a person, not parsed: the
+build does not download the PDF (issue #151)."""
 NEW_MUNICIPALITIES = ("150475", "220672", "421265", "422000", "431454", "500627")
 """Municipalities that CADMUN.DBF (2011) lacks and the SIM, SINASC and SIH code."""
 # The DBF headers do not state these reliably (CID10 declares none); read from the text.
@@ -108,6 +126,21 @@ def sigtap_cid10(layout: list[str], lines: list[str], have: set[str]) -> list[tu
     """(code, description) of every tb_cid code that ``have`` (CID10.DBF) lacks."""
     codes = parse_tb_cid(layout, lines)
     return [(c, d) for c, d in codes.items() if c not in have]
+
+
+def protocolos_cid10(have: set[str]) -> list[tuple[str, str]]:
+    """``CID10_FROM_PROTOCOLOS``; the build stops if ``have`` (CID10.DBF and tb_cid.txt)
+    already lists one of its codes, whose text is then the table's."""
+    for code, _ in CID10_FROM_PROTOCOLOS:
+        if code in have:
+            raise SystemExit(f"{code} is already in CID10.DBF or tb_cid.txt")
+    return list(CID10_FROM_PROTOCOLOS)
+
+
+def registered(url: str) -> dict[str, str]:
+    """The source the manifest names for a registered document the build does not read."""
+    entry = next(s for s in sources_registry()["sources"] if s["url"] == url)
+    return {"url": url, "sha256": entry["sha256"]}
 
 
 def sigtap_tb_cid() -> tuple[list[str], list[str], dict[str, str]]:
@@ -258,7 +291,7 @@ def aux_cid10(
     rows: list[dict[str, Any]],
     chapters: list[dict[str, Any]],
     blocks: list[tuple[str, str]],
-    sigtap: list[tuple[str, str]],
+    added: list[tuple[str, str]],
 ) -> pl.DataFrame:
     def display(code: str) -> str:
         return code if len(code) == 3 else f"{code[:3]}.{code[3:]}"
@@ -266,12 +299,13 @@ def aux_cid10(
     for r in rows:
         if not r["DESCR"].startswith(display(r["CID10"])):
             raise SystemExit(f"CID-10 {r['CID10']}: DESCR does not start with its code")
-    # The SIGTAP writes NO_CID without the code in front, unlike CID10.DESCR.
+    # ``added`` (tb_cid.txt and CID10_FROM_PROTOCOLOS) writes the description without the
+    # code in front, unlike CID10.DESCR.
     rows = [
         {"CID10": r["CID10"], "DESCR": r["DESCR"][len(display(r["CID10"])) :].strip()}
         for r in rows
     ]
-    rows += [{"CID10": c, "DESCR": d} for c, d in sigtap]
+    rows += [{"CID10": c, "DESCR": d} for c, d in added]
 
     def chapter(code: str) -> int:
         found = [n for n, c in enumerate(chapters, start=1) if _in_range(code, c["CAUSAS"])]
@@ -342,14 +376,16 @@ def assemble(
     ``tb_cid`` the layout and lines of the SIGTAP tb_cid.txt."""
     territorial, territorial_source = new_municipalities(territorial_read[0]), territorial_read[1]
     layout, lines, sigtap_source = tb_cid
-    sigtap = sigtap_cid10(layout, lines, {r["CID10"] for r in read["CID10.DBF"][0]})
+    cid10 = {r["CID10"] for r in read["CID10.DBF"][0]}
+    sigtap = sigtap_cid10(layout, lines, cid10)
+    protocolos = protocolos_cid10(cid10 | set(parse_tb_cid(layout, lines)))
     ocupacoes, cbo_source = aux_ocupacoes(read["TABOCUP.DBF"][0])
     blocks, blocks_source = cid10_blocks()
     tables = {
         "aux_uf": (aux_uf(read["TABUF.DBF"][0]), ["TABUF.DBF"]),
         "aux_municipios": (aux_municipios(read["CADMUN.DBF"][0], territorial), ["CADMUN.DBF"]),
         "aux_cid10": (
-            aux_cid10(read["CID10.DBF"][0], read["CIDCAP10.DBF"][0], blocks, sigtap),
+            aux_cid10(read["CID10.DBF"][0], read["CIDCAP10.DBF"][0], blocks, sigtap + protocolos),
             ["CID10.DBF", "CIDCAP10.DBF"],
         ),
         "aux_ocupacoes": (ocupacoes, ["TABOCUP.DBF"]),
@@ -376,7 +412,7 @@ def assemble(
             if table == "aux_municipios":
                 sources.append(territorial_source)
             if table == "aux_cid10":
-                sources.extend([blocks_source, sigtap_source])
+                sources.extend([blocks_source, sigtap_source, registered(PROTOCOLOS)])
             manifest[table] = {"rows": frame.height, "sources": sources}
             print(f"  {table}: {frame.height} rows")
         zf.writestr(

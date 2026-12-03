@@ -122,7 +122,20 @@ que não resolve (`tests/unit/test_references.py`).
   por extenso como o SIGTAP grava: `A925`, `A97`, `C823` a `C826`, `N182` a `N185`,
   `P354`, `U09`, `U099`, `U10`, `U109` e `W460` a `W469`
   (`evidence/2026-10-31-cid10-sigtap-e-s-cid/`). `N181` e `O987` aparecem nos dados, mas
-  não estão em nenhum dos dois arquivos e não resolvem (issue #151).
+  não estão em nenhum dos dois arquivos (issue #151).
+  - `O987` entra com o texto dos *Protocolos de codificações especiais em mortalidade* do
+    Ministério da Saúde (1ª edição revisada, 2026; `sim-1d8f5ac2aaa5`): "Doença causada
+    pelo vírus da imunodeficiência humana [HIV] complicando a gravidez, o parto e o
+    puerpério", no Quadro 7, das atualizações da CID-10 de 2019 (p. 33 do PDF), e no Anexo
+    A (p. 104). O código é causa básica de óbitos maternos: o protocolo manda codificar ali
+    o óbito de mulher em idade fértil com aids no ciclo gravídico-puerperal e diz que, para
+    a razão de mortalidade materna, até 2020 entram também os B20-B24 desse período (menos
+    o puerpério tardio) e, a partir de 2021, só os codificados em `O987` (p. 17).
+    Capítulo XV, grupo O94-O99.
+  - `N181` (doença renal crônica, estádio 1) continua sem linha: nenhum documento oficial
+    registrado traz o código em português. O SIGTAP e o protocolo clínico de doença renal
+    crônica do Ministério da Saúde começam no estádio 2. No SIM, o `N181` nunca é causa
+    básica e só aparece nas linhas da declaração.
 - **`N182` e `N185` no S_CID do SIH.** O `DBF/S_CID.DBF` do `TAB_SIH.zip` rotula os dois
   "CID NÃO IDENTIFICADO", como rotula `N181`, e não tem `N183` nem `N184`. Vale o
   `tb_cid.txt` do SIGTAP: "CID NÃO IDENTIFICADO" diz que a tabela do TabWin não tem nome
