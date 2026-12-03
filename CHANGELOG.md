@@ -32,19 +32,23 @@
   the file keep their values and declare the issue `data-implausivel`:
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
-- `sim_obitos` 2.18.0 and its subsets 1.13.0 (`sim_obitos_infantis`,
-  `sim_obitos_maternos`, `sim_obitos_externos`): human review (marcelaqs) of the field
-  descriptions that an agent transcribed from the SIM layout documents (#184). Block 1,
-  29 fields (identification, the deceased, residence and occurrence, the mother), and
-  block 2, 19 fields (pregnancy, delivery, care and causes): the `/field/description`
-  claims become `verified_in_source`. `qtdfilvivo` and `qtdfilmort`
+- `sim_obitos` 2.17.0 and its subsets 1.12.0 (`sim_obitos_infantis`,
+  `sim_obitos_maternos`, `sim_obitos_externos`): human review (marcelaqs) of the 81 field
+  descriptions that an agent transcribed from the SIM layout documents (#184), in three
+  blocks: identification, the deceased, residence and the mother; pregnancy, delivery,
+  care and causes; investigation and system fields. Every `/field/description` claim
+  that cites a page becomes `verified_in_source`. `qtdfilvivo` and `qtdfilmort`
   take the words of the "Nome do campo" column ("filhos tidos nascidos vivos", "perdas
   fetais e abortos"), and `gestacao` is marked "(formulário antigo)". `natural` keeps the
   document's text with the issue `natural-descricao-diverge-do-tamanho`: the document
   describes a municipality and declares 3 numeric characters. `fonte` names the DO fields
   48 and 49 (`circobito`, `acidtrab`), `causabas` says it is the cause after reselection
   (the one before is `causabas_o`), and `tpmorteoco` says it is filled for deaths of
-  women of reproductive age, each from the same page of the document.
+  women of reproductive age, `stcodifica` gives its S/N values and `tpobitocor` names
+  the maternal death investigation form, each from the same page of the document.
+  `causamat` keeps the documents' text ("CID da causa externa associada a uma causa
+  materna") with the issue `causamat-descricao-diverge-do-cnv`: the DOM tabulation name
+  and `CAUSAMAT1.cnv`, which lists only maternal codes, say the reverse.
 
 ### Tests
 
