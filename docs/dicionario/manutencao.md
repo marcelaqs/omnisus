@@ -188,6 +188,11 @@ caso de `locnasc` no SINASC: `LOCOCOR.CNV` junta o `5` aos ignorados
 (`Ignorado 0,5,6,7,8,9`), e o manual de preenchimento da DN (p. 23) e o SINASC - Estrutura
 (p. 1) escrevem aldeia indígena (pull request #246, decisão 1 do mantenedor).
 `tests/unit/test_codes_claims.py` compara o mapa com o `LOCOCOR.CNV` empacotado.
+Também é o caso de `am_gestant` em `sia_apac_medicamentos`: `GESTANTE.CNV` escreve o `N`
+como "Nao - (O paciente é gestante)", que contradiz o código; o Informe Técnico SIASUS
+2019-07 (p. 7) dá "N = Não", e a fixture `sia_am_rr_2024_01_mini.dbc` traz `N` em 841
+pacientes do sexo masculino. Aqui há um documento, não dois, porque o próprio CNV se
+contradiz; o mesmo teste compara o mapa com o `GESTANTE.CNV` empacotado.
 
 Os campos de `sim_obitos_infantis`, `sim_obitos_maternos` e `sim_obitos_externos` são os
 de `sim_obitos` (os registros são do DO), menos a `derivation` de `idade`: sem

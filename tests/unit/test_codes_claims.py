@@ -401,17 +401,52 @@ def test_the_closed_ap_tpapac_issue_says_the_4_of_the_older_map_has_no_label(dat
     assert "4" not in _field(dataset, "ap_tpapac")["x-decode"]
 
 
-def test_am_gestant_stays_conflicting_because_the_cnv_contradicts_itself(dbc_fixture) -> None:
-    """AMRR2401 gives N to every male patient, so N cannot mean pregnant (FIXTURES.md)."""
-    claim, issue = _codes_claim_and_cnv_issue("sia_apac_medicamentos", "am_gestant")
-    assert (claim["status"], issue["status"]) == ("conflicting", "open")
-    assert "GESTANTE.CNV" in issue["description"]
-    assert "sia_am_rr_2024_01_mini.dbc" in issue["description"]
+SIA_TAB = "sia-tab-e5812b51d802"
+SIA_INFORME_2019_07 = "siasus-70fe69dbd4cf"
+
+
+def test_am_gestant_n_takes_the_label_of_the_informe(dbc_fixture) -> None:
+    """#247 left am_gestant conflicting: GESTANTE.CNV, which APAC_Medicamentos.DEF binds to
+    AM_GESTANT, writes N as "Nao - (O paciente é gestante)". The Informe SIASUS 2019-07
+    (p. 7, AM layout, seq. 50) writes "S = Sim; N = Não", and AMRR2401 gives N to 841
+    male patients, so N cannot mean pregnant. The map is kept by hand: the lines of the
+    CNV as the CNV writes them, with N in the words of the Informe."""
+    label = "Não"
+    sia = DICIONARIOS / "sources/cnv/sia"
+    gestante = cnv_map(parse_cnv((sia / "CNV/GESTANTE.CNV").read_bytes().decode("latin-1")))
+    assert gestante == {"S": "Sim - (O paciente é gestante)", "N": "Nao - (O paciente é gestante)"}
     frame = dbc_bytes_to_lazyframe(
         dbc_fixture("sia_am_rr_2024_01_mini").read_bytes(), dataset="sia_apac_medicamentos"
     ).collect()
     counts = Counter(zip(frame["am_gestant"], frame["ap_sexo"], strict=True))
     assert counts == {("N", "F"): 1234, ("N", "M"): 841, ("S", "F"): 8}
-    assert _field("sia_apac_medicamentos", "ap_sexo")["x-decode"]["M"] == "Masculino"
+    labelled = sus.label(
+        "sia_apac_medicamentos", frame.select("am_gestant"), columns=["am_gestant"]
+    )
+    assert Counter(labelled.rows()) == {
+        ("N", label): 2075,
+        ("S", "Sim - (O paciente é gestante)"): 8,
+    }
+    field = _field("sia_apac_medicamentos", "am_gestant")
+    assert field["x-decode"] == {**gestante, "N": label}
+    claim, issue = _codes_claim_and_cnv_issue("sia_apac_medicamentos", "am_gestant")
+    assert (claim["method"], claim["status"], claim["reviewer"]) == (
+        "cnv-read",
+        "verified_in_source",
+        "marcelaqs",
+    )
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        (SIA_TAB, []),
+        (SIA_INFORME_2019_07, [7]),
+    ]
+    tabwin, informe = (e["locator"] for e in claim["evidence"])
+    assert tabwin.endswith("CNV/GESTANTE.CNV") and "N = Não" in informe
+    assert "'S'" in claim["note"] and "'N'" in claim["note"]
+    assert issue["status"] == "resolved"
     for quoted in ("2.083 linhas", "'N' em 2.075", "'S' em 8", "1.234", "841"):
         assert quoted in issue["description"]
+    vinculos = json.loads((DICIONARIOS / "sources/cnv/vinculos.json").read_text("utf-8"))[
+        "datasets"
+    ]["sia_apac_medicamentos"]
+    assert "am_gestant" not in vinculos["campos"]
+    assert "GESTANTE.CNV" in vinculos["sem_cnv"]["am_gestant"]

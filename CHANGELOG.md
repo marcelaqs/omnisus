@@ -32,6 +32,13 @@
   the file keep their values and declare the issue `data-implausivel`:
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+- `sia_apac_medicamentos` 0.8.0: `am_gestant` `N` is labelled "Não", the words of the
+  Informe Técnico SIASUS 2019-07 (p. 7, AM layout, seq. 50: "S = Sim; N = Não").
+  `GESTANTE.CNV` writes `N` as "Nao - (O paciente é gestante)", which contradicts the
+  code, and `AMRR2401` gives `N` to 841 male patients. The map is kept by hand
+  (`method: cnv-read`, `sem_cnv` in `vinculos.json`), like `locnasc`; the claim is
+  `verified_in_source` and the issue `cnv-difere-do-mapa-anterior` is resolved. 2,075
+  rows of `AMRR2401` change label.
 
 ### Tests
 
