@@ -137,6 +137,25 @@ DESCRIBED_ELSEWHERE = {
     "nudiasobin": (DICIONARIO_DOM, 2),
 }
 
+# Reviewed by a person against the cited page (#184, block 1): the claim becomes
+# verified_in_source with the reviewer's name. Three texts changed in the review: the
+# "Nome do campo" column says what QTDFILVIVO and QTDFILMORT count, and GESTACAO is
+# marked "(formulário antigo)".
+REVIEWED = [
+    "numerodo", "origem", "tipobito", "dtobito", "horaobito", "natural", "codmunnatu",
+    "dtnasc", "idade", "sexo", "racacor", "estciv", "esc", "esc2010", "seriescfal",
+    "escfalagr1", "codmunres", "lococor", "codmunocor", "idademae", "escmae2010",
+    "seriescmae", "escmae", "escmaeagr1", "ocupmae", "qtdfilvivo", "qtdfilmort",
+    "semagestac", "gestacao",
+]  # fmt: skip
+REVIEWER = "marcelaqs"
+REWORDED = {
+    "qtdfilvivo": "Número de filhos tidos nascidos vivos.",
+    "qtdfilmort": "Número de filhos tidos mortos (perdas fetais e abortos). Não incluir a "
+    "criança cujo óbito se notifica na respectiva DO.",
+    "gestacao": "Faixas de semanas de gestação (formulário antigo).",
+}
+
 # In no row of the four documents.
 NOT_LISTED = ["contador", "estabdescr", "fontesinf", "nudiasinf"]
 
@@ -176,12 +195,33 @@ def test_every_field_is_in_exactly_one_group() -> None:
         *((name, *where) for name, where in sorted(DESCRIBED_ELSEWHERE.items())),
     ],
 )
-def test_a_described_field_cites_the_page_and_has_no_reviewer(name, source, page) -> None:
+def test_a_described_field_cites_the_page_and_says_who_reviewed_it(name, source, page) -> None:
     column = _columns()[name]
     claim = _description_claim(column)
     assert column["field"]["description"]
-    assert (claim["status"], claim["reviewer"]) == ("unreviewed", None)
+    if name in REVIEWED:
+        assert (claim["status"], claim["reviewer"]) == ("verified_in_source", REVIEWER)
+        assert claim["checked_at"] == "2026-12-03" and REVIEWER in claim["note"]
+    else:
+        assert (claim["status"], claim["reviewer"]) == ("unreviewed", None)
     assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [(source, [page])]
+
+
+@pytest.mark.parametrize(("name", "text"), sorted(REWORDED.items()))
+def test_a_reworded_description_cites_the_name_column_too(name, text) -> None:
+    claim = _description_claim(_columns()[name])
+    assert _columns()[name]["field"]["description"] == text
+    assert (
+        "Nome do campo" in claim["evidence"][0]["locator"]
+        or "formulário antigo" in (claim["evidence"][0]["locator"])
+    )
+
+
+def test_natural_keeps_the_document_text_with_an_issue() -> None:
+    """The document describes NATURAL as municipality and state of birth, and declares it
+    3 numeric characters; the municipality is in CODMUNNATU."""
+    issue = _open_issue("natural", "natural-descricao-diverge-do-tamanho")["description"]
+    assert "3" in issue and "CODMUNNATU" in issue
 
 
 @pytest.mark.parametrize(

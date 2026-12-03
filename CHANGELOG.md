@@ -32,6 +32,15 @@
   the file keep their values and declare the issue `data-implausivel`:
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+- `sim_obitos` 2.17.0 and its subsets 1.12.0 (`sim_obitos_infantis`,
+  `sim_obitos_maternos`, `sim_obitos_externos`): human review (marcelaqs) of the field
+  descriptions that an agent transcribed from the SIM layout documents (#184). Block 1,
+  29 fields (identification, the deceased, residence and occurrence, the mother): the
+  `/field/description` claims become `verified_in_source`. `qtdfilvivo` and `qtdfilmort`
+  take the words of the "Nome do campo" column ("filhos tidos nascidos vivos", "perdas
+  fetais e abortos"), and `gestacao` is marked "(formulário antigo)". `natural` keeps the
+  document's text with the issue `natural-descricao-diverge-do-tamanho`: the document
+  describes a municipality and declares 3 numeric characters.
 
 ### Tests
 
