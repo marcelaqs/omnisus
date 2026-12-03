@@ -41,7 +41,7 @@ def test_bootstrap_loads_the_five_vocabularies(lake: Lake) -> None:
     assert set(lake.tables()) >= TABLES
     counts = {t: one(lake, f"SELECT count(*) FROM lake.{t}")[0] for t in sorted(TABLES)}
     assert counts == {
-        "aux_cid10": 14257 + 25,
+        "aux_cid10": 14257 + 25 + 1,  # CID10.DBF, tb_cid.txt, O987 (#151)
         "aux_municipios": 5652 + 6,
         "aux_ocupacoes": 2458 + 3564,
         "aux_paises": 264,
