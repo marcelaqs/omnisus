@@ -190,9 +190,14 @@ publicados = sus.available_releases("sinan_hanseniase", refresh=True)
 - Em que data os campos de acompanhamento foram lidos: o documento diz que são
   atualizados ao longo do tratamento (p. 3–8), mas não diz quando o DATASUS extrai o
   arquivo.
-- Se um ano preliminar muda quando é republicado: a regra de fechamento em dois anos
-  que o relatório de 2026-09-12 cita descreve Chagas, não hanseníase (§1.2, item 3), e
-  a data de modificação no FTP prova reescrita, não mudança de conteúdo (§1.2, item 4).
+- Quando e quanto um ano preliminar muda ao ser republicado. Que muda, está medido uma
+  vez: o `HANSBR26` de 2026-07-06 tinha 10.354 registros (a fixture da biblioteca,
+  SHA-256 `2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62`), e o que o
+  servidor listava no mesmo caminho em 2026-11-29, datado de 2026-09-29, tem 18.840
+  (SHA-256 `3fecde6a2a6bb324cdaffc7c0f9eacb6f6d2277cda4422e3da15e0f6f966da3b`;
+  `evidence/2026-11-29-hansbr-datas/`). Nenhum documento lido dá o calendário: a regra
+  de fechamento em dois anos que o relatório de 2026-09-12 cita descreve Chagas, não
+  hanseníase (§1.2, item 3).
 - Se as datas posteriores ao arquivo são dia e mês trocados, e o que são os anos 4602 a
   4616 de `dt_transrm` no `HANSBR26` de 2026-07-06: nenhum documento lido trata disso
   (`evidence/2026-11-29-hansbr-datas/`), e a biblioteca não corrige nenhum valor.

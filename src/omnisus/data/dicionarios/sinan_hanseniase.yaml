@@ -2,7 +2,7 @@ name: sinan_hanseniase
 title: SINAN — Hanseníase, notificações nacionais
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.5.0
+x-version: 1.6.0
 x-source-format: dbc
 x-evidence:
   physical_schema: HANSBR26.dbc, 63 fields; observed 2026-09-12
@@ -239,6 +239,19 @@ schema:
         note: Cada código citado por uma página ou um CNV oficial.
   - name: dt_digita
     type: date
+    x-metadata:
+      issues:
+      - id: data-implausivel
+        status: open
+        description: 'No HANSBR26 de 2026-07-06 (fixture sinan_hanseniase_br_2026, SHA-256 2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62),
+          nenhum dos 10.354 valores preenchidos é posterior a 2026-07-06, a data do arquivo no servidor.
+          Nos arquivos que o servidor listava em 2026-11-29 (evidence/2026-11-29-hansbr-datas/censo.csv),
+          10 valores de seis arquivos são posteriores à data do arquivo: HANSBR12 de 2023-01-16, 1 de 40.898
+          (até 2024-10-01); HANSBR14 de 2023-01-16, 2 de 38.446 (até 8014-12-24); HANSBR15 de 2023-01-16,
+          1 de 36.055 (até 5039-07-25); HANSBR23 de 2025-09-16, 1 de 30.114 (até 2032-02-27); HANSBR24 de
+          2026-09-29, 2 de 29.632 (até 2087-04-12); HANSBR25 de 2026-09-29, 3 de 31.319 (até 2026-10-30).
+          Nenhum deles cai antes da data do arquivo com dia e mês trocados. Nenhum documento lido do DATASUS
+          trata disso. Os valores ficam como publicados.'
   - name: dt_transus
     type: date
     x-metadata:
