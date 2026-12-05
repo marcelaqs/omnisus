@@ -4,7 +4,7 @@ profile: tabular-data-resource
 # latin-1 e OBRIGATORIO: o CNS cifrado usa bytes 0x7B-0x84 e 0x81 e
 # indefinido em cp1252 (UnicodeDecodeError). Medido em BIAC2401/BIRR2401.
 encoding: latin-1
-x-version: "0.10.0"
+x-version: "0.10.1"
 schema:
   fields:
     # ========================================================================
@@ -226,15 +226,15 @@ schema:
         claims:
         - target: /field/codes
           value_sha256: e89319e6371dfcfe5730f6615e5ef3eaa4c525b7884cb1cbf04b6dbfe299c08e
-          status: unreviewed
-          checked_at: '2026-11-15'
-          method: 'Leitura do PDF oficial e comparação dos códigos e rótulos com o x-decode, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial e comparação dos códigos e rótulos com o x-decode, feita por agente e revista por pessoa'
+          reviewer: marcelaqs
           evidence:
           - source_id: siasus-70fe69dbd4cf
             pages: [17]
             locator: 'RACACOR CHAR (2): 01 Branca, 02 Preta, 03 Parda, 04 Amarela, 05 Indígena, 99 Sem informação'
-          note: 'Códigos e rótulos iguais aos do Informe Técnico. O RACA_COR.CNV (RAAS_Psicossocial.def, linha 58) rotula também 00, o vazio e códigos indevidos; o x-decode não.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03: códigos e rótulos conferidos na página citada. Códigos e rótulos iguais aos do Informe Técnico. O RACA_COR.CNV (RAAS_Psicossocial.def, linha 58) rotula também 00, o vazio e códigos indevidos; o x-decode não.'
     - name: munpac
       type: string
       label: Município de residência (UF+IBGE 6 dígitos)
@@ -266,15 +266,15 @@ schema:
         claims:
         - target: /field/codes
           value_sha256: 6595e1a1ef93a41f4135f28965b68a882d698823f67cdbc4d1249405687c5c86
-          status: unreviewed
-          checked_at: '2026-11-15'
-          method: 'Leitura do PDF oficial e comparação dos códigos e rótulos com o x-decode, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial e comparação dos códigos e rótulos com o x-decode, feita por agente e revista por pessoa'
+          reviewer: marcelaqs
           evidence:
           - source_id: siasus-70fe69dbd4cf
             pages: [18]
             locator: 'UFDIF CHAR (1): 0 = mesma UF; 1 = UF diferente'
-          note: 'Códigos e rótulos iguais aos do Informe Técnico.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03: códigos e rótulos conferidos na página citada. Códigos e rótulos iguais aos do Informe Técnico.'
     - name: mndif
       type: string
       label: Residência em município diferente do atendimento
@@ -285,15 +285,15 @@ schema:
         claims:
         - target: /field/codes
           value_sha256: e28c725342512c1e78734b2177e36bab5f1d19522772d00d4db8f441ecd5ed90
-          status: unreviewed
-          checked_at: '2026-11-15'
-          method: 'Leitura do PDF oficial e comparação dos códigos e rótulos com o x-decode, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial e comparação dos códigos e rótulos com o x-decode, feita por agente e revista por pessoa'
+          reviewer: marcelaqs
           evidence:
           - source_id: siasus-70fe69dbd4cf
             pages: [18]
             locator: 'MNDIF CHAR (1): 0 = mesmo município; 1 = município diferente'
-          note: 'Códigos e rótulos iguais aos do Informe Técnico.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03: códigos e rótulos conferidos na página citada. Códigos e rótulos iguais aos do Informe Técnico.'
     - name: etnia
       type: string
       label: Etnia indígena (preenchida quando racacor=05)
