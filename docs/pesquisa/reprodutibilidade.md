@@ -246,3 +246,10 @@ Para a população do IBGE, `sus.cite(leitor, dataset="ibge_populacao")` lê
 pelo `sha256` e a execução pelo `publication_id`. A data é o dia (UTC) de
 `collected_at`, o instante da requisição ao IBGE, não o da gravação no lake. O manifesto
 não tem execução, então `run_id=` não filtra o IBGE.
+
+### A ferramenta
+
+`sus.cite` cita os dados. Para citar o omnisus, use o
+[`CITATION.cff`](https://github.com/raphaelfh/omnisus/blob/main/CITATION.cff) do
+repositório: no GitHub, *Cite this repository* devolve a referência em APA ou BibTeX.
+O arquivo não traz versão; acrescente a que você usou (`sus.__version__`).
