@@ -105,7 +105,7 @@ como `yyyyMMdd`; converta na consulta, sabendo que esses não são datas (issue
   (`src/omnisus/data/dicionarios/sinasc_nascidos_vivos.yaml`). Os rótulos de
   `kotelchuck` e `tprobson` vêm do pacote oficial
   `Arq_Para_Tabulacao_A_Partir_1996.zip`, em `KOTELCHUCK.CNV` e `ROBSON.CNV`
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
+  (`sources/cnv/vinculos.json`).
 - Os códigos ficam no lake como publicados: o dicionário decodifica rótulos e datas na
   exibição, não na importação (`src/omnisus/transforms/dictionaries.py`,
   docstring do módulo; `src/omnisus/sources/datasus_ftp/staging.py`, que não

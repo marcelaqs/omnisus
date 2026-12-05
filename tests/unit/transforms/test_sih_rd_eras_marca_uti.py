@@ -16,7 +16,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-from importlib.resources import files
 from pathlib import Path
 
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
@@ -24,7 +23,7 @@ from omnisus.transforms.cnv import cnv_map, parse_cnv
 from omnisus.transforms.dictionaries import load_dicionario
 
 ROOT = Path(__file__).resolve().parents[3]
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = ROOT / "sources" / "cnv"
 EVIDENCE = ROOT / "evidence/2026-11-29-rd-1992-2007-cnv-da-era/members.csv"
 ERA2 = "sih_aih_reduzida_1998_2007"
 MEMBER = "sih_199201_199712/MARCAUTI.CNV"

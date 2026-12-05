@@ -254,7 +254,7 @@ def test_the_rd_files_of_the_federal_district_publish_a_uf_zi_only_a_range_reach
         name: rows for name, rows in records.items() if name.startswith("RDDF")
     }
     assert sum(rows for _, _, rows in in_range) == 76276
-    table = ROOT / "src/omnisus/data/dicionarios/sources/cnv/sih/CNV/br_municgestor.cnv"
+    table = ROOT / "sources/cnv/sih/CNV/br_municgestor.cnv"
     lines = table.read_text(encoding="latin-1").splitlines()
     (line,) = (row for row in lines if "530000" in row)
     assert line[9:59].strip() == "530000 Distrito Federal"

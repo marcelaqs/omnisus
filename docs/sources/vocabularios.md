@@ -153,7 +153,7 @@ As evidências:
   `DORRR95.DBC` (`tests/fixtures/dbc/sim_cid9_rr_1995_mini.dbc`), os 967 `causabas` têm
   4 caracteres, nenhum com letra além do `X` (236). O `Obito_1979_95_CID-09.DEF` do
   TabWin liga `CAUSABAS` a `CAUSACAP.CNV` e `CAUSABR.CNV`
-  (`src/omnisus/data/dicionarios/sources/cnv/sim/`).
+  (`sources/cnv/sim/`).
 - **SIH, a troca de 1998.** O censo `evidence/2026-10-01-rd-1992-2007-layouts/census.csv`
   dá `DIAG_PRINC C6.0` em todos os arquivos de 1992-01 a 1997-12 e `C4.0` de 1998-01 em
   diante, em RR, SP e MG (`RDRR9712` e `RDRR9801`, por exemplo). Nos exemplos de 1994-12

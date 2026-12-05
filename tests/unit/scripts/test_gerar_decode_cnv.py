@@ -18,7 +18,7 @@ from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import DefBinding, cnv_map, parse_cnv, parse_def
 
 ROOT = Path(__file__).resolve().parents[3]
-CNV = ROOT / "src/omnisus/data/dicionarios/sources/cnv"
+CNV = ROOT / "sources/cnv"
 
 
 def _load(monkeypatch: pytest.MonkeyPatch) -> ModuleType:

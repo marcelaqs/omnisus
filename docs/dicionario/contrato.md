@@ -76,7 +76,7 @@ canonicalização numérica ou adotar um padrão interoperável com nova versão
 `method: cnv-parse` marca uma lista de códigos gerada a partir de uma tabela CNV
 oficial do TabWin por `scripts/metadados/gerar_decode_cnv.py`. O localizador traz a
 linha do DEF que liga o campo ao CNV e o membro do arquivo lido
-(`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`). O status
+(`sources/cnv/vinculos.json`). O status
 `conflicting` desse método significa que o mapa manual anterior discordava do CNV;
 os rótulos anteriores ficam preservados como texto no issue
 `cnv-difere-do-mapa-anterior`, não como um segundo mapa.

@@ -104,13 +104,13 @@ Os dicionários dessas linhas partem do inventário físico do descritor DBF de 
 - `tp_unid` é o "Tipo de unidade (estabelecimento)", com 2 caracteres, e o documento
   não lista os códigos (Informe CNES 2017-06, p. 3); os códigos e rótulos vêm do
   pacote oficial `TAB_CNES.zip`, `Estabelecimento.def` → `TP_ESTAB.CNV`
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
+  (`sources/cnv/vinculos.json`).
 - `turno_at` é o código de turno de atendimento, sem lista de códigos no documento
   (Informe CNES 2017-06, p. 3); os códigos e rótulos vêm do pacote oficial
   `TAB_CNES.zip`, `Estabelecimento.def` → `TurnosAt.CNV`, com as chaves escritas
   como no CNV: `01` a `07` e `'  -99'` (com dois espaços à esquerda, como no CNV)
   para turno não informado
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`). A chave `'  -99'` tem
+  (`sources/cnv/vinculos.json`). A chave `'  -99'` tem
   5 caracteres e não ocorre em `turno_at`, que tem 2 (`TURNO_AT`, C 2 no descritor de
   `tests/fixtures/dbc/cnes_rr_2024_01_mini.dbc`).
 - `nivate_a` indica se existe nível de atenção ambulatorial, de gestão municipal ou

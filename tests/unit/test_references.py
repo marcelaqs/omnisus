@@ -23,7 +23,7 @@ from omnisus.sources.datasus_ftp.dbf_contract import _read_field_descriptors
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.dictionaries import load_dicionario
 
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = Path(__file__).resolve().parents[2] / "sources" / "cnv"
 BOOTSTRAP = {"aux_uf", "aux_municipios", "aux_cid10", "aux_ocupacoes", "aux_paises"}
 
 # (dataset, fixture, ano, uf) -> every (field, value, rows) that finds no reference row.

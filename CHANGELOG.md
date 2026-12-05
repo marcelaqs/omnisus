@@ -43,6 +43,15 @@
   2026-07-06 (the fixture, kept as the record of that file) and 18,840 in the file dated
   2026-09-29 (#286).
 
+### Packaging
+
+- The TabWin DEF, CNV and DBF members and `vinculos.json` move from
+  `src/omnisus/data/dicionarios/sources/cnv/` to `sources/cnv/` at the repository root,
+  out of the wheel and the sdist: no module of the library reads them, and each map they
+  give is already in the dictionary's `x-decode`. The scripts in `scripts/metadados/`,
+  `scripts/build_bootstrap_zip.py` and the tests read them there. The wheel loses 184
+  files (1.9 MB unpacked) and goes from 1.64 MB to 1.26 MB (#26).
+
 ### Tests
 
 - The strict date test reads every DBC fixture of every dictionary, DBF `D` dates

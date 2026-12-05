@@ -17,7 +17,6 @@ import csv
 import importlib.util
 import json
 import re
-from importlib.resources import files
 from pathlib import Path
 
 import pytest
@@ -29,7 +28,7 @@ from tests.unit.test_fixture_provenance import load_fixture_rows
 
 ROOT = Path(__file__).resolve().parents[2]
 CENSUS = ROOT / "evidence/2026-11-19-apac-ap-natjur"
-CNV = files("omnisus").joinpath("data/dicionarios/sources/cnv")
+CNV = ROOT / "sources" / "cnv"
 # Dataset -> the fixture that publishes the field, the file prefix, and the lines on which
 # the dataset's own DEF writes AP_NAT_JUR (None: the DEF has no line for the field).
 BOUND = {

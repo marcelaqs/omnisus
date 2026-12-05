@@ -18,7 +18,7 @@ from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import parse_cnv, range_keys
 from omnisus.transforms.dictionaries import Uncovered, decode_coverage, load_dicionario
 
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = Path(__file__).resolve().parents[3] / "sources" / "cnv"
 VINCULOS = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
 
 # (dataset, fixture) -> every (field, value, rows) that no x-decode key matches exactly.

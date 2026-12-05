@@ -9,7 +9,7 @@
 #
 # Em `fontes`, `codigos` lista os códigos que aquela fonte cita. A união de `codigos`
 # tem de ser exatamente as chaves de x-decode. Uma fonte com `membro` é um CNV
-# empacotado em data/dicionarios/sources/cnv/; o gerador confere que cada código
+# guardado em sources/cnv/, na raiz do repositório; o gerador confere que cada código
 # está no CNV. O branco ('') só entra onde a página o nomeia ("0 ou branco").
 #
 # `revisado_em` é o `checked_at` de toda claim `/field/codes` gerada deste bloco:

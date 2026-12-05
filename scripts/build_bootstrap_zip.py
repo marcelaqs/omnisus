@@ -3,12 +3,12 @@
     uv run python scripts/build_bootstrap_zip.py
 
 Every source is a file of ``SIM/CID10/TABELAS`` registered in
-``sources/registry.json``, plus the packaged ``sources/cnv/sim/CBO2002.CNV`` and
-``sources/cnv/sim/CID10-grup_d.cnv``. Two newer registered files fill what the
-TABELAS (CADMUN of 2011, CID10 of 2020) lack: the six municipalities CADMUN does not
+``sources/registry.json``, plus the TabWin members ``sources/cnv/sim/CBO2002.CNV`` and
+``sources/cnv/sim/CID10-grup_d.cnv`` of the repository root. Two newer registered files
+fill what the TABELAS (CADMUN of 2011, CID10 of 2020) lack: the six municipalities CADMUN does not
 have, from ``tb_municip.dbf`` of the DATASUS territorial base, and every CID-10 code of
 ``tb_cid.txt`` of the SIGTAP that ``CID10.DBF`` does not have. Each download, and each
-packaged member, must match its registered SHA-256, else the build stops. The zip carries
+TabWin member, must match its registered SHA-256, else the build stops. The zip carries
 one Parquet file per table and ``manifest.json`` (table -> rows and sources).
 
 ``main`` reads the sources from the server; :func:`assemble` builds the zip from sources
@@ -37,7 +37,7 @@ from omnisus.transforms.cnv import cnv_map, parse_cnv
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "src" / "omnisus" / "data" / "auxiliares-bootstrap.zip"
-CNV = ROOT / "src" / "omnisus" / "data" / "dicionarios" / "sources" / "cnv"
+CNV = ROOT / "sources" / "cnv"
 TABELAS = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/"
 TERRITORIAL = "ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip"
 SIGTAP = (
@@ -212,7 +212,7 @@ def aux_municipios(rows: list[dict[str, Any]], territorial: list[dict[str, Any]]
 
 
 def _member(path: str) -> tuple[bytes, dict[str, str]]:
-    """A packaged CNV after checking it against vinculos.json, with its manifest source."""
+    """A TabWin CNV after checking it against vinculos.json, with its manifest source."""
     raw = (CNV / path).read_bytes()
     member = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))["membros"][path]
     if hashlib.sha256(raw).hexdigest() != member["sha256"]:
