@@ -4,7 +4,7 @@ profile: tabular-data-resource
 # Gerado do header DBF REAL (AMRR2401.dbf), nao do informe tecnico.
 # latin-1 obrigatorio: cifra do CNS usa 0x7B-0x84 (0x81 quebra cp1252).
 encoding: latin-1
-x-version: "0.7.0"
+x-version: "0.8.0"
 schema:
   fields:
     - name: ap_mvm
@@ -453,26 +453,35 @@ schema:
       type: string
       label: Gestante
       x-decode:
-        N: Nao - (O paciente é gestante)
+        N: Não
         S: Sim - (O paciente é gestante)
       x-metadata:
         claims:
         - target: /field/codes
-          value_sha256: 474c297985a8a534de4789bf8e17b596e877fb22414892619b3874cbce15e2c3
-          status: conflicting
-          checked_at: '2026-09-21'
-          method: cnv-parse
-          reviewer: scripts/metadados/gerar_decode_cnv.py
+          value_sha256: 2fd697448cc6e01153fe38a1290089596faf4c4a8d0b5889397ca9226aa80f66
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: cnv-read
+          reviewer: marcelaqs
           evidence:
           - source_id: sia-tab-e5812b51d802
             pages: []
             locator: 'APAC_Medicamentos.DEF: XPaciente Gestante, AM_GESTANT, 1, CNV/GESTANTE.CNV; CNV/GESTANTE.CNV'
-          note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+          - source_id: siasus-70fe69dbd4cf
+            pages:
+            - 7
+            locator: 'leiaute do AMufaamm.dbf (Laudo de Medicamentos), seq. 50: "AM_GESTANT CHAR (1) Indicador de Gestante
+              (S = Sim; N = Não)"'
+          note: 'Mapa mantido à mão, como o de locnasc no SINASC. ''S'' é a linha de GESTANTE.CNV, como o CNV a escreve.
+            ''N'' tem o rótulo do Informe Técnico SIASUS 2019-07, "Não": GESTANTE.CNV escreve "Nao - (O paciente é
+            gestante)", que contradiz o código, e a fixture sia_am_rr_2024_01_mini.dbc traz ''N'' em 841 pacientes do
+            sexo masculino (issue cnv-difere-do-mapa-anterior). tests/unit/test_codes_claims.py compara o mapa com o
+            GESTANTE.CNV empacotado. A revisora conferiu o Informe em 2026-12-03.'
         issues:
         - id: cnv-difere-do-mapa-anterior
-          status: open
+          status: resolved
           description: 'Mapa anterior sem fonte substituído pelo CNV: ''S'' era ''Sim'', CNV ''Sim - (O paciente
-            é gestante)''; ''N'' era ''Não'', CNV ''Nao - (O paciente é gestante)''. Em 2026-11-26 a revisora marcelaqs: o GESTANTE.CNV rotula ''N'' como ''Nao - (O paciente é gestante)'', que contradiz o próprio código; o ''Não'' do mapa anterior é o sentido certo. Medido na fixture sia_am_rr_2024_01_mini.dbc (AMRR2401.dbc inteiro, 2.083 linhas): am_gestant é ''N'' em 2.075 e ''S'' em 8; das ''N'', 1.234 têm ap_sexo ''F'' e 841 têm ''M''; as 8 ''S'' têm ap_sexo ''F''. Linhas de pacientes do sexo masculino trazem ''N'', então ''N'' não pode significar gestante. Fica aberto: o mapa vem do CNV, e corrigir o rótulo do CNV cabe ao mantenedor.'
+            é gestante)''; ''N'' era ''Não'', CNV ''Nao - (O paciente é gestante)''. Em 2026-11-26 a revisora marcelaqs: o GESTANTE.CNV rotula ''N'' como ''Nao - (O paciente é gestante)'', que contradiz o próprio código; o ''Não'' do mapa anterior é o sentido certo. Medido na fixture sia_am_rr_2024_01_mini.dbc (AMRR2401.dbc inteiro, 2.083 linhas): am_gestant é ''N'' em 2.075 e ''S'' em 8; das ''N'', 1.234 têm ap_sexo ''F'' e 841 têm ''M''; as 8 ''S'' têm ap_sexo ''F''. Linhas de pacientes do sexo masculino trazem ''N'', então ''N'' não pode significar gestante. Resolvido em 2026-12-03: o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf, p. 7, leiaute do AMufaamm.dbf, seq. 50) dá ''S = Sim; N = Não''. ''N'' recebe o rótulo ''Não'', e o mapa de AM_GESTANT passa a ser mantido à mão, fora dos campos que scripts/metadados/gerar_decode_cnv.py gera (sem_cnv em sources/cnv/vinculos.json).'
     - name: ap_natjur
       type: string
       label: Ap natjur

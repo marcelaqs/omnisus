@@ -102,7 +102,8 @@ outro modo. O campo sai dos que o gerador escreve; a afirmação traz uma evidê
 fonte, e a nota diz qual código vem de qual. É o caso de `espec` no RD e no
 RJ do SIH (as linhas de `LEITOS.CNV` e o `17` da Portaria SAES/MS nº 245/2020) e de
 `locnasc` no SINASC (as linhas de `LOCOCOR.CNV` e o `5` do manual de preenchimento da DN e do
-SINASC - Estrutura).
+SINASC - Estrutura) e de `am_gestant` na APAC de medicamentos do SIA (a linha `S` de
+`GESTANTE.CNV` e o `N` do Informe Técnico SIASUS 2019-07).
 
 `verified_in_source` **não confirma** vigência nos dados. A dimensão separada
 `applicability.status` pode ser `unknown`, `confirmed`, `conflicting` ou
