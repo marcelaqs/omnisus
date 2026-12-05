@@ -19,15 +19,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: de8a17efd50a98e04a0fb09121b112f4b57be9dbe43233763a9f6943efd90169
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-anterior-13cabba0b9a1
             pages: [1]
             locator: 'NUMERODO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. As edições de 07/2025 e 12/2019 não listam NUMERODO; a descrição é a da estrutura do arquivo de Mortalidade 2006. O dicionário da tabela DOM (sim-dom-fb396a277981, p. 1) diz só ''Número da DO''; a estrutura até 2005, no mesmo PDF de 2006 (p. 5), repete o texto de 2006.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. As edições de 07/2025 e 12/2019 não listam NUMERODO; a descrição é a da estrutura do arquivo de Mortalidade 2006. O dicionário da tabela DOM (sim-dom-fb396a277981, p. 1) diz só ''Número da DO''; a estrutura até 2005, no mesmo PDF de 2006 (p. 5), repete o texto de 2006.'
         issues:
         - id: absent-in-audited-snapshot
           status: open
@@ -91,15 +91,15 @@ schema:
           note: 'A edição de 12/2019 escreve 1, 2, 3 e 9, como o x-decode; as de 06/2025 e 07/2025 escrevem 01, 02 e 03 (e 9) para um campo de 1 caractere. Os rótulos são abreviações do texto.'
         - target: /field/description
           value_sha256: fd1e53ff65f8f7987c099ba78065ce3dcbda0bcbf2dd39818c2054c39e46c65e
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b014389eca62
             pages: [6]
             locator: 'ORIGEM, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A edição de 07/2025 lista ORIGEM (p. 5) com a coluna Descrição vazia; a descrição é a da edição de 12/2019.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A edição de 07/2025 lista ORIGEM (p. 5) com a coluna Descrição vazia; a descrição é a da edição de 12/2019.'
     - name: tipobito
       type: integer
       label: Tipo do óbito
@@ -123,15 +123,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 045ecea71d3f7dc088d2d51ce9b326d96740dc16132bd6a9a2f7fab817d4e1f4
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [1]
             locator: 'TIPOBITO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -188,15 +188,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 43be00e33c963e61dd10e140e6831208df4f6e3a4fa1683d608afdf998a50341
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [1]
             locator: 'DTOBITO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: horaobito
       type: string
       label: Hora do óbito
@@ -205,15 +205,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 84a0eac597d5a767373c24fb6c9293d2a1ec97c0e696e7150df2a24c7b0bb4bb
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [1]
             locator: 'HORAOBITO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: horaobito-formato-diverge-do-pdf
           status: open
@@ -226,15 +226,19 @@ schema:
         claims:
         - target: /field/description
           value_sha256: b8e7adc618bd1626cf422e584e49d50736b04b14c87b852a41ae67dbf53354f2
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [1]
             locator: 'NATURAL, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A descrição anterior, sem fonte, dizia ''Município/UF de naturalidade. Se estrangeiro, código do país.'''
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A descrição anterior, sem fonte, dizia ''Município/UF de naturalidade. Se estrangeiro, código do país.'''
+        issues:
+        - id: natural-descricao-diverge-do-tamanho
+          status: open
+          description: 'O Estrutura_do_SIM_2025.pdf (p. 1) descreve NATURAL como ''Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País'' e declara o campo com 3 caracteres numéricos (Caracter 3, Números). Três dígitos não guardam um município: o código do município de naturalidade fica em CODMUNNATU. Nenhuma fonte registrada descreve o código de 3 dígitos; a descrição fica a do documento. Aberto em 2026-12-03 na revisão humana de marcelaqs (#184).'
     - name: codmunnatu
       type: string
       label: Município de naturalidade
@@ -246,15 +250,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: d5f754a9025de1c50eb643574a117db39bb8ca177aa39069fbb0ad3ea05be77f
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [1]
             locator: 'CODMUNNATU, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtnasc
       type: date
       label: Data de nascimento
@@ -306,15 +310,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 15bf824b6d7d34120d931da54148d3d7a74beb55c12296d48b5f4499235fb775
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [1]
             locator: 'DTNASC, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: idade
       type: string
       label: Idade
@@ -323,15 +327,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 784172523d10ebc7a273edf44d08c832cd2290d7b54c02c057c9a843b9a326ff
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [2]
             locator: 'IDADE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         physical_name: IDADE
         unit: encoded
         derivation:
@@ -424,15 +428,15 @@ schema:
           note: Applies only to audited source identities.
         - target: /field/description
           value_sha256: 67eafe022cb2a4f6c6f34e5325ac08d5bf40288c802e833f6464e759d1e90bb6
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [2]
             locator: 'SEXO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: racacor
       type: integer
       label: Raça/cor
@@ -460,15 +464,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 500201f66820f9f7c6718e75c9ae876b0b7d70d94eaa5966e31bb74a8b15fdbb
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [2]
             locator: 'RACACOR, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -503,15 +507,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 65d9e757c4272726466e72543570286f4333d9b8721ebaff5f08ebc2a9c5cf3a
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [2]
             locator: 'ESTCIV, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -545,15 +549,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: ae53d9135ffdf30d7fe2a6d6f07d87db72ae429e92ddf4ad228ce7bc37552fdd
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
             locator: 'ESC, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -587,15 +591,15 @@ schema:
           note: 'Códigos e rótulos como o documento os escreve. O ESCSERIE.CNV (OBITOS_CID10_TAB.zip, tabdo, tabinf e tabmat) traz os mesmos sete códigos, com outra grafia e ''N Inf'' para o branco, que este mapa não rotula. Os rótulos anteriores estão no issue esc2010-rotulo-diverge-do-pdf.'
         - target: /field/description
           value_sha256: 500f9ded1778914aba57053629d78cb7e969167a7fd44f8c34bb2026dda5faca
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [2]
             locator: 'ESC2010, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: esc2010-rotulo-diverge-do-pdf
           status: resolved
@@ -632,15 +636,15 @@ schema:
           note: Mapa do CNV.
         - target: /field/description
           value_sha256: e2a0a4b56401eb63db679c433cc9c4092fd60bbdd9191dac5c528b4778c58371
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [2]
             locator: 'SERIESCFAL, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: def-liga-por-linha-x
           status: open
@@ -683,15 +687,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 9d28c4c99ec595be53990038647a8d0677825d9ce046db36cc57b2fb100506fd
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'ESCFALAGR1, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -731,15 +735,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: ca072d78a6013b3d94582a2dcb586b7e191947228ba9c71bdbeddebc80797fc1
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
             locator: 'CODMUNRES, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
 
     # ========================================================================
     # Bloco IV — Local de Ocorrência
@@ -771,15 +775,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 4d397d3641667b21633c78ddbe9efa2468b427648c030857c68632844c9018e9
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
             locator: 'LOCOCOR, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -837,15 +841,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 44b9888c8aeaedef2c121f5d5ea20deb12bb42e3c17ab71df19d09643b19e8ae
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
             locator: 'CODMUNOCOR, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
 
     # ========================================================================
     # Bloco V — Óbito Fetal / Menores de 1 Ano
@@ -858,15 +862,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 64485c79784c4f98e42ae2cdc97a16e371617bf7075ef87fb97ace65dd86ef9f
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
             locator: 'IDADEMAE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: escmae2010
       type: string
       label: Escolaridade da mãe (2010)
@@ -894,15 +898,15 @@ schema:
           note: 'Códigos e rótulos como o documento os escreve. O ESCSERIE.CNV (OBITOS_CID10_TAB.zip, tabdo, tabinf e tabmat) traz os mesmos sete códigos, com outra grafia e ''N Inf'' para o branco, que este mapa não rotula. Os rótulos anteriores estão no issue escmae2010-rotulo-diverge-do-pdf.'
         - target: /field/description
           value_sha256: 258b626e58f750cecaf7b2ba71a73a1502a7d409179fd1e237a264aeacb992dd
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
             locator: 'ESCMAE2010, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: escmae2010-rotulo-diverge-do-pdf
           status: resolved
@@ -939,15 +943,15 @@ schema:
           note: Mapa do CNV.
         - target: /field/description
           value_sha256: d662c0964603bdf5b70acfb636e63a5ca73c3ddf66430c8bca0f2eb81b838e26
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
             locator: 'SERIESCMAE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: def-liga-por-linha-x
           status: open
@@ -983,15 +987,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 3073b9561674db6ce979d39a4629575774951c5e5234d4284c138f90b19cc413
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'ESCMAE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1033,15 +1037,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 1ac4752412328f642fbfd4904bd0adf8fb158b3a0a6ab7798918fcf0d7f798bd
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'ESCMAEAGR1, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1067,49 +1071,49 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 1ebb1bdf4708a1469609df2c0165166f22da38ef4268f9f3f5042f7b11da75d9
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
             locator: 'OCUPMAE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: qtdfilvivo
       type: integer
       label: Filhos nascidos vivos
-      description: "Número de filhos vivos."
+      description: "Número de filhos tidos nascidos vivos."
       x-metadata:
         claims:
         - target: /field/description
-          value_sha256: 50f9cac101e833e98b8b059806d9076e0ab6152cb8783e171a5f9e86a5e510e8
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: d426bb9cd2c918b9eadc3f1720680e47ec49ef77fcbfe4a2b62b7186b50a598f
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
-            locator: 'QTDFILVIVO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+            locator: 'QTDFILVIVO, colunas Descrição e Nome do campo ("Número de filhos tidos (nascidos vivos)")'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 1): o texto do documento foi completado com o nome do campo, que diz o que o campo conta. Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: qtdfilmort
       type: integer
       label: Filhos mortos
-      description: "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
+      description: "Número de filhos tidos mortos (perdas fetais e abortos). Não incluir a criança cujo óbito se notifica na respectiva DO."
       x-metadata:
         claims:
         - target: /field/description
-          value_sha256: dab12b5d44e270d5ca017f3da679bb9624e9629c0e52f1855084b2c5d182dcfc
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: ec1dcb66f0cbbb5ac325a3b7b3ba742b205819c9b769b11838c222182005d0c1
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [3]
-            locator: 'QTDFILMORT, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+            locator: 'QTDFILMORT, colunas Descrição e Nome do campo ("Número de filhos tidos (perdas fetais/aborto)")'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 1): o texto do documento foi completado com o nome do campo, que diz o que o campo conta. Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: semagestac
       type: integer
       label: Semanas de gestação
@@ -1118,19 +1122,19 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 0dd1a4a784933774ccaf93a1e44df3be8e4f3facf6bc3c0f6c35f1de0fbb9276
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
             locator: 'SEMAGESTAC, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 1). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: gestacao
       type: string
       label: Gestação (faixas)
-      description: "Faixas de semanas de gestação."
+      description: "Faixas de semanas de gestação (formulário antigo)."
       x-decode:
         ? ''
         : N inf
@@ -1155,16 +1159,16 @@ schema:
             locator: 'Obito_1996_CID10.def: XSemanas Gestação, GESTACAO, 1, SEMANAS.CNV; OBITOS_CID10_TAB/tabdo/SEMANAS.CNV'
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
-          value_sha256: f2fb0d0816dcb0a54985dde3375164bb768c150b59d8b5a16db5c7837761fcb5
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: 643fb255f4201395ad13865a527faaadf6f1350a298f96666e502ff0a0a53824
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [9]
-            locator: 'GESTACAO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+            locator: 'GESTACAO, coluna Descrição e nome do campo, que diz "(formulário antigo)"'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 1): acrescentado o ''(formulário antigo)'' que o documento escreve no nome do campo. Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1198,15 +1202,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: aea102bd6174f690c710e87af9847b1b25c889a4ed949de2fe7968fcff402cf6
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
             locator: 'GRAVIDEZ, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1237,15 +1241,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: f127b800637f5130d01be64523200029579983285705926494cffd2c79265e73
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
             locator: 'PARTO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1276,15 +1280,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 0c491f0b9b96a44aead9981cee7da84967c80bf1c02b46f3f02b8bcc794d3fb8
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
             locator: 'OBITOPARTO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1297,15 +1301,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 3dab5525e457adaec3cc31365f4e4646544ca416447c845afa0c234753e40d59
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
             locator: 'PESO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A descrição anterior, sem fonte, trazia ''(óbito fetal/menor 1 ano)'', que o documento não diz.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A descrição anterior, sem fonte, trazia ''(óbito fetal/menor 1 ano)'', que o documento não diz.'
 
     # ========================================================================
     # Bloco VI — Condições e Causas do Óbito
@@ -1313,7 +1317,7 @@ schema:
     - name: tpmorteoco
       type: string
       label: Morte durante gestação/puerpério
-      description: "Situação gestacional ou pós-gestacional em que ocorreu o óbito."
+      description: "Situação gestacional ou pós-gestacional em que ocorreu o óbito. Deve ser preenchido no óbito de mulher em idade fértil."
       x-decode:
         ? ''
         : N Inf
@@ -1338,16 +1342,16 @@ schema:
             locator: 'Obito_1996_CID10.def: X*Ob Mulher id Fert, TPMORTEOCO, 1, OMUFER.CNV; OBITOS_CID10_TAB/tabdo/OMUFER.CNV'
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
-          value_sha256: 36d25e1c64c9da296cfd2f4cd58e0f3fca2b26d6d465e2f557078308c128b809
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: 4c25d481f149c66661baddcc9ac84ef8aecea754329bfd4252fa90a6eb75d227
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
-            locator: 'TPMORTEOCO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+            locator: 'TPMORTEOCO, colunas Descrição e Características ("Deve ser preenchido em caso de óbito de mulher fértil")'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 2): o texto do documento foi completado com a coluna Características. Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1380,15 +1384,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 35ca3db7567208703083341b99163ec2f4ddb51c74fabeeb099263b95dab5ddf
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'OBITOGRAV, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1420,15 +1424,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 7c46e64bcff475afd763c9332523277172c8630acb195f6254d2d3604fc96139
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'OBITOPUERP, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1455,15 +1459,15 @@ schema:
           note: 'Códigos do PDF iguais aos do x-decode; os rótulos são abreviações do texto do PDF.'
         - target: /field/description
           value_sha256: cd3da60e01ca5733d70eb8ef07306e40758c9ca6a228dec52b2bead19104bdca
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
             locator: 'ASSISTMED, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: exame
       type: string
       label: Exame
@@ -1489,15 +1493,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 777a705d94dcba8ac253d6879b7f97d108113fc32fb13f578e5933595b0ccc09
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'EXAME, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1527,15 +1531,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 74de7a6f84b9a4e8270ccab1d34fd47886453950d26b99b36cdb640e3f4c0942
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'CIRURGIA, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1565,15 +1569,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: b4774bb71de9c7ebb0c5094ef338434d6937ccaeab499a2c98395d8d55e799f0
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [4]
             locator: 'NECROPSIA, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1610,35 +1614,35 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 745a84fed7965a510c072fd9d74ba09626d9c732d8ed862b2184629ec5d970b5
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
             locator: 'LINHAII, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: causabas
       type: string
       label: Causa básica
-      description: "Causa básica da DO."
+      description: "Causa básica da DO, após a resseleção. A causa básica informada antes da resseleção está em CAUSABAS_O."
       constraints: { required: true, pattern: "^[A-Z]\\d{2}\\.?\\d?$" }
       foreignKeys:
         - { fields: causabas, reference: { resource: aux_cid10, fields: codigo } }
       x-metadata:
         claims:
         - target: /field/description
-          value_sha256: 01e75527cb5fbb66b17cc05034cacbb4e3b4f4775a9848f330fdffab3dfdbda5
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: 476ee255f48eb59ea546ac62775f7cec25e966ba6ad03ca84ba50a8a3b43389a
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
-            locator: 'CAUSABAS, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+            locator: 'CAUSABAS, coluna Descrição (p. 5); CAUSABAS_O, "Causa básica informada antes da resseleção" (p. 6)'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 2): o texto do documento foi completado com a descrição de CAUSABAS_O (p. 6). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
 
     # ========================================================================
     # Bloco VII — Médico Atestante
@@ -1671,15 +1675,15 @@ schema:
           note: Mapa do CNV. O conflito com o Estrutura do SIM no código 1 foi encerrado em 2026-11-25; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: a5e2105c0567a798a51fb23958dba37e03843c089a6af0077199569c446adc11
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
             locator: 'ATESTANTE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1695,15 +1699,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 0f85f4a676d9c3208986b381cb077e9e23c4f4c487592d8dfd714a5e9da278ab
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
             locator: 'COMUNSVOIM, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtatestado
       type: date
       label: Data do atestado
@@ -1759,15 +1763,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 8fdadc5fbe27131cd25602fddd768ca8b33f484bdb585d0de4b4215941f9b05c
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
             locator: 'DTATESTADO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: circobito
       type: string
       label: Circunstância do óbito
@@ -1795,15 +1799,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 3d26ad19d5df4e900528de1a324bb9ad551d26a1d0fcfeff8d56cf565db2d052
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
             locator: 'CIRCOBITO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1834,15 +1838,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 12e4d305ea8202e41e20e302f3000e2e3830e4bbb1960549bb4c77a8e8ebd061
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
             locator: 'ACIDTRAB, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1850,7 +1854,7 @@ schema:
     - name: fonte
       type: string
       label: Fonte da informação
-      description: "Fonte de informação utilizada para o preenchimento dos campos 48 e 49."
+      description: "Fonte de informação utilizada para o preenchimento dos campos 48 e 49 da DO: tipo de morte não natural (CIRCOBITO) e acidente de trabalho (ACIDTRAB)."
       x-decode:
         ? ''
         : N Inf
@@ -1873,16 +1877,16 @@ schema:
             locator: 'Obito_1996_CID10.def: XFonte Informac, FONTE, 1, FONTINFO.CNV; OBITOS_CID10_TAB/tabdo/FONTINFO.CNV'
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
-          value_sha256: 915b57eaff90d8844e3c9af8a7d51ea8a31fdff07d91d924c3ef55c3954f0ce1
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: a5f5429f4dd9991e05e05b980d21467bd78251ce020e1e22dbfef5d9f9c547f0
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [5]
-            locator: 'FONTE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+            locator: 'FONTE, coluna Descrição; os campos 48 ("48 - Tipo", CIRCOBITO) e 49 ("49 - Acidente do trabalho", ACIDTRAB) na coluna Nome do campo da mesma página'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 2): o texto do documento foi completado com os campos 48 e 49, como a coluna Nome do campo da mesma página os nomeia. Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1891,7 +1895,7 @@ schema:
     - name: tpobitocor
       type: string
       label: Momento da ocorrência do óbito materno
-      description: "Momento da ocorrência do óbito."
+      description: "Momento da ocorrência do óbito, registrado na ficha de investigação de óbito materno."
       x-decode:
         "": "Não investigado"
         "1": "Durante a gestação"
@@ -1931,16 +1935,16 @@ schema:
               circunstancias anteriores, Branco - Não investigado'
           note: Branco é o código vazio, como a ingestão grava um campo C em branco.
         - target: /field/description
-          value_sha256: afb394c94eaa8fdcb291fbcedecdcac91c3387462b5e88f5f6043dc122ec1dd8
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: bbbc31078ff65d6d90acf3db6338d026a2ca7919a0def5cd5c0d7f1bd29700ff
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b014389eca62
             pages: [8]
-            locator: 'TPOBITOCOR, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A edição de 07/2025 lista TPOBITOCOR (p. 7) com a coluna Descrição vazia; a descrição é a da edição de 12/2019.'
+            locator: 'TPOBITOCOR, colunas Descrição e Características ("Ficha de investigação de óbito materno")'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 3): o texto do documento foi completado com a coluna Características. Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A edição de 07/2025 lista TPOBITOCOR (p. 7) com a coluna Descrição vazia; a descrição é a da edição de 12/2019.'
 
     # ========================================================================
     # Investigação
@@ -1969,15 +1973,15 @@ schema:
           note: Mapa do CNV, com as chaves que os arquivos gravam. Os conflitos com o Estrutura do SIM e com o mapa anterior foram encerrados em 2026-11-25; texto nos issues tppos-codigos-divergem-do-pdf e cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: e5c350acaa9926c1dbae45cfbdcf1829e09f011649a1702314acd42578a668b0
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'TPPOS, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: tppos-codigos-divergem-do-pdf
           status: resolved
@@ -2038,15 +2042,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 080360bd6c9869adfe032f171857ad158716ccf66b9b3895b9673f2a81f67227
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'DTINVESTIG, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: causabas_o
       type: string
       label: Causa básica original
@@ -2057,15 +2061,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: b2e4fba59cd047f03500502f6d4f90096c2229dc95d5b775e633c69a7afae791
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'CAUSABAS_O, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. O documento tem uma segunda linha CAUSABAS_O, na p. 8, com a descrição ''Causa básica Original''.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. O documento tem uma segunda linha CAUSABAS_O, na p. 8, com a descrição ''Causa básica Original''.'
     - name: fonteinv
       type: string
       label: Fonte de investigação
@@ -2097,15 +2101,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 77794d725cf8d3aa1924a45575a9b03309801d42d9f8b173fee3bfb3825ced0b
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'FONTEINV, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -2166,15 +2170,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 867183c910216dead44a7a920684bfbe7de20557c60feb019aa059a67de9ad68
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'DTCADINV, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtconinv
       type: date
       label: Data conclusão investigação
@@ -2226,15 +2230,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 3064591916f37d05c44dfca8d3323d4e750ef0c417dea0ed712af2660bf1697a
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'DTCONINV, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: fontes
       type: string
       label: Fontes (combinado)
@@ -2243,15 +2247,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: af874b72959807c4fabf6da03d7d4470e11fe96df89b6fb125b3f83e3b819ab1
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'FONTES, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: fontesinf
       type: string
       label: Fontes de informação
@@ -2305,15 +2309,15 @@ schema:
             publicadas.
         - target: /field/description
           value_sha256: c6563c15ee1b4a3511f231a4296d54d66d6c5b80b8289a94b14e4155d75918d5
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'TPRESGINFO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: tpnivelinv
       type: string
       label: Nível investigador
@@ -2343,15 +2347,15 @@ schema:
           note: 'Códigos do PDF iguais aos do x-decode; os rótulos são abreviações do texto do PDF.'
         - target: /field/description
           value_sha256: 8fae1b7bd99dd2a625e464e6cc4b2199cb6fe5cea66ba80d1e3c9cf13fd0438b
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'TPNIVELINV, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtcadinf
       type: date
       label: Data cadastro informação
@@ -2403,15 +2407,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 354240cfad77f84dd68ad47827830eec3616197c2ec85b534aa1dd0fca47c612
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'DTCADINF, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: morteparto
       type: string
       label: Morte/parto (pós-investigação)
@@ -2439,15 +2443,15 @@ schema:
           note: 'Códigos do PDF iguais aos do x-decode; os rótulos são abreviações do texto do PDF.'
         - target: /field/description
           value_sha256: 437422721b2307c9a1488ca493dd693ec85b6a08370a195caadd574bdb1e0818
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'MORTEPARTO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtconcaso
       type: date
       label: Data conclusão do caso
@@ -2499,15 +2503,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 69f22f1effb860ccec75c27cef6f4a19c4412d952ef043bc107d4c7e01ab302a
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'DTCONCASO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: altcausa
       type: string
       label: Alteração de causa
@@ -2531,15 +2535,15 @@ schema:
           note: 'Códigos do PDF iguais aos do x-decode; os rótulos são abreviações do texto do PDF.'
         - target: /field/description
           value_sha256: b0d58782250a8e2a3535e12f82bb3a92244a0a0e83cc62ee5adf1bf1da450af5
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [8]
             locator: 'ALTCAUSA, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: causamat
       type: string
       label: Causa materna
@@ -2550,15 +2554,19 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 055ddd4d53f4c0d17348088501d8b9a13d420fa313759f7f27efb6e75091db62
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'CAUSAMAT, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+        issues:
+        - id: causamat-descricao-diverge-do-cnv
+          status: open
+          description: 'O Estrutura_do_SIM_2025.pdf (p. 6) descreve CAUSAMAT como ''CID da causa externa associada a uma causa materna'', e o dicionário da tabela DOM (sim-dom-fb396a277981) como ''Causa externa associada a uma causa materna''. Mas o nome de tabulação que o mesmo dicionário DOM dá ao campo é ''Matern Assoc C Ext'' (materna associada a causa externa), e o CAUSAMAT1.cnv que o DEF liga ao campo (OBITOS_CID10_TAB.zip, tabdo) rotula só códigos maternos: O93.0 a O93.9 e a chave 0987. Os dois lados sugerem que o campo guarda a causa materna associada a uma causa externa, o contrário do texto. A descrição fica a do documento até uma fonte dizer o que o campo guarda. Aberto em 2026-12-03 na revisão humana de marcelaqs (#184).'
 
     # ========================================================================
     # Administrativos
@@ -2571,15 +2579,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 744fb92f5f2ad7e45636cbe15896697c84a8906505ac63715b378f9a881455b8
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'NUMEROLOTE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtcadastro
       type: date
       label: Data do cadastro
@@ -2631,19 +2639,19 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 7e7f0f41cf60a02aa863d2aa3bc124591d7d264c77ea6f2deecfb565887507a8
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'DTCADASTRO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: stcodifica
       type: string
       label: Status codificação
-      description: "Status de instalação."
+      description: "Status de instalação: se a instalação é codificadora (S) ou não (N)."
       x-decode:
         ? ''
         : N Inf
@@ -2663,16 +2671,16 @@ schema:
             locator: 'Obito_1996_CID10.def: XTp instal SCB, STCODIFICA, 1, CODIFICA1.CNV; OBITOS_CID10_TAB/tabdo/CODIFICA1.cnv'
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
-          value_sha256: 3f5546d76ea3b144e90de3565494f017b09ff4f2cdfe986a3035df2e3369d4c2
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          value_sha256: fadeea77890f525fb86cf2a55c5b69384f66f25a175ee6a65466f0ecc25c6b12
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
-            locator: 'STCODIFICA, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+            locator: 'STCODIFICA, colunas Descrição e Valores válidos ("Se codificadora (valor: S) ou não (valor: N)")'
+          note: 'Revisão humana de marcelaqs em 2026-12-03 (#184, bloco 3): o texto do documento foi completado com a coluna Valores válidos. Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -2698,15 +2706,15 @@ schema:
           note: 'Códigos do PDF iguais aos do x-decode; os rótulos são abreviações do texto do PDF.'
         - target: /field/description
           value_sha256: 4730246174647bf3f31bbf856f09f92637140ed987bc30bdf30006d56cc6d7d2
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'CODIFICADO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: versaosist
       type: string
       label: Versão do sistema
@@ -2715,15 +2723,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: e361a8b45aae526b770db4830ce800dd2cfee56549cb30b63cc66264b68d5574
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'VERSAOSIST, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: versaoscb
       type: string
       label: Versão SCB
@@ -2766,15 +2774,15 @@ schema:
           note: Mapa do CNV.
         - target: /field/description
           value_sha256: 88846ceb368f5107096bb51c8a4ae851a503d9b9eed0afcb72d7b088361ff57d
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'VERSAOSCB, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtrecebim
       type: date
       label: Data recebimento
@@ -2826,15 +2834,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: 53299ede922d1212d95258a40024ccf14f088612a8dd8b27fd0a896296efc31e
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'DTRECEBIM, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: atestado
       type: string
       label: Atestado (texto)
@@ -2843,15 +2851,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 5e8132d2168b1eb4e59b7dcbfba0b96fb5f14131d663e31b910bea04c56c9dec
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'ATESTADO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: dtrecoriga
       type: date
       label: Data recebimento original
@@ -2903,15 +2911,15 @@ schema:
           note: Applicability restricted to exact audited source identities.
         - target: /field/description
           value_sha256: ec8d9883e9911aa495589b1c4d084225d3e45b4ac82426c419fe81c89baa65ce
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'DTRECORIGA, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: opor_do
       type: integer
       label: Oportunidade da DO
@@ -2920,15 +2928,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 171c432c95a7f8af95fba9ba5228ab8f14623abd6c9214d7128d2a746da2846c
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [6]
             locator: 'OPOR_DO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: absent-in-audited-snapshot
           status: open
@@ -2941,15 +2949,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 5d4864610d8f561a2fc222b70809929447eb282133702fbfe7c6281cf7a57194
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-anterior-13cabba0b9a1
             pages: [4]
             locator: 'UFINFORM, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. As edições de 07/2025 e 12/2019 não listam UFINFORM; a descrição é a da estrutura do arquivo de Mortalidade 2006. A estrutura até 2005, no mesmo PDF (p. 7), diz ''Código da UF que informou, conforme código IBGE''.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. As edições de 07/2025 e 12/2019 não listam UFINFORM; a descrição é a da estrutura do arquivo de Mortalidade 2006. A estrutura até 2005, no mesmo PDF (p. 7), diz ''Código da UF que informou, conforme código IBGE''.'
         issues:
         - id: absent-in-audited-snapshot
           status: resolved
@@ -2964,15 +2972,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 90c9177a5a86c8505dfd654ef717ad424cbeb14355dc2df9e7a9efc1ecd95ef9
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b014389eca62
             pages: [9]
             locator: 'CB_PRE, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A edição de 07/2025 não lista CB_PRE; a descrição é a da edição de 12/2019. A estrutura de 2006 (sim-anterior-13cabba0b9a1, p. 4) diz ''Causa selecionada sem re-seleção (novo SCB)'' e o dicionário da tabela DOM (sim-dom-fb396a277981, p. 7) diz ''Causa básica informada antes da resseleção (NRESSELE)''.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. A edição de 07/2025 não lista CB_PRE; a descrição é a da edição de 12/2019. A estrutura de 2006 (sim-anterior-13cabba0b9a1, p. 4) diz ''Causa selecionada sem re-seleção (novo SCB)'' e o dicionário da tabela DOM (sim-dom-fb396a277981, p. 7) diz ''Causa básica informada antes da resseleção (NRESSELE)''.'
     - name: stdoepidem
       type: string
       label: Status DO epidemiológica
@@ -2995,15 +3003,15 @@ schema:
           note: Mapa do CNV.
         - target: /field/description
           value_sha256: f19651e805a898350df3b5e2aedaef7c1b545ab0ef64c65d3e0aa3761d7a89fc
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'STDOEPIDEM, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: stdonova
       type: string
       label: Status DO nova
@@ -3026,15 +3034,15 @@ schema:
           note: Mapa do CNV. O conflito com o mapa anterior, que não tinha claim, foi encerrado em 2026-11-18; texto no issue cnv-difere-do-mapa-anterior.
         - target: /field/description
           value_sha256: 778af9746a02501b8bc0ac8f7e50c1b11169c95db44cd1c16e3e5262da51cfbe
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'STDONOVA, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -3048,15 +3056,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 09f4b821dc41c9facc614a5fce48f4a96029936a63520576574d6222f04ca447
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'DIFDATA, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: nudiasobco
       type: integer
       label: Dias óbito-conclusão da investigação
@@ -3065,15 +3073,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 134481d2a075a267f9bd266af5f3e60b2b9f9a88cdf7016351c9b05e22c398fb
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [7]
             locator: 'NUDIASOBCO, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
     - name: nudiasobin
       type: integer
       label: Dias óbito-investigação
@@ -3082,15 +3090,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: 42bc7dbf6c5789ea710305ed7bbdab05f623b5d8546a575a0a45a458a90d4c3a
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-dom-fb396a277981
             pages: [2]
             locator: 'NUDIASOBIN, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. As edições de 07/2025 e 12/2019 não listam NUDIASOBIN; a descrição é a do dicionário da tabela DOM (investigação materna), que escreve ''Diferença a data óbito e a data cadastro da investigação, em dias''.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida. As edições de 07/2025 e 12/2019 não listam NUDIASOBIN; a descrição é a do dicionário da tabela DOM (investigação materna), que escreve ''Diferença a data óbito e a data cadastro da investigação, em dias''.'
     - name: nudiasinf
       type: integer
       label: Dias até informação
@@ -3190,15 +3198,15 @@ schema:
         claims:
         - target: /field/description
           value_sha256: e3bb01c30cb242909e535b8b3e275d604be82404b20b4094be81e697dde68226
-          status: unreviewed
-          checked_at: '2026-11-18'
-          method: 'Leitura do PDF oficial e transcrição da coluna Descrição, feita por agente; sem revisor humano'
-          reviewer: null
+          status: verified_in_source
+          checked_at: '2026-12-03'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
           evidence:
           - source_id: sim-b4195ac8e0f8
             pages: [9]
             locator: 'CB_ALT, coluna Descrição'
-          note: 'Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
+          note: 'Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo não foi conferida.'
         issues:
         - id: absent-in-audited-snapshot
           status: open
@@ -3234,7 +3242,7 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: DO
-x-version: "2.16.1"
+x-version: "2.17.0"
 
 x-analytics:
   version: 1.2.0

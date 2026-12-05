@@ -39,6 +39,44 @@
   the file keep their values and declare the issue `data-implausivel`:
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+- `sia_apac_medicamentos` 0.8.0: `am_gestant` `N` is labelled "Não", the words of the
+  Informe Técnico SIASUS 2019-07 (p. 7, AM layout, seq. 50: "S = Sim; N = Não").
+  `GESTANTE.CNV` writes `N` as "Nao - (O paciente é gestante)", which contradicts the
+  code, and `AMRR2401` gives `N` to 841 male patients. The map is kept by hand
+  (`method: cnv-read`, `sem_cnv` in `vinculos.json`), like `locnasc`; the claim is
+  `verified_in_source` and the issue `cnv-difere-do-mapa-anterior` is resolved. 2,075
+  rows of `AMRR2401` change label.
+- `aux_cid10` 2.4.0: `O987` ("Doença causada pelo vírus da imunodeficiência humana [HIV]
+  complicando a gravidez, o parto e o puerpério") enters with the text of the Ministry of
+  Health's *Protocolos de codificações especiais em mortalidade* (1st revised edition,
+  2026, `sim-1d8f5ac2aaa5`, Quadro 7 and Annex A), chapter XV, group O94-O99. The SIM
+  writes it as the underlying cause of maternal deaths, and neither `CID10.DBF` nor the
+  SIGTAP `tb_cid.txt` has it. `N181` stays out: no registered document has it (#151).
+  `scripts/build_bootstrap_zip.py` takes the code from `CID10_FROM_PROTOCOLOS` and stops
+  if a table it reads ever lists it.
+- `sim_obitos` 2.17.0 and its subsets 1.12.0 (`sim_obitos_infantis`,
+  `sim_obitos_maternos`, `sim_obitos_externos`): human review (marcelaqs) of the 81 field
+  descriptions that an agent transcribed from the SIM layout documents (#184), in three
+  blocks: identification, the deceased, residence and the mother; pregnancy, delivery,
+  care and causes; investigation and system fields. Every `/field/description` claim
+  that cites a page becomes `verified_in_source`. `qtdfilvivo` and `qtdfilmort`
+  take the words of the "Nome do campo" column ("filhos tidos nascidos vivos", "perdas
+  fetais e abortos"), and `gestacao` is marked "(formulário antigo)". `natural` keeps the
+  document's text with the issue `natural-descricao-diverge-do-tamanho`: the document
+  describes a municipality and declares 3 numeric characters. `fonte` names the DO fields
+  48 and 49 (`circobito`, `acidtrab`), `causabas` says it is the cause after reselection
+  (the one before is `causabas_o`), and `tpmorteoco` says it is filled for deaths of
+  women of reproductive age, `stcodifica` gives its S/N values and `tpobitocor` names
+  the maternal death investigation form, each from the same page of the document.
+  `causamat` keeps the documents' text ("CID da causa externa associada a uma causa
+  materna") with the issue `causamat-descricao-diverge-do-cnv`: the DOM tabulation name
+  and `CAUSAMAT1.cnv`, which lists only maternal codes, say the reverse.
+- Human review (marcelaqs) of five code maps: `sia_bpa_individualizado` 0.10.1
+  `racacor`, `ufdif` and `mndif`, which an agent had compared with the Informe SIASUS
+  2019-07 (pp. 17 and 18), become `verified_in_source`; `cnes_estabelecimentos` 2.5.1
+  `tp_unid` and `turno_at` close the conflict with the older map, which had no claim,
+  and keep the CNV (for `turno_at` the older map gave 1 to 7 other meanings; the CNV
+  gives the 01 to 07 the files write).
 - `sinan_hanseniase` 1.6.0: `dt_digita` declares the issue `data-implausivel` from the
   census of the server alone: ten values in six `HANSBR` files are later than the day the
   server dated the file (up to 8014-12-24), and none in the fixture (#285).
@@ -58,6 +96,13 @@
   give is already in the dictionary's `x-decode`. The scripts in `scripts/metadados/`,
   `scripts/build_bootstrap_zip.py` and the tests read them there. The wheel loses 184
   files (1.9 MB unpacked) and goes from 1.64 MB to 1.26 MB (#26).
+
+### Docs site
+
+- The SIA page (`docs/sources/sia.md`) says that the April 2023 race/colour rule of the
+  DATASUS report to the CIT (`sihsus-737abb0473fe`, p. 2) covers the SIA as well as the
+  SIH: code 99 is no longer accepted from the April 2023 competence on, in `ap_racacor`
+  (APAC) and `racacor` (BPA-I and psychosocial RAAS). The SIA files were not measured.
 
 ### Tests
 
