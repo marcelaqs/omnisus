@@ -21,6 +21,7 @@ from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import cnv_map, parse_cnv
 
 DICIONARIOS = Path(sus.__file__).parent / "data" / "dicionarios"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _decoded_fields():
@@ -193,7 +194,7 @@ def test_the_manual_of_the_dn_is_registered_with_the_edition_it_declares() -> No
 
 def test_the_tprobson_issue_says_the_cut_offs_are_the_writing_of_the_cnv() -> None:
     """ROBSON.CNV writes ">37sem" and "<36sem" where the older map said "≥ 37" and "< 37"."""
-    sinasc = DICIONARIOS / "sources/cnv/sinasc"
+    sinasc = ROOT / "sources/cnv/sinasc"
     robson = cnv_map(parse_cnv((sinasc / "ROBSON.CNV").read_bytes().decode("latin-1")))
     assert ">37sem" in robson["01"] and "<36sem" in robson["10"]
     field = _field("sinasc_nascidos_vivos", "tprobson")
@@ -245,7 +246,7 @@ def test_locnasc_5_takes_the_label_of_the_manual_and_the_estrutura(dbc_fixture) 
     the three sources and says which code comes from which; the field left `campos`, so
     this test is what compares the map with the CNV."""
     label = "Aldeia indígena"
-    sinasc = DICIONARIOS / "sources/cnv/sinasc"
+    sinasc = ROOT / "sources/cnv/sinasc"
     lines = (sinasc / "NASCIDO.def").read_text(encoding="latin-1").splitlines()[55:57]
     assert [[part.strip() for part in line.split(",")[1:]] for line in lines] == [
         ["LOCNASC", "1", "LOCOCOR.CNV"]
@@ -280,9 +281,9 @@ def test_locnasc_5_takes_the_label_of_the_manual_and_the_estrutura(dbc_fixture) 
     assert [(i["id"], i["status"]) for i in field["x-metadata"]["issues"]] == [
         ("cnv-difere-do-mapa-anterior", "resolved")
     ]
-    vinculos = json.loads((DICIONARIOS / "sources/cnv/vinculos.json").read_text("utf-8"))[
-        "datasets"
-    ]["sinasc_nascidos_vivos"]
+    vinculos = json.loads((ROOT / "sources/cnv/vinculos.json").read_text("utf-8"))["datasets"][
+        "sinasc_nascidos_vivos"
+    ]
     assert "locnasc" not in vinculos["campos"] and "LOCOCOR.CNV" in vinculos["sem_cnv"]["locnasc"]
 
 
@@ -296,7 +297,7 @@ def test_sttrabpart_3_stays_unlabelled_until_a_real_file_publishes_it(dbc_fixtur
         ("2", "Não"): 11824,
         ("9", "Ign"): 12,
     }
-    sinasc = DICIONARIOS / "sources/cnv/sinasc"
+    sinasc = ROOT / "sources/cnv/sinasc"
     line = (sinasc / "NASCIDO.def").read_text(encoding="latin-1").splitlines()[160]
     assert [part.strip() for part in line.split(",")[1:]] == ["STTRABPART", "1", "ANOMAL.CNV"]
     anomal = cnv_map(parse_cnv((sinasc / "ANOMAL.CNV").read_bytes().decode("latin-1")))

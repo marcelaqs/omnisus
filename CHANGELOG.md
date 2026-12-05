@@ -14,6 +14,13 @@
   date, such as the DBF `D` fields of SINAN, with or without `x-format`; before, they had
   no date statistics, which is how the years 4602 to 4616 of `HANSBR26` passed unseen.
   `pct_invalid_dates` stays `None` for them, because there is no text to convert (#287).
+- The connection that writes the lake reads `OMNISUS_DUCKDB_MEMORY_LIMIT`,
+  `OMNISUS_DUCKDB_THREADS` and `OMNISUS_DUCKDB_PRESERVE_INSERTION_ORDER` into DuckDB's
+  `memory_limit`, `threads` and `preserve_insertion_order`; unset, DuckDB's defaults
+  apply as before, and a value DuckDB rejects fails with a `ValueError` that names the
+  variable. The issue measured on 2026-10-25 that importing `DENGBR23.dbc` fitted a
+  3 GiB limit only with `2GB`, `1` and `false` together; this change did not measure
+  it again (#147).
 
 ### Dictionaries
 
@@ -42,6 +49,15 @@
   that `PRELIM/HANSBR26.dbc` was republished with other content: 10,354 records on
   2026-07-06 (the fixture, kept as the record of that file) and 18,840 in the file dated
   2026-09-29 (#286).
+
+### Packaging
+
+- The TabWin DEF, CNV and DBF members and `vinculos.json` move from
+  `src/omnisus/data/dicionarios/sources/cnv/` to `sources/cnv/` at the repository root,
+  out of the wheel and the sdist: no module of the library reads them, and each map they
+  give is already in the dictionary's `x-decode`. The scripts in `scripts/metadados/`,
+  `scripts/build_bootstrap_zip.py` and the tests read them there. The wheel loses 184
+  files (1.9 MB unpacked) and goes from 1.64 MB to 1.26 MB (#26).
 
 ### Tests
 

@@ -18,7 +18,7 @@ SUS (SIH/SUS), nos arquivos RD que o DATASUS publica um por UF e mês de process
   vêm do pacote oficial `TAB_SIH.zip`, `RD2008.DEF` → `IDENT.CNV`: 1 = Normal,
   5 = Longa permanência, e a faixa `0-9` dá "Outras/ignorado" a qualquer outro código,
   como o 3, que não tem rótulo próprio na tabela
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`). O Manual SIH 2012 diz que
+  (`sources/cnv/vinculos.json`). O Manual SIH 2012 diz que
   "Existem dois tipos de AIH: Tipo 1: internamento inicial e Tipo 5: continuidade"
   (p. 8). Na fixture de Roraima 2024-01 (`tests/fixtures/dbc/sih_rr_2024_01_mini.dbc`),
   as 3.714 AIH têm `ident` 1.
@@ -232,7 +232,7 @@ Em `sih_aih_reduzida` e `sih_aih_rejeitada`, `CONTRAC.CNV` (`contracep1` e `cont
   diz por qual data se conta a competência de uma produção. O 99 ainda aparece em
   arquivos processados depois de abril de 2023. O `RACACOR.CNV` só dá rótulo ao 99 pela faixa `00-99`,
   "Sem informação"
-  (`src/omnisus/data/dicionarios/sources/cnv/sih/CNV/RACACOR.CNV`). Na fixture de Roraima
+  (`sources/cnv/sih/CNV/RACACOR.CNV`). Na fixture de Roraima
   2024-01, `raca_cor` traz 01 (120 AIH), 02 (40), 03 (3.134), 04 (9) e 05 (411), e nenhum
   99. Em São Paulo, o 99 está em 32.488 das 193.789 AIH de 2014-12, em 27.436 das 215.766
   de 2020-01, em 4.778 das 233.649 de 2023-03, em 282 de 2023-06 e em 97 de 2025-12; nos
@@ -295,12 +295,12 @@ Em `sih_aih_reduzida` e `sih_aih_rejeitada`, `CONTRAC.CNV` (`contracep1` e `cont
 - `morte` "indica óbito", com 1 algarismo, e o documento não lista os códigos
   (Informe SIH 2016-03, p. 2); os códigos e rótulos vêm do pacote oficial
   `TAB_SIH.zip`, republicado pelo DATASUS em 2026-09-15, `RD2008.DEF` →
-  `MORTES.CNV` (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
+  `MORTES.CNV` (`sources/cnv/vinculos.json`).
 - `cid_morte` é a CID da morte (Informe SIH 2016-03, p. 3), e `cobranca` é o motivo de
   saída ou permanência (p. 2); os códigos e rótulos de `cobranca` vêm do mesmo pacote
   `TAB_SIH.zip`, `RD2008.DEF` → `SAIDAPERM.CNV` — por exemplo, 26 = permanência por
   mudança de procedimento e 31 = transferência para outro estabelecimento
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`). O motivo de saída ou
+  (`sources/cnv/vinculos.json`). O motivo de saída ou
   permanência substituiu o "Motivo de Cobrança" com efeitos operacionais a partir de
   janeiro de 2008, pela Portaria SAS/MS nº 719/2007 (arts. 2º e 8º), que define a tabela
   de motivos no art. 5º. A fixture de Roraima 2007-12

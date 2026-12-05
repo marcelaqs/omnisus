@@ -149,6 +149,28 @@ omnisus import ibge_populacao --year 2022 --census
 
 Historical estimates without a verified territorial universe are unavailable.
 
+### Memory of the lake write
+
+The connection that writes the lake (`Lake`, every import) takes three DuckDB
+settings from the environment. Unset, DuckDB's defaults apply; omnisus sets no limit
+of its own.
+
+| Variable | DuckDB setting | Example |
+| --- | --- | --- |
+| `OMNISUS_DUCKDB_MEMORY_LIMIT` | `memory_limit` | `2GB` |
+| `OMNISUS_DUCKDB_THREADS` | `threads` | `1` |
+| `OMNISUS_DUCKDB_PRESERVE_INSERTION_ORDER` | `preserve_insertion_order` | `false` |
+
+Issue #147 measured, on 2026-10-25, the import of `DENGBR23.dbc` (SINAN dengue 2023,
+1,645,956 rows) under a 3 GiB memory limit: only the three examples together finished;
+`memory_limit` alone, or with `threads=1`, was killed, and `memory_limit=1GB` with
+`preserve_insertion_order=false` failed with DuckDB's "failed to pin block". That is
+one file on one machine, not a bound for every dataset. `LakeReader`, `sus.load` and
+`sus.read` read with DuckDB's defaults.
+
+The lake does not promise any row order: sort with `ORDER BY` or `DataFrame.sort`
+when the order matters.
+
 ## Cloud target
 
 Commands that operate on a lake accept `--target/-t`; inventory does not use a

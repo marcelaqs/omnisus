@@ -25,7 +25,7 @@ CENSUS = ROOT / "evidence/2026-10-06-rd-2008-layouts/census.csv"
 DATASET = "sih_aih_reduzida"
 LAYOUTS = {"sih_rr_2024_01_mini": 5, "sih_rd_rr_2025_03_excerpt": 6}
 IT_1603 = ROOT / "evidence/2026-11-18-it-sihsus-1603-layout-rd/tabela1.csv"
-RD2008_DEF = ROOT / "src/omnisus/data/dicionarios/sources/cnv/sih/RD2008.DEF"
+RD2008_DEF = ROOT / "sources/cnv/sih/RD2008.DEF"
 OLDER_CLAIMS = {"nasc", "sexo", "dt_inter", "dt_saida", "gestor_dt", "diagsec9"}
 """Fields whose `/field/physical_type` claim predates #182 and words its locator and note
 another way; their width and status are checked like the others."""
@@ -629,11 +629,7 @@ def test_uf_zi_is_the_gestor_municipality(dbc_fixture):
     """RD2008.DEF lines 175-176 call UF_ZI 'Município gestor' (CNV/br_municgestor.cnv),
     and RDRR2401 publishes it with 6 digits, the width of a municipality code; the
     dictionary called it "UF do gestor" (#155)."""
-    def_lines = (
-        (ROOT / "src/omnisus/data/dicionarios/sources/cnv/sih/RD2008.DEF")
-        .read_text(encoding="latin-1")
-        .splitlines()
-    )
+    def_lines = (ROOT / "sources/cnv/sih/RD2008.DEF").read_text(encoding="latin-1").splitlines()
     assert [line.split(",")[0][1:].strip() for line in def_lines[174:176]] == [
         "Município gestor",
         "Município gestor",
@@ -644,7 +640,7 @@ def test_uf_zi_is_the_gestor_municipality(dbc_fixture):
     assert load_dicionario(DATASET).field_def("uf_zi")["label"] == "Município gestor"
 
 
-MUNICGESTOR = ROOT / "src/omnisus/data/dicionarios/sources/cnv/sih/CNV/br_municgestor.cnv"
+MUNICGESTOR = ROOT / "sources/cnv/sih/CNV/br_municgestor.cnv"
 
 
 @pytest.mark.parametrize(
@@ -699,9 +695,9 @@ def test_uf_zi_takes_the_labels_of_br_municgestor(
     assert (claim["method"], claim["status"]) == ("cnv-parse", "verified_in_source")
     assert "UF_ZI" in claim["evidence"][0]["locator"]
     assert claim["evidence"][0]["locator"].endswith("CNV/br_municgestor.cnv")
-    vinculos = json.loads(
-        (ROOT / "src/omnisus/data/dicionarios/sources/cnv/vinculos.json").read_text("utf-8")
-    )["datasets"][dataset]
+    vinculos = json.loads((ROOT / "sources/cnv/vinculos.json").read_text("utf-8"))["datasets"][
+        dataset
+    ]
     assert vinculos["campos"]["uf_zi"] == "sih/CNV/br_municgestor.cnv"
     assert "uf_zi" not in vinculos["sem_cnv"]
     bootstrap = zipfile.ZipFile(ROOT / "src/omnisus/data/auxiliares-bootstrap.zip")
@@ -793,9 +789,9 @@ def test_faec_tp_takes_the_labels_tp_finan_lists(
         "2 rótulos diferem (040078 e 040080)",
     ):
         assert cited in issue["description"]
-    vinculos = json.loads(
-        (ROOT / "src/omnisus/data/dicionarios/sources/cnv/vinculos.json").read_text("utf-8")
-    )["datasets"][dataset]
+    vinculos = json.loads((ROOT / "sources/cnv/vinculos.json").read_text("utf-8"))["datasets"][
+        dataset
+    ]
     assert vinculos["campos"]["faec_tp"] == "sih/CNV/TP_FINAN.CNV"
     assert "faec_tp" not in vinculos["sem_cnv"]
 
@@ -875,9 +871,7 @@ def test_cod_idade_labels_the_measured_units(
     measured, not read: '5' is a year to add to 100, and '0' gets no label (no source says
     "Ignorada"; no SIH fixture publishes '0', so that part is checked on the dictionary).
     The RJ had no map and takes the same one."""
-    text = (ROOT / "src/omnisus/data/dicionarios/sources/cnv/sih" / def_member).read_text(
-        encoding="latin-1"
-    )
+    text = (ROOT / "sources/cnv/sih" / def_member).read_text(encoding="latin-1")
     bound = [text.splitlines()[n - 1].split(",") for n in def_lines]
     assert [(f.strip(), t.strip()) for _, f, _, t in bound] == [
         ("COD_IDADE", f"CNV\\{cnv}.CNV") for cnv in ("IDADEBAS", "IDADEPUB", "IDADE18", "IDADEDET")
@@ -919,7 +913,7 @@ def test_espec_17_takes_the_label_of_portaria_245(
     from omnisus.transforms.cnv import cnv_map, parse_cnv
 
     label = "17-Estabelecimento Exclusivo UTI SUS"
-    sih = ROOT / "src/omnisus/data/dicionarios/sources/cnv/sih"
+    sih = ROOT / "sources/cnv/sih"
     line = (sih / def_member).read_text(encoding="latin-1").splitlines()[def_line - 1]
     assert [part.strip() for part in line.split(",")[1:]] == ["ESPEC", "1", "CNV\\LEITOS.CNV"]
     leitos = cnv_map(parse_cnv((sih / "CNV/LEITOS.CNV").read_bytes().decode("latin-1")))
@@ -945,9 +939,9 @@ def test_espec_17_takes_the_label_of_portaria_245(
     assert issues == [*replaced, ("espec-17-sem-fonte", "resolved")]
     entry = field["x-metadata"]["issues"][-1]
     assert "evidence/2026-11-28-sih-espec-17" in entry["description"]
-    vinculos = json.loads(
-        (ROOT / "src/omnisus/data/dicionarios/sources/cnv/vinculos.json").read_text("utf-8")
-    )["datasets"][dataset]
+    vinculos = json.loads((ROOT / "sources/cnv/vinculos.json").read_text("utf-8"))["datasets"][
+        dataset
+    ]
     assert "espec" not in vinculos["campos"] and "LEITOS.CNV" in vinculos["sem_cnv"]["espec"]
 
 
@@ -1008,9 +1002,7 @@ def _rd_binding(field: str) -> tuple[str, dict]:
     """The member `vinculos.json` binds to `field` of the RD, and its entry."""
     import json
 
-    vinculos = json.loads(
-        (ROOT / "src/omnisus/data/dicionarios/sources/cnv/vinculos.json").read_text("utf-8")
-    )
+    vinculos = json.loads((ROOT / "sources/cnv/vinculos.json").read_text("utf-8"))
     spec = vinculos["datasets"][DATASET]
     assert field not in spec["sem_cnv"]
     member = spec["campos"][field]
@@ -1057,7 +1049,7 @@ def test_nat_jur_takes_the_labels_of_natjurc(dbc_fixture):
         "sha256": "c9946a2e0ec5864a8820a01f29be7191137718a02bdc61d241f1f35c64ec0fc6",
         "mesmo_que": "sia/CNV/natjurc.cnv",
     }
-    packaged = ROOT / "src/omnisus/data/dicionarios/sources/cnv/sia/CNV/natjurc.cnv"
+    packaged = ROOT / "sources/cnv/sia/CNV/natjurc.cnv"
     assert len(packaged.read_bytes()) == 11578
 
 

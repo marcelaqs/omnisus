@@ -15,7 +15,6 @@ Stress scenarios these tests encode (all field-measured, 2026-08):
 from __future__ import annotations
 
 import json
-from importlib.resources import files
 from pathlib import Path
 
 import pytest
@@ -176,7 +175,7 @@ def test_cross_family_cns_intersection_rr(dbc_fixture) -> None:
 # bariatric follow-up: AB and ABO, and the TAB_SIA DEF that reads each
 # ---------------------------------------------------------------------------
 
-_CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+_CNV = Path(__file__).resolve().parents[4] / "sources" / "cnv"
 _VINCULOS = json.loads((_CNV / "vinculos.json").read_text("utf-8"))
 _POS_DEF = "APAC_Pos_Cirurgia_Bariatica.def"
 _CIR_DEF = "APAC_Cirurgia_Bariatica.DEF"

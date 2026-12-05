@@ -14,7 +14,6 @@ so they stay ``string`` with an issue.
 from __future__ import annotations
 
 import csv
-from importlib.resources import files
 from pathlib import Path
 
 import polars as pl
@@ -26,7 +25,7 @@ from omnisus.transforms.dictionaries import load_dicionario
 from tests.unit.test_fixture_provenance import load_fixture_rows
 
 ROOT = Path(__file__).resolve().parents[3]
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = ROOT / "sources" / "cnv"
 LAYOUT = ROOT / "evidence/2026-11-18-layout-reduzida-sihd/layout.csv"
 CENSUS = ROOT / "evidence/2026-10-01-rd-1992-2007-layouts/census.csv"
 ERA1 = "sih_aih_reduzida_1992_1997"

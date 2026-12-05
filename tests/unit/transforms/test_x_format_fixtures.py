@@ -16,7 +16,6 @@ import re
 import warnings
 from datetime import date
 from functools import cache
-from importlib.resources import files
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -71,7 +70,7 @@ ER_CENSUS = ROOT / "evidence/2026-11-29-er-datas/census.csv"
 AN = "sia_apac_nefrologia"
 AN_DEF_DATES = {"ap_dtinic": 66, "ap_dtfim": 68, "ap_dtsolic": 81, "ap_dtaut": 83}
 AN_DATES = (*AN_DEF_DATES, "an_dtpdr")
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = ROOT / "sources" / "cnv"
 
 
 @pytest.fixture(scope="module")

@@ -158,7 +158,7 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   issue aberto com esse alcance; os outros campos e as outras UFs não foram lidos (#73).
 - Os cinco dicionários de APAC decodificam `ap_ufdif` e `ap_mndif` a partir de
   `Invasao.CNV`, ligado pelo DEF de cada laudo de APAC no pacote oficial
-  `TAB_SIA.zip` (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
+  `TAB_SIA.zip` (`sources/cnv/vinculos.json`).
 - O Laudo de Acompanhamento à Cirurgia Bariátrica do informe é o arquivo `AB`
   (`sia_apac_acompanhamento_bariatrica`), não o `ABO`: o documento o nomeia
   `ABufaamm.dbf` (p. 5) e `ABUFMM.DBF` (p. 11), e o layout das p. 11–12 lista 58 campos

@@ -80,7 +80,8 @@ class Lake(Session):
             An open :class:`Lake`; use it as a context manager so it closes.
 
         Raises:
-            ValueError: ``target`` does not start with ``ducklake:``.
+            ValueError: ``target`` does not start with ``ducklake:``, or DuckDB
+                rejected the value of an ``OMNISUS_DUCKDB_*`` variable.
             WriterBusyError: another handle already has this lake open for writing
                 (``omnisus.WriterBusyError``).
             CatalogAttachError: DuckDB could not attach the catalog.

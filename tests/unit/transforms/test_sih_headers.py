@@ -12,7 +12,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import struct
-from importlib.resources import files
 from pathlib import Path
 
 import polars as pl
@@ -25,7 +24,7 @@ from omnisus.transforms.dictionaries import load_dicionario
 
 ROOT = Path(__file__).resolve().parents[3]
 HEADERS = ROOT / "evidence/2026-11-19-sih-cabecalhos"
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = ROOT / "sources" / "cnv"
 CENSUSES = [("sih_servicos_profissionais", "sp"), ("sih_aih_rejeitada", "rj")]
 
 

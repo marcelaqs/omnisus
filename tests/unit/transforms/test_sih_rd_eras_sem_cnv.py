@@ -25,7 +25,6 @@ import csv
 import json
 import re
 from collections import defaultdict
-from importlib.resources import files
 from pathlib import Path
 
 import pytest
@@ -34,7 +33,7 @@ from omnisus.transforms.cnv import parse_def
 from omnisus.transforms.dictionaries import load_dicionario
 
 ROOT = Path(__file__).resolve().parents[3]
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = ROOT / "sources" / "cnv"
 CENSUS = ROOT / "evidence/2026-10-01-rd-1992-2007-layouts/census.csv"
 ERAS = {
     "sih_aih_reduzida_1992_1997": ("1992-01", "1997-12"),

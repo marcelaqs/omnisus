@@ -157,7 +157,7 @@ Rodar de novo não muda nada quando os vínculos e os membros empacotados não
 mudaram; em revisão, usar `--check`, que falha se algum dicionário mudaria. Um
 arquivo TabWin republicado entra no registro com um novo id e novos membros —
 não sobrescreve o registro existente. `vinculos.json`
-(`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`) é o único lugar
+(`sources/cnv/vinculos.json`) é o único lugar
 onde o CNV de um campo é escolhido; o gerador não decide isso sozinho.
 
 O gerador só escreve campo sem claim `/field/codes`; o mapa anterior que discorda
