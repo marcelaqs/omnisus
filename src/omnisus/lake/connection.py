@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import os
 from pathlib import Path
 
 import duckdb
@@ -10,6 +11,14 @@ import duckdb
 from omnisus.lake.sql import quote_identifier, quote_literal
 
 SUPPORTED_CATALOG_SCHEMES = ("sqlite", "postgresql", "postgres", "duckdb")
+
+WRITER_SETTINGS = {
+    "memory_limit": "OMNISUS_DUCKDB_MEMORY_LIMIT",
+    "threads": "OMNISUS_DUCKDB_THREADS",
+    "preserve_insertion_order": "OMNISUS_DUCKDB_PRESERVE_INSERTION_ORDER",
+}
+"""DuckDB setting of the writer connection -> the variable that sets it (#147).
+An unset variable leaves DuckDB's default."""
 
 
 class CatalogAttachError(RuntimeError):
@@ -45,6 +54,7 @@ def make_connection(
         Connected ``DuckDBPyConnection`` with ducklake loaded and attached.
 
     Raises:
+        ValueError: DuckDB rejected the value of a ``WRITER_SETTINGS`` variable.
         CatalogAttachError: any of the three setup statements failed; the
             connection is closed before raising.
     """
@@ -57,6 +67,11 @@ def make_connection(
         remote=remote,
         options=(f"DATA_PATH {quote_literal(storage_root)}",),
         set_compression=True,
+        settings={
+            variable: f"SET {name} = {quote_literal(value)}"
+            for name, variable in WRITER_SETTINGS.items()
+            if (value := os.environ.get(variable))
+        },
     )
 
 
@@ -101,6 +116,7 @@ def _attach(
     remote: bool,
     options: tuple[str, ...],
     set_compression: bool,
+    settings: dict[str, str] | None = None,
 ) -> duckdb.DuckDBPyConnection:
     # DuckLake requires an explicit backend selector before a PostgreSQL URI.
     metadata_path = "postgres:" + catalog_uri if remote else catalog_uri
@@ -118,6 +134,12 @@ def _attach(
             ("set_option", f"CALL {quoted_alias}.set_option('parquet_compression', 'zstd')")
         )
     con = duckdb.connect(":memory:")
+    for variable, sql in (settings or {}).items():
+        try:
+            con.execute(sql)
+        except duckdb.Error as exc:
+            con.close()
+            raise ValueError(f"{variable}: {exc}") from exc
     for stage, sql in statements:
         try:
             con.execute(sql)

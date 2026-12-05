@@ -14,6 +14,13 @@
   date, such as the DBF `D` fields of SINAN, with or without `x-format`; before, they had
   no date statistics, which is how the years 4602 to 4616 of `HANSBR26` passed unseen.
   `pct_invalid_dates` stays `None` for them, because there is no text to convert (#287).
+- The connection that writes the lake reads `OMNISUS_DUCKDB_MEMORY_LIMIT`,
+  `OMNISUS_DUCKDB_THREADS` and `OMNISUS_DUCKDB_PRESERVE_INSERTION_ORDER` into DuckDB's
+  `memory_limit`, `threads` and `preserve_insertion_order`; unset, DuckDB's defaults
+  apply as before, and a value DuckDB rejects fails with a `ValueError` that names the
+  variable. The issue measured on 2026-10-25 that importing `DENGBR23.dbc` fitted a
+  3 GiB limit only with `2GB`, `1` and `false` together; this change did not measure
+  it again (#147).
 
 ### Dictionaries
 
