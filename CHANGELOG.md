@@ -59,6 +59,13 @@
   `scripts/build_bootstrap_zip.py` and the tests read them there. The wheel loses 184
   files (1.9 MB unpacked) and goes from 1.64 MB to 1.26 MB (#26).
 
+### Docs site
+
+- The SIA page (`docs/sources/sia.md`) says that the April 2023 race/colour rule of the
+  DATASUS report to the CIT (`sihsus-737abb0473fe`, p. 2) covers the SIA as well as the
+  SIH: code 99 is no longer accepted from the April 2023 competence on, in `ap_racacor`
+  (APAC) and `racacor` (BPA-I and psychosocial RAAS). The SIA files were not measured.
+
 ### Tests
 
 - The strict date test reads every DBC fixture of every dictionary, DBF `D` dates
