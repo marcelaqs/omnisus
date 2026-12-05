@@ -159,6 +159,20 @@
       "last_checked_on": "2026-11-30"
     },
     {
+      "id": "sim-1d8f5ac2aaa5",
+      "category": "SIM",
+      "title": "Protocolos de codificações especiais em mortalidade: materna, perinatal, neoplasias, causas externas, complicação de assistência médica e cirúrgica, códigos U e notas específicas, 1ª edição revisada",
+      "publisher": "Ministério da Saúde / SVSA / Departamento de Análise de Saúde e Vigilância de Doenças Não Transmissíveis",
+      "authority": "official",
+      "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-cronicas-nao-transmissiveis-dcnt/protocolos-de-codificacoes-especiais-em-mortalidade.pdf",
+      "sha256": "1d8f5ac2aaa510f2394f751fd1ebb7c2977104944fb6ed503d098061e15748cc",
+      "bytes": 1757794,
+      "edition": "1ª edição revisada (2026)",
+      "published_on": null,
+      "retrieved_on": "2026-12-03",
+      "last_checked_on": "2026-12-03"
+    },
+    {
       "id": "sim-b4195ac8e0f8",
       "category": "SIM",
       "title": "Estrutura_do_SIM_2025.pdf",

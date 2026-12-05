@@ -14,8 +14,10 @@ import polars as pl
 import pytest
 from dbfread2 import DBF
 from scripts.build_bootstrap_zip import (
+    CID10_FROM_PROTOCOLOS,
     ENCODING,
     NEW_MUNICIPALITIES,
+    PROTOCOLOS,
     SIGTAP,
     TABELAS,
     TERRITORIAL,
@@ -25,6 +27,7 @@ from scripts.build_bootstrap_zip import (
     aux_cid10,
     aux_municipios,
     parse_tb_cid,
+    protocolos_cid10,
     sigtap_cid10,
 )
 
@@ -214,8 +217,34 @@ def test_the_built_aux_cid10_holds_every_sigtap_code_cid10_lacks(
     sigtap = set(parse_tb_cid(*tb_cid_files()))
     codes = list(_table(built, "aux_cid10")["codigo"])
     assert len(codes) == len(set(codes))
-    assert set(codes) == cid10 | sigtap
+    assert set(codes) == cid10 | sigtap | {"O987"}
     assert {"A97", "N185", "W469"} <= set(codes) - cid10
+
+
+def test_the_built_aux_cid10_takes_o987_from_the_protocolos(built: zipfile.ZipFile) -> None:
+    """#151: neither CID10.DBF (2020) nor tb_cid.txt (202610) has O987, which the SIM writes
+    as the underlying cause of maternal deaths. The Protocolos de codificações especiais em
+    mortalidade of the Ministry of Health (2026) gives its description (PDF pp. 33 and 104);
+    N181 has no registered document and stays out."""
+    rows = _table(built, "aux_cid10").filter(pl.col("codigo").is_in(["O987", "N181"])).rows()
+    assert rows == [
+        (
+            "O987",
+            "Doença causada pelo vírus da imunodeficiência humana [HIV] complicando a gravidez, "
+            "o parto e o puerpério",
+            15,
+            "XV. GRAVIDEZ PARTO E PUERPERIO",
+            "O94-O99",
+            "Outras afeccoes obstetricas NCOP",
+        )
+    ]
+
+
+def test_a_protocolos_code_a_table_already_has_stops_the_build() -> None:
+    """Once CID10.DBF or the SIGTAP lists O987, the table's text is the one to use."""
+    have = {code for code, _ in CID10_FROM_PROTOCOLOS}
+    with pytest.raises(SystemExit, match=r"O987 is already in CID10\.DBF or tb_cid\.txt"):
+        protocolos_cid10(have)
 
 
 def test_the_built_aux_municipios_appends_the_six(built: zipfile.ZipFile) -> None:
@@ -237,6 +266,7 @@ def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -
             tabelas["CIDCAP10.DBF"],
             blocks,
             _registered(SIGTAP),
+            _registered(PROTOCOLOS),
         ],
         "aux_ocupacoes": [tabelas["TABOCUP.DBF"], cbo],
         "aux_paises": [tabelas["TABPAIS.DBF"]],

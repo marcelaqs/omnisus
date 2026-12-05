@@ -39,6 +39,14 @@
   the file keep their values and declare the issue `data-implausivel`:
   `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
   and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+- `aux_cid10` 2.4.0: `O987` ("Doença causada pelo vírus da imunodeficiência humana [HIV]
+  complicando a gravidez, o parto e o puerpério") enters with the text of the Ministry of
+  Health's *Protocolos de codificações especiais em mortalidade* (1st revised edition,
+  2026, `sim-1d8f5ac2aaa5`, Quadro 7 and Annex A), chapter XV, group O94-O99. The SIM
+  writes it as the underlying cause of maternal deaths, and neither `CID10.DBF` nor the
+  SIGTAP `tb_cid.txt` has it. `N181` stays out: no registered document has it (#151).
+  `scripts/build_bootstrap_zip.py` takes the code from `CID10_FROM_PROTOCOLOS` and stops
+  if a table it reads ever lists it.
 - `sim_obitos` 2.17.0 and its subsets 1.12.0 (`sim_obitos_infantis`,
   `sim_obitos_maternos`, `sim_obitos_externos`): human review (marcelaqs) of the 81 field
   descriptions that an agent transcribed from the SIM layout documents (#184), in three
