@@ -11,6 +11,7 @@ import duckdb
 from omnisus.lake.sql import quote_identifier, quote_literal
 
 SUPPORTED_CATALOG_SCHEMES = ("sqlite", "postgresql", "postgres", "duckdb")
+OBJECT_STORAGE_PREFIXES = ("s3://", "gs://", "az://", "azure://")
 
 WRITER_SETTINGS = {
     "memory_limit": "OMNISUS_DUCKDB_MEMORY_LIMIT",
@@ -37,6 +38,50 @@ class CatalogAttachError(RuntimeError):
         super().__init__(f"could not open DuckLake catalog: {duckdb_error} during {stage}")
 
 
+class StorageMismatchError(CatalogAttachError):
+    """A local lake was opened from a folder other than the one it was created in (#87).
+
+    The catalog records its storage when the lake is created, and DuckLake reads the
+    Parquet files there whatever folder the catalog is opened from. A copy of the lake
+    in another folder would read, or write next to, the original's files, so
+    :class:`~omnisus.LakeReader` and :meth:`~omnisus.Lake.local` refuse it. ``recorded``
+    is the storage the catalog names; ``requested`` is the one the target names.
+    ``stage`` is ``"attach"``.
+    """
+
+    def __init__(self, recorded: str, requested: str) -> None:
+        self.stage = "attach"
+        self.recorded = recorded
+        self.requested = requested
+        RuntimeError.__init__(
+            self,
+            f"this lake's catalog keeps its data in {recorded}, not in {requested}: "
+            "a local lake stays tied to the folder it was created in, so a copy in "
+            f"another folder cannot be opened. Open the lake at {recorded}, or copy "
+            "its folder back to that path.",
+        )
+
+
+def storage_mismatch(
+    con: duckdb.DuckDBPyConnection, *, alias: str, catalog_uri: str, storage_root: str
+) -> StorageMismatchError | None:
+    """The error to raise when a local catalog records a storage other than ``storage_root``.
+
+    Paths are compared resolved, so a relative path or a symlink to the same folder
+    matches. A PostgreSQL catalog, or a storage in object storage on either side, is
+    not compared: only a local lake is tied to a folder.
+    """
+    if _is_remote(catalog_uri) or _is_object_storage(storage_root):
+        return None
+    row = con.execute("SELECT data_path FROM ducklake_settings(?)", [alias]).fetchone()
+    recorded = None if row is None else row[0]
+    if recorded is None or _is_object_storage(recorded):
+        return None
+    if Path(recorded).resolve() == Path(storage_root).resolve():
+        return None
+    return StorageMismatchError(str(Path(recorded)), str(Path(storage_root)))
+
+
 def make_connection(
     *,
     catalog_uri: str,
@@ -57,22 +102,31 @@ def make_connection(
         ValueError: DuckDB rejected the value of a ``WRITER_SETTINGS`` variable.
         CatalogAttachError: any of the three setup statements failed; the
             connection is closed before raising.
+        StorageMismatchError: the local catalog records another storage than
+            ``storage_root``: the lake was copied from the folder it was created in.
     """
     remote = _is_remote(catalog_uri)
-    if not storage_root.startswith(("s3://", "gs://", "az://", "azure://")):
+    if not _is_object_storage(storage_root):
         Path(storage_root).mkdir(parents=True, exist_ok=True)
-    return _attach(
-        catalog_uri,
-        alias,
-        remote=remote,
-        options=(f"DATA_PATH {quote_literal(storage_root)}",),
-        set_compression=True,
-        settings={
-            variable: f"SET {name} = {quote_literal(value)}"
-            for name, variable in WRITER_SETTINGS.items()
-            if (value := os.environ.get(variable))
-        },
-    )
+    try:
+        return _attach(
+            catalog_uri,
+            alias,
+            remote=remote,
+            options=(f"DATA_PATH {quote_literal(storage_root)}",),
+            set_compression=True,
+            settings={
+                variable: f"SET {name} = {quote_literal(value)}"
+                for name, variable in WRITER_SETTINGS.items()
+                if (value := os.environ.get(variable))
+            },
+        )
+    except CatalogAttachError as exc:
+        # DuckLake refuses a DATA_PATH other than the recorded one; say which, in our words.
+        moved = None if exc.stage != "attach" or remote else _moved(catalog_uri, storage_root)
+        if moved is None:
+            raise
+        raise moved from None
 
 
 def make_reader_connection(
@@ -99,6 +153,24 @@ def make_reader_connection(
         options=tuple(options),
         set_compression=False,
     )
+
+
+def _moved(catalog_uri: str, storage_root: str) -> StorageMismatchError | None:
+    """Why a local writer attach failed, when the reason is a copied lake."""
+    try:
+        con = make_reader_connection(catalog_uri=catalog_uri)
+    except CatalogAttachError:
+        return None  # no catalog to read: the writer's own error stands
+    try:
+        return storage_mismatch(
+            con, alias="lake", catalog_uri=catalog_uri, storage_root=storage_root
+        )
+    finally:
+        close_connection(con)
+
+
+def _is_object_storage(path: str) -> bool:
+    return path.startswith(OBJECT_STORAGE_PREFIXES)
 
 
 def _is_remote(catalog_uri: str) -> bool:

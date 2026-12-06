@@ -10,6 +10,30 @@
 
 ### API
 
+- Behaviour change: a local lake opened from a copy of its folder at another path now
+  raises `StorageMismatchError`, a subclass of `CatalogAttachError` exported as
+  `omnisus.StorageMismatchError`, from `LakeReader`, `load` and `read`. Before, the
+  reader read without a word the Parquet files of the folder the catalog was created
+  in, or failed on the first data query once that folder was gone. `Lake.local` already
+  refused the copy; it now raises the same error, whose message names both paths and
+  says to open the lake at its original path or copy it back there, instead of
+  DuckDB's text. A relative path or a symlink to the same folder still opens. The lake
+  is not relocatable: the catalog keeps the path it was created with (#87).
+- `import_cnes_master_ftp` records each load as a publication of `cnes_master`: the
+  competência's national scope (`{"_source_ano":2023,"_source_mes":12}`), the server URL
+  (only the file name for a `zip_path`, whose origin is unknown), the SHA-256, the size
+  and the `MDTM`. `cite` now names the full CNES base the names in `aux_cnes` come from,
+  as `cnes_master, arquivo BASE_DE_DADOS_CNES_AAAAMM.ZIP (...)`; a dataset without a
+  dictionary is named once instead of `x (x)`, and a file known only by name gets no
+  `(name)` after it. A load replaces the active publication of the same file, and a
+  publication whose file no longer gives any name, after another file or
+  `import_cnes_master` replaced or removed them all, is retired. `import_cnes_master`
+  writes no publication: an API answer has no file or SHA-256. A lake whose
+  `cnes_master` was loaded before this change has no publication for it, and `cite`
+  leaves it out; running the same load again with the same file writes the publication
+  without changing a name, because it is written whenever a name of the file is in the
+  table, even when `only_missing` wrote none. A file downloaded again with other bytes
+  has another SHA-256 and publishes nothing until it gives a name (#160).
 - `check_columns` reports `date_min` and `date_max` for every column that is already a
   date, such as the DBF `D` fields of SINAN, with or without `x-format`; before, they had
   no date statistics, which is how the years 4602 to 4616 of `HANSBR26` passed unseen.
@@ -87,6 +111,14 @@
   that `PRELIM/HANSBR26.dbc` was republished with other content: 10,354 records on
   2026-07-06 (the fixture, kept as the record of that file) and 18,840 in the file dated
   2026-09-29 (#286).
+- `docs/dicionario/manutencao.md` says what the reading of a DEF line that starts with `X`
+  rests on. TabWin.pdf (p. 87) does not list `X` among the line functions, and 316 of the
+  401 field links of `vinculos.json` come from an `X` (312) or `x` (4) line, in every
+  system. `evidence/2026-12-06-def-linha-x/` counts the lines of the 39 DEFs and checks the
+  values of those fields: in the 43 DBC fixtures, 32 of 959,515 non-blank values are not
+  keys of the map (`etnia` `X389` and `fonte_orc` `00`, both with an open issue); in the
+  186 DO files of #184, 18,368 of 28,630,246. No document that defines the line is
+  registered; the maps and the claims do not change (#210).
 
 ### Packaging
 

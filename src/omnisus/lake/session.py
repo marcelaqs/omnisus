@@ -7,7 +7,7 @@ from typing import Self
 import duckdb
 
 from omnisus.lake.catalog import parse_target, resolve_target
-from omnisus.lake.connection import close_connection, make_reader_connection
+from omnisus.lake.connection import close_connection, make_reader_connection, storage_mismatch
 from omnisus.lake.sql import quote_literal
 
 
@@ -145,14 +145,16 @@ class Session:
               then: a later write outside the manifest (``Lake.ingest`` or SQL) does
               not change it, so compare ``rows`` with the table to check the scope
               today. Every policy but ``append`` refuses a scope that is not managed.
-            - ``rows``: the rows this publication wrote.
+            - ``rows``: the rows this publication wrote; for ``cnes_master``, upserted
+              by code, the table's rows from the file when it was published.
             - ``run_id`` and ``batch_id``: the import run and the transaction batch.
             - ``published_at``: UTC time of the write, ISO 8601 text.
             - ``parser_version``: the parser identity ``skip_same`` compares.
             - ``release``: ``"final"`` or ``"prelim"`` from the file's directory, or
               ``None``.
             - ``source_uri`` and ``source_sha256``: the first file and the
-              publication's digest.
+              publication's digest. A ``cnes_master`` file the caller passed in has no
+              known origin: ``source_uri`` is only its name.
             - ``sources``: every file, in order, with ``ordinal``, ``source_uri``,
               ``source_sha256``, ``source_bytes`` and ``source_modified`` (size and
               server time are ``None`` when not recorded).
@@ -219,8 +221,11 @@ class LakeReader(Session):
     """Read-only session on an existing lake.
 
     ``target`` uses the same grammar as :meth:`Lake.local` —
-    ``ducklake:./omnisus.ducklake`` or ``ducklake:postgresql://…?storage=…`` —
-    and the storage part is ignored: the catalog records its own data path.
+    ``ducklake:./omnisus.ducklake`` or ``ducklake:postgresql://…?storage=…``.
+    The catalog records the storage it reads. For a local lake that storage
+    must be the folder ``target`` names, so a copy of the lake in another
+    folder is refused instead of read from the original's files (#87); for a
+    PostgreSQL catalog the ``storage`` part is ignored.
     Nothing is created and no option is set, so a reader never takes the
     writer lock and never blocks a writer; DuckLake refuses writes on the
     connection itself. ``snapshot_id`` pins the session to one snapshot
@@ -228,7 +233,9 @@ class LakeReader(Session):
     statement reads the latest committed snapshot.
 
     Raises :class:`~omnisus.lake.CatalogAttachError` when the catalog does
-    not exist or the pinned snapshot is unknown.
+    not exist or the pinned snapshot is unknown, and its subclass
+    :class:`~omnisus.StorageMismatchError` when a local lake was copied to
+    another folder.
     """
 
     snapshot_id: int | None
@@ -244,4 +251,17 @@ class LakeReader(Session):
         con = make_reader_connection(
             catalog_uri=catalog.catalog_uri, alias=alias, snapshot_id=snapshot_id
         )
+        try:
+            moved = storage_mismatch(
+                con,
+                alias=alias,
+                catalog_uri=catalog.catalog_uri,
+                storage_root=catalog.storage_root,
+            )
+        except BaseException:
+            close_connection(con, alias)
+            raise
+        if moved is not None:
+            close_connection(con, alias)
+            raise moved
         super().__init__(con, alias)

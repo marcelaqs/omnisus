@@ -680,3 +680,34 @@ def test_a_null_pf_pj_is_not_pessoa_juridica(tmp_path: Path) -> None:
     route = _mock(PJ_RR, "HOSPITAL")
     assert import_cnes_master(codes=[PJ_RR], target=target) == 0
     assert not route.called
+
+
+@respx.mock
+def test_names_the_api_replaces_retire_the_publication_of_their_file(tmp_path: Path) -> None:
+    """The full base of 202312 (the committed excerpt) gives five names and one
+    publication; when the API answers (synthetic responses) replace all five, no name comes
+    from that file any more and ``cite`` stops naming it (#160)."""
+    from omnisus import import_cnes_master_ftp
+
+    fixture = Path(__file__).resolve().parents[3] / "fixtures" / "cnes_base"
+    codes = ["0860638", "2319659", "2320886", "4339517", "6185177"]
+    target = f"ducklake:{tmp_path}/x.ducklake"
+    with Lake.local(target) as lake:
+        _seed_cnes_estabelecimentos(lake, codes)
+    import_cnes_master_ftp(
+        "202312", zip_path=fixture / "BASE_DE_DADOS_CNES_202312.ZIP", target=target
+    )
+    for code in codes:
+        respx.get(_api_url(code.lstrip("0"))).mock(
+            return_value=httpx.Response(
+                200,
+                content=json.dumps(_api_response(int(code), nome_fantasia="API", razao="API")),
+            )
+        )
+
+    assert import_cnes_master(codes=codes, target=target) == 5
+
+    with Lake.local(target) as lake:
+        assert [p["active"] for p in lake.publications() if p["dataset"] == "cnes_master"] == [
+            False
+        ]

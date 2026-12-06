@@ -62,6 +62,13 @@ Scripts can set `OMNISUS_DATA_DIR` instead, and CLI commands take `--target`.
 `omnisus init` creates the lake and seeds auxiliary tables (UF, municipios, CID-10,
 ocupações and países).
 
+A local lake stays tied to the folder it was created in: the catalog records the
+absolute path of its storage, and DuckLake reads the Parquet files there. A copy of the
+folder at another path is refused for reading and for writing, with a
+`StorageMismatchError` that names both paths, instead of being read from the original's
+files. Copying the folder back to the same path works. A relative path or a symlink to
+the same folder is the same lake (#87).
+
 ### On Colab: keep the lake on Google Drive
 
 Deleting a Colab runtime erases `/content`. Put the lake on Drive and it stays:

@@ -85,6 +85,8 @@ class Lake(Session):
             WriterBusyError: another handle already has this lake open for writing
                 (``omnisus.WriterBusyError``).
             CatalogAttachError: DuckDB could not attach the catalog.
+            StorageMismatchError: the catalog was created in another folder, so this
+                is a copy of the lake; open it at the path the error names.
 
         Examples:
             >>> import omnisus as sus

@@ -298,6 +298,15 @@ def test_catalog_attach_error_is_exported() -> None:
     assert issubclass(CatalogAttachError, RuntimeError)
 
 
+def test_storage_mismatch_error_is_exported_as_a_catalog_attach_error() -> None:
+    """Callers that handle a catalog they cannot open also handle a copied lake (#87)."""
+    from omnisus.lake import StorageMismatchError
+
+    assert "StorageMismatchError" in sus.__all__
+    assert sus.StorageMismatchError is StorageMismatchError
+    assert issubclass(StorageMismatchError, sus.CatalogAttachError)
+
+
 def test_lake_reader_is_exported() -> None:
     from omnisus.lake import LakeReader
 

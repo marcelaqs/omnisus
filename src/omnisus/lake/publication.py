@@ -330,7 +330,46 @@ def publish_scope(
             [table, scope_json],
         )
     result = lake.ingest_parquet(table, staging, partition_by=partition_by)
+    publication_id = record_publication(
+        lake,
+        table,
+        scope=scope,
+        source_sha256=source_sha256,
+        source_uri=source_uri,
+        files=files,
+        parser_version=parser_version,
+        rows=result.rows,
+        managed=managed,
+        run_id=run_id,
+        batch_id=batch_id,
+    )
+    result.run_id, result.batch_id, result.publication_id = run_id, batch_id, publication_id
+    return result
+
+
+def record_publication(
+    lake: "Lake",
+    table: str,
+    *,
+    scope: ScopeKey,
+    source_sha256: str,
+    source_uri: str | None,
+    files: Sequence[SourceFile],
+    parser_version: str,
+    rows: int,
+    managed: bool,
+    run_id: str | None = None,
+    batch_id: str | None = None,
+) -> str:
+    """Write one active manifest row and its source files; returns the publication ID.
+
+    :func:`publish_scope` writes the rows of a scope and calls this. An importer whose
+    rows are not a scope of their own table (``cnes_master``, upserted by code) calls it
+    directly, inside the transaction that writes its rows.
+    """
+    manifest = _ensure_manifest(lake)
     publication_id = str(uuid4())
+    con = lake.connect()
     con.execute(
         f"INSERT INTO {manifest} (publication_id, dataset, scope_json, source_sha256, "
         "parser_version, run_id, batch_id, published_at, rows, active, managed, source_uri) "
@@ -338,13 +377,13 @@ def publish_scope(
         [
             publication_id,
             table,
-            scope_json,
+            json.dumps(scope_fields(scope), sort_keys=True, separators=(",", ":")),
             source_sha256,
             parser_version,
-            run_id,
-            batch_id,
+            run_id or str(uuid4()),
+            batch_id or str(uuid4()),
             datetime.now(UTC).isoformat(),
-            result.rows,
+            rows,
             True,
             managed,
             source_uri,
@@ -363,8 +402,7 @@ def publish_scope(
                 for i, f in enumerate(files)
             ],
         )
-    result.run_id, result.batch_id, result.publication_id = run_id, batch_id, publication_id
-    return result
+    return publication_id
 
 
 def delete_scope(lake: "Lake", table: str, scope: ScopeKey) -> DeletionResult:
