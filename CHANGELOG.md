@@ -158,8 +158,10 @@
   `evidence/2026-12-06-ordem-de-insercao/` published one scope of repeated SIH rows
   through the importer's write: the order was lost from 356,690 rows with 2 threads,
   463,697 with 4 and 1,070,070 with one, with the setting true or false, and the setting
-  changed neither peak memory nor time without `memory_limit`. The default does not
-  change (#147).
+  changed neither peak memory nor time, with or without `memory_limit`. Under
+  `memory_limit=1GB` and `500MB` the 123-column SINAN dengue rows were written with one
+  thread and failed with four, so the guide now says to set `threads=1` first. The
+  default does not change (#147).
 
 ### Packaging
 

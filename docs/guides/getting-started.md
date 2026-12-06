@@ -182,6 +182,14 @@ scope of repeated SIH rows came back out of the staging order from 356,690 rows 
 setting changed neither peak memory nor time without `memory_limit`
 (`evidence/2026-12-06-ordem-de-insercao/`).
 
+With little memory, set `threads=1` first. On repeated rows of the 123-column SINAN
+dengue excerpt (1,650,000 rows), the write with 4 threads failed with DuckDB's "Out
+of Memory Error" under `memory_limit=1GB` and `500MB`, and finished with one thread;
+`preserve_insertion_order` changed the outcome in no measured case, and the peak
+memory and the time only within the variation between rounds. `memory_limit` bounds DuckDB's buffers, not the process: the
+peak resident memory went past it by up to about 1.1 GiB. Repeated rows do not
+reproduce the measurement of `DENGBR23.dbc` above, which stays as reported.
+
 ## Cloud target
 
 Commands that operate on a lake accept `--target/-t`; inventory does not use a
