@@ -121,8 +121,11 @@ que não resolve (`tests/unit/test_references.py`).
   `tb_cid.txt` do SIGTAP de 202610 que ele não tem entram na `aux_cid10`, com a descrição
   por extenso como o SIGTAP grava: `A925`, `A97`, `C823` a `C826`, `N182` a `N185`,
   `P354`, `U09`, `U099`, `U10`, `U109` e `W460` a `W469`
-  (`evidence/2026-10-31-cid10-sigtap-e-s-cid/`). `N181` e `O987` aparecem nos dados, mas
-  não estão em nenhum dos dois arquivos (issue #151).
+  (`evidence/2026-10-31-cid10-sigtap-e-s-cid/`). O `tb_cid.txt` e o seu layout ficam em
+  `sources/sigtap/`, com o SHA-256 de cada um e o zip de onde saíram em `membros.json`: o
+  DATASUS troca o zip quando republica o mês, e o nome antigo deixa de existir no
+  servidor (issue #162). `N181` e `O987` aparecem nos dados, mas não estão em nenhum dos
+  dois arquivos (issue #151).
   - `O987` entra com o texto dos *Protocolos de codificações especiais em mortalidade* do
     Ministério da Saúde (1ª edição revisada, 2026; `sim-1d8f5ac2aaa5`): "Doença causada
     pelo vírus da imunodeficiência humana [HIV] complicando a gravidez, o parto e o

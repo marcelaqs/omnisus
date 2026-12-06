@@ -137,6 +137,16 @@
   give is already in the dictionary's `x-decode`. The scripts in `scripts/metadados/`,
   `scripts/build_bootstrap_zip.py` and the tests read them there. The wheel loses 184
   files (1.9 MB unpacked) and goes from 1.64 MB to 1.26 MB (#26).
+- `scripts/build_bootstrap_zip.py` reads the SIGTAP `tb_cid.txt` and
+  `tb_cid_layout.txt` from `sources/sigtap/` at the repository root instead of
+  downloading `TabelaUnificada_202610_v2610271043.zip`. The DATASUS replaces a
+  `TabelaUnificada_AAAAMM_vNNNN.zip` when it republishes the month, and the old name then
+  answers 550, which stopped the build. `sources/sigtap/membros.json` records each
+  member's SHA-256 and its registered zip; the build stops when a member differs. The two
+  files move there from `tests/fixtures/sigtap/` (`tb_cid_202610.txt`,
+  `tb_cid_layout_202610.txt`), out of the wheel like `sources/cnv/`. `aux_cid10` does not
+  change; its manifest source for `tb_cid.txt` now also names the member and its SHA-256,
+  as the TabWin members do (#162).
 
 ### Docs site
 

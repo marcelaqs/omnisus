@@ -29,7 +29,9 @@ Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
   captures one and prints these values.
 - `member`: one file extracted unchanged from the server archive in `source`
   (`<archive URL>#<path inside the archive>`); `source_sha256` is the digest of the
-  member, equal to the committed bytes; `note` gives the archive's SHA-256.
+  member, equal to the committed bytes; `note` gives the archive's SHA-256. The SIGTAP
+  `tb_cid.txt` and `tb_cid_layout.txt` that the build of the auxiliares reads are not
+  here: they are in `sources/sigtap/`, with the same record in `membros.json` (#162).
 - `synthetic`: hand-made bytes for malformed-input tests only; `note` says why.
 - `vector`: a test vector copied unchanged from another project; `source` is its
   URL pinned to a commit, `source_sha256` the digest of the committed bytes,
@@ -146,5 +148,3 @@ zone), or `unknown`.
 | sigtap/TabelaUnificada_202503_excerpt.zip | excerpt | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202503_v2503101901.zip | 2025-03-10T16:11 | 6f66966aceab3c338654fcbc3dd4a6c0b7f0d4834295d7dce88a2d34ebf22989 | 18 | server_modified from MDTM; the codes of TabelaUnificada_202412_excerpt.zip; the processing competência of RDRR2503; #8 |
 | sigtap/TabelaUnificada_200801.zip | whole | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_200801.zip | 2009-01-08T00:00 | 96665399381c081ea7922d745b4489e4c022734070c86e1463234ed90a6774d9 | 4190 | server_modified from MDTM; records are tb_procedimento.txt lines |
 | sigtap/tb_procedimento_layout_202609.txt | member | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202609_v2609171117.zip#tb_procedimento_layout.txt | 2026-09-17T11:17 | b1d967812f0895f6a4f0206d902e16d59213aa64cfa08b00dffb878aea179c5b | | archive SHA-256 19d612f6997b5c6fdf32d7d1f8186d110880b658c4776f6a7c22771a2d3f605f; the layout of the newest competência |
-| sigtap/tb_cid_202610.txt | member | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202610_v2610271043.zip#tb_cid.txt | 2026-10-27T09:44 | 611805b5e14c3495c0e28780b13d86c68cdd047c0668c614ef770160212a508d | | archive SHA-256 525e5ef197da5133ed3177f42b56cb341057668af8da2fdc7f6674bcc25af5cd; 14246 CID-10 codes, read with the layout below |
-| sigtap/tb_cid_layout_202610.txt | member | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202610_v2610271043.zip#tb_cid_layout.txt | 2026-10-27T09:44 | 7010d3b5926daa352c84be7ecbbe4c30bed413dc5820126ceb2e253a55977301 | | archive SHA-256 525e5ef197da5133ed3177f42b56cb341057668af8da2fdc7f6674bcc25af5cd |

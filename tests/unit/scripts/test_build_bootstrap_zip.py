@@ -1,24 +1,28 @@
-"""The pure parts of scripts/build_bootstrap_zip.py, on excerpts of the SIGTAP and base
-files the build reads (tests/fixtures/FIXTURES.md); the build itself needs the DATASUS
-server."""
+"""The pure parts of scripts/build_bootstrap_zip.py, on excerpts of the base files the
+build reads (tests/fixtures/FIXTURES.md) and on the SIGTAP members it reads from
+sources/sigtap/; the downloads of the build need the DATASUS server."""
 
 from __future__ import annotations
 
+import ftplib
 import io
 import json
+import shutil
 import zipfile
 from importlib.resources import files
 from pathlib import Path
 
 import polars as pl
 import pytest
+import scripts.build_bootstrap_zip as build
 from dbfread2 import DBF
 from scripts.build_bootstrap_zip import (
     CID10_FROM_PROTOCOLOS,
+    CNV_MEMBERS,
     ENCODING,
     NEW_MUNICIPALITIES,
     PROTOCOLOS,
-    SIGTAP,
+    SIGTAP_MEMBERS,
     TABELAS,
     TERRITORIAL,
     _from_territorial,
@@ -29,12 +33,16 @@ from scripts.build_bootstrap_zip import (
     parse_tb_cid,
     protocolos_cid10,
     sigtap_cid10,
+    sigtap_tb_cid,
 )
 
 from omnisus.metadata import sources_registry
 
-FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
-SIGTAP_FIXTURES = FIXTURES / "sigtap"
+ROOT = Path(__file__).resolve().parents[3]
+FIXTURES = ROOT / "tests" / "fixtures"
+# tb_cid.txt and tb_cid_layout.txt of TabelaUnificada_202610_v2610271043.zip, with their
+# SHA-256 in membros.json (#162).
+SIGTAP = ROOT / "sources" / "sigtap"
 # tb_cid.txt codes that CID10.DBF (2020) lacks: the 9 of the first review, plus A925, A97,
 # C823 to C826 and W460 to W469.
 MISSING = [
@@ -58,10 +66,8 @@ SITUACAO = ["ATIVO", "EXTIN", "IGNOR", "TRANS"]
 
 
 def tb_cid_files() -> tuple[list[str], list[str]]:
-    layout = (
-        (SIGTAP_FIXTURES / "tb_cid_layout_202610.txt").read_text(encoding="latin-1").splitlines()
-    )
-    lines = (SIGTAP_FIXTURES / "tb_cid_202610.txt").read_text(encoding="latin-1").splitlines()
+    layout = (SIGTAP / "tb_cid_layout.txt").read_text(encoding="latin-1").splitlines()
+    lines = (SIGTAP / "tb_cid.txt").read_text(encoding="latin-1").splitlines()
     return layout, lines
 
 
@@ -76,6 +82,52 @@ def test_tb_cid_is_read_with_its_layout() -> None:
     assert len(codes) == 14246
     assert codes["N185"] == "Doença renal crônica, estádio 5"
     assert codes["A97"] == "Dengue (AGRAVO DE NOTIFICAÇÃO COMPULSÓRIA)"
+
+
+def test_tb_cid_is_read_from_the_packaged_members_without_the_server(monkeypatch) -> None:
+    """#162: the DATASUS replaces TabelaUnificada_202610_v2610151110.zip by a new
+    _vNNNN, and the old name answers 550. The build reads tb_cid.txt from sources/sigtap/
+    and names the registered zip and the member as its source."""
+
+    def no_server(*args: object, **kwargs: object) -> None:
+        raise AssertionError("the build reached the FTP server for tb_cid.txt")
+
+    monkeypatch.setattr(ftplib, "FTP", no_server)
+    layout, lines, source = sigtap_tb_cid()
+    assert (layout, lines) == tb_cid_files()
+    assert source == {
+        "url": "ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/"
+        "TabelaUnificada_202610_v2610271043.zip",
+        "sha256": "525e5ef197da5133ed3177f42b56cb341057668af8da2fdc7f6674bcc25af5cd",
+        "member": "tb_cid.txt",
+        "member_sha256": "611805b5e14c3495c0e28780b13d86c68cdd047c0668c614ef770160212a508d",
+    }
+
+
+@pytest.mark.parametrize("member", ["tb_cid.txt", "tb_cid_layout.txt"])
+def test_a_packaged_member_that_differs_from_membros_json_stops_the_build(
+    member: str, tmp_path: Path, monkeypatch
+) -> None:
+    """The real member with one line appended: the malformed-input case of AGENTS.md
+    rule 2."""
+    copy = tmp_path / "sigtap"
+    shutil.copytree(SIGTAP, copy)
+    with (copy / member).open("ab") as f:
+        f.write(b"X\r\n")
+    monkeypatch.setattr(build, "SIGTAP_MEMBERS", copy / "membros.json")
+    with pytest.raises(SystemExit, match=f"{member} differs from membros.json"):
+        sigtap_tb_cid()
+
+
+def test_every_file_of_sources_sigtap_is_a_member_of_membros_json() -> None:
+    membros = json.loads(SIGTAP_MEMBERS.read_text(encoding="utf-8"))["membros"]
+    files_ = sorted(p.name for p in SIGTAP.iterdir() if p.name != "membros.json")
+    assert files_ == sorted(membros)
+    registry = {s["id"]: s for s in sources_registry()["sources"]}
+    assert {registry[m["fonte"]]["url"] for m in membros.values()} == {
+        "ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/"
+        "TabelaUnificada_202610_v2610271043.zip"
+    }
 
 
 def test_a_changed_tb_cid_layout_stops_the_build() -> None:
@@ -195,7 +247,7 @@ def _assemble(tmp_path: Path, territorial: list[dict] | None = None) -> zipfile.
     assemble(
         _read_tabelas(),
         (records, _registered(TERRITORIAL)),
-        (layout, lines, _registered(SIGTAP)),
+        (layout, lines, sigtap_tb_cid()[2]),
         out,
     )
     return zipfile.ZipFile(out)
@@ -255,8 +307,8 @@ def test_the_built_aux_municipios_appends_the_six(built: zipfile.ZipFile) -> Non
 
 def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -> None:
     tabelas = {name: source for name, (_, source) in _read_tabelas().items()}
-    cbo = _member("sim/CBO2002.CNV")[1]
-    blocks = _member("sim/CID10-grup_d.cnv")[1]
+    cbo = _member(CNV_MEMBERS, "sim/CBO2002.CNV")[1]
+    blocks = _member(CNV_MEMBERS, "sim/CID10-grup_d.cnv")[1]
     manifest = json.loads(built.read("manifest.json"))
     assert {table: entry["sources"] for table, entry in manifest.items()} == {
         "aux_uf": [tabelas["TABUF.DBF"]],
@@ -265,7 +317,7 @@ def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -
             tabelas["CID10.DBF"],
             tabelas["CIDCAP10.DBF"],
             blocks,
-            _registered(SIGTAP),
+            _member(SIGTAP_MEMBERS, "tb_cid.txt")[1],
             _registered(PROTOCOLOS),
         ],
         "aux_ocupacoes": [tabelas["TABOCUP.DBF"], cbo],

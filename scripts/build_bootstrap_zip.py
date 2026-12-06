@@ -7,13 +7,17 @@ Every source is a file of ``SIM/CID10/TABELAS`` registered in
 ``sources/cnv/sim/CID10-grup_d.cnv`` of the repository root. Two newer registered files
 fill what the TABELAS (CADMUN of 2011, CID10 of 2020) lack: ``NEW_MUNICIPALITIES``, from
 ``tb_municip.dbf`` of the DATASUS territorial base, and every CID-10 code of
-``tb_cid.txt`` of the SIGTAP that ``CID10.DBF`` does not have. Each download, and each
-TabWin member, must match its registered SHA-256, else the build stops. A CID-10 code
+``tb_cid.txt`` of the SIGTAP that ``CID10.DBF`` does not have. ``tb_cid.txt`` and its
+layout are read from ``sources/sigtap/`` of the repository root, not from the server: the
+DATASUS replaces a ``TabelaUnificada_AAAAMM_vNNNN.zip`` when it republishes the month, and
+the old name then answers 550 (#162). Each download must match its registered SHA-256,
+and each member of ``sources/`` the SHA-256 of ``vinculos.json`` or ``membros.json``,
+else the build stops. A CID-10 code
 that the SIM writes and neither table has enters with the description of a registered
 document, read by a person (``CID10_FROM_PROTOCOLOS``). The zip carries
 one Parquet file per table and ``manifest.json`` (table -> rows and sources).
 
-``main`` reads the sources from the server; :func:`assemble` builds the zip from sources
+``main`` downloads the other sources from the server; :func:`assemble` builds the zip from sources
 already read, which is what the tests run on the fixtures.
 """
 
@@ -39,13 +43,10 @@ from omnisus.transforms.cnv import cnv_map, parse_cnv
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "src" / "omnisus" / "data" / "auxiliares-bootstrap.zip"
-CNV = ROOT / "sources" / "cnv"
+CNV_MEMBERS = ROOT / "sources" / "cnv" / "vinculos.json"
+SIGTAP_MEMBERS = ROOT / "sources" / "sigtap" / "membros.json"
 TABELAS = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/"
 TERRITORIAL = "ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip"
-SIGTAP = (
-    "ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/"
-    "TabelaUnificada_202610_v2610271043.zip"
-)
 PROTOCOLOS = (
     "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/"
     "doencas-cronicas-nao-transmissiveis-dcnt/protocolos-de-codificacoes-especiais-em-mortalidade.pdf"
@@ -147,12 +148,11 @@ def registered(url: str) -> dict[str, str]:
 
 
 def sigtap_tb_cid() -> tuple[list[str], list[str], dict[str, str]]:
-    """The layout and the lines of tb_cid.txt in the registered SIGTAP zip."""
-    raw, source = fetch(SIGTAP)
-    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
-        layout = zf.read("tb_cid_layout.txt").decode("latin-1").splitlines()
-        lines = zf.read("tb_cid.txt").decode("latin-1").splitlines()
-    return layout, lines, source
+    """The layout and the lines of tb_cid.txt, members of the registered SIGTAP zip kept
+    in sources/sigtap/, and the source the manifest names for them."""
+    layout, _ = _member(SIGTAP_MEMBERS, "tb_cid_layout.txt")
+    lines, source = _member(SIGTAP_MEMBERS, "tb_cid.txt")
+    return layout.decode("latin-1").splitlines(), lines.decode("latin-1").splitlines(), source
 
 
 def aux_uf(rows: list[dict[str, Any]]) -> pl.DataFrame:
@@ -247,12 +247,13 @@ def aux_municipios(rows: list[dict[str, Any]], territorial: list[dict[str, Any]]
     )
 
 
-def _member(path: str) -> tuple[bytes, dict[str, str]]:
-    """A TabWin CNV after checking it against vinculos.json, with its manifest source."""
-    raw = (CNV / path).read_bytes()
-    member = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))["membros"][path]
+def _member(members: Path, path: str) -> tuple[bytes, dict[str, str]]:
+    """A member kept beside ``members`` (vinculos.json or membros.json) after checking it
+    against the SHA-256 recorded there, with its manifest source."""
+    raw = (members.parent / path).read_bytes()
+    member = json.loads(members.read_text(encoding="utf-8"))["membros"][path]
     if hashlib.sha256(raw).hexdigest() != member["sha256"]:
-        raise SystemExit(f"{path} differs from vinculos.json")
+        raise SystemExit(f"{path} differs from {members.name}")
     archive = next(s for s in sources_registry()["sources"] if s["id"] == member["fonte"])
     source = {
         "url": archive["url"],
@@ -275,7 +276,7 @@ def cid10_blocks() -> tuple[list[tuple[str, str]], dict[str, str]]:
     DEF binds to CAUSABAS (``xCausa(AGRUP*)``). The TabWin layout (TabWin.pdf p. 90):
     description in columns 10-59, codes from column 61; each description repeats the
     range first, as CID10.DESCR repeats the code."""
-    raw, source = _member("sim/CID10-grup_d.cnv")
+    raw, source = _member(CNV_MEMBERS, "sim/CID10-grup_d.cnv")
     header, *lines = [line for line in raw.decode("cp1252").splitlines() if line.strip()]
     blocks = []
     for line in lines:
@@ -345,7 +346,7 @@ def aux_cid10(
 
 
 def aux_ocupacoes(tabocup: list[dict[str, Any]]) -> tuple[pl.DataFrame, dict[str, str]]:
-    raw, source = _member("sim/CBO2002.CNV")
+    raw, source = _member(CNV_MEMBERS, "sim/CBO2002.CNV")
     cbo = {k: v for k, v in cnv_map(parse_cnv(raw.decode("cp1252"))).items() if k}
     frame = pl.DataFrame(
         {
