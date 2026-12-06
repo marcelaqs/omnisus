@@ -19,6 +19,14 @@
   content, and validates against `docs/dicionario/schemas/contract.schema.json`. The
   projection SQL assumes no date input is `DATE`; the committed fixtures of the ten
   datasets with rules agree (#250).
+- The contract declares `_omnisus_publications` and `_omnisus_sources` public, so that a
+  reader outside Python can certify a scope's origin at the snapshot it reads:
+  `content.provenance` lists each table's columns with type and meaning, the key that
+  links them (`publication_id`), how a publication's release follows from its
+  `source_uri`, what an older lake lacks, and `active_files_sql`, the active
+  publications of a dataset with their files at a snapshot, which returns the rows of
+  `publications(snapshot_id=)`. The tables are created from the same column list the
+  contract reads. `contract_version` stays 1.0.0, which no release has shipped (#250).
 - Behaviour change: a local lake opened from a copy of its folder at another path now
   raises `StorageMismatchError`, a subclass of `CatalogAttachError` exported as
   `omnisus.StorageMismatchError`, from `LakeReader`, `load` and `read`. Before, the

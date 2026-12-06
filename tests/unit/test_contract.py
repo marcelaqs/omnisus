@@ -14,6 +14,7 @@ import json
 import warnings
 from pathlib import Path
 
+import duckdb
 import jsonschema
 import pytest
 from typer.testing import CliRunner
@@ -25,6 +26,8 @@ from omnisus.sources._base import ScopeKey
 from tests.support.lake_rows import load_fixture
 
 ROOT = Path(__file__).resolve().parents[2]
+FTP_SIM_RR_2023 = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/DORR2023.dbc"
+SHA256_SIM_RR_2023 = "15b5203507161b7c35f9c69a52c955bdac133629549099b85a88e03a9a45baf0"
 SCHEMA = ROOT / "docs/dicionario/schemas/contract.schema.json"
 
 # One committed fixture (tests/fixtures/FIXTURES.md) per dataset with analytical rules.
@@ -174,6 +177,115 @@ def test_projection_is_analytical_projection_on_a_real_lake_schema(
         ],
         "unavailable": [{"field": u.field, "reason": u.reason} for u in projection.unavailable],
     }
+
+
+def _attach(lake_dir: Path) -> duckdb.DuckDBPyConnection:
+    """The lake in ``lake_dir`` through plain DuckDB, as a reader outside Python attaches it."""
+    con = duckdb.connect()
+    con.execute("INSTALL ducklake; LOAD ducklake; INSTALL sqlite; LOAD sqlite")
+    con.execute(f"ATTACH 'ducklake:sqlite:{lake_dir}/lake-catalog.sqlite' AS lake (READ_ONLY)")
+    return con
+
+
+def _files(publications: list[dict], dataset: str) -> list[tuple]:
+    """``publications()`` flattened to one row per file, in the example query's columns."""
+    head = ["publication_id", "dataset", "scope_json", "source_sha256", "parser_version"]
+    head += ["run_id", "batch_id", "published_at", "rows", "managed"]
+    file = ["ordinal", "source_uri", "source_sha256", "source_bytes", "source_modified"]
+    rows = []
+    for p in publications:
+        if p["dataset"] != dataset or not p["active"]:
+            continue
+        for f in p["sources"] or [dict.fromkeys(file)]:
+            rows.append(tuple(p[k] for k in head) + tuple(f[k] for k in file))
+    return rows
+
+
+def test_the_provenance_tables_have_the_declared_columns(exported, tmp_path) -> None:
+    """A real import's two tables, read by plain DuckDB, have the contract's columns."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        load_fixture("sim_obitos", "sim_rr_2023_mini", ScopeKey("RR", 2023), tmp_path)
+    provenance = exported["content"]["provenance"]
+    con = _attach(tmp_path)
+    for part in ("publications", "sources"):
+        relation = provenance[part]["relation"]
+        described = con.execute(f"DESCRIBE lake.{relation}").fetchall()
+        declared = [(c["name"], c["sql_type"]) for c in provenance[part]["columns"]]
+        assert [(row[0], row[1]) for row in described] == declared, relation
+    assert provenance["key"] == "publication_id"
+
+
+def test_the_example_query_returns_what_publications_returns(exported, tmp_path) -> None:
+    """The contract's SQL, run by plain DuckDB on a lake of real files, gives the active
+    publications of a dataset with their files, as ``publications(snapshot_id=)`` does.
+
+    SIM RR 2023 is published, then ``_omnisus_sources`` is dropped (a lake from before
+    that table), then SINASC RR 2022 is published and the table comes back without the
+    SIM file: the query falls back to the manifest's ``source_uri`` for it.
+    """
+    sql = exported["content"]["provenance"]["active_files_sql"]
+    target = f"ducklake:{tmp_path}/lake.ducklake"
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        load_fixture("sim_obitos", "sim_rr_2023_mini", ScopeKey("RR", 2023), tmp_path)
+        with sus.Lake.local(target) as lake:
+            first = sus.latest_snapshot_id(lake)
+            lake.connect().execute("DROP TABLE lake._omnisus_sources")
+            dropped = sus.latest_snapshot_id(lake)
+        load_fixture(
+            "sinasc_nascidos_vivos", "sinasc_rr_2022_mini", ScopeKey("RR", 2022), tmp_path
+        )
+    with sus.LakeReader(target) as reader:
+        last = sus.latest_snapshot_id(reader)
+        expected = {s: reader.publications(snapshot_id=s) for s in (first, last)}
+
+    con = _attach(tmp_path)
+    for snapshot, publications in expected.items():
+        for dataset in ("sim_obitos", "sinasc_nascidos_vivos"):
+            got = con.execute(sql, [snapshot, dataset]).fetchall()
+            assert got == _files(publications, dataset), (snapshot, dataset)
+    (sim,) = con.execute(sql, [last, "sim_obitos"]).fetchall()
+    assert sim[11:13] == (FTP_SIM_RR_2023, SHA256_SIM_RR_2023)  # tests/fixtures/FIXTURES.md
+    # At a snapshot without _omnisus_sources the query fails, as the contract says.
+    with pytest.raises(duckdb.CatalogException, match="_omnisus_sources"):
+        con.execute(sql, [dropped, "sim_obitos"])
+
+
+def test_a_manifest_without_source_uri_is_what_the_contract_says(exported, tmp_path) -> None:
+    """A manifest from before ``source_uri`` (simulated by dropping the column after a
+    real import): at that snapshot the example query fails and ``publications()`` has
+    no release. The next import adds the column back, NULL for the older row, whose
+    file then comes from ``_omnisus_sources`` alone, and the query agrees with
+    ``publications()`` again.
+    """
+    sql = exported["content"]["provenance"]["active_files_sql"]
+    target = f"ducklake:{tmp_path}/lake.ducklake"
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        load_fixture("sim_obitos", "sim_rr_2023_mini", ScopeKey("RR", 2023), tmp_path)
+        with sus.Lake.local(target) as lake:
+            lake.connect().execute("ALTER TABLE lake._omnisus_publications DROP COLUMN source_uri")
+            old = sus.latest_snapshot_id(lake)
+        load_fixture(
+            "sinasc_nascidos_vivos", "sinasc_rr_2022_mini", ScopeKey("RR", 2022), tmp_path
+        )
+    with sus.LakeReader(target) as reader:
+        last = sus.latest_snapshot_id(reader)
+        (before,) = reader.publications(snapshot_id=old)
+        after = reader.publications(snapshot_id=last)
+
+    assert "source_uri" not in before
+    assert before["release"] is None
+    assert [f["source_uri"] for f in before["sources"]] == [FTP_SIM_RR_2023]
+    con = _attach(tmp_path)
+    with pytest.raises(duckdb.BinderException, match="source_uri"):
+        con.execute(sql, [old, "sim_obitos"])
+    (sim,) = con.execute(sql, [last, "sim_obitos"]).fetchall()
+    assert sim[11:13] == (FTP_SIM_RR_2023, SHA256_SIM_RR_2023)
+    assert [p["release"] for p in after if p["dataset"] == "sim_obitos"] == [None]
+    for dataset in ("sim_obitos", "sinasc_nascidos_vivos"):
+        assert con.execute(sql, [last, dataset]).fetchall() == _files(after, dataset)
 
 
 def test_the_cli_prints_the_same_bytes(exported) -> None:
