@@ -1,0 +1,14 @@
+{
+  "membros": {
+    "tb_cid.txt": {
+      "fonte": "sigtap-525e5ef197da",
+      "membro": "tb_cid.txt",
+      "sha256": "611805b5e14c3495c0e28780b13d86c68cdd047c0668c614ef770160212a508d"
+    },
+    "tb_cid_layout.txt": {
+      "fonte": "sigtap-525e5ef197da",
+      "membro": "tb_cid_layout.txt",
+      "sha256": "7010d3b5926daa352c84be7ecbbe4c30bed413dc5820126ceb2e253a55977301"
+    }
+  }
+}

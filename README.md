@@ -103,6 +103,7 @@ Para ir além:
 | Dicionários (de-para de códigos, descrições, tipos) | [`src/omnisus/data/dicionarios/<base>.yaml`](https://github.com/raphaelfh/omnisus/tree/main/src/omnisus/data/dicionarios), campo `x-decode` |
 | Documentos oficiais citados (PDF, TabWin), com URL e SHA-256 | [`src/omnisus/data/dicionarios/sources/registry.json`](https://github.com/raphaelfh/omnisus/blob/main/src/omnisus/data/dicionarios/sources/registry.json) |
 | Tabelas CNV do TabWin de onde saem muitos rótulos | [`sources/cnv/`](https://github.com/raphaelfh/omnisus/tree/main/sources/cnv) |
+| `tb_cid.txt` do SIGTAP, que completa a `aux_cid10` | [`sources/sigtap/`](https://github.com/raphaelfh/omnisus/tree/main/sources/sigtap) |
 | Auditorias que sustentam as regras (contagens, hashes, reprodução) | [`evidence/`](https://github.com/raphaelfh/omnisus/tree/main/evidence) |
 
 O [dicionário de dados](https://raphaelfh.github.io/omnisus/dicionario/) explica como

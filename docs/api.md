@@ -291,6 +291,35 @@ with the reader:
   it, attach the lake at that snapshot, or put `AT (VERSION => N)` after the join's
   `AS "ref_<field>"`, as `reference_join_sql(..., snapshot_id=N)` does.
 
+### Certifying a scope's origin
+
+Every import records where a scope came from in two tables of the lake, which are part
+of the contract: `_omnisus_publications`, one row per publication, and
+`_omnisus_sources`, one row per file, linked by `publication_id`. `content.provenance`
+lists each table's columns with their type and meaning, how a publication's release
+follows from its `source_uri`, and `active_files_sql`: the active publications of a
+dataset with their files at a snapshot, the rows `LakeReader.publications(snapshot_id=)`
+returns for them. Its parameters are `$1`, the snapshot id, and `$2`, the dataset; it
+reads the lake attached as `lake`, e.g. the default local lake with DuckDB's `ducklake`
+and `sqlite` extensions loaded:
+
+```sql
+ATTACH 'ducklake:sqlite:omnisus-catalog.sqlite' AS lake (READ_ONLY);
+-- then run active_files_sql with the parameters [snapshot_id, 'sim_obitos']
+```
+
+- **`active`** is true until a later write retires the publication (a `replace` or
+  `delete_scope` of its scope). Retired rows stay, so filter on it.
+- **`managed`** is true when, at the moment of the publication, the scope held only
+  rows written through the manifest. It is not updated later: compare `rows` with the
+  table to check the scope today.
+- **Older lakes.** A snapshot from before the first import has neither table. A lake
+  where no publication recorded a file, or one written before `_omnisus_sources`
+  existed, lacks that table: the query fails with a Catalog Error, and each
+  publication's one file is the manifest's `source_uri`. A manifest written before
+  `source_uri` existed lacks that column until the next import adds it, NULL for the
+  older rows; at a snapshot before that import the query fails with a Binder Error.
+
 ::: omnisus.contract
 
 ## Errors
@@ -305,10 +334,12 @@ inspect the catalog before retrying. The FTP runner wraps transaction state
 failures in the top-level `ImportAbortedError` with partial progress.
 `CatalogAttachError` means the catalog could not be opened at all: `.stage`
 says which statement failed, and for a remote catalog the message never
-carries the connection string. Its subclass `StorageMismatchError` means a local
-lake was opened from a folder other than the one it was created in: the catalog
-records that folder, so `LakeReader` and `Lake.local` refuse the copy instead of
-reading the original's files. `.recorded` and `.requested` name both folders.
+carries the connection string. Its subclass `StorageMismatchError` means a lake
+was opened with a storage other than the one its catalog records: a local lake
+copied to another folder, or a target whose `storage=` is not the catalog's, with a
+SQLite or a PostgreSQL catalog. `LakeReader`, `Lake.local` and `Lake.cloud` refuse it
+instead of reading the recorded storage. `.recorded` and `.requested` name both
+storages; the message never carries the connection string.
 
 ::: omnisus.ImportAbortedError
 ::: omnisus.CatalogAttachError

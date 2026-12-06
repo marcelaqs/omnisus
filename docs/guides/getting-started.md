@@ -176,7 +176,19 @@ one file on one machine, not a bound for every dataset. `LakeReader`, `sus.load`
 `sus.read` read with DuckDB's defaults.
 
 The lake does not promise any row order: sort with `ORDER BY` or `DataFrame.sort`
-when the order matters.
+when the order matters. `preserve_insertion_order=true` does not keep it either: one
+scope of repeated SIH rows came back out of the staging order from 356,690 rows with
+2 threads, 463,697 with 4 and 1,070,070 with one, whatever the setting, and the
+setting changed neither peak memory nor time without `memory_limit`
+(`evidence/2026-12-06-ordem-de-insercao/`).
+
+With little memory, set `threads=1` first. On repeated rows of the 123-column SINAN
+dengue excerpt (1,650,000 rows), the write with 4 threads failed with DuckDB's "Out
+of Memory Error" under `memory_limit=1GB` and `500MB`, and finished with one thread;
+`preserve_insertion_order` changed the outcome in no measured case, and the peak
+memory and the time only within the variation between rounds. `memory_limit` bounds DuckDB's buffers, not the process: the
+peak resident memory went past it by up to about 1.1 GiB. Repeated rows do not
+reproduce the measurement of `DENGBR23.dbc` above, which stays as reported.
 
 ## Cloud target
 
@@ -197,5 +209,9 @@ be opened, `Lake.cloud`/`Lake.local` raise `CatalogAttachError`: `.stage` tells
 whether the ducklake extension (`install`), the catalog (`attach`) or the
 compression option (`set_option`) failed, and a remote catalog's error never
 includes the connection string.
+The catalog also records the storage it was created with. A target whose
+`storage` is another one, even with the same files moved there, raises
+`StorageMismatchError`, a `CatalogAttachError` whose message names both storages.
+Object storage paths are compared as text, ignoring a final slash.
 Acceptance tests validate local catalogs; cloud concurrency still requires
 external writer coordination. See [reprocessing and maintenance](reprocessing-and-maintenance.md).

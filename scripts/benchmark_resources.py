@@ -265,8 +265,9 @@ def worker(args):
                         ]
                     ]
             else:
-                # DuckLake row IDs preserve insertion order; an unordered SELECT
-                # would not provide evidence for the ordered-row contract.
+                # Row IDs follow the data file, which kept the staging order at the
+                # measured 132,440 rows but not from about 250,000 rows on, whatever
+                # preserve_insertion_order (evidence/2026-12-06-ordem-de-insercao/).
                 result = lake.connect().execute(
                     f'SELECT * FROM lake."{args.dataset}" ORDER BY rowid'
                 )

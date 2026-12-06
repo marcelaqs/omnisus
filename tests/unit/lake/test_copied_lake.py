@@ -1,8 +1,11 @@
-"""A local lake copied to another folder is refused, not read from the old one (#87).
+"""A lake opened with a storage other than its catalog's is refused, not read from it.
+
+A local lake copied to another folder (#87), or a catalog whose storage is in object
+storage opened with another one.
 
 The catalog records the storage the lake was created with (``ducklake_settings``'s
 ``data_path``), and DuckLake reads the Parquet files there, whatever folder the
-catalog was opened from. Each test imports DORR2022.dbc (`sim_rr_2022_mini`,
+catalog was opened from. Each test of a local lake imports DORR2022.dbc (`sim_rr_2022_mini`,
 `tests/fixtures/FIXTURES.md`) through the fake server, as a researcher would.
 """
 
@@ -11,13 +14,13 @@ from __future__ import annotations
 import os
 import shutil
 from pathlib import Path
-from unittest.mock import Mock
 
 import pytest
 
 import omnisus as sus
 from omnisus.lake import CatalogAttachError, StorageMismatchError
-from omnisus.lake.connection import storage_mismatch
+from omnisus.lake.catalog import parse_target
+from omnisus.lake.connection import close_connection, make_connection
 from omnisus.sources._base import ScopeKey
 from tests.support import fake_datasus
 
@@ -114,19 +117,50 @@ def test_an_equivalent_spelling_of_the_same_folder_opens(
     assert sus.read("sim_obitos", target=_target(tmp_path / "link")).height == rows
 
 
-@pytest.mark.parametrize(
-    ("catalog_uri", "storage_root"),
-    [
-        ("postgresql://user:dummy@localhost/lake", "/srv/lake"),
-        ("sqlite:/srv/lake-catalog.sqlite", "s3://bucket/lake"),
-    ],
-)
-def test_a_remote_catalog_or_object_storage_is_not_compared(catalog_uri, storage_root) -> None:
-    """Only a local catalog with local storage is tied to a folder: for a PostgreSQL
-    catalog or object storage the catalog is not even asked."""
-    con = Mock()
-    assert (
-        storage_mismatch(con, alias="lake", catalog_uri=catalog_uri, storage_root=storage_root)
-        is None
+def _object_storage_lake(folder: Path) -> str:
+    """The SQLite catalog the target ``ducklake:<folder>/omnisus.ducklake`` opens, created
+    with storage in object storage. Only the catalog is written: nothing reaches a
+    bucket, so there is no DATASUS file to import here; the PostgreSQL tests in
+    `tests/integration/test_postgres_lake.py` import one."""
+    catalog = parse_target(_target(folder)).catalog_uri
+    folder.mkdir()
+    close_connection(make_connection(catalog_uri=catalog, storage_root="s3://bucket/lake"))
+    return catalog
+
+
+def test_writer_refuses_another_object_storage(tmp_path) -> None:
+    """Before this, the writer failed with DuckDB's text only: `Error during attach`."""
+    catalog = _object_storage_lake(tmp_path / "A")
+
+    with pytest.raises(StorageMismatchError) as caught:
+        make_connection(catalog_uri=catalog, storage_root="s3://bucket/other/")
+
+    assert (caught.value.recorded, caught.value.requested) == (
+        "s3://bucket/lake",
+        "s3://bucket/other",
     )
-    con.execute.assert_not_called()
+    assert "OVERRIDE_DATA_PATH" not in str(caught.value)
+
+
+def test_reader_refuses_a_local_folder_when_the_catalog_names_object_storage(tmp_path) -> None:
+    """Before this, a storage in object storage on either side was not compared, and the
+    reader opened the lake on the bucket without a word."""
+    folder = tmp_path / "A"
+    _object_storage_lake(folder)
+
+    with pytest.raises(StorageMismatchError) as caught:
+        sus.LakeReader(_target(folder))
+
+    assert (caught.value.recorded, caught.value.requested) == (
+        "s3://bucket/lake",
+        str(folder / "omnisus.ducklake"),
+    )
+    with pytest.raises(StorageMismatchError):
+        sus.Lake.local(_target(folder))
+
+
+@pytest.mark.parametrize("requested", ["s3://bucket/lake", "s3://bucket/lake/"])
+def test_the_same_object_storage_opens(tmp_path, requested) -> None:
+    """The catalog records `s3://bucket/lake/`; a final slash is the same storage."""
+    catalog = _object_storage_lake(tmp_path / "A")
+    close_connection(make_connection(catalog_uri=catalog, storage_root=requested))

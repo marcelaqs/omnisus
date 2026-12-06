@@ -2,3 +2,4 @@
 sources/cnv/*/** -text
 tests/fixtures/cnv/* -text
 tests/fixtures/sigtap/*.txt -text
+sources/sigtap/*.txt -text

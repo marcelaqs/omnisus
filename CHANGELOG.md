@@ -10,6 +10,10 @@
 
 ### API
 
+- `analytical_projection`, and so `load` of a whole series, checks the sources against
+  the validated ones through a set instead of comparing every pair. With the 2,133
+  validated SIH sources a call went from about 7.2 s to 0.10 s; the result does not
+  change, and `contract()` keeps the same `content_sha256`.
 - `contract()` and `omnisus contract` export, as one JSON document, what a reader of the
   lake outside Python needed from Python calls: every product with its
   `describe_datasets()` row and `describe_dataset()` dictionary, the SQL of
@@ -19,6 +23,14 @@
   content, and validates against `docs/dicionario/schemas/contract.schema.json`. The
   projection SQL assumes no date input is `DATE`; the committed fixtures of the ten
   datasets with rules agree (#250).
+- The contract declares `_omnisus_publications` and `_omnisus_sources` public, so that a
+  reader outside Python can certify a scope's origin at the snapshot it reads:
+  `content.provenance` lists each table's columns with type and meaning, the key that
+  links them (`publication_id`), how a publication's release follows from its
+  `source_uri`, what an older lake lacks, and `active_files_sql`, the active
+  publications of a dataset with their files at a snapshot, which returns the rows of
+  `publications(snapshot_id=)`. The tables are created from the same column list the
+  contract reads. `contract_version` stays 1.0.0, which no release has shipped (#250).
 - Behaviour change: a local lake opened from a copy of its folder at another path now
   raises `StorageMismatchError`, a subclass of `CatalogAttachError` exported as
   `omnisus.StorageMismatchError`, from `LakeReader`, `load` and `read`. Before, the
@@ -28,6 +40,14 @@
   says to open the lake at its original path or copy it back there, instead of
   DuckDB's text. A relative path or a symlink to the same folder still opens. The lake
   is not relocatable: the catalog keeps the path it was created with (#87).
+- Behaviour change: the same `StorageMismatchError` now also guards a PostgreSQL catalog
+  and storage in object storage (`s3://` and the like). A target
+  `ducklake:postgresql://…?storage=…` whose storage is not the one the catalog records
+  is refused by `LakeReader`, `load` and `read`; before, the reader ignored `storage=`
+  and read the recorded path without a word. `Lake.cloud(storage=…)` raises it too,
+  instead of `CatalogAttachError: Error during attach` with no cause. The message names
+  both storages and never the connection string. Object storage paths are compared as
+  text, ignoring a final slash. Moving a lake is still not supported (#87, #251).
 - `import_cnes_master_ftp` records each load as a publication of `cnes_master`: the
   competência's national scope (`{"_source_ano":2023,"_source_mes":12}`), the server URL
   (only the file name for a `zip_path`, whose origin is unknown), the SHA-256, the size
@@ -57,6 +77,11 @@
 
 ### Dictionaries
 
+- `sia_apac_acompanhamento_bariatrica` 1.4.0 (AB) declares a reference to
+  `aux_cid10.codigo` on `ap_cidpri`, `ap_cidsec` and `ap_cidcas`, the three fields that
+  `APAC_Cirurgia_Bariatica.DEF` relates to `S_CID.DBF`, as the ACF already does. They are
+  C(4) and `0000` ("CID NAO INFORMADO") in every row of `ABSE2507` and `ABSP2507`, so a
+  join finds no row yet; a CID-10 code a later file publishes will find its name (#175).
 - Date fields declared as text become dates whose format was measured in the fixtures and
   not read in a document (claim `fixture-measure`, issue `formato-sem-documento`), so
   `check_columns` now checks them: `sim_obitos_fetais` 1.3.0 (eight `ddMMyyyy` dates),
@@ -128,6 +153,15 @@
   keys of the map (`etnia` `X389` and `fonte_orc` `00`, both with an open issue); in the
   186 DO files of #184, 18,368 of 28,630,246. No document that defines the line is
   registered; the maps and the claims do not change (#210).
+- The getting-started and maintenance guides say that `preserve_insertion_order=true`
+  does not keep the staging file's row order in the lake either.
+  `evidence/2026-12-06-ordem-de-insercao/` published one scope of repeated SIH rows
+  through the importer's write: the order was lost from 356,690 rows with 2 threads,
+  463,697 with 4 and 1,070,070 with one, with the setting true or false, and the setting
+  changed neither peak memory nor time, with or without `memory_limit`. Under
+  `memory_limit=1GB` and `500MB` the 123-column SINAN dengue rows were written with one
+  thread and failed with four, so the guide now says to set `threads=1` first. The
+  default does not change (#147).
 
 ### Packaging
 
@@ -137,6 +171,16 @@
   give is already in the dictionary's `x-decode`. The scripts in `scripts/metadados/`,
   `scripts/build_bootstrap_zip.py` and the tests read them there. The wheel loses 184
   files (1.9 MB unpacked) and goes from 1.64 MB to 1.26 MB (#26).
+- `scripts/build_bootstrap_zip.py` reads the SIGTAP `tb_cid.txt` and
+  `tb_cid_layout.txt` from `sources/sigtap/` at the repository root instead of
+  downloading `TabelaUnificada_202610_v2610271043.zip`. The DATASUS replaces a
+  `TabelaUnificada_AAAAMM_vNNNN.zip` when it republishes the month, and the old name then
+  answers 550, which stopped the build. `sources/sigtap/membros.json` records each
+  member's SHA-256 and its registered zip; the build stops when a member differs. The two
+  files move there from `tests/fixtures/sigtap/` (`tb_cid_202610.txt`,
+  `tb_cid_layout_202610.txt`), out of the wheel like `sources/cnv/`. `aux_cid10` does not
+  change; its manifest source for `tb_cid.txt` now also names the member and its SHA-256,
+  as the TabWin members do (#162).
 
 ### Docs site
 
