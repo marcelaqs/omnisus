@@ -262,3 +262,10 @@ citação: cite a API (`apidadosabertos.saude.gov.br`) à mão, com a data da co
 Um lake carregado antes da versão que grava essas publicações não tem nenhuma: rode de
 novo a mesma carga, com o mesmo arquivo, e ela grava a publicação sem mudar nenhum nome
 ([CNES estabelecimentos](../sources/cnes_estabelecimentos.md)).
+
+### A ferramenta
+
+`sus.cite` cita os dados. Para citar o omnisus, use o
+[`CITATION.cff`](https://github.com/raphaelfh/omnisus/blob/main/CITATION.cff) do
+repositório: no GitHub, *Cite this repository* devolve a referência em APA ou BibTeX.
+O arquivo não traz versão; acrescente a que você usou (`sus.__version__`).

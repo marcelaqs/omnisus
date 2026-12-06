@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use omnisus in your research, please cite it as below, with the version you used."
+type: software
+title: "omnisus: Brazilian public health databases in a DuckLake lake, with the provenance to cite each row"
+abstract: >-
+  Python library that imports DATASUS, IBGE and CNES data into a DuckLake lake
+  and records, for every imported scope, the server path and SHA-256 of the
+  published file it came from.
+authors:
+  - family-names: Federicci Haddad
+    given-names: Raphael
+    orcid: "https://orcid.org/0000-0003-1647-5257"
+  - family-names: Barcellos Filho
+    given-names: Fabiano
+    orcid: "https://orcid.org/0000-0002-1491-2700"
+  - family-names: Quaresma Soares
+    given-names: Marcela
+    orcid: "https://orcid.org/0000-0003-0550-2125"
+  - family-names: Souza
+    given-names: Leticia
+  - family-names: Saade
+    given-names: Isabela
+repository-code: "https://github.com/raphaelfh/omnisus"
+url: "https://raphaelfh.github.io/omnisus/"
+license: MIT
+keywords:
+  - datasus
+  - ducklake
+  - duckdb
+  - brazil
+  - public health
+  - epidemiology
