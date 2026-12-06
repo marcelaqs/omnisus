@@ -936,18 +936,22 @@ def _(mo):
 
     **Veredito** de cada linkage (seção 5), decidido antes dos números:
 
-    - **viável**: todo passo mantido tem até 5% estimado por acaso, e a
-      validação mais forte com variável que não foi chave concorda em pelo
-      menos 90% dos pares;
-    - **com cautela**: de 5% a 20% por acaso, ou validação de 75% a 90%;
-    - **não viável**: o resto. Um passo com mais de 20% por acaso, ou cujo
-      controle acha pelo menos tantos pares quanto ele, sai da conta.
+    - **viável**: todo passo tem até 5% estimado por acaso, e a validação
+      mais forte com variável que não foi chave concorda em pelo menos 90%
+      dos pares;
+    - **com cautela**: algum passo tem de 5% a 20% por acaso, ou a validação
+      fica de 75% a 90%;
+    - **não viável**: o resto. Basta um passo com mais de 20% por acaso, ou
+      cujo controle acha pelo menos tantos pares quanto ele.
+
+    O acaso se decide passo a passo, não somado: a soma dilui um passo ruim
+    nos pares de um passo bom (CONTEXT.md, "Viable linkage").
     """)
     return
 
 
 @app.cell
-def _(pl):
+def ferramentas_de_linkage(pl):
     def ligar(a, b, chaves):
         """Linkage determinístico 1:1: a combinação precisa ser única em A e em B."""
         a_unicos = a.drop_nulls(chaves).filter(pl.len().over(chaves) == 1)
@@ -1045,9 +1049,13 @@ def _(pl):
     def pct(tabela, variavel, coluna="% iguais"):
         return tabela.filter(pl.col("variável") == variavel)[coluna].item()
 
-    def veredito(pares, acaso, validacao):
-        """A regra da seção 4, decidida antes dos números."""
-        if pares == 0 or validacao is None:
+    def veredito(pares, acaso, validacao, reprovados=False):
+        """A regra da seção 4 (CONTEXT.md, "Viable linkage"), decidida antes dos números.
+
+        `acaso` é o do pior passo; `reprovados` diz se algum passo passou de 20% ou
+        teve no controle tantos pares quanto ele.
+        """
+        if pares == 0 or validacao is None or reprovados:
             return "não viável"
         acaso = 0 if acaso is None else acaso
         if acaso <= 5 and validacao >= 90:
@@ -1059,35 +1067,32 @@ def _(pl):
     def resumo(nome, a, pares, passos, validacao, pct_validacao):
         """Uma linha da tabela da seção 5.
 
-        Sai da conta o passo com mais de 20% estimado por acaso, ou cujo controle
-        acha pelo menos tantos pares quanto ele. `passos` é None
-        numa chave exata: ali não há pares por acaso para contar, e a validação
-        traz a concordância do controle ao lado.
+        O acaso conta passo a passo: vale o pior passo que achou pares. Um passo com
+        mais de 20% estimado por acaso, ou cujo controle acha pelo menos tantos pares
+        quanto ele, torna o linkage não viável. `passos` é None numa chave exata: ali
+        não há pares por acaso para contar, e a validação traz a concordância do
+        controle ao lado.
         """
-        por_acaso = descartados = pares_descartados = None
+        por_acaso = acaso = reprovados = None
+        ruins = []
         if passos is not None:
             controle, reais = pl.col("pares no controle negativo"), pl.col("pares")
             ruins = passos.filter(
                 (pl.col("% estimado por acaso") > 20) | ((controle > 0) & (controle >= reais))
-            )["passo"]
-            pares_descartados = pares.filter(pl.col("passo").is_in(ruins.implode())).height
-            pares = pares.filter(~pl.col("passo").is_in(ruins.implode()))
-            por_acaso = passos.filter(~pl.col("passo").is_in(ruins.implode()))[
-                "pares no controle negativo"
-            ].sum()
-            descartados = ", ".join(str(p) for p in ruins) or "—"
-        acaso = None if por_acaso is None else round(100 * por_acaso / max(pares.height, 1), 1)
+            )["passo"].to_list()
+            reprovados = ", ".join(str(p) for p in ruins) or "—"
+            por_acaso = passos["pares no controle negativo"].sum()
+            acaso = passos.filter(reais > 0)["% estimado por acaso"].max()
         return {
             "linkage": nome,
             "registros em A": a.height,
             "pares": pares.height,
             "% de A ligado": round(100 * pares.height / max(a.height, 1), 1),
-            "passos descartados": descartados,
-            "pares descartados": pares_descartados,
+            "passos reprovados": reprovados,
             "pares no controle negativo": por_acaso,
             "% estimado por acaso": acaso,
             "validação": validacao,
-            "veredito": veredito(pares.height, acaso, pct_validacao),
+            "veredito": veredito(pares.height, acaso, pct_validacao, bool(ruins)),
         }
 
     def nao_executado(nome, motivo):
@@ -1311,7 +1316,8 @@ def _(ANO, ligar_em_passos, nv_p, pl, sim_p):
 def _(mo):
     mo.md(r"""
     Leia a coluna `% estimado por acaso`: um passo que acha quase tantos pares
-    quanto o seu controle negativo é ruído. Num estudo, esse passo sai.
+    quanto o seu controle negativo é ruído. Pela regra da seção 4, um passo
+    assim torna o linkage não viável.
 
     **Validação.** Parto, gravidez e gestação estão nas duas declarações e não
     foram chave (gestação em faixas, pelo rótulo do dicionário, e em semanas).
@@ -2654,13 +2660,14 @@ def _(mo):
 
     - `% de A ligado`: sensibilidade aproximada, quando se espera que todo A
       esteja em B (óbitos infantis, óbitos no hospital);
-    - `passos descartados` e `pares descartados`: os passos com mais de 20%
-      estimado por acaso, ou cujo controle acha tantos pares quanto eles, saem
-      dos pares e da conta do acaso (a tabela de cada passo, na seção 4,
-      mostra os números deles);
-    - `% estimado por acaso`: pares do controle negativo ÷ pares reais, nos
-      passos mantidos, uma estimativa da taxa de falsos positivos. Vazio numa
-      chave exata: ali a validação traz a concordância do controle ao lado;
+    - `passos reprovados`: os passos com mais de 20% estimado por acaso, ou
+      cujo controle acha tantos pares quanto eles; qualquer um torna o linkage
+      não viável (a tabela de cada passo, na seção 4, mostra os números deles);
+    - `pares no controle negativo`: a soma do controle em todos os passos;
+    - `% estimado por acaso`: o do pior passo que achou pares (pares do
+      controle negativo ÷ pares reais), uma estimativa da taxa de falsos
+      positivos. Vazio numa chave exata: ali a validação traz a concordância
+      do controle ao lado;
     - `validação`: a checagem mais forte de cada linkage, com variável que não
       foi chave, calculada sobre todos os pares da cascata;
     - `veredito`: a regra da seção 4. Quando a execução não pôde fazer o
