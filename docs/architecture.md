@@ -235,6 +235,7 @@ src/omnisus/
 | transforms/   - Polars helpers and Frictionless dictionary loader
 | data/         - YAML schemas and auxiliares-bootstrap.zip
 | cli/          - Typer entry point
+| contract.py   - the public outputs as one JSON, for readers outside Python
 | metadata.py   - offline metadata from the packaged dictionaries
 | products.py   - what the package can import
 | research.py   - citation and research imports

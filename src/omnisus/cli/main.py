@@ -302,6 +302,22 @@ def query(
         console.print(f"... ({len(rows)} rows total, showing first 200)")
 
 
+@app.command()
+def contract() -> None:
+    """Print the library's contract for readers outside Python, as one line of JSON.
+
+    The document is ``omnisus.contract()`` as UTF-8 JSON with sorted keys and no
+    spaces, so two runs of the same version print the same bytes.
+    """
+    import sys
+
+    import omnisus as sus
+    from omnisus.metadata import canonical_json
+
+    sys.stdout.buffer.write(canonical_json(sus.contract()) + b"\n")
+    sys.stdout.flush()
+
+
 lake_app = typer.Typer(name="lake", help="Lake operations.")
 app.add_typer(lake_app)
 
