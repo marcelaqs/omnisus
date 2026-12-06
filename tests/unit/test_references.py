@@ -137,6 +137,11 @@ UNRESOLVED: dict[tuple[str, str, int, str], list[tuple[str, str, int]]] = {
         ("ap_cidcas", "0000", 25),
     ],
     ("sia_apac_acompanhamento_multiprofissional", "sia_amp_sp_2024_01_excerpt", 2024, "SP"): [],
+    ("sia_apac_acompanhamento_bariatrica", "sia_ab_se_2025_07_mini", 2025, "SE"): [
+        ("ap_cidcas", "0000", 5),
+        ("ap_cidpri", "0000", 5),
+        ("ap_cidsec", "0000", 5),
+    ],
     ("sia_bpa_individualizado", "sia_bi_mg_2024_12_part1_excerpt", 2024, "MG"): [
         ("cidpri", "0000", 187),
     ],
@@ -417,6 +422,16 @@ SIA_CID = {
     ("sia_apac_acompanhamento_multiprofissional", "sia_amp_sp_2024_01_excerpt", 2024, "SP"): {
         "ap_cidcas": (9, 9),
     },
+    # ABSE2507, the whole file (#175). APAC_Cirurgia_Bariatica.DEF (lines 90-95) relates
+    # AP_CIDPRI, AP_CIDSEC and AP_CIDCAS to S_CID.DBF, as the ACF's DEF does, and also
+    # CO_CIDPRIM and CO_CIDSEC, which AB does not publish (DEF_FIELDS_NOT_PUBLISHED). The
+    # three are C(4) and 0000 in every row here and in the whole ABSP2507 (993 rows,
+    # evidence/2026-11-29-sia-cid-ab-acf-amp/counts.csv), like ap_cidpri of the ACF.
+    ("sia_apac_acompanhamento_bariatrica", "sia_ab_se_2025_07_mini", 2025, "SE"): {
+        "ap_cidpri": (5, 0),
+        "ap_cidsec": (5, 0),
+        "ap_cidcas": (5, 0),
+    },
     # BIRR2401, BIRR2201 and the two excerpts of BIMG2412 (#175).
     ("sia_bpa_individualizado", "sia_bi_rr_2024_01_mini", 2024, "RR"): {
         "cidpri": (12099, 3348),
@@ -434,7 +449,10 @@ SIA_CID = {
 
 # Fields a DEF relates to S_CID.DBF that the dataset's files do not publish: the test
 # checks they are missing from the fixture's header instead of expecting a reference.
-DEF_FIELDS_NOT_PUBLISHED = {"sia_apac_cirurgia_bariatrica": {"ap_cidpri", "ap_cidsec"}}
+DEF_FIELDS_NOT_PUBLISHED = {
+    "sia_apac_cirurgia_bariatrica": {"ap_cidpri", "ap_cidsec"},
+    "sia_apac_acompanhamento_bariatrica": {"co_cidprim", "co_cidsec"},
+}
 
 
 # Datasets with no archived DEF, so no DEF line says which fields relate to S_CID.DBF:

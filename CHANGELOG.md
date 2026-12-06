@@ -57,6 +57,11 @@
 
 ### Dictionaries
 
+- `sia_apac_acompanhamento_bariatrica` 1.4.0 (AB) declares a reference to
+  `aux_cid10.codigo` on `ap_cidpri`, `ap_cidsec` and `ap_cidcas`, the three fields that
+  `APAC_Cirurgia_Bariatica.DEF` relates to `S_CID.DBF`, as the ACF already does. They are
+  C(4) and `0000` ("CID NAO INFORMADO") in every row of `ABSE2507` and `ABSP2507`, so a
+  join finds no row yet; a CID-10 code a later file publishes will find its name (#175).
 - Date fields declared as text become dates whose format was measured in the fixtures and
   not read in a document (claim `fixture-measure`, issue `formato-sem-documento`), so
   `check_columns` now checks them: `sim_obitos_fetais` 1.3.0 (eight `ddMMyyyy` dates),

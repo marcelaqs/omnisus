@@ -400,7 +400,10 @@ linha na `aux_cid10` e `0000` nas outras, e `ap_cidpri` e `ap_cidsec` são `0000
 `sia_apac_acompanhamento_multiprofissional` (`AMP`), que não tem DEF, declara referência
 só em `ap_cidcas`: no `AMPSP2401` inteiro (681 linhas), 83 têm código com linha na
 `aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todas as
-linhas do `AMPDF2401` e do `AMPSP2401` e ficam sem referência. Também fica sem referência
-`sia_apac_acompanhamento_bariatrica` (`AB`): os três campos de CID são `0000` em todas as
-linhas do `ABSE2507` (5) e do `ABSP2507` (993) (#175). As contagens dos arquivos de SP
+linhas do `AMPDF2401` e do `AMPSP2401` e ficam sem referência.
+`sia_apac_acompanhamento_bariatrica` (`AB`) declara referência em `ap_cidpri`,
+`ap_cidsec` e `ap_cidcas`, os três campos que o `APAC_Cirurgia_Bariatica.DEF` relaciona a
+`S_CID.DBF`, como no ACF. São C(4) e `0000` em todas as linhas do `ABSE2507` (5) e do
+`ABSP2507` (993), então o join ainda não acha linha (#175). O mesmo DEF relaciona também
+`CO_CIDPRIM` e `CO_CIDSEC`, que o AB não publica. As contagens dos arquivos de SP
 inteiros estão em `evidence/2026-11-29-sia-cid-ab-acf-amp/`.
