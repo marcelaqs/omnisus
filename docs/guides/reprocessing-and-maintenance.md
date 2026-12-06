@@ -199,7 +199,11 @@ disk for DBF, Arrow spool and Parquet.
 The reproducible benchmark is `scripts/benchmark_resources.py`. On the measured
 132,440-row amplified fixture with 100,000-row batches, peak RSS changed from
 1328.5 to 758.0 MiB, elapsed time from 3.705 to 6.571 seconds, and sampled peak
-temporary disk from 61.9 to 112.5 MiB. Row order/hash and schema matched. This is
+temporary disk from 61.9 to 112.5 MiB. Rows read back `ORDER BY rowid`, their hash
+and the schema matched the staging file. That order held at this size only: the lake
+write keeps no row order, with `preserve_insertion_order` true or false, and repeated
+SIH rows already came back in another order from 356,690 rows with 2 threads and from
+1,070,070 with one (`evidence/2026-12-06-ordem-de-insercao/`). This is
 one run per mode on repeated fixture records; it does not establish national
 throughput or a universal memory bound. Disk sampling every 5 ms is a lower bound.
 The amplified case feeds repeated DBF records directly and bypasses DBC

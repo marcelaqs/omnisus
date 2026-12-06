@@ -149,6 +149,13 @@
   keys of the map (`etnia` `X389` and `fonte_orc` `00`, both with an open issue); in the
   186 DO files of #184, 18,368 of 28,630,246. No document that defines the line is
   registered; the maps and the claims do not change (#210).
+- The getting-started and maintenance guides say that `preserve_insertion_order=true`
+  does not keep the staging file's row order in the lake either.
+  `evidence/2026-12-06-ordem-de-insercao/` published one scope of repeated SIH rows
+  through the importer's write: the order was lost from 356,690 rows with 2 threads,
+  463,697 with 4 and 1,070,070 with one, with the setting true or false, and the setting
+  changed neither peak memory nor time without `memory_limit`. The default does not
+  change (#147).
 
 ### Packaging
 

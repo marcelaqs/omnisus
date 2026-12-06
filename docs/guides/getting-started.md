@@ -176,7 +176,11 @@ one file on one machine, not a bound for every dataset. `LakeReader`, `sus.load`
 `sus.read` read with DuckDB's defaults.
 
 The lake does not promise any row order: sort with `ORDER BY` or `DataFrame.sort`
-when the order matters.
+when the order matters. `preserve_insertion_order=true` does not keep it either: one
+scope of repeated SIH rows came back out of the staging order from 356,690 rows with
+2 threads, 463,697 with 4 and 1,070,070 with one, whatever the setting, and the
+setting changed neither peak memory nor time without `memory_limit`
+(`evidence/2026-12-06-ordem-de-insercao/`).
 
 ## Cloud target
 
