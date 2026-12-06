@@ -64,12 +64,20 @@ def test_remote_failure_names_the_stage_and_withholds_credentials(
 
     import duckdb
 
-    con = Mock()
     secret = "synthetic-secret"
-    con.execute.side_effect = [None] * failing_statement + [
-        duckdb.IOException(f"connection failed: {secret}")
-    ]
-    monkeypatch.setattr("omnisus.lake.connection.duckdb.connect", lambda _: con)
+    opened = []
+
+    def connect(_):
+        # A failed attach opens a second, read-only connection to ask the catalog for
+        # its storage; it fails the same way.
+        con = Mock()
+        con.execute.side_effect = [None] * failing_statement + [
+            duckdb.IOException(f"connection failed: {secret}")
+        ]
+        opened.append(con)
+        return con
+
+    monkeypatch.setattr("omnisus.lake.connection.duckdb.connect", connect)
     with pytest.raises(CatalogAttachError) as caught:
         make_connection(
             catalog_uri=f"{scheme}://user:{secret}@localhost/test",
@@ -79,7 +87,8 @@ def test_remote_failure_names_the_stage_and_withholds_credentials(
     assert "IOException" in str(caught.value)
     assert caught.value.__cause__ is None and caught.value.__suppress_context__
     assert secret not in "".join(traceback.format_exception(caught.value))
-    con.close.assert_called_once()
+    for con in opened:
+        con.close.assert_called_once()
 
 
 def test_local_failure_keeps_the_duckdb_cause(tmp_path: Path) -> None:

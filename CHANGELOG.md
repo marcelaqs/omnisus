@@ -36,6 +36,14 @@
   says to open the lake at its original path or copy it back there, instead of
   DuckDB's text. A relative path or a symlink to the same folder still opens. The lake
   is not relocatable: the catalog keeps the path it was created with (#87).
+- Behaviour change: the same `StorageMismatchError` now also guards a PostgreSQL catalog
+  and storage in object storage (`s3://` and the like). A target
+  `ducklake:postgresql://…?storage=…` whose storage is not the one the catalog records
+  is refused by `LakeReader`, `load` and `read`; before, the reader ignored `storage=`
+  and read the recorded path without a word. `Lake.cloud(storage=…)` raises it too,
+  instead of `CatalogAttachError: Error during attach` with no cause. The message names
+  both storages and never the connection string. Object storage paths are compared as
+  text, ignoring a final slash. Moving a lake is still not supported (#87, #251).
 - `import_cnes_master_ftp` records each load as a publication of `cnes_master`: the
   competência's national scope (`{"_source_ano":2023,"_source_mes":12}`), the server URL
   (only the file name for a `zip_path`, whose origin is unknown), the SHA-256, the size

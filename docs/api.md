@@ -334,10 +334,12 @@ inspect the catalog before retrying. The FTP runner wraps transaction state
 failures in the top-level `ImportAbortedError` with partial progress.
 `CatalogAttachError` means the catalog could not be opened at all: `.stage`
 says which statement failed, and for a remote catalog the message never
-carries the connection string. Its subclass `StorageMismatchError` means a local
-lake was opened from a folder other than the one it was created in: the catalog
-records that folder, so `LakeReader` and `Lake.local` refuse the copy instead of
-reading the original's files. `.recorded` and `.requested` name both folders.
+carries the connection string. Its subclass `StorageMismatchError` means a lake
+was opened with a storage other than the one its catalog records: a local lake
+copied to another folder, or a target whose `storage=` is not the catalog's, with a
+SQLite or a PostgreSQL catalog. `LakeReader`, `Lake.local` and `Lake.cloud` refuse it
+instead of reading the recorded storage. `.recorded` and `.requested` name both
+storages; the message never carries the connection string.
 
 ::: omnisus.ImportAbortedError
 ::: omnisus.CatalogAttachError

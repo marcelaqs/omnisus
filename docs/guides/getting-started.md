@@ -197,5 +197,9 @@ be opened, `Lake.cloud`/`Lake.local` raise `CatalogAttachError`: `.stage` tells
 whether the ducklake extension (`install`), the catalog (`attach`) or the
 compression option (`set_option`) failed, and a remote catalog's error never
 includes the connection string.
+The catalog also records the storage it was created with. A target whose
+`storage` is another one, even with the same files moved there, raises
+`StorageMismatchError`, a `CatalogAttachError` whose message names both storages.
+Object storage paths are compared as text, ignoring a final slash.
 Acceptance tests validate local catalogs; cloud concurrency still requires
 external writer coordination. See [reprocessing and maintenance](reprocessing-and-maintenance.md).
