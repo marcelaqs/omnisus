@@ -102,6 +102,14 @@
   that `PRELIM/HANSBR26.dbc` was republished with other content: 10,354 records on
   2026-07-06 (the fixture, kept as the record of that file) and 18,840 in the file dated
   2026-09-29 (#286).
+- `docs/dicionario/manutencao.md` says what the reading of a DEF line that starts with `X`
+  rests on. TabWin.pdf (p. 87) does not list `X` among the line functions, and 316 of the
+  401 field links of `vinculos.json` come from an `X` (312) or `x` (4) line, in every
+  system. `evidence/2026-12-06-def-linha-x/` counts the lines of the 39 DEFs and checks the
+  values of those fields: in the 43 DBC fixtures, 32 of 959,515 non-blank values are not
+  keys of the map (`etnia` `X389` and `fonte_orc` `00`, both with an open issue); in the
+  186 DO files of #184, 18,368 of 28,630,246. No document that defines the line is
+  registered; the maps and the claims do not change (#210).
 
 ### Packaging
 
