@@ -9,6 +9,7 @@ import pytest
 import omnisus as sus
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.age import decode_age
+from omnisus.transforms.analytics import harmonised_inputs
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -80,6 +81,30 @@ def test_context_hash_and_scope_must_both_match():
         "sim_obitos", observed_schema={"idade": "VARCHAR"}, scopes=[valid, bad]
     )
     assert not p.columns
+
+
+RULED = [d.name for d in sus.datasets() if sus.describe_dataset(d.name)["analytics"]]
+
+
+@pytest.mark.parametrize("dataset", RULED)
+def test_every_validated_source_together_confirms_and_one_stranger_does_not(dataset):
+    """On the packaged registry (2,133 SIH sources): the whole list confirms every rule;
+    the same list plus one source with another release, or another SHA-256, confirms none."""
+    rules = sus.describe_dataset(dataset)["analytics"]
+    inputs = {name for names in harmonised_inputs(rules).values() for name in names}
+    schema = dict.fromkeys(inputs, "VARCHAR")
+    every = contexts(dataset)
+    confirmed = sus.analytical_projection(dataset, observed_schema=schema, scopes=every)
+    assert not [u for u in confirmed.unavailable if u.reason == "unconfirmed_source_scope"]
+    for stranger in [
+        replace(every[-1], release="preliminary" if every[-1].release == "final" else "final"),
+        replace(every[-1], source_sha256="0" * 64),
+    ]:
+        refused = sus.analytical_projection(
+            dataset, observed_schema=schema, scopes=[*every, stranger]
+        )
+        assert not refused.columns
+        assert {u.reason for u in refused.unavailable} == {"unconfirmed_source_scope"}
 
 
 def test_publication_context_uses_publication_identity():

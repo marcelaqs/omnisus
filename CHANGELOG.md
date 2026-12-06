@@ -10,6 +10,10 @@
 
 ### API
 
+- `analytical_projection`, and so `load` of a whole series, checks the sources against
+  the validated ones through a set instead of comparing every pair. With the 2,133
+  validated SIH sources a call went from about 7.2 s to 0.10 s; the result does not
+  change, and `contract()` keeps the same `content_sha256`.
 - `contract()` and `omnisus contract` export, as one JSON document, what a reader of the
   lake outside Python needed from Python calls: every product with its
   `describe_datasets()` row and `describe_dataset()` dictionary, the SQL of
