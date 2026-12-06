@@ -10,6 +10,15 @@
 
 ### API
 
+- Behaviour change: a local lake opened from a copy of its folder at another path now
+  raises `StorageMismatchError`, a subclass of `CatalogAttachError` exported as
+  `omnisus.StorageMismatchError`, from `LakeReader`, `load` and `read`. Before, the
+  reader read without a word the Parquet files of the folder the catalog was created
+  in, or failed on the first data query once that folder was gone. `Lake.local` already
+  refused the copy; it now raises the same error, whose message names both paths and
+  says to open the lake at its original path or copy it back there, instead of
+  DuckDB's text. A relative path or a symlink to the same folder still opens. The lake
+  is not relocatable: the catalog keeps the path it was created with (#87).
 - `import_cnes_master_ftp` records each load as a publication of `cnes_master`: the
   competência's national scope (`{"_source_ano":2023,"_source_mes":12}`), the server URL
   (only the file name for a `zip_path`, whose origin is unknown), the SHA-256, the size

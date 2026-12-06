@@ -46,7 +46,14 @@ EXCECOES = {
     },
     # An import refused because another writer (process or handle) holds the lake raises
     # this class. `sus.WriterBusyError` (#111) is not in the omnisus 0.2.3 the notebook pins.
-    "explorar.py": {"omnisus.lake.locking": {"WriterBusyError"}},
+    # A lake copied from Drive or another computer is refused by `sus.LakeReader` (#87);
+    # explorar.py reads its catalog unchecked and its Parquet files from the folder given,
+    # and a moved lake has no public door until relocation is decided (#251).
+    "explorar.py": {
+        "omnisus.lake.locking": {"WriterBusyError"},
+        "omnisus.lake.connection": {"make_reader_connection"},
+        "omnisus.lake.session": {"Session"},
+    },
 }
 
 

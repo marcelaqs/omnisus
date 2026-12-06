@@ -16,6 +16,7 @@ from omnisus.lake import (
     CommitOutcomeUnknown,
     Lake,
     LakeReader,
+    StorageMismatchError,
     TransactionStateError,
 )
 from omnisus.lake.catalog import set_lake_dir
@@ -859,6 +860,7 @@ __all__ = [
     "ScopeKey",
     "ScopeOutcome",
     "SourceContext",
+    "StorageMismatchError",
     "TransactionStateError",
     "UnavailableField",
     "WriterBusyError",

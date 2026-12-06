@@ -7,7 +7,7 @@ from typing import Self
 import duckdb
 
 from omnisus.lake.catalog import parse_target, resolve_target
-from omnisus.lake.connection import close_connection, make_reader_connection
+from omnisus.lake.connection import close_connection, make_reader_connection, storage_mismatch
 from omnisus.lake.sql import quote_literal
 
 
@@ -221,8 +221,11 @@ class LakeReader(Session):
     """Read-only session on an existing lake.
 
     ``target`` uses the same grammar as :meth:`Lake.local` —
-    ``ducklake:./omnisus.ducklake`` or ``ducklake:postgresql://…?storage=…`` —
-    and the storage part is ignored: the catalog records its own data path.
+    ``ducklake:./omnisus.ducklake`` or ``ducklake:postgresql://…?storage=…``.
+    The catalog records the storage it reads. For a local lake that storage
+    must be the folder ``target`` names, so a copy of the lake in another
+    folder is refused instead of read from the original's files (#87); for a
+    PostgreSQL catalog the ``storage`` part is ignored.
     Nothing is created and no option is set, so a reader never takes the
     writer lock and never blocks a writer; DuckLake refuses writes on the
     connection itself. ``snapshot_id`` pins the session to one snapshot
@@ -230,7 +233,9 @@ class LakeReader(Session):
     statement reads the latest committed snapshot.
 
     Raises :class:`~omnisus.lake.CatalogAttachError` when the catalog does
-    not exist or the pinned snapshot is unknown.
+    not exist or the pinned snapshot is unknown, and its subclass
+    :class:`~omnisus.StorageMismatchError` when a local lake was copied to
+    another folder.
     """
 
     snapshot_id: int | None
@@ -246,4 +251,17 @@ class LakeReader(Session):
         con = make_reader_connection(
             catalog_uri=catalog.catalog_uri, alias=alias, snapshot_id=snapshot_id
         )
+        try:
+            moved = storage_mismatch(
+                con,
+                alias=alias,
+                catalog_uri=catalog.catalog_uri,
+                storage_root=catalog.storage_root,
+            )
+        except BaseException:
+            close_connection(con, alias)
+            raise
+        if moved is not None:
+            close_connection(con, alias)
+            raise moved
         super().__init__(con, alias)
