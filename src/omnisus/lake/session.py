@@ -7,7 +7,7 @@ from typing import Self
 import duckdb
 
 from omnisus.lake.catalog import parse_target, resolve_target
-from omnisus.lake.connection import close_connection, make_reader_connection
+from omnisus.lake.connection import close_connection, make_reader_connection, storage_mismatch
 from omnisus.lake.sql import quote_literal
 
 
@@ -128,9 +128,36 @@ class Session:
                 ``duckdb.InvalidInputException``.
 
         Returns:
-            Dicts with ``dataset``, ``scope`` (a :class:`~omnisus.ScopeKey`),
-            ``active``, ``rows``, ``run_id``, ``release``, ``source_uri``,
-            ``source_sha256`` and ``sources`` (every file with size and server time).
+            One dict per publication, oldest first, with these keys:
+
+            - ``publication_id``: the publication's UUID.
+            - ``dataset``: the lake table, e.g. ``"sim_obitos"``.
+            - ``scope``: the :class:`~omnisus.ScopeKey` read from ``scope_json``,
+              or ``None`` for a shape this version does not write.
+            - ``scope_json``: the columns that select the scope's rows, as JSON with
+              sorted keys and no spaces: ``{"ano":2023,"uf":"RR"}``, plus ``"mes"``
+              for a monthly scope, or ``{"_source_ano":2023}`` for a national one.
+              :meth:`omnisus.SourceContext.from_publication` takes the whole row.
+            - ``active``: ``False`` once a ``replace`` or ``delete_scope`` retired it.
+            - ``managed``: ``True`` when, at the moment of this publication, every
+              row already in the scope belonged to active managed publications, so
+              the scope held only rows written through the manifest. It is fixed
+              then: a later write outside the manifest (``Lake.ingest`` or SQL) does
+              not change it, so compare ``rows`` with the table to check the scope
+              today. Every policy but ``append`` refuses a scope that is not managed.
+            - ``rows``: the rows this publication wrote; for ``cnes_master``, upserted
+              by code, the table's rows from the file when it was published.
+            - ``run_id`` and ``batch_id``: the import run and the transaction batch.
+            - ``published_at``: UTC time of the write, ISO 8601 text.
+            - ``parser_version``: the parser identity ``skip_same`` compares.
+            - ``release``: ``"final"`` or ``"prelim"`` from the file's directory, or
+              ``None``.
+            - ``source_uri`` and ``source_sha256``: the first file and the
+              publication's digest. A ``cnes_master`` file the caller passed in has no
+              known origin: ``source_uri`` is only its name.
+            - ``sources``: every file, in order, with ``ordinal``, ``source_uri``,
+              ``source_sha256``, ``source_bytes`` and ``source_modified`` (size and
+              server time are ``None`` when not recorded).
 
         Raises:
             RuntimeError: the handle is closed or unusable.
@@ -194,8 +221,11 @@ class LakeReader(Session):
     """Read-only session on an existing lake.
 
     ``target`` uses the same grammar as :meth:`Lake.local` —
-    ``ducklake:./omnisus.ducklake`` or ``ducklake:postgresql://…?storage=…`` —
-    and the storage part is ignored: the catalog records its own data path.
+    ``ducklake:./omnisus.ducklake`` or ``ducklake:postgresql://…?storage=…``.
+    The catalog records the storage it reads, and that storage must be the
+    one ``target`` names: a copy of a local lake in another folder (#87), or a
+    ``storage=`` other than the catalog's, is refused instead of read from the
+    recorded storage.
     Nothing is created and no option is set, so a reader never takes the
     writer lock and never blocks a writer; DuckLake refuses writes on the
     connection itself. ``snapshot_id`` pins the session to one snapshot
@@ -203,7 +233,9 @@ class LakeReader(Session):
     statement reads the latest committed snapshot.
 
     Raises :class:`~omnisus.lake.CatalogAttachError` when the catalog does
-    not exist or the pinned snapshot is unknown.
+    not exist or the pinned snapshot is unknown, and its subclass
+    :class:`~omnisus.StorageMismatchError` when ``target`` names a storage
+    other than the catalog's.
     """
 
     snapshot_id: int | None
@@ -219,4 +251,12 @@ class LakeReader(Session):
         con = make_reader_connection(
             catalog_uri=catalog.catalog_uri, alias=alias, snapshot_id=snapshot_id
         )
+        try:
+            moved = storage_mismatch(con, alias=alias, storage_root=catalog.storage_root)
+        except BaseException:
+            close_connection(con, alias)
+            raise
+        if moved is not None:
+            close_connection(con, alias)
+            raise moved
         super().__init__(con, alias)

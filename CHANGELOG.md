@@ -8,6 +8,226 @@
   SINAN national files no longer fall back to the Python reader. `API_VERSION` stays 2
   (#149).
 
+### API
+
+- `analytical_projection`, and so `load` of a whole series, checks the sources against
+  the validated ones through a set instead of comparing every pair. With the 2,133
+  validated SIH sources a call went from about 7.2 s to 0.10 s; the result does not
+  change, and `contract()` keeps the same `content_sha256`.
+- `contract()` and `omnisus contract` export, as one JSON document, what a reader of the
+  lake outside Python needed from Python calls: every product with its
+  `describe_datasets()` row and `describe_dataset()` dictionary, the SQL of
+  `analytical_projection` for validated sources, the `reference_join_sql` of every field
+  that declares a vocabulary and the `municipality_join_key_sql` template. It carries
+  `contract_version` 1.0.0, the package version and `content_sha256`, the SHA-256 of its
+  content, and validates against `docs/dicionario/schemas/contract.schema.json`. The
+  projection SQL assumes no date input is `DATE`; the committed fixtures of the ten
+  datasets with rules agree (#250).
+- The contract declares `_omnisus_publications` and `_omnisus_sources` public, so that a
+  reader outside Python can certify a scope's origin at the snapshot it reads:
+  `content.provenance` lists each table's columns with type and meaning, the key that
+  links them (`publication_id`), how a publication's release follows from its
+  `source_uri`, what an older lake lacks, and `active_files_sql`, the active
+  publications of a dataset with their files at a snapshot, which returns the rows of
+  `publications(snapshot_id=)`. The tables are created from the same column list the
+  contract reads. `contract_version` stays 1.0.0, which no release has shipped (#250).
+- Behaviour change: a local lake opened from a copy of its folder at another path now
+  raises `StorageMismatchError`, a subclass of `CatalogAttachError` exported as
+  `omnisus.StorageMismatchError`, from `LakeReader`, `load` and `read`. Before, the
+  reader read without a word the Parquet files of the folder the catalog was created
+  in, or failed on the first data query once that folder was gone. `Lake.local` already
+  refused the copy; it now raises the same error, whose message names both paths and
+  says to open the lake at its original path or copy it back there, instead of
+  DuckDB's text. A relative path or a symlink to the same folder still opens. The lake
+  is not relocatable: the catalog keeps the path it was created with (#87).
+- Behaviour change: the same `StorageMismatchError` now also guards a PostgreSQL catalog
+  and storage in object storage (`s3://` and the like). A target
+  `ducklake:postgresql://…?storage=…` whose storage is not the one the catalog records
+  is refused by `LakeReader`, `load` and `read`; before, the reader ignored `storage=`
+  and read the recorded path without a word. `Lake.cloud(storage=…)` raises it too,
+  instead of `CatalogAttachError: Error during attach` with no cause. The message names
+  both storages and never the connection string. Object storage paths are compared as
+  text, ignoring a final slash. Moving a lake is still not supported (#87, #251).
+- `import_cnes_master_ftp` records each load as a publication of `cnes_master`: the
+  competência's national scope (`{"_source_ano":2023,"_source_mes":12}`), the server URL
+  (only the file name for a `zip_path`, whose origin is unknown), the SHA-256, the size
+  and the `MDTM`. `cite` now names the full CNES base the names in `aux_cnes` come from,
+  as `cnes_master, arquivo BASE_DE_DADOS_CNES_AAAAMM.ZIP (...)`; a dataset without a
+  dictionary is named once instead of `x (x)`, and a file known only by name gets no
+  `(name)` after it. A load replaces the active publication of the same file, and a
+  publication whose file no longer gives any name, after another file or
+  `import_cnes_master` replaced or removed them all, is retired. `import_cnes_master`
+  writes no publication: an API answer has no file or SHA-256. A lake whose
+  `cnes_master` was loaded before this change has no publication for it, and `cite`
+  leaves it out; running the same load again with the same file writes the publication
+  without changing a name, because it is written whenever a name of the file is in the
+  table, even when `only_missing` wrote none. A file downloaded again with other bytes
+  has another SHA-256 and publishes nothing until it gives a name (#160).
+- `check_columns` reports `date_min` and `date_max` for every column that is already a
+  date, such as the DBF `D` fields of SINAN, with or without `x-format`; before, they had
+  no date statistics, which is how the years 4602 to 4616 of `HANSBR26` passed unseen.
+  `pct_invalid_dates` stays `None` for them, because there is no text to convert (#287).
+- The connection that writes the lake reads `OMNISUS_DUCKDB_MEMORY_LIMIT`,
+  `OMNISUS_DUCKDB_THREADS` and `OMNISUS_DUCKDB_PRESERVE_INSERTION_ORDER` into DuckDB's
+  `memory_limit`, `threads` and `preserve_insertion_order`; unset, DuckDB's defaults
+  apply as before, and a value DuckDB rejects fails with a `ValueError` that names the
+  variable. The issue measured on 2026-10-25 that importing `DENGBR23.dbc` fitted a
+  3 GiB limit only with `2GB`, `1` and `false` together; this change did not measure
+  it again (#147).
+
+### Dictionaries
+
+- `sia_apac_acompanhamento_bariatrica` 1.4.0 (AB) declares a reference to
+  `aux_cid10.codigo` on `ap_cidpri`, `ap_cidsec` and `ap_cidcas`, the three fields that
+  `APAC_Cirurgia_Bariatica.DEF` relates to `S_CID.DBF`, as the ACF already does. They are
+  C(4) and `0000` ("CID NAO INFORMADO") in every row of `ABSE2507` and `ABSP2507`, so a
+  join finds no row yet; a CID-10 code a later file publishes will find its name (#175).
+- Date fields declared as text become dates whose format was measured in the fixtures and
+  not read in a document (claim `fixture-measure`, issue `formato-sem-documento`), so
+  `check_columns` now checks them: `sim_obitos_fetais` 1.3.0 (eight `ddMMyyyy` dates),
+  `sia_apac_radioterapia` 1.6.0, `sia_apac_fistula_arteriovenosa` 1.6.0,
+  `sia_apac_acompanhamento_multiprofissional` 1.3.0,
+  `sia_apac_acompanhamento_bariatrica` 1.3.0, `sia_atencao_domiciliar` 1.5.0 and
+  `cnes_estabelecimentos` 2.5.0 (`yyyyMMdd`). The lake stores them as text, as before.
+  Fields with values that are not whole dates stay text with an issue:
+  `sih_aih_reduzida_1998_2007` 1.6.0 `gestor_dt`, `sinasc_1994_1995` 1.2.0 `data_nasc`
+  and `data_cart`, and `sim_obitos_cid9` 1.3.0 `datanasc` (`data-incompleta`),
+  `dataobito` and `datareg` (`data-aammdd-sem-seculo`) (#279).
+- Three dates that a fixture publishes before 1900 or after the day the server dated
+  the file keep their values and declare the issue `data-implausivel`:
+  `sia_apac_medicamentos` 0.7.0 `ap_dtaut`, `sia_apac_radioterapia` 1.7.0 `ar_fimar1`
+  and `sia_bpa_individualizado` 0.10.0 `dtnasc` (#280).
+- `sia_apac_medicamentos` 0.8.0: `am_gestant` `N` is labelled "Não", the words of the
+  Informe Técnico SIASUS 2019-07 (p. 7, AM layout, seq. 50: "S = Sim; N = Não").
+  `GESTANTE.CNV` writes `N` as "Nao - (O paciente é gestante)", which contradicts the
+  code, and `AMRR2401` gives `N` to 841 male patients. The map is kept by hand
+  (`method: cnv-read`, `sem_cnv` in `vinculos.json`), like `locnasc`; the claim is
+  `verified_in_source` and the issue `cnv-difere-do-mapa-anterior` is resolved. 2,075
+  rows of `AMRR2401` change label.
+- `aux_cid10` 2.4.0: `O987` ("Doença causada pelo vírus da imunodeficiência humana [HIV]
+  complicando a gravidez, o parto e o puerpério") enters with the text of the Ministry of
+  Health's *Protocolos de codificações especiais em mortalidade* (1st revised edition,
+  2026, `sim-1d8f5ac2aaa5`, Quadro 7 and Annex A), chapter XV, group O94-O99. The SIM
+  writes it as the underlying cause of maternal deaths, and neither `CID10.DBF` nor the
+  SIGTAP `tb_cid.txt` has it. `N181` stays out: no registered document has it (#151).
+  `scripts/build_bootstrap_zip.py` takes the code from `CID10_FROM_PROTOCOLOS` and stops
+  if a table it reads ever lists it.
+- `sim_obitos` 2.17.0 and its subsets 1.12.0 (`sim_obitos_infantis`,
+  `sim_obitos_maternos`, `sim_obitos_externos`): human review (marcelaqs) of the 81 field
+  descriptions that an agent transcribed from the SIM layout documents (#184), in three
+  blocks: identification, the deceased, residence and the mother; pregnancy, delivery,
+  care and causes; investigation and system fields. Every `/field/description` claim
+  that cites a page becomes `verified_in_source`. `qtdfilvivo` and `qtdfilmort`
+  take the words of the "Nome do campo" column ("filhos tidos nascidos vivos", "perdas
+  fetais e abortos"), and `gestacao` is marked "(formulário antigo)". `natural` keeps the
+  document's text with the issue `natural-descricao-diverge-do-tamanho`: the document
+  describes a municipality and declares 3 numeric characters. `fonte` names the DO fields
+  48 and 49 (`circobito`, `acidtrab`), `causabas` says it is the cause after reselection
+  (the one before is `causabas_o`), and `tpmorteoco` says it is filled for deaths of
+  women of reproductive age, `stcodifica` gives its S/N values and `tpobitocor` names
+  the maternal death investigation form, each from the same page of the document.
+  `causamat` keeps the documents' text ("CID da causa externa associada a uma causa
+  materna") with the issue `causamat-descricao-diverge-do-cnv`: the DOM tabulation name
+  and `CAUSAMAT1.cnv`, which lists only maternal codes, say the reverse.
+- Human review (marcelaqs) of five code maps: `sia_bpa_individualizado` 0.10.1
+  `racacor`, `ufdif` and `mndif`, which an agent had compared with the Informe SIASUS
+  2019-07 (pp. 17 and 18), become `verified_in_source`; `cnes_estabelecimentos` 2.5.1
+  `tp_unid` and `turno_at` close the conflict with the older map, which had no claim,
+  and keep the CNV (for `turno_at` the older map gave 1 to 7 other meanings; the CNV
+  gives the 01 to 07 the files write).
+- `sinan_hanseniase` 1.6.0: `dt_digita` declares the issue `data-implausivel` from the
+  census of the server alone: ten values in six `HANSBR` files are later than the day the
+  server dated the file (up to 8014-12-24), and none in the fixture (#285).
+
+### Docs
+
+- The `sinan_hanseniase` page and the fixture's row in `tests/fixtures/FIXTURES.md` say
+  that `PRELIM/HANSBR26.dbc` was republished with other content: 10,354 records on
+  2026-07-06 (the fixture, kept as the record of that file) and 18,840 in the file dated
+  2026-09-29 (#286).
+- `docs/dicionario/manutencao.md` says what the reading of a DEF line that starts with `X`
+  rests on. TabWin.pdf (p. 87) does not list `X` among the line functions, and 316 of the
+  401 field links of `vinculos.json` come from an `X` (312) or `x` (4) line, in every
+  system. `evidence/2026-12-06-def-linha-x/` counts the lines of the 39 DEFs and checks the
+  values of those fields: in the 43 DBC fixtures, 32 of 959,515 non-blank values are not
+  keys of the map (`etnia` `X389` and `fonte_orc` `00`, both with an open issue); in the
+  186 DO files of #184, 18,368 of 28,630,246. No document that defines the line is
+  registered; the maps and the claims do not change (#210).
+- The getting-started and maintenance guides say that `preserve_insertion_order=true`
+  does not keep the staging file's row order in the lake either.
+  `evidence/2026-12-06-ordem-de-insercao/` published one scope of repeated SIH rows
+  through the importer's write: the order was lost from 356,690 rows with 2 threads,
+  463,697 with 4 and 1,070,070 with one, with the setting true or false, and the setting
+  changed neither peak memory nor time, with or without `memory_limit`. Under
+  `memory_limit=1GB` and `500MB` the 123-column SINAN dengue rows were written with one
+  thread and failed with four, so the guide now says to set `threads=1` first. The
+  default does not change (#147).
+
+### Packaging
+
+- The TabWin DEF, CNV and DBF members and `vinculos.json` move from
+  `src/omnisus/data/dicionarios/sources/cnv/` to `sources/cnv/` at the repository root,
+  out of the wheel and the sdist: no module of the library reads them, and each map they
+  give is already in the dictionary's `x-decode`. The scripts in `scripts/metadados/`,
+  `scripts/build_bootstrap_zip.py` and the tests read them there. The wheel loses 184
+  files (1.9 MB unpacked) and goes from 1.64 MB to 1.26 MB (#26).
+- `scripts/build_bootstrap_zip.py` reads the SIGTAP `tb_cid.txt` and
+  `tb_cid_layout.txt` from `sources/sigtap/` at the repository root instead of
+  downloading `TabelaUnificada_202610_v2610271043.zip`. The DATASUS replaces a
+  `TabelaUnificada_AAAAMM_vNNNN.zip` when it republishes the month, and the old name then
+  answers 550, which stopped the build. `sources/sigtap/membros.json` records each
+  member's SHA-256 and its registered zip; the build stops when a member differs. The two
+  files move there from `tests/fixtures/sigtap/` (`tb_cid_202610.txt`,
+  `tb_cid_layout_202610.txt`), out of the wheel like `sources/cnv/`. `aux_cid10` does not
+  change; its manifest source for `tb_cid.txt` now also names the member and its SHA-256,
+  as the TabWin members do (#162).
+
+### Docs site
+
+- The SIA page (`docs/sources/sia.md`) says that the April 2023 race/colour rule of the
+  DATASUS report to the CIT (`sihsus-737abb0473fe`, p. 2) covers the SIA as well as the
+  SIH: code 99 is no longer accepted from the April 2023 competence on, in `ap_racacor`
+  (APAC) and `racacor` (BPA-I and psychosocial RAAS). The SIA files were not measured.
+
+### Tests
+
+- The strict date test reads every DBC fixture of every dictionary, DBF `D` dates
+  included, and bounds each date by 1900 and the server date of the file; a date outside
+  needs the field's `data-implausivel` issue, and a `string` field holding only whole
+  dates needs an issue that says why it stays text (#280).
+
+## v0.5.2 — 2026-11-29
+
+**Upgrading from 0.5.1:** no parser version changed (the import still reads the same
+`encoding` and `x-identity` of every dictionary), so a 0.5.1 lake keeps every scope;
+`load` downloads nothing again. The date fields of `sih_aih_reduzida_1998_2007` and
+`sih_aih_rejeitada_erro` change type from text to date (below).
+
+### API
+
+- `TransactionStateError` is exported from `omnisus`; `Lake.transaction()` documents
+  that the error of a body undone by the ROLLBACK leaves unchanged with the handle
+  usable, and that a failed ROLLBACK leaves as `TransactionStateError` (#253).
+- `publications()` documents every key it returns, among them `managed` and
+  `scope_json`, and a test fails when a key has no documentation (#248).
+- `describe_dataset("ibge_populacao")["storage"]` names the base table
+  `ibge_population` (`canonical_table`, `canonical_key`) and `manifest_table`; its
+  `provenance` is the manifest, not `LakeReader.publications()` (#252).
+- `latest_estimate_edition()` returns the year of the IBGE estimate's latest edition,
+  the only one `import_ibge_populacao(census=False)` accepts; `IbgeUnavailable` when
+  the IBGE does not answer (#249).
+
+### Import
+
+- `fetch_dbc_bytes` and the CNES full-base download share one retry loop
+  (`fetch.with_retries`, `fetch.retrieve`); the transient 550 and `OMNISUS_FTP_HOST`
+  are tested on both (#159).
+- Development: `scripts/dbc_excerpt.py --where COLUMN=V1,V2` keeps chosen records and
+  reads or writes plain DBF; the six territorial municipalities are a recorded fixture
+  instead of transcribed records (#163). `scripts/csv_excerpt.py` cuts a CSV excerpt
+  from a zip member again from the server file (#161), and
+  `build_bootstrap_zip.assemble` is tested apart from the download (#170).
+
 ### Dictionaries
 
 - `sim_obitos` 2.16.1 and `sim_obitos_externos`, `sim_obitos_infantis` and
@@ -52,6 +272,42 @@
   with a cancelled AIH; in the `RD` files every AIH with the mark has the manager's CPF,
   and from 2015-08 the mark is in 0.04% of the AIH. `evidence/2026-11-28-sih-homonimo/`
   has the counts, the passages and the list of the documents read.
+- `sih_aih_reduzida` 2.35.0 (rule 1.5.0): `proc_rea` and `proc_solic` reference
+  `aux_sigtap_procedimentos`, joined on the code and the competência of the month of
+  admission (`left(dt_inter, 6)`); a competência not imported gives no name (#8).
+  `RDRR2503` is the reference of RD layout 6 and 459 RD files from 2025-03 to 2026-07
+  are validated sources, so harmonised categories now cover 2020-01 to 2026-07 (#86).
+  `nat_jur` gains the labels of `natjurc.cnv` and `cnaer` those of `CNAE.CNV`; code
+  `000` of `cnaer` stays unlabelled, with the issue `cnaer-000-sem-fonte` (#7).
+- `sih_aih_rejeitada` 1.13.0: `nat_jur` and `cnaer` gain the same labels, and `000` of
+  `cnaer` the same issue (#7).
+- `sih_aih_rejeitada_erro` 1.2.0: `dt_inter` and `dt_saida` become dates `yyyyMMdd`,
+  measured in the 4,984 ER files of the server and without a document (issue
+  `formato-sem-documento`; `evidence/2026-11-29-er-datas`) (#9).
+- `sih_aih_reduzida_1992_1997` 1.3.0 and `sih_aih_reduzida_1998_2007` 1.5.0: `nasc`,
+  `dt_inter` and `dt_saida` of 1998-2007 become dates `yyyyMMdd`; in 1992-1997 they
+  stay text, with the issue `data-aammdd-sem-seculo`. `marca_uti` gains the map of the
+  `MARCAUTI.CNV` of its era, and the fields without a CNV are recorded as such (#12).
+- `sim_obitos_externos`, `sim_obitos_infantis` and `sim_obitos_maternos` 1.11.2: the
+  applicability of the 13 fields that cited `validated_sources` becomes `unknown`
+  instead of `confirmed`, because these dictionaries have no validated source (#177).
+- The `sinan_tuberculose` and `sinan_chagas` pages say that `TUBEBR19` and `CHAGBR19`
+  publish one-character codes right-aligned (`' 2'`); the value stays as published
+  (`evidence/2026-11-29-sinan-codigos-alinhados/`) (#146).
+- `sia_producao_ambulatorial` 1.4.1, `sia_apac_quimioterapia` 0.6.2 and
+  `sia_apac_radioterapia` 1.5.1: the fields whose CNV map holds the literal keys `0-`
+  (`CARAT_AT.CNV`) or ` D` (`RACA_COR.CNV`) get an open issue: neither key appears in
+  the 7,646,253 records of PA of RR and AQ and AR of AL, one file per month from
+  2008-01 to 2026-07 (`evidence/2026-11-29-sia-catend-racacor/`). Maps and reader
+  unchanged (#73).
+- `sia_apac_cirurgia_bariatrica` 0.7.0, `sia_bpa_individualizado` 0.9.0,
+  `sia_apac_fistula_arteriovenosa` 1.5.0 and
+  `sia_apac_acompanhamento_multiprofissional` 1.2.0 declare a reference to
+  `aux_cid10.codigo` on their CID fields (#175).
+- `cnes_estabelecimentos` 2.4.0: the dictionary declares the 208 fields of the ST, and
+  `tpgestao`, `niv_dep`, `clientel`, `atividad` and `vinc_sus` gain the label of the
+  CNV of TAB_CNES (#70). TP_PFPJ, legal nature and CPF in the name were measured in
+  201701, 201901, 202101 and 202312; the 201701 ZIP of the server does not open (#158).
 
 ## v0.5.1 — 2026-11-28
 

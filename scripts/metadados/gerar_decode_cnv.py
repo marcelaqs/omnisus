@@ -5,7 +5,7 @@ Um campo ligado a um DBF relacionado (a segunda forma de linha do DEF, TabWin.pd
 ou, sem ele, o primeiro campo; o rótulo é a coluna que o DEF nomeia. `largura`, se o
 dataset a declara para o campo, guarda só os códigos com esse número de caracteres.
 
-Entrada: `src/omnisus/data/dicionarios/sources/cnv/vinculos.json`, que nomeia, por
+Entrada: `sources/cnv/vinculos.json`, que nomeia, por
 dataset, o DEF e o CNV de cada campo, e os membros com o SHA-256 lido do arquivo
 oficial. Um membro com `mesmo_que` não tem arquivo: seus bytes são os do membro que ele
 nomeia, conferidos contra o seu próprio SHA-256. `def` é a lista dos DEF, um por pacote
@@ -51,7 +51,7 @@ from omnisus.transforms.cnv import (
 
 ROOT = Path(__file__).resolve().parents[2]
 DICIONARIOS = ROOT / "src/omnisus/data/dicionarios"
-CNV = DICIONARIOS / "sources/cnv"
+CNV = ROOT / "sources/cnv"
 METHOD = "cnv-parse"
 DBF_METHOD = "dbf-parse"
 REVIEWER = "scripts/metadados/gerar_decode_cnv.py"

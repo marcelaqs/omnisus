@@ -21,6 +21,7 @@ from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import cnv_map, parse_cnv
 
 DICIONARIOS = Path(sus.__file__).parent / "data" / "dicionarios"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _decoded_fields():
@@ -193,7 +194,7 @@ def test_the_manual_of_the_dn_is_registered_with_the_edition_it_declares() -> No
 
 def test_the_tprobson_issue_says_the_cut_offs_are_the_writing_of_the_cnv() -> None:
     """ROBSON.CNV writes ">37sem" and "<36sem" where the older map said "≥ 37" and "< 37"."""
-    sinasc = DICIONARIOS / "sources/cnv/sinasc"
+    sinasc = ROOT / "sources/cnv/sinasc"
     robson = cnv_map(parse_cnv((sinasc / "ROBSON.CNV").read_bytes().decode("latin-1")))
     assert ">37sem" in robson["01"] and "<36sem" in robson["10"]
     field = _field("sinasc_nascidos_vivos", "tprobson")
@@ -245,7 +246,7 @@ def test_locnasc_5_takes_the_label_of_the_manual_and_the_estrutura(dbc_fixture) 
     the three sources and says which code comes from which; the field left `campos`, so
     this test is what compares the map with the CNV."""
     label = "Aldeia indígena"
-    sinasc = DICIONARIOS / "sources/cnv/sinasc"
+    sinasc = ROOT / "sources/cnv/sinasc"
     lines = (sinasc / "NASCIDO.def").read_text(encoding="latin-1").splitlines()[55:57]
     assert [[part.strip() for part in line.split(",")[1:]] for line in lines] == [
         ["LOCNASC", "1", "LOCOCOR.CNV"]
@@ -280,9 +281,9 @@ def test_locnasc_5_takes_the_label_of_the_manual_and_the_estrutura(dbc_fixture) 
     assert [(i["id"], i["status"]) for i in field["x-metadata"]["issues"]] == [
         ("cnv-difere-do-mapa-anterior", "resolved")
     ]
-    vinculos = json.loads((DICIONARIOS / "sources/cnv/vinculos.json").read_text("utf-8"))[
-        "datasets"
-    ]["sinasc_nascidos_vivos"]
+    vinculos = json.loads((ROOT / "sources/cnv/vinculos.json").read_text("utf-8"))["datasets"][
+        "sinasc_nascidos_vivos"
+    ]
     assert "locnasc" not in vinculos["campos"] and "LOCOCOR.CNV" in vinculos["sem_cnv"]["locnasc"]
 
 
@@ -296,7 +297,7 @@ def test_sttrabpart_3_stays_unlabelled_until_a_real_file_publishes_it(dbc_fixtur
         ("2", "Não"): 11824,
         ("9", "Ign"): 12,
     }
-    sinasc = DICIONARIOS / "sources/cnv/sinasc"
+    sinasc = ROOT / "sources/cnv/sinasc"
     line = (sinasc / "NASCIDO.def").read_text(encoding="latin-1").splitlines()[160]
     assert [part.strip() for part in line.split(",")[1:]] == ["STTRABPART", "1", "ANOMAL.CNV"]
     anomal = cnv_map(parse_cnv((sinasc / "ANOMAL.CNV").read_bytes().decode("latin-1")))
@@ -401,17 +402,80 @@ def test_the_closed_ap_tpapac_issue_says_the_4_of_the_older_map_has_no_label(dat
     assert "4" not in _field(dataset, "ap_tpapac")["x-decode"]
 
 
-def test_am_gestant_stays_conflicting_because_the_cnv_contradicts_itself(dbc_fixture) -> None:
-    """AMRR2401 gives N to every male patient, so N cannot mean pregnant (FIXTURES.md)."""
-    claim, issue = _codes_claim_and_cnv_issue("sia_apac_medicamentos", "am_gestant")
-    assert (claim["status"], issue["status"]) == ("conflicting", "open")
-    assert "GESTANTE.CNV" in issue["description"]
-    assert "sia_am_rr_2024_01_mini.dbc" in issue["description"]
+SIA_TAB = "sia-tab-e5812b51d802"
+SIA_INFORME_2019_07 = "siasus-70fe69dbd4cf"
+
+
+def test_am_gestant_n_takes_the_label_of_the_informe(dbc_fixture) -> None:
+    """#247 left am_gestant conflicting: GESTANTE.CNV, which APAC_Medicamentos.DEF binds to
+    AM_GESTANT, writes N as "Nao - (O paciente é gestante)". The Informe SIASUS 2019-07
+    (p. 7, AM layout, seq. 50) writes "S = Sim; N = Não", and AMRR2401 gives N to 841
+    male patients, so N cannot mean pregnant. The map is kept by hand: the lines of the
+    CNV as the CNV writes them, with N in the words of the Informe."""
+    label = "Não"
+    sia = ROOT / "sources/cnv/sia"
+    gestante = cnv_map(parse_cnv((sia / "CNV/GESTANTE.CNV").read_bytes().decode("latin-1")))
+    assert gestante == {"S": "Sim - (O paciente é gestante)", "N": "Nao - (O paciente é gestante)"}
     frame = dbc_bytes_to_lazyframe(
         dbc_fixture("sia_am_rr_2024_01_mini").read_bytes(), dataset="sia_apac_medicamentos"
     ).collect()
     counts = Counter(zip(frame["am_gestant"], frame["ap_sexo"], strict=True))
     assert counts == {("N", "F"): 1234, ("N", "M"): 841, ("S", "F"): 8}
-    assert _field("sia_apac_medicamentos", "ap_sexo")["x-decode"]["M"] == "Masculino"
+    labelled = sus.label(
+        "sia_apac_medicamentos", frame.select("am_gestant"), columns=["am_gestant"]
+    )
+    assert Counter(labelled.rows()) == {
+        ("N", label): 2075,
+        ("S", "Sim - (O paciente é gestante)"): 8,
+    }
+    field = _field("sia_apac_medicamentos", "am_gestant")
+    assert field["x-decode"] == {**gestante, "N": label}
+    claim, issue = _codes_claim_and_cnv_issue("sia_apac_medicamentos", "am_gestant")
+    assert (claim["method"], claim["status"], claim["reviewer"]) == (
+        "cnv-read",
+        "verified_in_source",
+        "marcelaqs",
+    )
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        (SIA_TAB, []),
+        (SIA_INFORME_2019_07, [7]),
+    ]
+    tabwin, informe = (e["locator"] for e in claim["evidence"])
+    assert tabwin.endswith("CNV/GESTANTE.CNV") and "N = Não" in informe
+    assert "'S'" in claim["note"] and "'N'" in claim["note"]
+    assert issue["status"] == "resolved"
     for quoted in ("2.083 linhas", "'N' em 2.075", "'S' em 8", "1.234", "841"):
         assert quoted in issue["description"]
+    vinculos = json.loads((ROOT / "sources/cnv/vinculos.json").read_text("utf-8"))["datasets"][
+        "sia_apac_medicamentos"
+    ]
+    assert "am_gestant" not in vinculos["campos"]
+    assert "GESTANTE.CNV" in vinculos["sem_cnv"]["am_gestant"]
+
+
+@pytest.mark.parametrize(("name", "page"), [("racacor", 17), ("ufdif", 18), ("mndif", 18)])
+def test_the_bpai_maps_an_agent_read_were_reviewed_by_a_person(name, page) -> None:
+    """The agent's reading of the Informe SIASUS 2019-07 was checked by a person (#183)."""
+    (claim,) = [
+        c
+        for c in _field("sia_bpa_individualizado", name)["x-metadata"]["claims"]
+        if c["target"] == "/field/codes"
+    ]
+    assert (claim["status"], claim["reviewer"], claim["checked_at"]) == (
+        "verified_in_source",
+        "marcelaqs",
+        "2026-12-03",
+    )
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        (SIA_INFORME_2019_07, [page])
+    ]
+
+
+@pytest.mark.parametrize("name", ["tp_unid", "turno_at"])
+def test_a_cnes_cnv_map_whose_conflict_a_reviewer_closed_is_verified(name) -> None:
+    """The older map had no claim; for turno_at it gave 1 to 7 other meanings than the
+    01 to 07 of TurnosAt.CNV. The CNV stays and the reviewer closed the conflict."""
+    claim, issue = _codes_claim_and_cnv_issue("cnes_estabelecimentos", name)
+    assert (claim["method"], claim["status"]) == ("cnv-parse", "verified_in_source")
+    assert "encerrado em 2026-12-03 pela revisora marcelaqs" in claim["note"]
+    assert issue["status"] == "resolved" and "revisora marcelaqs" in issue["description"]

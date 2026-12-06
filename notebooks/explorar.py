@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = [
 #     "marimo>=0.25.1,<0.26",
-#     "omnisus==0.5.1",
+#     "omnisus==0.5.2",
 #     "polars>=1.44.2,<2.0",
 #     "sqlglot>=30.18.0",
 #     "xlsxwriter>=3.2.9",
@@ -32,9 +32,26 @@ def _():
     import xlsxwriter
 
     import omnisus as sus
+    from omnisus.lake.connection import make_reader_connection
     from omnisus.lake.locking import WriterBusyError
+    from omnisus.lake.session import Session
 
-    return Path, WriterBusyError, date, io, json, mo, os, pl, shutil, sus, tempfile, xlsxwriter
+    return (
+        Path,
+        Session,
+        WriterBusyError,
+        date,
+        io,
+        json,
+        make_reader_connection,
+        mo,
+        os,
+        pl,
+        shutil,
+        sus,
+        tempfile,
+        xlsxwriter,
+    )
 
 
 @app.cell
@@ -404,10 +421,14 @@ def _(mo):
 
 
 @app.cell
-def _(alvo, diretorio, mo, sus, versao):
+def _(Session, diretorio, make_reader_connection, mo, sus, versao):
     versao()
+    # O catálogo guarda a pasta onde o lake foi criado, e `sus.LakeReader` recusa um lake
+    # copiado para outra pasta (#87). Aqui só o catálogo é lido; os Parquet vêm desta pasta,
+    # pelo ATTACH com OVERRIDE_DATA_PATH abaixo, que também fixa o snapshot.
+    _catalogo = diretorio / "omnisus-catalog.sqlite"
     try:
-        leitor = sus.LakeReader(alvo)
+        leitor = Session(make_reader_connection(catalog_uri=f"sqlite:{_catalogo}"), "lake")
     except sus.CatalogAttachError:
         mo.stop(
             True,
@@ -418,9 +439,6 @@ def _(alvo, diretorio, mo, sus, versao):
     def _literal(valor):
         return "'" + str(valor).replace("'", "''") + "'"
 
-    # O catálogo guarda a pasta onde o lake foi criado. Reabrir com OVERRIDE_DATA_PATH lê os
-    # Parquet desta pasta, fixa o snapshot e deixa abrir um lake que mudou de pasta.
-    _catalogo = diretorio / "omnisus-catalog.sqlite"
     con = (
         leitor.connect()
         .execute("DETACH lake")

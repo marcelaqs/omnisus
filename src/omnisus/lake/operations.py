@@ -80,10 +80,13 @@ class Lake(Session):
             An open :class:`Lake`; use it as a context manager so it closes.
 
         Raises:
-            ValueError: ``target`` does not start with ``ducklake:``.
+            ValueError: ``target`` does not start with ``ducklake:``, or DuckDB
+                rejected the value of an ``OMNISUS_DUCKDB_*`` variable.
             WriterBusyError: another handle already has this lake open for writing
                 (``omnisus.WriterBusyError``).
             CatalogAttachError: DuckDB could not attach the catalog.
+            StorageMismatchError: the catalog was created in another folder, so this
+                is a copy of the lake; open it at the path the error names.
 
         Examples:
             >>> import omnisus as sus
@@ -134,10 +137,22 @@ class Lake(Session):
         Yields:
             A receipt whose ``snapshot_id`` is set once the context commits.
 
+        When the body raises an ``Exception`` and the ``ROLLBACK`` succeeds, that
+        exception comes out unchanged and :attr:`is_usable` stays ``True``: nothing
+        was written, so the work can be retried. When the ``ROLLBACK`` itself fails,
+        the body's exception comes out as the ``__cause__`` of a
+        :class:`~omnisus.TransactionStateError`. An interruption (``KeyboardInterrupt``,
+        ``SystemExit``, ``asyncio.CancelledError``) is never wrapped; after one,
+        :attr:`is_usable` says whether the rollback ran.
+
         Raises:
             RuntimeError: already inside a transaction on this handle.
-            TransactionStateError: the transaction could not begin or end cleanly;
-                the handle becomes unusable, so close it and inspect the catalog.
+            TransactionStateError: the transaction could not begin, or the
+                ``ROLLBACK`` after a failed body also failed (the body's exception
+                is the ``__cause__``); the lake's state is not known, so close the
+                handle and inspect the catalog.
+            CommitOutcomeUnknown: the ``COMMIT`` raised; a subclass of
+                ``TransactionStateError``. Read :meth:`publications` before retrying.
 
         Examples:
             >>> import omnisus as sus

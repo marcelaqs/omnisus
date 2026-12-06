@@ -8,6 +8,7 @@ import ftplib
 import io
 import socket
 import threading
+from collections.abc import Awaitable, Callable
 from contextvars import ContextVar
 
 import structlog
@@ -150,6 +151,53 @@ def _still_there(ftp: ftplib.FTP, filename: str) -> bool:
     return True
 
 
+def retrieve(ftp: ftplib.FTP, filename: str, write: Callable[[bytes], object]) -> None:
+    """``RETR filename`` into ``write``, telling a dropped data connection from a gone file.
+
+    A 550 on RETR for a file that SIZE still finds is :class:`DataConnectionLost`, which
+    :func:`with_retries` retries; a 550 that SIZE confirms stays a 550, which is terminal.
+    """
+    try:
+        ftp.retrbinary(f"RETR {filename}", write)
+    except ftplib.error_perm as exc:
+        if is_missing(exc) and _still_there(ftp, filename):
+            raise DataConnectionLost(str(exc)) from exc
+        raise
+
+
+async def with_retries[T](
+    attempt: Callable[[], Awaitable[T]],
+    *,
+    path: str,
+    max_retries: int,
+    backoff_seconds: float,
+) -> T:
+    """Await ``attempt()`` until it succeeds, with exponential backoff between tries.
+
+    The one retry loop of every download, to memory or to disk. Only a 550 is terminal
+    among FTP errors: DATASUS answers ``530 maximum number of allowed clients`` when its
+    anonymous pool is full, a throttle.
+
+    Raises:
+        FtpFileNotFound: an attempt raised a 550 (:func:`is_missing`). Terminal.
+        FtpUnavailable: transient failures exhausted ``max_retries``.
+    """
+    last_exc: BaseException | None = None
+    for n in range(max_retries):
+        try:
+            result = await attempt()
+        except TRANSIENT_FTP_ERRORS as exc:
+            if is_missing(exc):
+                raise FtpFileNotFound(f"{path}: {exc}") from exc
+            last_exc = exc
+            if n + 1 < max_retries:
+                await asyncio.sleep(backoff_seconds * (2**n))
+            continue
+        logger.info("datasus_ftp.fetched", path=path, attempt=n)
+        return result
+    raise FtpUnavailable(f"{path}: {max_retries} attempts failed") from last_exc
+
+
 def _blocking_fetch(remote_dir: str, filename: str, timeout_seconds: float) -> bytes:
     """Synchronous FTP fetch returning bytes. Run via asyncio.to_thread."""
     control = _ACTIVE_DOWNLOAD.get() or _DownloadControl()
@@ -179,12 +227,7 @@ def _blocking_fetch(remote_dir: str, filename: str, timeout_seconds: float) -> b
             control.check()
             ftp.login()
             ftp.cwd(remote_dir)
-            try:
-                ftp.retrbinary(f"RETR {filename}", write)
-            except ftplib.error_perm as exc:
-                if is_missing(exc) and _still_there(ftp, filename):
-                    raise DataConnectionLost(str(exc)) from exc
-                raise
+            retrieve(ftp, filename, write)
             control.check()
         return buf.getvalue()
 
@@ -205,28 +248,21 @@ async def fetch_dbc_bytes(
         FtpUnavailable: transient failures exhausted ``max_retries``.
         FtpSizeMismatch: the bytes are not the listed size. Terminal.
 
-    Only a 550 is terminal among FTP errors: DATASUS answers ``530 maximum
-    number of allowed clients`` when its anonymous pool is full, a throttle.
+    The retries are :func:`with_retries`.
     """
-    last_exc: BaseException | None = None
-    for attempt in range(max_retries):
-        try:
-            with download_limit(_DOWNLOAD_LIMIT.get() if max_bytes is None else max_bytes):
-                data = await _download(entry.parent, entry.name, timeout_seconds)
-                if len(data) > _DOWNLOAD_LIMIT.get():
-                    del data
-                    raise ValueError("download exceeds payload bytes limit")
-        except TRANSIENT_FTP_ERRORS as exc:
-            if is_missing(exc):
-                raise FtpFileNotFound(f"{entry.path}: {exc}") from exc
-            last_exc = exc
-            if attempt + 1 < max_retries:
-                await asyncio.sleep(backoff_seconds * (2**attempt))
-            continue
+
+    async def attempt() -> bytes:
+        with download_limit(_DOWNLOAD_LIMIT.get() if max_bytes is None else max_bytes):
+            data = await _download(entry.parent, entry.name, timeout_seconds)
+            if len(data) > _DOWNLOAD_LIMIT.get():
+                del data
+                raise ValueError("download exceeds payload bytes limit")
         if len(data) != entry.size_bytes:
             raise FtpSizeMismatch(
                 f"{entry.path}: downloaded {len(data)} bytes, listing says {entry.size_bytes}"
             )
-        logger.info("datasus_ftp.fetched", path=entry.path, bytes=len(data), attempt=attempt)
         return data
-    raise FtpUnavailable(f"{entry.path}: {max_retries} attempts failed") from last_exc
+
+    return await with_retries(
+        attempt, path=entry.path, max_retries=max_retries, backoff_seconds=backoff_seconds
+    )

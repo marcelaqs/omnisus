@@ -62,6 +62,13 @@ Scripts can set `OMNISUS_DATA_DIR` instead, and CLI commands take `--target`.
 `omnisus init` creates the lake and seeds auxiliary tables (UF, municipios, CID-10,
 ocupações and países).
 
+A local lake stays tied to the folder it was created in: the catalog records the
+absolute path of its storage, and DuckLake reads the Parquet files there. A copy of the
+folder at another path is refused for reading and for writing, with a
+`StorageMismatchError` that names both paths, instead of being read from the original's
+files. Copying the folder back to the same path works. A relative path or a symlink to
+the same folder is the same lake (#87).
+
 ### On Colab: keep the lake on Google Drive
 
 Deleting a Colab runtime erases `/content`. Put the lake on Drive and it stays:
@@ -149,6 +156,40 @@ omnisus import ibge_populacao --year 2022 --census
 
 Historical estimates without a verified territorial universe are unavailable.
 
+### Memory of the lake write
+
+The connection that writes the lake (`Lake`, every import) takes three DuckDB
+settings from the environment. Unset, DuckDB's defaults apply; omnisus sets no limit
+of its own.
+
+| Variable | DuckDB setting | Example |
+| --- | --- | --- |
+| `OMNISUS_DUCKDB_MEMORY_LIMIT` | `memory_limit` | `2GB` |
+| `OMNISUS_DUCKDB_THREADS` | `threads` | `1` |
+| `OMNISUS_DUCKDB_PRESERVE_INSERTION_ORDER` | `preserve_insertion_order` | `false` |
+
+Issue #147 measured, on 2026-10-25, the import of `DENGBR23.dbc` (SINAN dengue 2023,
+1,645,956 rows) under a 3 GiB memory limit: only the three examples together finished;
+`memory_limit` alone, or with `threads=1`, was killed, and `memory_limit=1GB` with
+`preserve_insertion_order=false` failed with DuckDB's "failed to pin block". That is
+one file on one machine, not a bound for every dataset. `LakeReader`, `sus.load` and
+`sus.read` read with DuckDB's defaults.
+
+The lake does not promise any row order: sort with `ORDER BY` or `DataFrame.sort`
+when the order matters. `preserve_insertion_order=true` does not keep it either: one
+scope of repeated SIH rows came back out of the staging order from 356,690 rows with
+2 threads, 463,697 with 4 and 1,070,070 with one, whatever the setting, and the
+setting changed neither peak memory nor time without `memory_limit`
+(`evidence/2026-12-06-ordem-de-insercao/`).
+
+With little memory, set `threads=1` first. On repeated rows of the 123-column SINAN
+dengue excerpt (1,650,000 rows), the write with 4 threads failed with DuckDB's "Out
+of Memory Error" under `memory_limit=1GB` and `500MB`, and finished with one thread;
+`preserve_insertion_order` changed the outcome in no measured case, and the peak
+memory and the time only within the variation between rounds. `memory_limit` bounds DuckDB's buffers, not the process: the
+peak resident memory went past it by up to about 1.1 GiB. Repeated rows do not
+reproduce the measurement of `DENGBR23.dbc` above, which stays as reported.
+
 ## Cloud target
 
 Commands that operate on a lake accept `--target/-t`; inventory does not use a
@@ -168,5 +209,9 @@ be opened, `Lake.cloud`/`Lake.local` raise `CatalogAttachError`: `.stage` tells
 whether the ducklake extension (`install`), the catalog (`attach`) or the
 compression option (`set_option`) failed, and a remote catalog's error never
 includes the connection string.
+The catalog also records the storage it was created with. A target whose
+`storage` is another one, even with the same files moved there, raises
+`StorageMismatchError`, a `CatalogAttachError` whose message names both storages.
+Object storage paths are compared as text, ignoring a final slash.
 Acceptance tests validate local catalogs; cloud concurrency still requires
 external writer coordination. See [reprocessing and maintenance](reprocessing-and-maintenance.md).

@@ -65,7 +65,8 @@ ano:
 
 - `census`: 2010 e 2022 (`src/omnisus/sources/ibge/products.py`, `CENSUS_YEARS`).
 - `estimate`: só o período mais recente do agregado 6579
-  (`src/omnisus/sources/ibge/fetch.py`); 2007, 2010, 2022 e 2023 são recusados antes
+  (`src/omnisus/sources/ibge/fetch.py`), que `sus.latest_estimate_edition()` consulta
+  no IBGE antes de importar; 2007, 2010, 2022 e 2023 são recusados antes
   de qualquer consulta (`src/omnisus/sources/ibge/products.py`,
   `ESTIMATE_UNAVAILABLE_YEARS`). Os metadados do agregado 6579 declaram periodicidade
   anual de 2001 a 2026 (lidos em 2026-09-13).

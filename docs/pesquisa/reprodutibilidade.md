@@ -77,6 +77,7 @@ Confira `relatorio.failed`, não o valor verdadeiro ou falso do relatório
 | `publication_id` | identificador único (UUID) da publicação | `publication.py`, `uuid4()` |
 | `dataset` | a tabela do lake, por exemplo `sim_obitos` | `publication.py` |
 | `scope` | o escopo (UF, ano, mês) lido de `scope_json` | `publication.py`, `publications` |
+| `scope_json` | as colunas que selecionam as linhas do escopo, em JSON com chaves em ordem e sem espaços (`{"ano":2023,"uf":"RR"}`, com `"mes"` num escopo mensal, ou `{"_source_ano":2023}` num nacional); `sus.SourceContext.from_publication` lê a linha inteira | `publication.py`, `scope_fields` |
 | `release` | `final` ou `prelim`, deduzido de `source_uri` | `publication.py`, `publications` |
 | `source_uri` | o endereço do arquivo de origem | `publication.py` |
 | `source_sha256` | o SHA-256 do arquivo comprimido baixado | [reprocessing and maintenance](../guides/reprocessing-and-maintenance.md#choose-a-replay-policy) |
@@ -85,9 +86,10 @@ Confira `relatorio.failed`, não o valor verdadeiro ou falso do relatório
 | `published_at` | o instante UTC em que a publicação foi gravada | `publication.py`, `datetime.now(UTC)` |
 | `rows` | as linhas publicadas | `publication.py` |
 | `active` | `false` depois de um `replace` ou de `delete_scope` | [reprocessing and maintenance](../guides/reprocessing-and-maintenance.md#remove-a-scope) |
+| `managed` | `true` quando, no momento da publicação, toda linha que já estava no escopo vinha de publicações ativas e gerenciadas; fica fixo: uma escrita posterior fora do manifesto (`Lake.ingest`, SQL) não o muda, então compare `rows` com a tabela para saber como o escopo está hoje | `publication.py`, `publish_scope` |
 | `sources` | um item por arquivo, em ordem (`ordinal`, `source_uri`, `source_sha256`, `source_bytes`, `source_modified`); tamanho e horário ficam vazios em publicações que não os registraram | `publication.py`, `publications` |
 
-O manifesto também guarda `batch_id` e `managed` (`src/omnisus/lake/publication.py`).
+O manifesto também guarda `batch_id`, o lote da transação (`src/omnisus/lake/publication.py`).
 
 ```python
 with sus.LakeReader(alvo) as leitor:
@@ -246,6 +248,20 @@ Para a população do IBGE, `sus.cite(leitor, dataset="ibge_populacao")` lê
 pelo `sha256` e a execução pelo `publication_id`. A data é o dia (UTC) de
 `collected_at`, o instante da requisição ao IBGE, não o da gravação no lake. O manifesto
 não tem execução, então `run_id=` não filtra o IBGE.
+
+Os nomes dos estabelecimentos em `aux_cnes` vêm de `cnes_master`. Cada carga de
+`sus.import_cnes_master_ftp` grava uma publicação de `cnes_master`: o escopo é a
+competência do arquivo, e `sus.cite(leitor)` (ou `dataset="cnes_master"`) cita a base
+completa do CNES ao lado das outras bases, no modelo acima, com `cnes_master` no lugar
+de `<Base> (<dataset>)`. Um ZIP baixado pela própria função sai com a URL do servidor;
+um ZIP passado em `zip_path` tem origem desconhecida e sai só com o nome do arquivo e o
+SHA-256, e a data é a da carga, não a do download (use `accessed=`). A publicação deixa de
+ser citada quando nenhum nome do lake vem mais daquele arquivo. Os nomes que
+`sus.import_cnes_master` busca na API não têm arquivo nem SHA-256 e não entram na
+citação: cite a API (`apidadosabertos.saude.gov.br`) à mão, com a data da consulta.
+Um lake carregado antes da versão que grava essas publicações não tem nenhuma: rode de
+novo a mesma carga, com o mesmo arquivo, e ela grava a publicação sem mudar nenhum nome
+([CNES estabelecimentos](../sources/cnes_estabelecimentos.md)).
 
 ### A ferramenta
 

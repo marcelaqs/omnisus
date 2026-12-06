@@ -61,6 +61,12 @@ publicados = sus.available_releases("sinasc_nascidos_vivos", ufs=["RR"], refresh
 (`DNRRR1995.dbc`), 1994 e 1995. `DNBR1994.dbc` e `DNBR1995.dbc`, no mesmo diretório, são
 o Brasil. A documentação dessa era no servidor é `Doc/NASC98.HLP`. Os dicionários dessas linhas são o inventário físico do descritor DBF de uma fixture real (`scripts/gen_dicionario.py`): nomes e tipos, sem rótulos de categoria.
 
+`data_nasc` e `data_cart` têm 8 algarismos, mas seguem texto, sem formato de data: em
+`DNRRR1995`, `data_nasc` grava `19950000` (mês e dia 00) num dos 7.020 registros, e
+`data_cart` grava `00000000` em 7.016 e `19951200` (dia 00) em um. Os outros valores leem
+como `yyyyMMdd`; converta na consulta, sabendo que esses não são datas (issue
+`data-incompleta` de cada campo).
+
 ## Armadilhas
 
 - `consultas` é uma faixa, não o número de consultas de pré-natal: 1 = nenhuma,
@@ -99,7 +105,7 @@ o Brasil. A documentação dessa era no servidor é `Doc/NASC98.HLP`. Os dicion�
   (`src/omnisus/data/dicionarios/sinasc_nascidos_vivos.yaml`). Os rótulos de
   `kotelchuck` e `tprobson` vêm do pacote oficial
   `Arq_Para_Tabulacao_A_Partir_1996.zip`, em `KOTELCHUCK.CNV` e `ROBSON.CNV`
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
+  (`sources/cnv/vinculos.json`).
 - Os códigos ficam no lake como publicados: o dicionário decodifica rótulos e datas na
   exibição, não na importação (`src/omnisus/transforms/dictionaries.py`,
   docstring do módulo; `src/omnisus/sources/datasus_ftp/staging.py`, que não

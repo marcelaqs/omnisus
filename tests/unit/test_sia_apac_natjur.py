@@ -6,7 +6,7 @@ or has no line for it, so ``vinculos.json`` names the common DEF for this one fi
 ``def_do_campo``. ``evidence/2026-11-19-apac-ap-natjur/`` holds what was read on
 2026-11-19 from 9,527 files of the nine other APAC datasets: none has a field named
 ``AP_NAT_JUR``, and every filled ``AP_NATJUR`` is a code of the table. The census files
-are not committed; nine of them are fixtures, and their SHA-256 ties the tables to
+are not committed; eleven of them are sources of fixtures, and their SHA-256 ties the tables to
 ``tests/fixtures/FIXTURES.md``. Only the parametrised test reads published bytes; the
 others check the committed tables and what the dictionaries say of them.
 """
@@ -17,7 +17,6 @@ import csv
 import importlib.util
 import json
 import re
-from importlib.resources import files
 from pathlib import Path
 
 import pytest
@@ -29,7 +28,7 @@ from tests.unit.test_fixture_provenance import load_fixture_rows
 
 ROOT = Path(__file__).resolve().parents[2]
 CENSUS = ROOT / "evidence/2026-11-19-apac-ap-natjur"
-CNV = files("omnisus").joinpath("data/dicionarios/sources/cnv")
+CNV = ROOT / "sources" / "cnv"
 # Dataset -> the fixture that publishes the field, the file prefix, and the lines on which
 # the dataset's own DEF writes AP_NAT_JUR (None: the DEF has no line for the field).
 BOUND = {
@@ -59,7 +58,7 @@ def _table() -> dict[str, str]:
     return cnv_map(parse_cnv(CNV.joinpath("sia/CNV/natjurc.cnv").read_bytes().decode("latin-1")))
 
 
-def test_the_census_rows_of_nine_fixtures_are_the_files_fixtures_md_records() -> None:
+def test_the_census_rows_of_eleven_fixtures_are_the_files_fixtures_md_records() -> None:
     census = {r["file"]: r for r in _rows("files.csv")}
     assert len(census) == 9527
     checked = 0
@@ -69,7 +68,7 @@ def test_the_census_rows_of_nine_fixtures_are_the_files_fixtures_md_records() ->
             assert census[name]["sha256"] == row["source_sha256"], name
             assert census[name]["listed"] == row["server_modified"], name
             checked += 1
-    assert checked == 9
+    assert checked == 11
 
 
 def test_no_census_file_names_the_field_as_the_seven_defs_do() -> None:
@@ -94,7 +93,8 @@ def test_the_common_def_binds_the_published_name_to_four_tables() -> None:
     """Lines 203-208: NATJUR.CNV (L) and NATJURC.CNV (C and S) under AP_NATJUR, and the two
     ESFERAJUR tables under AP_NAT_JUR. The reader refuses the NATJUR.CNV of the zip ("CNV
     line outside the column layout"; #7 discusses that layout for the SIH), so the map is
-    NATJURC.CNV's: a choice of the table the reader reads, which #7 leaves open for the SIH."""
+    NATJURC.CNV's: a choice of the table the reader reads, the one #7 (decision 5) also made
+    for the SIH."""
     lines = CNV.joinpath(COMMON).read_bytes().decode("latin-1").splitlines()
     assert lines[2] == "ADADOS\\A?*.DBC"
     bound = [parse_def(lines[n - 1])[0] for n in range(203, 209)]

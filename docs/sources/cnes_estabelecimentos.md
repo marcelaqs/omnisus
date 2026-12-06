@@ -20,12 +20,17 @@ Arquivo de estabelecimentos (ST) do Cadastro Nacional de Estabelecimentos de Sa�
 - O layout ST numera os campos de 1 a 203 (Informe CNES 2017-06, p. 3–11) e não traz
   o nome do estabelecimento (p. 3–11).
 - O dicionário da biblioteca descreve a base como "CNES — Estabelecimentos (ST)", não
-  declara chave primária e declara 12 colunas
+  declara chave primária e declara, na ordem do arquivo, os 208 campos que `STRR2401` e
+  `STSP2212` publicam, mais as 4 colunas que a importação acrescenta
   (`src/omnisus/data/dicionarios/cnes_estabelecimentos.yaml`, `title` e
-  `schema.fields`, sem `primaryKey`).
+  `schema.fields`, sem `primaryKey`;
+  `tests/unit/sources/cnes/test_estabelecimentos_campos.py`).
+- Rótulos de código só existem onde uma tabela CNV do `TAB_CNES.zip` decodifica o campo
+  pelo `Estabelecimento.def`: `tp_unid`, `turno_at`, `tpgestao`, `niv_dep`, `clientel`,
+  `atividad` e `vinc_sus`. Os demais campos ficam sem rótulo.
 - A importação grava as colunas do arquivo com nomes em minúsculas e acrescenta `ano`,
-  `uf`, `mes` e `_source_release` a cada linha, então a tabela guarda também as
-  colunas que o dicionário não declara
+  `uf`, `mes` e `_source_release` a cada linha, então a tabela guarda também uma
+  coluna que um arquivo traga e o dicionário não declare
   (`src/omnisus/sources/datasus_ftp/staging.py`, `dbc_bytes_to_parquet`;
   `src/omnisus/sources/datasus_ftp/_runner.py`, `ingest_raw`).
 - `cpf_cnpj` traz o CPF do estabelecimento, se pessoa física, ou o CNPJ, se pessoa
@@ -41,6 +46,9 @@ Arquivo de estabelecimentos (ST) do Cadastro Nacional de Estabelecimentos de Sa�
 - `competen` é o ano e o mês de competência da informação, e o documento grafa
   `DT_ATUA` o ano e o mês de competência da atualização da informação pelo
   estabelecimento, ambos no formato AAAAMM (Informe CNES 2017-06, p. 11).
+- `dt_exped` é `date` `yyyyMMdd`: os 325 valores preenchidos de `STRR2401` e os 4 do
+  excerto de `STSP2212` são datas válidas nesse padrão. O formato foi medido, não lido; o
+  Informe CNES 2017-06 não foi conferido para o campo (issue `formato-sem-documento`).
 - As colunas `ano`, `uf` e `mes` vêm do nome do arquivo (`STRR2401.dbc` → RR, 2024,
   mês 1) (`tests/unit/sources/datasus_ftp/test_filenames_golden.py`;
   `src/omnisus/sources/datasus_ftp/staging.py`).
@@ -96,13 +104,13 @@ Os dicionários dessas linhas partem do inventário físico do descritor DBF de 
 - `tp_unid` é o "Tipo de unidade (estabelecimento)", com 2 caracteres, e o documento
   não lista os códigos (Informe CNES 2017-06, p. 3); os códigos e rótulos vêm do
   pacote oficial `TAB_CNES.zip`, `Estabelecimento.def` → `TP_ESTAB.CNV`
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
+  (`sources/cnv/vinculos.json`).
 - `turno_at` é o código de turno de atendimento, sem lista de códigos no documento
   (Informe CNES 2017-06, p. 3); os códigos e rótulos vêm do pacote oficial
   `TAB_CNES.zip`, `Estabelecimento.def` → `TurnosAt.CNV`, com as chaves escritas
   como no CNV: `01` a `07` e `'  -99'` (com dois espaços à esquerda, como no CNV)
   para turno não informado
-  (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`). A chave `'  -99'` tem
+  (`sources/cnv/vinculos.json`). A chave `'  -99'` tem
   5 caracteres e não ocorre em `turno_at`, que tem 2 (`TURNO_AT`, C 2 no descritor de
   `tests/fixtures/dbc/cnes_rr_2024_01_mini.dbc`).
 - `nivate_a` indica se existe nível de atenção ambulatorial, de gestão municipal ou
@@ -134,7 +142,10 @@ Os dicionários dessas linhas partem do inventário físico do descritor DBF de 
   fantasia, e grava em `cnes_master` o arquivo, o SHA-256 e a competência. Quando ela mesma
   baixa o arquivo (`download_dir`), grava também a URL do servidor (`url`) e o `MDTM` do
   arquivo (`modificado_em`); um ZIP passado em `zip_path` tem origem desconhecida e fica sem
-  esses dois campos. `aux_cnes` expõe
+  esses dois campos. Cada carga também grava uma publicação de `cnes_master`, com a
+  competência como escopo, e `sus.cite` cita a base completa
+  ([Reprodutibilidade](../pesquisa/reprodutibilidade.md#como-citar)); os nomes da API não
+  têm arquivo nem SHA-256 e ficam fora da citação. `aux_cnes` expõe
   `nome` (fantasia ou razão), `nome_fantasia`, `razao_social`, `competencia_nome` e
   `fonte_nome`. O nome é o da competência do arquivo, não o do último mês do código no ST.
   Carregar um mês recente primeiro e meses antigos depois só preenche os códigos sem nome.
@@ -165,6 +176,12 @@ Os dicionários dessas linhas partem do inventário físico do descritor DBF de 
   O arquivo é lido como `latin-1`: o de 202312 não tem nenhum byte entre `0x80` e `0x9F`, a
   faixa em que `latin-1` e `cp1252` diferem, então as duas leituras coincidem
   ([medição](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-31-cnes-tbestabelecimento-encoding.md)).
+  O servidor lista uma base por mês de 201701 a 202610. Em 201701, 201901, 202101 e 202312,
+  `TP_PFPJ` só tem 1 e 3, o CPF em nome aparece nas mesmas naturezas (2135, 2062, 2305) e
+  formas, e nenhum nome de pessoa jurídica tem byte fora do ASCII; o arquivo de 201701, 201901 e 202101
+  é UTF-8, o que não muda esses nomes. O ZIP de 201701 do servidor termina em zeros e não
+  abre: `import_cnes_master_ftp("201701")` para com `BadZipFile`
+  ([medição](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-11-29-cnes-base-completa-meses/README.md)).
 - `aux_cnes` mostra `tp_unid` e `codufmun` da competência mais recente de cada CNES,
   não os da competência que você analisa
   (`src/omnisus/lake/operations.py`, `ensure_aux_cnes_view`).

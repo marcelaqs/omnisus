@@ -10,13 +10,14 @@ or a number from 1 to 8.
 
 from __future__ import annotations
 
-from importlib import resources
+from pathlib import Path
 
 import pytest
 
 import omnisus as sus
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 
+ROOT = Path(__file__).resolve().parents[2]
 FIELDS = ["seriescfal", "seriescmae"]
 
 
@@ -34,7 +35,7 @@ def _open_issue(name: str, issue: str) -> dict:
 
 @pytest.mark.parametrize("name", FIELDS)
 def test_the_def_line_begins_with_a_lowercase_x_and_the_field_says_so(name) -> None:
-    packaged = resources.files("omnisus") / "data/dicionarios/sources/cnv/sim/Obito_1996_CID10.def"
+    packaged = ROOT / "sources/cnv/sim/Obito_1996_CID10.def"
     lines = [
         line
         for line in packaged.read_bytes().decode("latin-1").splitlines()

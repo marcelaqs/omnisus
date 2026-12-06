@@ -11,7 +11,15 @@ import polars as pl
 
 from omnisus._loop import run_sync
 from omnisus._version import __version__
-from omnisus.lake import CatalogAttachError, CommitOutcomeUnknown, Lake, LakeReader
+from omnisus.contract import contract
+from omnisus.lake import (
+    CatalogAttachError,
+    CommitOutcomeUnknown,
+    Lake,
+    LakeReader,
+    StorageMismatchError,
+    TransactionStateError,
+)
 from omnisus.lake.catalog import set_lake_dir
 from omnisus.lake.locking import WriterBusyError
 from omnisus.lake.publication import DeletionResult, ImportPolicy, scope_filter
@@ -55,6 +63,7 @@ from omnisus.sources.datasus_ftp.inventory import (
     list_sources,
 )
 from omnisus.sources.datasus_ftp.inventory import crawl as _crawl
+from omnisus.sources.ibge.fetch import IbgeUnavailable
 from omnisus.sources.ibge.products import CENSUS_YEARS, ESTIMATE_UNAVAILABLE_YEARS
 from omnisus.transforms.analytics import (
     AnalyticalProjection,
@@ -533,6 +542,30 @@ def import_ibge_populacao(
     return run_sync(run)
 
 
+def latest_estimate_edition() -> int:
+    """The year of the IBGE estimate's latest edition, asked of the IBGE now.
+
+    It is the only year ``import_ibge_populacao(years=[...], census=False)``
+    accepts: the newest period that the IBGE lists for aggregate 6579. The import
+    checks it again, so an edition published in between is refused, not mixed in.
+
+    Returns:
+        The year, e.g. ``2026``.
+
+    Raises:
+        IbgeUnavailable: the IBGE did not answer or answered with an HTTP error.
+        ValueError: the periods response is malformed.
+
+    Examples:
+        >>> import omnisus as sus
+        >>> sus.latest_estimate_edition()  # doctest: +SKIP
+        2026
+    """
+    from omnisus.sources.ibge.fetch import latest_estimate_edition as _impl
+
+    return run_sync(_impl)
+
+
 def import_sigtap(
     *,
     years: Iterable[int],
@@ -606,7 +639,10 @@ def import_cnes_master(
     The CNES-ST DBF has no establishment names; this pulls them from
     ``apidadosabertos.saude.gov.br`` and joins them into the ``aux_cnes`` view. It
     is an idempotent upsert, not a publication: no ``run_id``, no ``policy``, no
-    manifest row. To finish an interrupted run, run it again.
+    manifest row, because an API answer has no file or SHA-256 to record, so
+    :func:`cite` does not name these names. To finish an interrupted run, run it again.
+    A publication of :func:`import_cnes_master_ftp` whose file no longer gives any name
+    (every one replaced or removed here) is retired in the same transaction.
 
     Only a pessoa jurídica gets a name: a code that ``cnes_estabelecimentos`` marks
     ``pf_pj = '3'`` in every imported month. A pessoa física (``'1'``, whose names are the
@@ -679,6 +715,14 @@ def import_cnes_master_ftp(
     one-request-per-code of :func:`import_cnes_master`. The result is joined into the
     ``aux_cnes`` view. Each row records the file, its SHA-256 and the competência the name
     reflects; a file downloaded here also records the server URL and its ``MDTM``.
+    Each load is also a publication of ``cnes_master`` in ``Lake.publications()``, so
+    :func:`cite` names the file: the competência's national scope, the server URL (or,
+    for ``zip_path``, only the file name), the SHA-256, the size and the ``MDTM``. Its
+    ``rows`` are the table's rows from that file. It is written whenever a name of the
+    file is in the table after the load, even when the load wrote none, so running the
+    same load again publishes a file loaded before publications existed. It replaces an
+    active publication of the same file, and a publication whose file no longer gives
+    any name is retired.
     Only a row with ``TP_PFPJ=3`` (pessoa jurídica) gives a name. A pessoa física
     (``TP_PFPJ=1``, whose names are the professional's), any other or empty value, a row
     whose nome fantasia or razão social holds a valid CPF and a row with no name at all
@@ -806,6 +850,7 @@ __all__ = [
     "FtpEntry",
     "FtpPathNotFound",
     "FtpUnavailable",
+    "IbgeUnavailable",
     "ImportAbortedError",
     "ImportPolicy",
     "ImportReport",
@@ -816,6 +861,8 @@ __all__ = [
     "ScopeKey",
     "ScopeOutcome",
     "SourceContext",
+    "StorageMismatchError",
+    "TransactionStateError",
     "UnavailableField",
     "WriterBusyError",
     "__version__",
@@ -827,6 +874,7 @@ __all__ = [
     "check_columns",
     "citation_from_publications",
     "cite",
+    "contract",
     "datasets",
     "describe_dataset",
     "describe_datasets",
@@ -838,6 +886,7 @@ __all__ = [
     "import_research",
     "import_sigtap",
     "label",
+    "latest_estimate_edition",
     "latest_snapshot_id",
     "load",
     "municipality_join_key",

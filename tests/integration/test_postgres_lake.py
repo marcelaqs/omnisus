@@ -6,13 +6,18 @@ only its own UUID-named database; no existing catalog or source data is used.
 
 import hashlib
 import os
+import shutil
+from pathlib import Path
 from urllib.parse import urlencode
 from uuid import uuid4
 
 import polars as pl
 import pytest
 
-from omnisus import DeletionResult, Lake, LakeReader, ScopeKey
+import omnisus as sus
+from omnisus import DeletionResult, Lake, LakeReader, ScopeKey, StorageMismatchError
+from omnisus.lake.connection import close_connection, make_connection
+from tests.support import fake_datasus
 
 pytestmark = pytest.mark.integration
 
@@ -99,3 +104,81 @@ def test_cloud_managed_publication(postgres_catalog, tmp_path, scheme):
         (record,) = reader.publications(run_id="selector-gate")
         assert record["active"] is False
         assert record["scope"] == ScopeKey(uf="SP", ano=2024)
+
+
+SIM_RR_2022 = Path(__file__).resolve().parents[1] / "fixtures" / "dbc" / "sim_rr_2022_mini.dbc"
+
+
+@pytest.fixture
+def moved_lake(postgres_catalog, monkeypatch, tmp_path):
+    """DORR2022.dbc (`sim_rr_2022_mini`, `tests/fixtures/FIXTURES.md`) imported through
+    the fake server into a PostgreSQL catalog with storage in ``A/``, whose files were
+    then moved to ``B/``. Returns the catalog and both storages."""
+    old, new = tmp_path / "A", tmp_path / "B"
+    scope = ScopeKey(uf="RR", ano=2022)
+    fake_datasus.serve(monkeypatch, "sim_obitos", {scope: SIM_RR_2022.read_bytes()})
+    sus.import_dataset(
+        "sim_obitos", scopes=[scope], target=f"ducklake:{postgres_catalog}&storage={old}"
+    )
+    shutil.move(old, new)
+    return postgres_catalog, old, new
+
+
+def _password(catalog: str) -> str | None:
+    from psycopg.conninfo import conninfo_to_dict
+
+    return conninfo_to_dict(catalog).get("password")
+
+
+def test_reader_refuses_a_target_storage_other_than_the_catalogs(moved_lake):
+    """Before, the reader ignored the target's ``storage=`` and read the catalog's path:
+    the moved files were not read, and the data query failed on ``A/``, or read the old
+    data had ``A/`` still been there."""
+    catalog, old, new = moved_lake
+    target = f"ducklake:{catalog}&storage={new}"
+
+    with pytest.raises(StorageMismatchError) as caught:
+        sus.read("sim_obitos", target=target)
+
+    assert (caught.value.recorded, caught.value.requested) == (str(old), str(new))
+    password = _password(catalog)
+    assert password is None or password not in str(caught.value)
+    # Object storage is compared as text: nothing reaches a bucket.
+    with pytest.raises(StorageMismatchError):
+        LakeReader(f"ducklake:{catalog}&storage=s3://bucket/lake")
+
+
+def test_reader_compares_object_storage_with_a_postgresql_catalog(postgres_catalog):
+    """A catalog created with storage in a bucket. Only the catalog is written: nothing
+    reaches the bucket, so there is no DATASUS file to import; `moved_lake` imports one."""
+    close_connection(make_connection(catalog_uri=postgres_catalog, storage_root="s3://b/lake"))
+
+    with pytest.raises(StorageMismatchError) as caught:
+        LakeReader(f"ducklake:{postgres_catalog}&storage=s3://b/other/")
+
+    assert (caught.value.recorded, caught.value.requested) == ("s3://b/lake", "s3://b/other")
+    with LakeReader(f"ducklake:{postgres_catalog}&storage=s3://b/lake") as reader:
+        assert reader.tables() == []
+
+
+def test_writer_refuses_a_storage_other_than_the_catalogs(moved_lake):
+    """Before, ``Lake.cloud`` failed with ``CatalogAttachError: Error during attach``
+    and no cause."""
+    catalog, old, new = moved_lake
+
+    with pytest.raises(StorageMismatchError) as caught:
+        Lake.cloud(catalog=catalog, storage=str(new))
+
+    assert (caught.value.recorded, caught.value.requested) == (str(old), str(new))
+    password = _password(catalog)
+    assert password is None or password not in str(caught.value)
+    assert caught.value.__cause__ is None and caught.value.__suppress_context__
+
+
+def test_the_catalogs_own_storage_still_opens(moved_lake):
+    catalog, old, new = moved_lake
+    shutil.move(new, old)
+
+    assert sus.read("sim_obitos", target=f"ducklake:{catalog}&storage={old}/").height > 0
+    with Lake.cloud(catalog=catalog, storage=f"{old}/") as lake:
+        assert "sim_obitos" in lake.tables()

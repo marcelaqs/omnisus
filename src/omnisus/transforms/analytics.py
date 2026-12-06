@@ -115,14 +115,17 @@ def harmonised_inputs(rules: Mapping[str, Any] | None) -> dict[str, tuple[str, .
 
 
 def _confirmed(contexts: Sequence[SourceContext], validated: Sequence[dict[str, Any]]) -> bool:
-    return bool(contexts) and all(
-        any(
-            context.scope == ScopeKey(uf=source["uf"], ano=source["ano"], mes=source.get("mes"))
-            and context.release == source["release"]
-            and context.source_sha256 == source["source_sha256"]
-            for source in validated
+    """Whether every context is a validated source, by scope, release and SHA-256."""
+    known = {
+        (
+            ScopeKey(uf=source["uf"], ano=source["ano"], mes=source.get("mes")),
+            source["release"],
+            source["source_sha256"],
         )
-        for context in contexts
+        for source in validated
+    }
+    return bool(contexts) and all(
+        (context.scope, context.release, context.source_sha256) in known for context in contexts
     )
 
 

@@ -27,6 +27,110 @@ SOURCES = "_omnisus_sources"
 
 
 @dataclass(frozen=True)
+class Column:
+    """One column of a provenance table: the DDL and ``contract()`` both read it."""
+
+    name: str
+    sql_type: str
+    meaning: str
+
+
+MANIFEST_COLUMNS: tuple[Column, ...] = (
+    Column("publication_id", "VARCHAR", f"The publication's UUID; its files' key in {SOURCES}."),
+    Column("dataset", "VARCHAR", "The lake relation the publication wrote, e.g. sim_obitos."),
+    Column(
+        "scope_json",
+        "VARCHAR",
+        "The columns and values that select the scope's rows, as JSON with sorted keys and "
+        'no spaces: {"ano":2023,"uf":"RR"}, plus "mes" for a monthly scope, or '
+        '{"_source_ano":2023} (plus "_source_mes") for a national one.',
+    ),
+    Column(
+        "source_sha256",
+        "VARCHAR",
+        "The publication's digest: the SHA-256 of its one file as downloaded, or for "
+        "several files the SHA-256 of their digests' bytes concatenated in ordinal order.",
+    ),
+    Column(
+        "parser_version",
+        "VARCHAR",
+        "The parser identity that read the file; skip_same imports the same file again "
+        "only under the same parser_version.",
+    ),
+    Column("run_id", "VARCHAR", "The import run."),
+    Column("batch_id", "VARCHAR", "The transaction batch."),
+    Column("published_at", "VARCHAR", "UTC time of the write, ISO 8601 text."),
+    Column(
+        "rows",
+        "BIGINT",
+        "The rows this publication wrote; for cnes_master, upserted by code, the "
+        "table's rows from the file when it was published.",
+    ),
+    Column(
+        "active",
+        "BOOLEAN",
+        "True until a later write retires the publication: a replace or delete_scope of "
+        "its scope or, for cnes_master, a new publication of the same file or the file "
+        "no longer giving a row. Retired rows stay in the table.",
+    ),
+    Column(
+        "managed",
+        "BOOLEAN",
+        "True when, at the moment of this publication, every row already in the scope "
+        "belonged to active managed publications. It is fixed then: a later write "
+        "outside the manifest does not change it, so compare rows with the table to "
+        "check the scope today.",
+    ),
+    Column(
+        "source_uri",
+        "VARCHAR",
+        f"The URI of the first file (ordinal 0 in {SOURCES}); NULL when none was "
+        "recorded. A manifest written before this column existed lacks it until the next "
+        "import adds it, NULL for the rows already there. A snapshot from before that "
+        "import has no such column: active_files_sql fails there with a Binder Error, "
+        "and publications() has no source_uri and a null release.",
+    ),
+)
+SOURCE_COLUMNS: tuple[Column, ...] = (
+    Column("publication_id", "VARCHAR", f"The {MANIFEST} row this file belongs to."),
+    Column("ordinal", "BIGINT", "The file's position in the publication, from 0."),
+    Column(
+        "source_uri",
+        "VARCHAR",
+        "The file's URI as listed, ftp://host/directory/name. A cnes_master file the "
+        "caller passed in has no known origin: only its name.",
+    ),
+    Column("source_sha256", "VARCHAR", "SHA-256 of this file as downloaded."),
+    Column("source_bytes", "BIGINT", "Size in bytes from the listing; NULL when not recorded."),
+    Column(
+        "source_modified",
+        "VARCHAR",
+        "Server time from the listing, YYYY-MM-DDTHH:MM on the server clock; NULL when "
+        "not recorded.",
+    ),
+)
+
+
+def _create(con: duckdb.DuckDBPyConnection, table: str, columns: Sequence[Column]) -> None:
+    ddl = ", ".join(f"{quote_identifier(c.name)} {c.sql_type}" for c in columns)
+    con.execute(f"CREATE TABLE IF NOT EXISTS {table} ({ddl})")
+
+
+def _insert(
+    con: duckdb.DuckDBPyConnection,
+    table: str,
+    columns: Sequence[Column],
+    rows: Sequence[Mapping[str, object]],
+) -> None:
+    names = ", ".join(quote_identifier(c.name) for c in columns)
+    marks = ", ".join("?" for _ in columns)
+    con.executemany(
+        f"INSERT INTO {table} ({names}) VALUES ({marks})",
+        [[row[c.name] for c in columns] for row in rows],
+    )
+
+
+@dataclass(frozen=True)
 class SourceFile:
     """One downloaded file behind a publication, as the listing described it."""
 
@@ -68,19 +172,18 @@ def _validate_scope(scope: ScopeKey) -> None:
 
 def _ensure_manifest(lake: "Lake") -> str:
     manifest = qualified(lake.alias, MANIFEST)
-    lake.connect().execute(f"""CREATE TABLE IF NOT EXISTS {manifest} (
-        publication_id VARCHAR, dataset VARCHAR, scope_json VARCHAR,
-        source_sha256 VARCHAR, parser_version VARCHAR, run_id VARCHAR,
-        batch_id VARCHAR, published_at VARCHAR, rows BIGINT,
-        active BOOLEAN, managed BOOLEAN, source_uri VARCHAR
-    )""")
+    con = lake.connect()
+    _create(con, manifest, MANIFEST_COLUMNS)
     # Use live schema here: Lake's column cache is for data-table ingestion,
     # and an ALTER within a multi-scope transaction must be visible immediately.
-    columns = {
-        row[0] for row in lake.connect().execute(f"DESCRIBE SELECT * FROM {manifest}").fetchall()
-    }
-    if "source_uri" not in columns:
-        lake.connect().execute(f"ALTER TABLE {manifest} ADD COLUMN source_uri VARCHAR")
+    # Manifests written before source_uri existed lack it.
+    present = {row[0] for row in con.execute(f"DESCRIBE SELECT * FROM {manifest}").fetchall()}
+    for column in MANIFEST_COLUMNS:
+        if column.name not in present:
+            con.execute(
+                f"ALTER TABLE {manifest} ADD COLUMN {quote_identifier(column.name)} "
+                f"{column.sql_type}"
+            )
     return manifest
 
 
@@ -330,41 +433,89 @@ def publish_scope(
             [table, scope_json],
         )
     result = lake.ingest_parquet(table, staging, partition_by=partition_by)
+    publication_id = record_publication(
+        lake,
+        table,
+        scope=scope,
+        source_sha256=source_sha256,
+        source_uri=source_uri,
+        files=files,
+        parser_version=parser_version,
+        rows=result.rows,
+        managed=managed,
+        run_id=run_id,
+        batch_id=batch_id,
+    )
+    result.run_id, result.batch_id, result.publication_id = run_id, batch_id, publication_id
+    return result
+
+
+def record_publication(
+    lake: "Lake",
+    table: str,
+    *,
+    scope: ScopeKey,
+    source_sha256: str,
+    source_uri: str | None,
+    files: Sequence[SourceFile],
+    parser_version: str,
+    rows: int,
+    managed: bool,
+    run_id: str | None = None,
+    batch_id: str | None = None,
+) -> str:
+    """Write one active manifest row and its source files; returns the publication ID.
+
+    :func:`publish_scope` writes the rows of a scope and calls this. An importer whose
+    rows are not a scope of their own table (``cnes_master``, upserted by code) calls it
+    directly, inside the transaction that writes its rows.
+    """
+    manifest = _ensure_manifest(lake)
     publication_id = str(uuid4())
-    con.execute(
-        f"INSERT INTO {manifest} (publication_id, dataset, scope_json, source_sha256, "
-        "parser_version, run_id, batch_id, published_at, rows, active, managed, source_uri) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    con = lake.connect()
+    _insert(
+        con,
+        manifest,
+        MANIFEST_COLUMNS,
         [
-            publication_id,
-            table,
-            scope_json,
-            source_sha256,
-            parser_version,
-            run_id,
-            batch_id,
-            datetime.now(UTC).isoformat(),
-            result.rows,
-            True,
-            managed,
-            source_uri,
+            {
+                "publication_id": publication_id,
+                "dataset": table,
+                "scope_json": json.dumps(
+                    scope_fields(scope), sort_keys=True, separators=(",", ":")
+                ),
+                "source_sha256": source_sha256,
+                "parser_version": parser_version,
+                "run_id": run_id or str(uuid4()),
+                "batch_id": batch_id or str(uuid4()),
+                "published_at": datetime.now(UTC).isoformat(),
+                "rows": rows,
+                "active": True,
+                "managed": managed,
+                "source_uri": source_uri,
+            }
         ],
     )
     if files:
         sources = qualified(lake.alias, SOURCES)
-        con.execute(f"""CREATE TABLE IF NOT EXISTS {sources} (
-            publication_id VARCHAR, ordinal BIGINT, source_uri VARCHAR,
-            source_sha256 VARCHAR, source_bytes BIGINT, source_modified VARCHAR
-        )""")
-        con.executemany(
-            f"INSERT INTO {sources} VALUES (?, ?, ?, ?, ?, ?)",
+        _create(con, sources, SOURCE_COLUMNS)
+        _insert(
+            con,
+            sources,
+            SOURCE_COLUMNS,
             [
-                (publication_id, i, f.uri, f.sha256, f.size_bytes, f.modified)
+                {
+                    "publication_id": publication_id,
+                    "ordinal": i,
+                    "source_uri": f.uri,
+                    "source_sha256": f.sha256,
+                    "source_bytes": f.size_bytes,
+                    "source_modified": f.modified,
+                }
                 for i, f in enumerate(files)
             ],
         )
-    result.run_id, result.batch_id, result.publication_id = run_id, batch_id, publication_id
-    return result
+    return publication_id
 
 
 def delete_scope(lake: "Lake", table: str, scope: ScopeKey) -> DeletionResult:

@@ -2,7 +2,7 @@ name: sim_obitos_cid9
 title: SIM — Óbitos por residência, CID-9 (DOR), 1979 a 1995
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.2.0
+x-version: 1.3.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_cid9_rr_1995_mini.dbc, 50 fields; observed 2026-09-22
@@ -21,6 +21,11 @@ schema:
     type: string
   - name: datareg
     type: string
+    x-metadata:
+      issues:
+      - id: data-aammdd-sem-seculo
+        status: open
+        description: 'A coluna grava a data com 6 algarismos (aammdd): os 17 valores preenchidos de DORRR95 (sim_cid9_rr_1995_mini), de 967 registros, têm 6 algarismos, como ''950108''. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (INTRO.pdf) não está registrado. Sem o século, o campo continua string, sem x-format.'
   - name: tipobito
     type: string
     x-decode:
@@ -42,6 +47,11 @@ schema:
         note: Mapa do CNV.
   - name: dataobito
     type: string
+    x-metadata:
+      issues:
+      - id: data-aammdd-sem-seculo
+        status: open
+        description: 'A coluna grava a data com 6 algarismos (aammdd): os 967 valores de DORRR95 (sim_cid9_rr_1995_mini) têm 6 algarismos, como ''951210''. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (INTRO.pdf) não está registrado. Sem o século, o campo continua string, sem x-format.'
   - name: estcivil
     type: string
     x-decode:
@@ -71,6 +81,11 @@ schema:
     type: string
   - name: datanasc
     type: string
+    x-metadata:
+      issues:
+      - id: data-incompleta
+        status: open
+        description: 'Dos 963 valores preenchidos de DORRR95 (sim_cid9_rr_1995_mini), 911 têm 8 algarismos e leem como yyyyMMdd (de 1894-04-15 a 1995-12-25), e 52 têm só os 4 algarismos do ano, como ''1945''. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (INTRO.pdf) não está registrado. Com valores que não são data inteira, o campo continua string, sem x-format.'
   - name: idade
     type: string
   - name: lococor

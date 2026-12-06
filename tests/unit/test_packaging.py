@@ -52,6 +52,20 @@ def test_no_packaged_data_file_is_gitignored():
     assert packaged and ignored == []
 
 
+def test_the_tabwin_tables_stay_out_of_the_wheel():
+    """No module of the library reads the TabWin DEF, CNV and DBF members nor the SIGTAP
+    tb_cid.txt: the scripts that use them and the tests read them from sources/ at the
+    root, so the wheel, which packs src/omnisus, carries none of them (#26, #162)."""
+    packaged = [
+        p.relative_to(ROOT).as_posix()
+        for p in (ROOT / "src/omnisus").rglob("*")
+        if p.suffix.lower() in {".cnv", ".def", ".dbf"} or p.name.startswith("tb_cid")
+    ]
+    assert packaged == []
+    assert (ROOT / "sources/cnv/vinculos.json").is_file()
+    assert (ROOT / "sources/sigtap/membros.json").is_file()
+
+
 def test_pypi_publish_waits_for_native_parity():
     # release.yml ran `native` beside `gate` and published on `gate` alone, so v0.2.2
     # reached PyPI with `native / wheel` red (#118). The native job fails when the

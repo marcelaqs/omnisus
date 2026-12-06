@@ -12,28 +12,36 @@ that file's month, which may differ from the name in 2018. A file this module
 downloaded also records the server URL and the file's ``MDTM``; a file the caller
 passes in has no known origin, so those two stay empty.
 
+Each load is also a publication of ``cnes_master`` (#160), so ``cite`` names the file
+the names came from: the national scope of the competência, the server URL (or, for a
+caller's file, only its name), the SHA-256, the size and the ``MDTM``.
+
 The zip is about 576 MB (202312), more than ``fetch_dbc_bytes`` keeps in memory, so it
-goes to disk through the connection primitives of ``datasus_ftp._ftp``: the host
-override, the retry on transient errors and the transient ``550`` of a dropped data
-connection.
+goes to disk, through the same retry loop and ``RETR`` as ``fetch_dbc_bytes``
+(``datasus_ftp.fetch.with_retries`` and ``retrieve``): the host override, the retry on
+transient errors and the transient ``550`` of a dropped data connection.
 """
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import csv
 import ftplib
 import hashlib
 import io
 import re
-import time
 import zipfile
 from pathlib import Path
 from typing import NamedTuple
 
 import structlog
 
+from omnisus._loop import run_sync
 from omnisus.lake import Lake
+from omnisus.lake.publication import MANIFEST, SourceFile, record_publication
+from omnisus.lake.sql import qualified
+from omnisus.sources._base import ScopeKey
 from omnisus.sources.cnes.importers.master import (
     _contains_cpf,
     _delete_cpf_names,
@@ -41,21 +49,18 @@ from omnisus.sources.cnes.importers.master import (
     _ensure_master_table,
     _pf_pj_codes,
     _prepare_master_rows,
+    _retire_unused_publications,
     _upsert_master,
 )
-from omnisus.sources.datasus_ftp._ftp import (
-    TRANSIENT_FTP_ERRORS,
-    DataConnectionLost,
-    ftp_host,
-    is_missing,
-)
-from omnisus.sources.datasus_ftp.fetch import FtpFileNotFound, FtpUnavailable, _still_there
+from omnisus.sources.datasus_ftp._ftp import ftp_host
+from omnisus.sources.datasus_ftp.fetch import retrieve, with_retries
 
 logger = structlog.get_logger(__name__)
 
 FTP_DIR = "/cnes"
 FTP_NAME = "BASE_DE_DADOS_CNES_{competencia}.ZIP"
 FTP_FONTE = "DATASUS FTP, base completa do CNES (tbEstabelecimento)"
+PARSER_VERSION = "cnes-tbestabelecimento-v1"
 PESSOA_FISICA = "1"  # TP_PFPJ: 1 pessoa física, 3 pessoa jurídica
 PESSOA_JURIDICA = "3"
 _COMPETENCIA = re.compile(r"^(19|20)\d{2}(0[1-9]|1[0-2])$")
@@ -83,12 +88,7 @@ def _fetch_to_disk(name: str, partial: Path, timeout_seconds: float) -> str:
         ftp.cwd(FTP_DIR)
         stamp = ftp.sendcmd(f"MDTM {name}").split()[-1]
         with partial.open("wb") as fh:
-            try:
-                ftp.retrbinary(f"RETR {name}", fh.write)
-            except ftplib.error_perm as exc:
-                if is_missing(exc) and _still_there(ftp, name):
-                    raise DataConnectionLost(str(exc)) from exc
-                raise
+            retrieve(ftp, name, fh.write)
     return f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}T{stamp[8:10]}:{stamp[10:12]}"
 
 
@@ -115,22 +115,17 @@ def download_base(
     final = dest_dir / name
     partial = final.with_suffix(".ZIP.part")
     url = f"ftp://{ftp_host()}{FTP_DIR}/{name}"
-    last_exc: BaseException | None = None
     try:
-        for attempt in range(max_retries):
-            try:
-                modificado_em = _fetch_to_disk(name, partial, timeout_seconds)
-            except TRANSIENT_FTP_ERRORS as exc:
-                if is_missing(exc):
-                    raise FtpFileNotFound(f"{url}: {exc}") from exc
-                last_exc = exc
-                if attempt + 1 < max_retries:
-                    time.sleep(backoff_seconds * (2**attempt))
-                continue
-            partial.replace(final)
-            logger.info("cnes_master_ftp.downloaded", url=url, attempt=attempt)
-            return Download(final, url, modificado_em)
-        raise FtpUnavailable(f"{url}: {max_retries} attempts failed") from last_exc
+        modificado_em = run_sync(
+            lambda: with_retries(
+                lambda: asyncio.to_thread(_fetch_to_disk, name, partial, timeout_seconds),
+                path=url,
+                max_retries=max_retries,
+                backoff_seconds=backoff_seconds,
+            )
+        )
+        partial.replace(final)
+        return Download(final, url, modificado_em)
     finally:
         partial.unlink(missing_ok=True)
 
@@ -159,7 +154,9 @@ def read_base(
         with zf.open(members[0]) as raw:
             # latin-1, not cp1252: 202312 has no byte in 0x80-0x9F, so both read it the
             # same, and latin-1 cannot fail on a later month
-            # (evidence/2026-10-31-cnes-tbestabelecimento-encoding.md).
+            # (evidence/2026-10-31-cnes-tbestabelecimento-encoding.md). 201701, 201901 and
+            # 202101 are UTF-8, but no pessoa jurídica name in them has a byte above 0x7F,
+            # so the names read the same (evidence/2026-11-29-cnes-base-completa-meses).
             reader = csv.DictReader(
                 io.TextIOWrapper(raw, encoding="latin-1", newline=""), delimiter=";"
             )
@@ -223,6 +220,40 @@ def read_base(
     return list({record["cnes"]: record for record in records}.values()), sem_nome_publico
 
 
+def _publish_file(lake: Lake, competencia: str, source: SourceFile) -> None:
+    """Record ``source`` as the publication of the ``cnes_master`` rows it gave.
+
+    Written whenever the table holds a row of the file after the load, even one that
+    wrote none (``only_missing``), so a lake loaded before publications existed gets
+    one by running the same load again. It replaces an active publication of the same
+    file instead of repeating it; ``rows`` counts the table's rows from the file.
+    """
+    con = lake.connect()
+    counted = con.execute(
+        f"SELECT count(*) FROM {lake.alias}.cnes_master WHERE sha256 = ?", [source.sha256]
+    ).fetchone()
+    rows = int(counted[0]) if counted else 0
+    if not rows:
+        return
+    if MANIFEST in lake.tables():
+        con.execute(
+            f"UPDATE {qualified(lake.alias, MANIFEST)} SET active = false "
+            "WHERE dataset = 'cnes_master' AND active AND source_sha256 = ?",
+            [source.sha256],
+        )
+    record_publication(
+        lake,
+        "cnes_master",
+        scope=ScopeKey(uf=None, ano=int(competencia[:4]), mes=int(competencia[4:])),
+        source_sha256=source.sha256,
+        source_uri=source.uri,
+        files=(source,),
+        parser_version=PARSER_VERSION,
+        rows=rows,
+        managed=False,
+    )
+
+
 def import_cnes_master_ftp(
     competencia: str,
     *,
@@ -259,15 +290,16 @@ def import_cnes_master_ftp(
     if zip_path is None:
         if download_dir is None:
             raise ValueError("pass zip_path or download_dir")
-        downloaded = download_base(competencia, download_dir)
-        records, sem_nome_publico = read_base(
-            downloaded.path,
-            competencia,
-            url=downloaded.url,
-            modificado_em=downloaded.modificado_em,
-        )
+        path, url, modificado_em = download_base(competencia, download_dir)
     else:
-        records, sem_nome_publico = read_base(Path(zip_path), competencia)
+        path, url, modificado_em = Path(zip_path), None, None
+    records, sem_nome_publico = read_base(path, competencia, url=url, modificado_em=modificado_em)
+    # Every record carries the file's digest; a file that gives none publishes nothing.
+    source = (
+        SourceFile(url or path.name, records[0]["sha256"], path.stat().st_size, modificado_em)
+        if records
+        else None
+    )
     with Lake.local(target) as lake:
         context = contextlib.nullcontext() if lake.in_transaction else lake.transaction()
         with context:
@@ -289,6 +321,9 @@ def import_cnes_master_ftp(
                 }
                 records = [r for r in records if r["cnes"] not in have]
             _upsert_master(lake, records)
+            if source is not None:
+                _publish_file(lake, competencia, source)
+            _retire_unused_publications(lake)
             lake.ensure_aux_cnes_view()
     logger.info(
         "cnes_master_ftp.done",

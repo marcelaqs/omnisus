@@ -2,7 +2,7 @@ name: sih_aih_rejeitada_erro
 title: SIHSUS — AIH rejeitada com código de erro (ER)
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.1.0
+x-version: 1.2.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sih_er_rr_2024_01_mini.dbc, 13 fields; observed 2026-09-22
@@ -52,9 +52,73 @@ schema:
         input: source_uri
         rule: DATASUS filename scope
   - name: dt_inter
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato
+          do campo no ER.
+      observations:
+      - file: ERRR2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/ERRR2401.dbc
+        sha256: 5f6f48faf36d4ced250f94c97c687081eee854e8bc4abc93dd0ab67c87623fa2
+        data_period: '2024-01'
+        uf: RR
+        field_name: dt_inter
+        checked_at: '2026-11-29'
+        scope: Fixture sih_er_rr_2024_01_mini, os 31 registros de ERRR2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 31
+          valid: 31
+          valid_min: '2023-08-07'
+          valid_max: '2024-01-17'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O IT_SIHSUS_1603.pdf (sihsus-1e89d5f2cc41) não traz o layout do ER: o sumário (p. 1) lista só os arquivos RD*.dbf e SP*.dbf. O Motivo_de_Erro.DEF (TAB_SIH.zip, sih-tab-f05b32f32908) não tem linha para DT_INTER. O formato yyyyMMdd foi medido, e não vale como documento: nos 4.984 arquivos ER que o servidor listava em 2026-11-29 (2011-01 a 2026-09, 14.850.401 registros; evidence/2026-11-29-er-datas), os 12 ERAP de 2011 (3.192 registros) não têm o campo, e nos outros 4.972 ele é C(10) e os 14.847.209 valores trazem 8 dígitos, data válida em yyyyMMdd, seguidos de brancos; nenhum vem em branco nem em outra forma. 2.068.494 deles também se leem como ddMMyyyy. Três arquivos têm datas com ano antes de 1900: ERPB2010 (0030-07-29), ERPB1707 e ERPB1708 (0217-06-29). A fixture sih_er_rr_2024_01_mini repete as AIH do RJRR2401 e não é medida independente.'
   - name: dt_saida
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato
+          do campo no ER.
+      observations:
+      - file: ERRR2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/ERRR2401.dbc
+        sha256: 5f6f48faf36d4ced250f94c97c687081eee854e8bc4abc93dd0ab67c87623fa2
+        data_period: '2024-01'
+        uf: RR
+        field_name: dt_saida
+        checked_at: '2026-11-29'
+        scope: Fixture sih_er_rr_2024_01_mini, os 31 registros de ERRR2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 31
+          valid: 31
+          valid_min: '2023-09-20'
+          valid_max: '2024-01-18'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: 'O IT_SIHSUS_1603.pdf (sihsus-1e89d5f2cc41) não traz o layout do ER: o sumário (p. 1) lista só os arquivos RD*.dbf e SP*.dbf. O Motivo_de_Erro.DEF (TAB_SIH.zip, sih-tab-f05b32f32908) não tem linha para DT_SAIDA. O formato yyyyMMdd foi medido, e não vale como documento: nos 4.984 arquivos ER que o servidor listava em 2026-11-29 (2011-01 a 2026-09, 14.850.401 registros; evidence/2026-11-29-er-datas), os 12 ERAP de 2011 (3.192 registros) não têm o campo, e nos outros 4.972 ele é C(10) e os 14.847.209 valores trazem 8 dígitos, data válida em yyyyMMdd, seguidos de brancos; nenhum vem em branco nem em outra forma. 2.039.708 deles também se leem como ddMMyyyy. A fixture sih_er_rr_2024_01_mini repete as AIH do RJRR2401 e não é medida independente.'
   - name: mun_mov
     type: string
   - name: uf_zi

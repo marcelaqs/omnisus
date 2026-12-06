@@ -2,7 +2,7 @@ name: sia_apac_radioterapia
 title: SIASUS — APAC de Radioterapia (AR)
 profile: tabular-data-resource
 encoding: latin-1
-x-version: "1.5.0"
+x-version: "1.7.0"
 x-source-format: dbc
 x-evidence:
   physical_schema: sia_ar_ac_2024_01_mini.dbc, 74 fields; observed 2026-09-23
@@ -165,6 +165,10 @@ schema:
           pages: []
           locator: 'APAC_Radioterapia.DEF: XRaça/Cor Paciente, AP_RACACOR, 1, CNV/RACA_COR.CNV; CNV/RACA_COR.CNV'
         note: Mapa do CNV.
+      issues:
+      - id: chave-do-cnv-nao-publicada
+        status: open
+        description: 'O RACA_COR.CNV (linha 11), de onde vem o mapa, lista a chave '' D'' entre os códigos de "RAÇA/COR (OUTROS INDEVIDOS)", e o leitor a guarda como chave literal. O censo de evidence/2026-11-29-sia-catend-racacor/ (lido em 2026-11-29) contou os bytes de AP_RACACOR nos 223 arquivos ARAL, um por mês de 2008-01 a 2026-07, 48911 registros: nenhum é '' D''. O censo leu uma UF (AL) e não diz que a chave nunca é publicada; o mapa fica como o CNV o escreve (#73).'
   - name: ap_munpcn
     type: string
   - name: ap_ufnacio
@@ -212,9 +216,101 @@ schema:
           locator: 'APAC_Radioterapia.DEF: TInvasão Municipal, AP_MNDIF, 1, CNV/INVASAO.CNV; CNV/Invasao.CNV'
         note: Mapa do CNV.
   - name: ap_dtinic
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AP_DTINIC.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ap_dtinic
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-13'
+          valid_max: '2024-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ap_dtinic
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2022-12-01'
+          valid_max: '2022-12-01'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AP_DTINIC, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ap_dtfim
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AP_DTFIM.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ap_dtfim
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-31'
+          valid_max: '2024-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ap_dtfim
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2023-02-28'
+          valid_max: '2023-02-28'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AP_DTFIM, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ap_tpaten
     type: string
     x-decode:
@@ -370,7 +466,53 @@ schema:
             CNV/TRANSFER.CNV'
         note: Mapa do CNV.
   - name: ap_dtocor
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AP_DTOCOR.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ap_dtocor
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-31'
+          valid_max: '2024-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ap_dtocor
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2022-12-31'
+          valid_max: '2022-12-31'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AP_DTOCOR, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ap_codemi
     type: string
   - name: ap_catend
@@ -409,14 +551,110 @@ schema:
           pages: []
           locator: 'APAC_Radioterapia.DEF: XCarater Atendimento, AP_CATEND, 1, CNV/CARAT_AT.CNV; CNV/CARAT_AT.CNV'
         note: Mapa do CNV.
+      issues:
+      - id: chave-do-cnv-nao-publicada
+        status: open
+        description: 'O CARAT_AT.CNV (linha 12), de onde vem o mapa, lista a chave ''0-'' entre os códigos de "CARATER DE ATENDIMENTO INVALIDO", e o leitor a guarda como chave literal. O censo de evidence/2026-11-29-sia-catend-racacor/ (lido em 2026-11-29) contou os bytes de AP_CATEND nos 223 arquivos ARAL, um por mês de 2008-01 a 2026-07, 48911 registros: nenhum é ''0-''. O censo leu uma UF (AL) e não diz que a chave nunca é publicada; o mapa fica como o CNV o escreve (#73).'
   - name: ap_apacant
     type: string
   - name: ap_unisol
     type: string
   - name: ap_dtsolic
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AP_DTSOLIC.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ap_dtsolic
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-13'
+          valid_max: '2024-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ap_dtsolic
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2022-12-01'
+          valid_max: '2022-12-01'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AP_DTSOLIC, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ap_dtaut
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AP_DTAUT.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ap_dtaut
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-13'
+          valid_max: '2024-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ap_dtaut
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2022-12-01'
+          valid_max: '2022-12-01'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AP_DTAUT, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ap_cidcas
     type: string
     foreignKeys:
@@ -483,7 +721,53 @@ schema:
   - name: ar_grahis
     type: string
   - name: ar_dtiden
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AR_DTIDEN.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ar_dtiden
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2016-03-14'
+          valid_max: '2023-12-28'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ar_dtiden
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2022-06-21'
+          valid_max: '2022-06-21'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AR_DTIDEN, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ar_trante
     type: string
   - name: ar_cidini1
@@ -523,7 +807,53 @@ schema:
           locator: 'APAC_Radioterapia.DEF: XContinuidade Tratamento, AR_CONTTR, 1, CNV/CONT_TRAT.CNV; CNV/CONT_TRAT.CNV'
         note: Mapa do CNV.
   - name: ar_dtintr
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AR_DTINTR.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ar_dtintr
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-13'
+          valid_max: '2024-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ar_dtintr
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2022-11-25'
+          valid_max: '2022-11-25'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AR_DTINTR, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ar_finali
     type: string
     x-decode:
@@ -569,13 +899,108 @@ schema:
   - name: ar_numc1
     type: string
   - name: ar_iniar1
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AR_INIAR1.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ar_iniar1
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-13'
+          valid_max: '2024-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ar_iniar1
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2022-11-25'
+          valid_max: '2022-11-25'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AR_INIAR1, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
   - name: ar_iniar2
     type: string
   - name: ar_iniar3
     type: string
   - name: ar_fimar1
-    type: string
+    type: date
+    x-format: yyyyMMdd
+    x-metadata:
+      claims:
+      - target: /field/format
+        value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
+        status: unreviewed
+        checked_at: '2026-11-29'
+        method: fixture-measure
+        reviewer: null
+        evidence: []
+        note: Medido, não lido (issue formato-sem-documento). Nenhuma fonte lida dá o formato de AR_FIMAR1.
+      observations:
+      - file: ARAC2401.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARAC2401.dbc
+        sha256: bf98a8c580cb39ade944fd33bad89f44430affd75a0c5dbfe310f684ad4310b1
+        data_period: '2024-01'
+        uf: AC
+        field_name: ar_fimar1
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_ac_2024_01_mini, os 39 registros de ARAC2401.
+        observed:
+          pattern: yyyyMMdd
+          filled: 39
+          valid: 39
+          valid_min: '2023-12-31'
+          valid_max: '2027-01-31'
+          also_valid_as_ddMMyyyy: 0
+      - file: ARSP2212.dbc
+        url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados/ARSP2212.dbc
+        sha256: 12462afcad1e206bb736e138fef880d47c4012cec8c013396c4d267dee38cd3c
+        data_period: '2022-12'
+        uf: SP
+        field_name: ar_fimar1
+        checked_at: '2026-11-29'
+        scope: Fixture sia_ar_sp_2022_12_excerpt, o registro 413 de 2.787 do ARSP2212.
+        observed:
+          pattern: yyyyMMdd
+          filled: 1
+          valid: 1
+          valid_min: '2023-01-31'
+          valid_max: '2023-01-31'
+          also_valid_as_ddMMyyyy: 0
+      issues:
+      - id: formato-sem-documento
+        status: open
+        description: O dicionário cita o Informe Técnico SIASUS 2019-07 (siasus-70fe69dbd4cf), mas o leiaute da APAC de Radioterapia (AR) nele não foi conferido para AR_FIMAR1, e nenhuma outra fonte registrada foi lida para o formato. O formato yyyyMMdd foi medido nos 39 valores preenchidos de ARAC2401 e no único valor preenchido de ARSP2212, todos com 8 dígitos e data válida; nenhum lido como ddMMyyyy. Não vale como documento.
+      - id: data-implausivel
+        status: open
+        description: 'ARAC2401 (2024-01, listado pelo servidor em 2025-02-05; fixture sia_ar_ac_2024_01_mini, o arquivo inteiro, 39 registros) traz 20270131 em 1 registro: é uma data yyyyMMdd válida, posterior à data em que o servidor lista o arquivo. No mesmo registro AR_INIAR1 é 20240124, AP_DTINIC 20240124 e AP_DTFIM 20240131. O valor fica como publicado; nenhum documento lido diz o que AR_FIMAR1 registra nem explica o valor, e os outros arquivos AR não foram medidos.'
   - name: ar_fimar2
     type: string
   - name: ar_fimar3

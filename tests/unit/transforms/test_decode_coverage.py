@@ -18,14 +18,15 @@ from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import parse_cnv, range_keys
 from omnisus.transforms.dictionaries import Uncovered, decode_coverage, load_dicionario
 
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = Path(__file__).resolve().parents[3] / "sources" / "cnv"
 VINCULOS = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
 
 # (dataset, fixture) -> every (field, value, rows) that no x-decode key matches exactly.
 # Counted on 2026-09-21 after gerar_decode_cnv.py. What remains are fields no CNV binds
 # (hand maps kept) or fields listed in vinculos.json `sem_cnv`.
 REMAINING = {
-    ("cnes_estabelecimentos", "cnes_rr_2024_01_mini"): [],
+    # Flux_Cli.CNV names no blank code; STRR2401 leaves clientel blank in 4 rows (#70).
+    ("cnes_estabelecimentos", "cnes_rr_2024_01_mini"): [("clientel", "", 4)],
     ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini"): [],
     ("sia_apac_laudos_diversos", "sia_ad_rr_2024_01_mini"): [],
     ("sia_apac_medicamentos", "sia_am_rr_2024_01_mini"): [],
@@ -43,14 +44,16 @@ REMAINING = {
         ("tp_droga", "CO", 2),
     ],
     # tpdisec 0 is not in TP_DIAGSEC.CNV, which lists only 1 and 2 (issue
-    # tpdisec-0-sem-fonte).
+    # tpdisec-0-sem-fonte); CNAE.CNV has no '000' (issue cnaer-000-sem-fonte).
     ("sih_aih_reduzida", "sih_rr_2024_01_mini"): [
+        ("cnaer", "000", 3714),
         ("tpdisec1", "0", 3092),
         ("tpdisec2", "0", 3699),
         *[(f"tpdisec{n}", "0", 3714) for n in range(3, 10)],
     ],
     # Layout 6: fonterem.CNV has no '00' (issue fonte_orc-00-sem-fonte).
     ("sih_aih_reduzida", "sih_rd_rr_2025_03_excerpt"): [
+        ("cnaer", "000", 30),
         ("fonte_orc", "00", 30),
         ("tpdisec1", "0", 28),
         *[(f"tpdisec{n}", "0", 30) for n in range(2, 10)],
@@ -58,6 +61,7 @@ REMAINING = {
     # RDRR2501 publishes etnia X389 and X401, outside the 0000-9999 range of etnia.cnv
     # (issue etnia-x389-x401-sem-fonte); the excerpt holds the two X389 records.
     ("sih_aih_reduzida", "sih_rd_rr_2025_01_excerpt"): [
+        ("cnaer", "000", 2),
         ("etnia", "X389", 2),
         *[(f"tpdisec{n}", "0", 2) for n in range(1, 10)],
     ],
@@ -222,7 +226,8 @@ REMAINING = {
     ],  # CNES, SIH and SIA rows: only fields whose every non-blank fixture value is a CNV
     # key were bound, and these files store blanks as NULL.
     ("sia_producao_ambulatorial", "sia_pa_rr_2024_01_mini"): [],
-    ("sih_aih_rejeitada", "sih_rj_rr_2024_01_mini"): [],
+    # CNAE.CNV has no '000' (issue cnaer-000-sem-fonte).
+    ("sih_aih_rejeitada", "sih_rj_rr_2024_01_mini"): [("cnaer", "000", 30)],
     ("sih_servicos_profissionais", "sih_sp_rr_2024_01_mini"): [],
     ("cnes_dados_complementares", "cnes_dc_rr_2024_01_mini"): [],
     ("cnes_equipamentos", "cnes_eq_rr_2024_01_mini"): [],
@@ -660,6 +665,30 @@ def test_the_comparison_report_gaps_are_closed(dbc_fixture, dataset, fixture, fi
             "espec",
             {"17": "17-Estabelecimento Exclusivo UTI SUS"},
         ),
+        # RD2008.DEF and RJ2008.DEF bind NAT_JUR to NATJURC.CNV (lines C and S; issue #7,
+        # decision 5), whose labels keep the code and carry no accents.
+        (
+            "sih_aih_reduzida",
+            "sih_rr_2024_01_mini",
+            "nat_jur",
+            {
+                "1236": "123-6 Estado ou Distrito Federal",
+                "1244": "124-4 Municipio",
+                "2062": "206-2 Sociedade Empresaria Limitada",
+            },
+        ),
+        (
+            "sih_aih_rejeitada",
+            "sih_rj_rr_2024_01_mini",
+            "nat_jur",
+            {"1236": "123-6 Estado ou Distrito Federal", "1244": "124-4 Municipio"},
+        ),
+        (
+            "sih_aih_rejeitada",
+            "sih_rj_sp_2022_07_excerpt",
+            "nat_jur",
+            {"3999": "399-9 Associacao Privada"},
+        ),
         # Motivo_de_Erro.DEF relates CO_ERRO to DBF/MOTERRO.DBF.
         (
             "sih_aih_rejeitada_erro",
@@ -748,6 +777,22 @@ def test_report_codes_take_the_source_label(dbc_fixture, dataset, fixture, field
             "financ",
             "financ-00-sem-fonte",
             {"00"},
+        ),
+        # RD2008.DEF and RJ2008.DEF bind CNAER to CNAE.CNV (lines L and S; issue #7,
+        # decision 2).
+        (
+            "sih_aih_reduzida",
+            "sih_rr_2024_01_mini",
+            "cnaer",
+            "cnaer-000-sem-fonte",
+            {"000"},
+        ),
+        (
+            "sih_aih_rejeitada",
+            "sih_rj_rr_2024_01_mini",
+            "cnaer",
+            "cnaer-000-sem-fonte",
+            {"000"},
         ),
     ],
 )

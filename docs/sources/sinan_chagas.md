@@ -136,6 +136,10 @@ publicados = sus.available_releases("sinan_chagas", refresh=True)
 - `CHAGBR00` não tem a coluna `ID_AGRAVO` (relatório de 2026-09-12, §3.3); nesse caso a
   biblioteca só confere o ano (`src/omnisus/sources/datasus_ftp/identity.py`,
   `validate_identity`).
+- `CHAGBR19` (2019) grava `tit_igg_s1` e `tit_igg_s2` alinhados à direita, com espaços à
+  esquerda (`'  160'`), em 4.481 e 4.480 dos 4.482 registros; `CHAGBR18` e `CHAGBR20`
+  não. O lake guarda o valor como publicado: em SQL, compare `trim(tit_igg_s1)`
+  (`evidence/2026-11-29-sinan-codigos-alinhados/`, issue #146).
 - Os códigos ficam no lake como publicados: a decodificação de categorias (11 campos,
   acima) é aplicada pela biblioteca na leitura, não regrava os dados armazenados
   (`src/omnisus/data/dicionarios/sinan_chagas.yaml`,

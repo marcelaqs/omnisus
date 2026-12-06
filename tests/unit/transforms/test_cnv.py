@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-from importlib.resources import files
 from pathlib import Path
 
 import pytest
@@ -22,7 +21,7 @@ from omnisus.transforms.cnv import (
 )
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = Path(__file__).resolve().parents[3] / "sources" / "cnv"
 
 
 def member(path: str) -> str:

@@ -157,7 +157,7 @@ Rodar de novo não muda nada quando os vínculos e os membros empacotados não
 mudaram; em revisão, usar `--check`, que falha se algum dicionário mudaria. Um
 arquivo TabWin republicado entra no registro com um novo id e novos membros —
 não sobrescreve o registro existente. `vinculos.json`
-(`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`) é o único lugar
+(`sources/cnv/vinculos.json`) é o único lugar
 onde o CNV de um campo é escolhido; o gerador não decide isso sozinho.
 
 O gerador só escreve campo sem claim `/field/codes`; o mapa anterior que discorda
@@ -188,6 +188,11 @@ caso de `locnasc` no SINASC: `LOCOCOR.CNV` junta o `5` aos ignorados
 (`Ignorado 0,5,6,7,8,9`), e o manual de preenchimento da DN (p. 23) e o SINASC - Estrutura
 (p. 1) escrevem aldeia indígena (pull request #246, decisão 1 do mantenedor).
 `tests/unit/test_codes_claims.py` compara o mapa com o `LOCOCOR.CNV` empacotado.
+Também é o caso de `am_gestant` em `sia_apac_medicamentos`: `GESTANTE.CNV` escreve o `N`
+como "Nao - (O paciente é gestante)", que contradiz o código; o Informe Técnico SIASUS
+2019-07 (p. 7) dá "N = Não", e a fixture `sia_am_rr_2024_01_mini.dbc` traz `N` em 841
+pacientes do sexo masculino. Aqui há um documento, não dois, porque o próprio CNV se
+contradiz; o mesmo teste compara o mapa com o `GESTANTE.CNV` empacotado.
 
 Os campos de `sim_obitos_infantis`, `sim_obitos_maternos` e `sim_obitos_externos` são os
 de `sim_obitos` (os registros são do DO), menos a `derivation` de `idade`: sem
@@ -224,3 +229,36 @@ claim `page-read` sem entrada no bloco. Do CNV para o bloco comum, também: `ger
 generate` recusa escrever um campo do bloco cuja claim atual tem `method: cnv-parse`
 ("review it by hand before the block may replace it"). Nos dois sentidos, quem move o
 campo apaga a claim antiga à mão e confere o campo regenerado.
+
+## Linhas X do DEF
+
+O TabWin.pdf (`tabwin-bb98cff14765`, p. 87) lista as funções de linha de um DEF (A, R, S,
+L, C, Q, D, T, I e G) e diz que uma linha iniciada por caractere sem função definida é
+tratada como comentário; `X` não está na lista, em maiúscula nem em minúscula (#210). O
+repositório lê uma linha `X` ou `x` que nomeia um CNV como lê as linhas que ligam um campo
+a uma tabela (p. 88): `parse_def` aceita na coluna 1 qualquer letra menos A, I, G e R e
+guarda a letra como escrita, e a claim `/field/codes` cita a linha com ela.
+
+Nenhum documento registrado define a linha `X`. O que sustenta a leitura é uma medida, não
+um documento (`evidence/2026-12-06-def-linha-x/`):
+
+- Os 39 DEF de `sources/cnv/` têm 2.155 linhas que começam com `X` e 78 com `x`. Dos 401
+  campos que `vinculos.json` liga, 316 vêm de uma linha `X` (312) ou `x` (4): os 21 do
+  SINASC, 73 dos 75 do CNES, 121 dos 167 do SIA, 50 dos 79 do SIH, 48 dos 54 do SIM e 3
+  dos 5 do SINAN.
+- Nas 43 fixtures DBC de `tests/unit/transforms/test_decode_coverage.py`, os campos
+  ligados por linha `X` ou `x` têm 959.515 valores não brancos; 32 não são chave do mapa,
+  `etnia` `X389` e `fonte_orc` `00`, cada um com issue aberto. A medida vale só para essas
+  fixtures.
+- Nos 186 arquivos DO de #184 (`evidence/2026-11-18-sim-valores-do/`), os 30 campos de
+  `sim_obitos` ligados por linha `X` ou `x` têm 28.630.246 valores não brancos; 18.368
+  (0,06%) não são chave do mapa, todos listados em `tests/unit/test_sim_valores_medidos.py`.
+
+Isso mostra que os valores publicados caem nas chaves do CNV que a linha nomeia. Não se
+sabe o que o TabWin faz com uma linha `X`, nem se algum documento do DATASUS a define;
+fora do SIM, os arquivos do servidor não foram medidos. O mapa do CNV fica. A ressalva
+está aqui e no issue `def-liga-por-linha-x` de `seriescfal` e `seriescmae` em
+`sim_obitos`, que a estende a todo campo ligado por linha `X`; não se repete em cada claim.
+Um documento que defina a linha entra no registro de fontes e muda este texto.
+`tests/unit/test_def_linha_x.py` confere as tabelas da pasta contra os DEF, os dicionários
+e as fixtures.

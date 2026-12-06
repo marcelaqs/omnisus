@@ -516,3 +516,86 @@ def test_digits_outside_the_cpf_grouping_or_check_keep_the_name(
     )
     recs = {r["cnes"]: r for r in read_base(path, "202312")[0]}
     assert recs["2320886"]["nome"] == f"UNIDADE {written}"
+
+
+# Publications (#160): each load of the full base is one publication, so `cite` names it.
+FIXTURE_SHA256 = hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
+
+
+def _master_publications(target: str) -> list[dict]:
+    with Lake.local(target) as lake:
+        return [p for p in lake.publications() if p["dataset"] == "cnes_master"]
+
+
+def test_a_load_is_a_publication_that_cite_names(tmp_path: Path) -> None:
+    """The publication carries the file, its SHA-256 and the competência as its scope; an
+    analysis that reads aux_cnes cites the full base next to the ST it read."""
+    import omnisus as sus
+
+    target = f"ducklake:{tmp_path}/cite.ducklake"
+    with Lake.local(target) as lake:
+        _seed(lake, CODES)
+    import_cnes_master_ftp("202312", zip_path=FIXTURE, target=target)
+
+    (pub,) = _master_publications(target)
+    assert pub["active"]
+    assert pub["scope"] == sus.ScopeKey(uf=None, ano=2023, mes=12)
+    assert (pub["source_uri"], pub["source_sha256"]) == (
+        "BASE_DE_DADOS_CNES_202312.ZIP",
+        FIXTURE_SHA256,
+    )
+    assert pub["rows"] == 5
+    (source,) = pub["sources"]
+    assert (source["source_bytes"], source["source_modified"]) == (FIXTURE.stat().st_size, None)
+    with sus.LakeReader(target) as reader:
+        text = sus.cite(reader).text
+    assert text.startswith(
+        "cnes_master, arquivo BASE_DE_DADOS_CNES_202312.ZIP, SHA-256 " + FIXTURE_SHA256
+    )
+
+
+def test_a_downloaded_base_publishes_its_server_url_and_mdtm(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.delenv("OMNISUS_FTP_HOST", raising=False)
+    _serve_base(monkeypatch)
+    target = f"ducklake:{tmp_path}/dl.ducklake"
+    import_cnes_master_ftp("202312", download_dir=tmp_path / "dl", target=target)
+    (pub,) = _master_publications(target)
+    assert (pub["source_uri"], pub["source_sha256"]) == (URL, FIXTURE_SHA256)
+    assert pub["sources"][0]["source_modified"] == "2024-01-12T21:27"
+
+
+def test_a_load_that_writes_no_name_still_publishes_the_file_its_names_came_from(
+    tmp_path: Path,
+) -> None:
+    """A lake loaded before publications existed: running the same load again writes no
+    name (only_missing) but records the publication of the file the names came from, and
+    replaces, not repeats, the publication of a file already published."""
+    target = f"ducklake:{tmp_path}/legado.ducklake"
+    import_cnes_master_ftp("202312", zip_path=FIXTURE, target=target)
+    with Lake.local(target) as lake:
+        lake.connect().execute(f"DELETE FROM {lake.alias}._omnisus_publications")
+    assert _master_publications(target) == []
+
+    assert import_cnes_master_ftp("202312", zip_path=FIXTURE, target=target) == 0
+    assert import_cnes_master_ftp("202312", zip_path=FIXTURE, target=target) == 0
+
+    active = [p for p in _master_publications(target) if p["active"]]
+    assert [(p["source_sha256"], p["rows"]) for p in active] == [(FIXTURE_SHA256, 5)]
+
+
+def test_a_file_whose_names_all_left_the_lake_is_no_longer_cited(tmp_path: Path) -> None:
+    """The fixture's CSV zipped again: the same rows under another SHA-256, as a
+    republished file would be. Loaded with only_missing=False it replaces every name of
+    the first file, whose publication is retired."""
+    target = f"ducklake:{tmp_path}/troca.ducklake"
+    import_cnes_master_ftp("202312", zip_path=FIXTURE, target=target)
+    rezipped = _synthetic_zip(tmp_path, lambda text: text)
+    rezipped_sha = hashlib.sha256(rezipped.read_bytes()).hexdigest()
+    assert rezipped_sha != FIXTURE_SHA256
+
+    import_cnes_master_ftp("202312", zip_path=rezipped, target=target, only_missing=False)
+
+    active = [p["source_sha256"] for p in _master_publications(target) if p["active"]]
+    assert active == [rezipped_sha]

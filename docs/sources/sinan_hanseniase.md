@@ -76,6 +76,24 @@ arquivo nacional por ano, ora no diretório final, ora no preliminar.
   (Dicionário Hanseníase v5, p. 8).
 - `dt_noti_at` é a data de notificação pela unidade atualmente responsável pelo
   tratamento (Dicionário Hanseníase v5, p. 4).
+- Há datas posteriores ao próprio arquivo, e a biblioteca as grava como publicadas
+  (issue `data-implausivel` dos campos em `sinan_hanseniase.yaml`; contagens em
+  `evidence/2026-11-29-hansbr-datas/`). No `HANSBR26` de 2026-07-06, a fixture da
+  biblioteca, os 4.762 valores de `dt_transrm` têm ano entre 4602 e 4616, e 4.633
+  valores de nove campos (`dtinictrat`, `dtultcomp`, `dt_transsm`, `dtalta_n`,
+  `dt_transus`, `dtmudesq`, `dt_transse`, `dt_transrs`, `dt_transdm`) caem depois de
+  2026-07-06, até 2026-12-05.
+- No `HANSBR26` republicado em 2026-09-29, `dt_transrm` vem vazio e `dtinictrat` e
+  `dtultcomp` não passam da data do arquivo, mas 1.567 valores de sete campos de
+  transferência, alta e mudança de esquema passam; `HANSBR24` e `HANSBR25`, da mesma data,
+  têm 49 e 1.502 (`evidence/2026-11-29-hansbr-datas/`).
+- Nesses arquivos preliminares, 3.112 dos 3.118 valores posteriores têm dia até 12 e caem
+  antes da data do arquivo com dia e mês trocados. Isso sugere que parte dos registros
+  grava ano-dia-mês, mas é só uma suspeita: nenhum documento do DATASUS lido diz isso, e
+  uma troca que ainda caia antes da data do arquivo não aparece na contagem. Nos arquivos
+  finais, de 2001 a 2023, os 411 valores posteriores (em `dt_transsm`, `dt_transus` e
+  `dt_digita`) não têm esse padrão. Antes de calcular o tempo até a alta ou até a
+  transferência, compare esses campos com `dt_notific` e com a data do arquivo.
 - `_source_ano` é o ano do arquivo (`HANSBR23.dbc` → 2023), não uma data dos registros
   (`src/omnisus/sources/datasus_ftp/_runner.py`, `ingest_raw`).
 - A biblioteca rejeita o arquivo inteiro quando o valor mais frequente de `nu_ano` não é
@@ -172,9 +190,17 @@ publicados = sus.available_releases("sinan_hanseniase", refresh=True)
 - Em que data os campos de acompanhamento foram lidos: o documento diz que são
   atualizados ao longo do tratamento (p. 3–8), mas não diz quando o DATASUS extrai o
   arquivo.
-- Se um ano preliminar muda quando é republicado: a regra de fechamento em dois anos
-  que o relatório de 2026-09-12 cita descreve Chagas, não hanseníase (§1.2, item 3), e
-  a data de modificação no FTP prova reescrita, não mudança de conteúdo (§1.2, item 4).
+- Quando e quanto um ano preliminar muda ao ser republicado. Que muda, está medido uma
+  vez: o `HANSBR26` de 2026-07-06 tinha 10.354 registros (a fixture da biblioteca,
+  SHA-256 `2a1d5b69008bf320c8aabff01a99cc0f12ed1884bf006a002997bc50de795a62`), e o que o
+  servidor listava no mesmo caminho em 2026-11-29, datado de 2026-09-29, tem 18.840
+  (SHA-256 `3fecde6a2a6bb324cdaffc7c0f9eacb6f6d2277cda4422e3da15e0f6f966da3b`;
+  `evidence/2026-11-29-hansbr-datas/`). Nenhum documento lido dá o calendário: a regra
+  de fechamento em dois anos que o relatório de 2026-09-12 cita descreve Chagas, não
+  hanseníase (§1.2, item 3).
+- Se as datas posteriores ao arquivo são dia e mês trocados, e o que são os anos 4602 a
+  4616 de `dt_transrm` no `HANSBR26` de 2026-07-06: nenhum documento lido trata disso
+  (`evidence/2026-11-29-hansbr-datas/`), e a biblioteca não corrige nenhum valor.
 - Se o ano do arquivo segue a notificação ou o diagnóstico: nas duas amostras `nu_ano`
   coincide com o ano do arquivo (relatório de 2026-09-12, §1.3), o que não separa as
   duas hipóteses; na tuberculose, o ano do arquivo segue `DT_DIAG` (mesmo relatório,

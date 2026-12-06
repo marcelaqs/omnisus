@@ -6,7 +6,8 @@ file (`sim-anterior-13cabba0b9a1`) and the dictionary of the DOM table
 (`sim-dom-fb396a277981`). A field with no description before #184 takes the text of the
 07/2025 edition with a `/field/description` claim that cites the page; six fields that
 edition leaves blank or out take the text of the document that describes them. The reading
-was made by an agent, so every claim is `unreviewed` with no reviewer. A field none of the
+was made by an agent; a person then checked every description against the cited page, so
+the claims are `verified_in_source` with the reviewer's name (REVIEWED). A field none of the
 four describes keeps `description: null` with a `not_found` claim, which needs the same
 evidence as a description (AGENTS.md rule 1).
 """
@@ -137,6 +138,44 @@ DESCRIBED_ELSEWHERE = {
     "nudiasobin": (DICIONARIO_DOM, 2),
 }
 
+# Reviewed by a person against the cited page (#184, blocks 1 to 3): the claim becomes
+# verified_in_source with the reviewer's name. Some texts were completed in the review
+# with what another column or field of the same document says (REWORDED); the locator
+# says which.
+REVIEWED = [
+    "numerodo", "origem", "tipobito", "dtobito", "horaobito", "natural", "codmunnatu",
+    "dtnasc", "idade", "sexo", "racacor", "estciv", "esc", "esc2010", "seriescfal",
+    "escfalagr1", "codmunres", "lococor", "codmunocor", "idademae", "escmae2010",
+    "seriescmae", "escmae", "escmaeagr1", "ocupmae", "qtdfilvivo", "qtdfilmort",
+    "semagestac", "gestacao",
+    # block 2
+    "gravidez", "parto", "obitoparto", "peso", "tpmorteoco", "obitograv", "obitopuerp",
+    "assistmed", "exame", "cirurgia", "necropsia", "linhaii", "causabas", "atestante",
+    "comunsvoim", "dtatestado", "circobito", "acidtrab", "fonte",
+    # block 3
+    "tpobitocor", "tppos", "dtinvestig", "causabas_o", "fonteinv", "dtcadinv", "dtconinv",
+    "fontes", "tpresginfo", "tpnivelinv", "dtcadinf", "morteparto", "dtconcaso", "altcausa",
+    "causamat", "numerolote", "dtcadastro", "stcodifica", "codificado", "versaosist",
+    "versaoscb", "dtrecebim", "atestado", "dtrecoriga", "opor_do", "ufinform", "cb_pre",
+    "stdoepidem", "stdonova", "difdata", "nudiasobco", "nudiasobin", "cb_alt",
+]  # fmt: skip
+REVIEWER = "marcelaqs"
+REWORDED = {
+    "qtdfilvivo": "Número de filhos tidos nascidos vivos.",
+    "qtdfilmort": "Número de filhos tidos mortos (perdas fetais e abortos). Não incluir a "
+    "criança cujo óbito se notifica na respectiva DO.",
+    "gestacao": "Faixas de semanas de gestação (formulário antigo).",
+    "fonte": "Fonte de informação utilizada para o preenchimento dos campos 48 e 49 da DO: "
+    "tipo de morte não natural (CIRCOBITO) e acidente de trabalho (ACIDTRAB).",
+    "causabas": "Causa básica da DO, após a resseleção. A causa básica informada antes da "
+    "resseleção está em CAUSABAS_O.",
+    "tpmorteoco": "Situação gestacional ou pós-gestacional em que ocorreu o óbito. Deve ser "
+    "preenchido no óbito de mulher em idade fértil.",
+    "stcodifica": "Status de instalação: se a instalação é codificadora (S) ou não (N).",
+    "tpobitocor": "Momento da ocorrência do óbito, registrado na ficha de investigação de "
+    "óbito materno.",
+}
+
 # In no row of the four documents.
 NOT_LISTED = ["contador", "estabdescr", "fontesinf", "nudiasinf"]
 
@@ -176,12 +215,43 @@ def test_every_field_is_in_exactly_one_group() -> None:
         *((name, *where) for name, where in sorted(DESCRIBED_ELSEWHERE.items())),
     ],
 )
-def test_a_described_field_cites_the_page_and_has_no_reviewer(name, source, page) -> None:
+def test_a_described_field_cites_the_page_and_says_who_reviewed_it(name, source, page) -> None:
     column = _columns()[name]
     claim = _description_claim(column)
     assert column["field"]["description"]
-    assert (claim["status"], claim["reviewer"]) == ("unreviewed", None)
+    if name in REVIEWED:
+        assert (claim["status"], claim["reviewer"]) == ("verified_in_source", REVIEWER)
+        assert claim["checked_at"] == "2026-12-03" and REVIEWER in claim["note"]
+    else:
+        assert (claim["status"], claim["reviewer"]) == ("unreviewed", None)
     assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [(source, [page])]
+
+
+@pytest.mark.parametrize(("name", "text"), sorted(REWORDED.items()))
+def test_a_reworded_description_says_where_the_added_words_come_from(name, text) -> None:
+    claim = _description_claim(_columns()[name])
+    assert _columns()[name]["field"]["description"] == text
+    assert claim["evidence"][0]["locator"] != f"{name.upper()}, coluna Descrição"
+
+
+def test_causamat_keeps_the_document_text_with_an_issue() -> None:
+    """The documents describe CAUSAMAT as the external cause associated with a maternal
+    cause; the DOM tabulation name ("Matern Assoc C Ext") and CAUSAMAT1.cnv, which lists
+    only maternal codes, say the reverse."""
+    issue = _open_issue("causamat", "causamat-descricao-diverge-do-cnv")["description"]
+    assert "Matern Assoc C Ext" in issue and "CAUSAMAT1.cnv" in issue
+
+
+def test_every_described_field_was_reviewed() -> None:
+    """#184 is closed for descriptions: no `/field/description` claim is left unreviewed."""
+    assert sorted(REVIEWED) == sorted([*DESCRIBED, *DESCRIBED_ELSEWHERE])
+
+
+def test_natural_keeps_the_document_text_with_an_issue() -> None:
+    """The document describes NATURAL as municipality and state of birth, and declares it
+    3 numeric characters; the municipality is in CODMUNNATU."""
+    issue = _open_issue("natural", "natural-descricao-diverge-do-tamanho")["description"]
+    assert "3" in issue and "CODMUNNATU" in issue
 
 
 @pytest.mark.parametrize(

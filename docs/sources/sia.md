@@ -78,6 +78,19 @@ Sobre as linhas:
 - Na RAAS psicossocial, `dt_process` é a data de processamento e `dt_atend` a data do
   atendimento, AAAAMM, e `inicio` e `fim` são as datas de início e fim do atendimento
   (Informe SIASUS 2019-07, p. 16).
+- Nas APAC AR, ACF, AMP e AB e na atenção domiciliar (SAD), as datas que as fixtures
+  preenchem (`ap_dtinic`, `ap_dtfim`, `ap_dtocor`, `ap_dtsolic`, `ap_dtaut`; no AR também
+  `ar_dtiden`, `ar_dtintr`, `ar_iniar1` e `ar_fimar1`; no AB, `ab_dtcirur`; no SAD,
+  `dtnasc`, `dt_inicio`, `dt_fim`, `inicio` e `fim`) são `date` `yyyyMMdd`: todo valor
+  preenchido de cada fixture é uma data válida nesse padrão. O formato foi medido, não
+  lido; o leiaute dessas bases no Informe não foi conferido campo a campo (issue
+  `formato-sem-documento` de cada campo). `ap_dtocor` do AB segue texto: os 5
+  registros de `ABSE2507` não o preenchem.
+- Três datas das fixtures caem fora de 1900 até a data em que o servidor lista o
+  arquivo, e ficam como publicadas, com a issue `data-implausivel` do campo: `ap_dtaut`
+  do AM (`20271229` e `20291229` em `AMRR2401`, listado em 2025-02-05), `ar_fimar1` do
+  AR (`20270131` em `ARAC2401`, listado em 2025-02-05) e `dtnasc` do BPA-I (`18921105`
+  em 6 registros de `BIRR2201`). Os outros arquivos dessas bases não foram medidos.
 - Na APAC, `ap_munpcn` é UF + município de residência do paciente, com 6 caracteres, e
   `ap_ufmun` é UF + município do estabelecimento (Informe SIASUS 2019-07, p. 6).
 - No BPA-I, `munpac` é UF + município de residência do paciente ou do estabelecimento,
@@ -138,9 +151,14 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   cirurgia bariátrica (`AB`, p. 12) e tratamento dialítico (p. 14), e nenhum código, com
   2 caracteres, em
   medicamentos (p. 7).
+- O `CARAT_AT.CNV` lista a chave `0-` e o `RACA_COR.CNV`, a chave ` D` (com espaço à
+  esquerda), e os mapas as guardam como estão. No PA de RR e no AQ e no AR de AL, um
+  arquivo por mês de 2008-01 a 2026-07 (7.646.253 registros), nenhuma das duas aparece
+  (`evidence/2026-11-29-sia-catend-racacor/`). Os campos lidos que têm a chave trazem um
+  issue aberto com esse alcance; os outros campos e as outras UFs não foram lidos (#73).
 - Os cinco dicionários de APAC decodificam `ap_ufdif` e `ap_mndif` a partir de
   `Invasao.CNV`, ligado pelo DEF de cada laudo de APAC no pacote oficial
-  `TAB_SIA.zip` (`src/omnisus/data/dicionarios/sources/cnv/vinculos.json`).
+  `TAB_SIA.zip` (`sources/cnv/vinculos.json`).
 - O Laudo de Acompanhamento à Cirurgia Bariátrica do informe é o arquivo `AB`
   (`sia_apac_acompanhamento_bariatrica`), não o `ABO`: o documento o nomeia
   `ABufaamm.dbf` (p. 5) e `ABUFMM.DBF` (p. 11), e o layout das p. 11–12 lista 58 campos
@@ -180,6 +198,16 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   (Informe SIASUS 2019-07, p. 17).
 - No BPA-I, `etnia` só é preenchida quando `racacor` é 05 (indígena), a partir da
   competência de outubro de 2010 (Informe SIASUS 2019-07, p. 18).
+- A regra de raça/cor muda em abril de 2023, no SIA como no SIH. O informe do DATASUS à
+  3ª reunião ordinária da Comissão Intergestores Tripartite de 2023 (30/03/2023, "Demanda
+  raça/cor") diz que, "a partir da competência de abril/2023", o SIA e o SIH não aceitam
+  mais registros com raça/cor 99 (não informado), e que a produção até a competência de
+  março/2023 não é afetada, mesmo enviada depois (p. 2). Vale para `ap_racacor` nas APAC e
+  `racacor` no BPA-I e na RAAS psicossocial. No SIH, nenhuma AIH dos arquivos de SP lidos
+  com internação de abril de 2023 em diante traz 99
+  (`evidence/2026-11-28-rd-medidas-da-revisao/`); nos arquivos do SIA isso ainda não foi
+  medido. Numa série da proporção de raça/cor sem informação, a queda em 2023-04 é da
+  regra, não da qualidade do registro.
 - O CNS do paciente vem cifrado (`cns_pac` na RAAS, "criptografia";
   Informe SIASUS 2019-07, p. 16), e os dicionários marcam os campos de CNS cifrado com
   `x-crypto: datasus-cns` (`src/omnisus/data/dicionarios/sia_*.yaml`).
@@ -354,3 +382,28 @@ Também declaram referência a `aux_cid10.codigo` os campos de CID-10 de
 dos testes (AD de RR e SP, PS de RR e SP, AM e ATD de RR, AN do PA, SAD do MA), onde o
 único valor sem linha na `aux_cid10` é o `0000`. No ATD de RR de 2024-01, `ap_cidpri`
 é `0000` em todas as 358 linhas.
+
+`sia_apac_cirurgia_bariatrica` (`ABO`) declara referência a `aux_cid10.codigo` só em
+`ap_cidcas`. O DEF pós-cirurgia relaciona `AP_CIDPRI`, `AP_CIDSEC` e `AP_CIDCAS` a
+`S_CID.DBF`, mas o `ABOSP2401` não tem os dois primeiros: publica `CO_CIDPRIM` e
+`CO_CIDSEC`, que o DEF não nomeia e que ficam sem referência. No `ABOSP2401`,
+`ap_cidcas` é C(4), 357 das 844 linhas têm um código com linha na `aux_cid10`, e as
+outras 487 têm `0000`. `sia_bpa_individualizado` declara referência em `cidpri`, o único
+campo de CID do BPA-I. O `TAB_SIA.zip` não tem DEF do BPA-I; `cidpri` é C(4) nas quatro
+fixtures (BI de RR de 2022-01 e 2024-01 e os dois trechos do BI de MG de 2024-12), onde
+o único valor sem linha na `aux_cid10` é o `0000`.
+
+`sia_apac_fistula_arteriovenosa` (`ACF`) declara referência em `ap_cidpri`, `ap_cidsec` e
+`ap_cidcas`, os três campos que o seu DEF relaciona a `S_CID.DBF`. São C(4) no `ACFRR2401`
+e no `ACFSP2401`; no `ACFSP2401` inteiro (581 linhas), `ap_cidcas` tem 73 códigos com
+linha na `aux_cid10` e `0000` nas outras, e `ap_cidpri` e `ap_cidsec` são `0000` em todas.
+`sia_apac_acompanhamento_multiprofissional` (`AMP`), que não tem DEF, declara referência
+só em `ap_cidcas`: no `AMPSP2401` inteiro (681 linhas), 83 têm código com linha na
+`aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todas as
+linhas do `AMPDF2401` e do `AMPSP2401` e ficam sem referência.
+`sia_apac_acompanhamento_bariatrica` (`AB`) declara referência em `ap_cidpri`,
+`ap_cidsec` e `ap_cidcas`, os três campos que o `APAC_Cirurgia_Bariatica.DEF` relaciona a
+`S_CID.DBF`, como no ACF. São C(4) e `0000` em todas as linhas do `ABSE2507` (5) e do
+`ABSP2507` (993), então o join ainda não acha linha (#175). O mesmo DEF relaciona também
+`CO_CIDPRIM` e `CO_CIDSEC`, que o AB não publica. As contagens dos arquivos de SP
+inteiros estão em `evidence/2026-11-29-sia-cid-ab-acf-amp/`.

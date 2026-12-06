@@ -1,24 +1,48 @@
-"""The pure parts of scripts/build_bootstrap_zip.py, on the SIGTAP and base files the
-build reads (tests/fixtures/FIXTURES.md); the build itself needs the DATASUS server."""
+"""The pure parts of scripts/build_bootstrap_zip.py, on excerpts of the base files the
+build reads (tests/fixtures/FIXTURES.md) and on the SIGTAP members it reads from
+sources/sigtap/; the downloads of the build need the DATASUS server."""
 
 from __future__ import annotations
 
+import ftplib
 import io
+import json
+import shutil
 import zipfile
 from importlib.resources import files
 from pathlib import Path
 
 import polars as pl
 import pytest
+import scripts.build_bootstrap_zip as build
+from dbfread2 import DBF
 from scripts.build_bootstrap_zip import (
+    CID10_FROM_PROTOCOLOS,
+    CNV_MEMBERS,
+    ENCODING,
+    NEW_MUNICIPALITIES,
+    PROTOCOLOS,
+    SIGTAP_MEMBERS,
+    TABELAS,
+    TERRITORIAL,
     _from_territorial,
+    _member,
+    assemble,
     aux_cid10,
     aux_municipios,
     parse_tb_cid,
+    protocolos_cid10,
     sigtap_cid10,
+    sigtap_tb_cid,
 )
 
-SIGTAP = Path(__file__).resolve().parents[2] / "fixtures" / "sigtap"
+from omnisus.metadata import sources_registry
+
+ROOT = Path(__file__).resolve().parents[3]
+FIXTURES = ROOT / "tests" / "fixtures"
+# tb_cid.txt and tb_cid_layout.txt of TabelaUnificada_202610_v2610271043.zip, with their
+# SHA-256 in membros.json (#162).
+SIGTAP = ROOT / "sources" / "sigtap"
 # tb_cid.txt codes that CID10.DBF (2020) lacks: the 9 of the first review, plus A925, A97,
 # C823 to C826 and W460 to W469.
 MISSING = [
@@ -27,30 +51,14 @@ MISSING = [
 ]  # fmt: skip
 
 
-# Records of tb_municip.dbf in 06-base_territorial_jun26.zip (SHA-256 f6e06a67...316a;
-# tb_municip.dbf SHA-256 a99e4594fcfa824212536b589cf6ebe2adec9a9f3c18047b88fb836a6fce20f3,
-# 5725 records), as dbfread2 reads them with cp1252, unchanged. Transcribed, not committed
-# as a file: the DBF is 1.2 MB.
-PINTO_BANDEIRA = {
-    "CO_MUNICIP": "431454", "CO_MUNICDV": "4314548", "CO_STATUS": "ATIVO", "CO_TIPO": "ATIVO",
-    "DS_NOME": "Pinto Bandeira", "UF": "RS", "MACRORREGI": "4310",
-    "DS_NOMEPAD": "PINTO BANDEIRA", "DS_OBSERV": "S", "CO_REGIAO": "4", "CO_UF": "43",
-    "CO_ALTER": "", "CO_ALTERDV": "", "IN_CAPITAL": "N", "IN_AMAZLEG": "N", "IN_SEMIAR": "",
-    "IN_FRONTZN": "N", "DT_INSTAL": "2013", "DT_EXTIN": "", "CO_SUCESS": "", "NU_ORDEM": "",
-    "NU_ORDMAP": "", "NU_LATITUD": "-29,09777778", "NU_LONGIT": "-51,45027778",
-    "NU_ALTITUD": "638", "NU_AREA": "104,821",
-}  # fmt: skip
-# Nazária, all 26 fields as dbfread2 reads them from the same tb_municip.dbf, unchanged;
-# nothing is inherited from Pinto Bandeira.
-NAZARIA = {
-    "CO_MUNICIP": "220672", "CO_MUNICDV": "2206720", "CO_STATUS": "ATIVO", "CO_TIPO": "ATIVO",
-    "DS_NOME": "Nazaria", "UF": "PI", "MACRORREGI": "2208", "DS_NOMEPAD": "NAZARIA",
-    "DS_OBSERV": "S", "CO_REGIAO": "2", "CO_UF": "22", "CO_ALTER": "", "CO_ALTERDV": "",
-    "IN_CAPITAL": "N", "IN_AMAZLEG": "N", "IN_SEMIAR": "", "IN_FRONTZN": "N",
-    "DT_INSTAL": "2009", "DT_EXTIN": "", "CO_SUCESS": "", "NU_ORDEM": "", "NU_ORDMAP": "",
-    "NU_LATITUD": "-5,346925", "NU_LONGIT": "-42,8140484695768", "NU_ALTITUD": "72",
-    "NU_AREA": "",
-}  # fmt: skip
+# The six records of tb_municip.dbf in 06-base_territorial_jun26.zip that CADMUN.DBF
+# lacks, as dbfread2 reads them with cp1252 (auxiliares/tb_municip_excerpt.dbf).
+TB_MUNICIP = {
+    r["CO_MUNICIP"]: dict(r)
+    for r in DBF(FIXTURES / "auxiliares" / "tb_municip_excerpt.dbf", encoding="cp1252")
+}
+PINTO_BANDEIRA = TB_MUNICIP["431454"]
+NAZARIA = TB_MUNICIP["220672"]  # the one without NU_AREA
 # CO_STATUS of the 5725 records: ATIVO 5571, REG ADM 63, TRANS 60, IGNR 27, EXTIN 2,
 # IGNOR 2 (evidence/2026-10-31-tb-municip-co-status/). The build takes only the enum of
 # aux_municipios.yaml, CADMUN's four.
@@ -58,8 +66,8 @@ SITUACAO = ["ATIVO", "EXTIN", "IGNOR", "TRANS"]
 
 
 def tb_cid_files() -> tuple[list[str], list[str]]:
-    layout = (SIGTAP / "tb_cid_layout_202610.txt").read_text(encoding="latin-1").splitlines()
-    lines = (SIGTAP / "tb_cid_202610.txt").read_text(encoding="latin-1").splitlines()
+    layout = (SIGTAP / "tb_cid_layout.txt").read_text(encoding="latin-1").splitlines()
+    lines = (SIGTAP / "tb_cid.txt").read_text(encoding="latin-1").splitlines()
     return layout, lines
 
 
@@ -74,6 +82,52 @@ def test_tb_cid_is_read_with_its_layout() -> None:
     assert len(codes) == 14246
     assert codes["N185"] == "Doença renal crônica, estádio 5"
     assert codes["A97"] == "Dengue (AGRAVO DE NOTIFICAÇÃO COMPULSÓRIA)"
+
+
+def test_tb_cid_is_read_from_the_packaged_members_without_the_server(monkeypatch) -> None:
+    """#162: the DATASUS replaces TabelaUnificada_202610_v2610151110.zip by a new
+    _vNNNN, and the old name answers 550. The build reads tb_cid.txt from sources/sigtap/
+    and names the registered zip and the member as its source."""
+
+    def no_server(*args: object, **kwargs: object) -> None:
+        raise AssertionError("the build reached the FTP server for tb_cid.txt")
+
+    monkeypatch.setattr(ftplib, "FTP", no_server)
+    layout, lines, source = sigtap_tb_cid()
+    assert (layout, lines) == tb_cid_files()
+    assert source == {
+        "url": "ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/"
+        "TabelaUnificada_202610_v2610271043.zip",
+        "sha256": "525e5ef197da5133ed3177f42b56cb341057668af8da2fdc7f6674bcc25af5cd",
+        "member": "tb_cid.txt",
+        "member_sha256": "611805b5e14c3495c0e28780b13d86c68cdd047c0668c614ef770160212a508d",
+    }
+
+
+@pytest.mark.parametrize("member", ["tb_cid.txt", "tb_cid_layout.txt"])
+def test_a_packaged_member_that_differs_from_membros_json_stops_the_build(
+    member: str, tmp_path: Path, monkeypatch
+) -> None:
+    """The real member with one line appended: the malformed-input case of AGENTS.md
+    rule 2."""
+    copy = tmp_path / "sigtap"
+    shutil.copytree(SIGTAP, copy)
+    with (copy / member).open("ab") as f:
+        f.write(b"X\r\n")
+    monkeypatch.setattr(build, "SIGTAP_MEMBERS", copy / "membros.json")
+    with pytest.raises(SystemExit, match=f"{member} differs from membros.json"):
+        sigtap_tb_cid()
+
+
+def test_every_file_of_sources_sigtap_is_a_member_of_membros_json() -> None:
+    membros = json.loads(SIGTAP_MEMBERS.read_text(encoding="utf-8"))["membros"]
+    files_ = sorted(p.name for p in SIGTAP.iterdir() if p.name != "membros.json")
+    assert files_ == sorted(membros)
+    registry = {s["id"]: s for s in sources_registry()["sources"]}
+    assert {registry[m["fonte"]]["url"] for m in membros.values()} == {
+        "ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/"
+        "TabelaUnificada_202610_v2610271043.zip"
+    }
 
 
 def test_a_changed_tb_cid_layout_stops_the_build() -> None:
@@ -155,3 +209,128 @@ def test_a_territorial_code_cadmun_already_has_stops_the_build() -> None:
     """CADMUN with Pinto Bandeira, built from the real record: the clash the build refuses."""
     with pytest.raises(SystemExit, match=r"CADMUN already has \['431454'\]"):
         aux_municipios([_from_territorial(PINTO_BANDEIRA)], [PINTO_BANDEIRA])
+
+
+# The build put together from sources already read (#170): the TABELAS files are whole or
+# their first records (tests/fixtures/FIXTURES.md, auxiliares/), as the build reads them.
+AUXILIARES = FIXTURES / "auxiliares"
+TABELAS_FIXTURES = {
+    "TABUF.DBF": "TABUF.DBF",
+    "CADMUN.DBF": "CADMUN_excerpt.dbf",
+    "CID10.DBF": "CID10_excerpt.dbf",
+    "CIDCAP10.DBF": "CIDCAP10.DBF",
+    "TABOCUP.DBF": "TABOCUP_excerpt.dbf",
+    "TABPAIS.DBF": "TABPAIS.DBF",
+}
+
+
+def _registered(url: str) -> dict[str, str]:
+    """The source the build records for ``url``: what ``fetch`` returns after its check."""
+    entry = next(s for s in sources_registry()["sources"] if s["url"] == url)
+    return {"url": url, "sha256": entry["sha256"]}
+
+
+def _read_tabelas() -> dict:
+    return {
+        name: (
+            [dict(r) for r in DBF(AUXILIARES / fixture, encoding=ENCODING[name])],
+            _registered(TABELAS + name),
+        )
+        for name, fixture in TABELAS_FIXTURES.items()
+    }
+
+
+def _assemble(tmp_path: Path, territorial: list[dict] | None = None) -> zipfile.ZipFile:
+    layout, lines = tb_cid_files()
+    records = list(TB_MUNICIP.values()) if territorial is None else territorial
+    out = tmp_path / "auxiliares-bootstrap.zip"
+    assemble(
+        _read_tabelas(),
+        (records, _registered(TERRITORIAL)),
+        (layout, lines, sigtap_tb_cid()[2]),
+        out,
+    )
+    return zipfile.ZipFile(out)
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory: pytest.TempPathFactory) -> zipfile.ZipFile:
+    return _assemble(tmp_path_factory.mktemp("build"))
+
+
+def _table(built: zipfile.ZipFile, table: str) -> pl.DataFrame:
+    return pl.read_parquet(built.read(f"{table}.parquet"))
+
+
+def test_the_built_aux_cid10_holds_every_sigtap_code_cid10_lacks(
+    built: zipfile.ZipFile,
+) -> None:
+    cid10 = {r["CID10"] for r in _read_tabelas()["CID10.DBF"][0]}
+    sigtap = set(parse_tb_cid(*tb_cid_files()))
+    codes = list(_table(built, "aux_cid10")["codigo"])
+    assert len(codes) == len(set(codes))
+    assert set(codes) == cid10 | sigtap | {"O987"}
+    assert {"A97", "N185", "W469"} <= set(codes) - cid10
+
+
+def test_the_built_aux_cid10_takes_o987_from_the_protocolos(built: zipfile.ZipFile) -> None:
+    """#151: neither CID10.DBF (2020) nor tb_cid.txt (202610) has O987, which the SIM writes
+    as the underlying cause of maternal deaths. The Protocolos de codificações especiais em
+    mortalidade of the Ministry of Health (2026) gives its description (PDF pp. 33 and 104);
+    N181 has no registered document and stays out."""
+    rows = _table(built, "aux_cid10").filter(pl.col("codigo").is_in(["O987", "N181"])).rows()
+    assert rows == [
+        (
+            "O987",
+            "Doença causada pelo vírus da imunodeficiência humana [HIV] complicando a gravidez, "
+            "o parto e o puerpério",
+            15,
+            "XV. GRAVIDEZ PARTO E PUERPERIO",
+            "O94-O99",
+            "Outras afeccoes obstetricas NCOP",
+        )
+    ]
+
+
+def test_a_protocolos_code_a_table_already_has_stops_the_build() -> None:
+    """Once CID10.DBF or the SIGTAP lists O987, the table's text is the one to use."""
+    have = {code for code, _ in CID10_FROM_PROTOCOLOS}
+    with pytest.raises(SystemExit, match=r"O987 is already in CID10\.DBF or tb_cid\.txt"):
+        protocolos_cid10(have)
+
+
+def test_the_built_aux_municipios_appends_the_six(built: zipfile.ZipFile) -> None:
+    codes = list(_table(built, "aux_municipios")["codigo_6"])
+    assert len(codes) == 20 + len(NEW_MUNICIPALITIES)  # CADMUN_excerpt.dbf has 20
+    assert sorted(codes[20:]) == sorted(NEW_MUNICIPALITIES)
+
+
+def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -> None:
+    tabelas = {name: source for name, (_, source) in _read_tabelas().items()}
+    cbo = _member(CNV_MEMBERS, "sim/CBO2002.CNV")[1]
+    blocks = _member(CNV_MEMBERS, "sim/CID10-grup_d.cnv")[1]
+    manifest = json.loads(built.read("manifest.json"))
+    assert {table: entry["sources"] for table, entry in manifest.items()} == {
+        "aux_uf": [tabelas["TABUF.DBF"]],
+        "aux_municipios": [tabelas["CADMUN.DBF"], _registered(TERRITORIAL)],
+        "aux_cid10": [
+            tabelas["CID10.DBF"],
+            tabelas["CIDCAP10.DBF"],
+            blocks,
+            _member(SIGTAP_MEMBERS, "tb_cid.txt")[1],
+            _registered(PROTOCOLOS),
+        ],
+        "aux_ocupacoes": [tabelas["TABOCUP.DBF"], cbo],
+        "aux_paises": [tabelas["TABPAIS.DBF"]],
+    }
+    assert {table: entry["rows"] for table, entry in manifest.items()} == {
+        table: _table(built, table).height for table in manifest
+    }
+
+
+@pytest.mark.parametrize("missing", NEW_MUNICIPALITIES)
+def test_a_tb_municip_without_one_of_the_six_stops_the_build(missing: str, tmp_path: Path) -> None:
+    territorial = [r for code, r in TB_MUNICIP.items() if code != missing]
+    with pytest.raises(SystemExit, match=r"tb_municip\.dbf lacks some of"):
+        _assemble(tmp_path, territorial)
+    assert not (tmp_path / "auxiliares-bootstrap.zip").exists()

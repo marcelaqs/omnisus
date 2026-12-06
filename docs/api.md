@@ -76,6 +76,12 @@ The FTP importers return `ImportReport`; inspect `report.failed`, `report.skippe
 and `report.ok`. `import_ibge_populacao` returns `list[ImportResult]`, while
 `import_cnes_master` and `import_cnes_master_ftp` return the number of records written.
 
+`import_ibge_populacao` writes the base table `ibge_population` (one row per
+`publication_id`, `codigo_ibge` and `ano`) and its manifest `ibge_population_manifest`;
+`ibge_populacao` is a view over the base table that refuses an ambiguous value. Read
+the base table when you pin a snapshot with `AT (VERSION => N)`.
+`describe_dataset("ibge_populacao")["storage"]` names both tables.
+
 `import_research` is the researcher door: it requires `run_id` and defaults to
 `policy="skip_same"`. It refuses `append`. `import_dataset` remains the operator
 API and still appends unless a policy is set.
@@ -206,6 +212,9 @@ scope validation, source identity and replay policy to that write.
 publication within it in the same transaction; a yearly scope on a monthly
 table covers all its months. `import_ibge_populacao` and `import_cnes_master` do not
 take part in this manifest — see their docstrings for how each reconciles.
+`import_cnes_master_ftp` records each load as a publication of `cnes_master` (the
+competência's national scope, the file and its SHA-256), so `cite` names the full CNES
+base; the API rows of `import_cnes_master` have no file to record.
 
 `Lake.optimize(table)` merges adjacent files. `Lake.expire_snapshots` and
 `Lake.cleanup_files` take `older_than` as a timezone-aware datetime and default
@@ -239,7 +248,8 @@ family except SIGTAP: the FTP datasets and the two families outside the registry
 policies, how an interrupted run is reconciled and whether `available()` applies. A
 product's `name` is also the relation it writes in the lake. Year rules for IBGE are
 `CENSUS_YEARS` and `ESTIMATE_UNAVAILABLE_YEARS`; an estimate is importable only as its
-latest edition, so there is no floor year.
+latest edition, so there is no floor year. `latest_estimate_edition()` asks the IBGE
+which year that is, before importing.
 
 ::: omnisus.Dataset
 ::: omnisus.resolve
@@ -249,21 +259,94 @@ latest edition, so there is no floor year.
 ::: omnisus.Product
 ::: omnisus.CENSUS_YEARS
 ::: omnisus.ESTIMATE_UNAVAILABLE_YEARS
+::: omnisus.latest_estimate_edition
+
+## Readers outside Python
+
+A program in another language that reads the lake through DuckDB needs what the calls
+above return. `contract()` puts them in one JSON document, offline: every product with
+its `describe_datasets()` row, its `describe_dataset()` dictionary, the SQL of its
+`analytical_projection` for validated sources, the `reference_join_sql` of each field
+that declares a vocabulary, and the `municipality_join_key_sql` template.
+`omnisus contract` prints the same document as one line of UTF-8 JSON with sorted keys,
+so two runs of one version print the same bytes:
+
+```bash
+omnisus contract > omnisus-contract.json
+```
+
+The document validates against
+[contract.schema.json](dicionario/schemas/contract.schema.json). `contract_version`
+names its shape; `content_sha256` changes only when the content does. Three things stay
+with the reader:
+
+- **Validated sources.** The projection SQL is for a relation whose every source is in
+  the dictionary's `analytics.validated_sources`, by scope, release and SHA-256
+  ([ADR 0003](decisions/0003-harmonised-categories-only-for-validated-sources.md)).
+  Compare them with the publications of the snapshot you read.
+- **Types.** The SQL assumes every column in `inputs` is present and no date input
+  (`analytics.dates`) is `DATE` in `DESCRIBE`; the other inputs are cast to text, so
+  their type does not matter. For any other relation, call `analytical_projection`.
+- **Snapshots.** `reference_joins` read the vocabulary at the attach's snapshot. To pin
+  it, attach the lake at that snapshot, or put `AT (VERSION => N)` after the join's
+  `AS "ref_<field>"`, as `reference_join_sql(..., snapshot_id=N)` does.
+
+### Certifying a scope's origin
+
+Every import records where a scope came from in two tables of the lake, which are part
+of the contract: `_omnisus_publications`, one row per publication, and
+`_omnisus_sources`, one row per file, linked by `publication_id`. `content.provenance`
+lists each table's columns with their type and meaning, how a publication's release
+follows from its `source_uri`, and `active_files_sql`: the active publications of a
+dataset with their files at a snapshot, the rows `LakeReader.publications(snapshot_id=)`
+returns for them. Its parameters are `$1`, the snapshot id, and `$2`, the dataset; it
+reads the lake attached as `lake`, e.g. the default local lake with DuckDB's `ducklake`
+and `sqlite` extensions loaded:
+
+```sql
+ATTACH 'ducklake:sqlite:omnisus-catalog.sqlite' AS lake (READ_ONLY);
+-- then run active_files_sql with the parameters [snapshot_id, 'sim_obitos']
+```
+
+- **`active`** is true until a later write retires the publication (a `replace` or
+  `delete_scope` of its scope). Retired rows stay, so filter on it.
+- **`managed`** is true when, at the moment of the publication, the scope held only
+  rows written through the manifest. It is not updated later: compare `rows` with the
+  table to check the scope today.
+- **Older lakes.** A snapshot from before the first import has neither table. A lake
+  where no publication recorded a file, or one written before `_omnisus_sources`
+  existed, lacks that table: the query fails with a Catalog Error, and each
+  publication's one file is the manifest's `source_uri`. A manifest written before
+  `source_uri` existed lacks that column until the next import adds it, NULL for the
+  older rows; at a snapshot before that import the query fails with a Binder Error.
+
+::: omnisus.contract
 
 ## Errors
 
-A `WriterBusyError` means another handle already has the lake open for writing. A
-`CommitOutcomeUnknown` means the COMMIT raised and the handle is unusable;
+A `WriterBusyError` means another handle already has the lake open for writing. Inside
+`Lake.transaction()`, an exception from the body that the ROLLBACK undid comes out
+unchanged and the handle stays usable, so the work can be retried. A
+`TransactionStateError` means the state is not known: the transaction could not begin,
+or the ROLLBACK failed too (the body's exception is its `__cause__`). Its subclass
+`CommitOutcomeUnknown` means the COMMIT raised. Either way the handle is unusable;
 inspect the catalog before retrying. The FTP runner wraps transaction state
 failures in the top-level `ImportAbortedError` with partial progress.
 `CatalogAttachError` means the catalog could not be opened at all: `.stage`
 says which statement failed, and for a remote catalog the message never
-carries the connection string.
+carries the connection string. Its subclass `StorageMismatchError` means a lake
+was opened with a storage other than the one its catalog records: a local lake
+copied to another folder, or a target whose `storage=` is not the catalog's, with a
+SQLite or a PostgreSQL catalog. `LakeReader`, `Lake.local` and `Lake.cloud` refuse it
+instead of reading the recorded storage. `.recorded` and `.requested` name both
+storages; the message never carries the connection string.
 
 ::: omnisus.ImportAbortedError
 ::: omnisus.CatalogAttachError
+::: omnisus.StorageMismatchError
 ::: omnisus.WriterBusyError
 ::: omnisus.CommitOutcomeUnknown
-::: omnisus.lake.TransactionStateError
+::: omnisus.TransactionStateError
 ::: omnisus.FtpPathNotFound
 ::: omnisus.FtpUnavailable
+::: omnisus.IbgeUnavailable

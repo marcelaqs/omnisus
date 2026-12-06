@@ -146,6 +146,12 @@ Os notebooks gravam no mesmo lake, `data/raw/omnisus.ducklake` (a variável de a
 `OMNISUS_DATA_DIR` troca a pasta), e os resultados em `resultados/`, a partir da pasta
 onde o notebook roda.
 
+O lake fica preso à pasta em que foi criado: o catálogo guarda o caminho dos arquivos
+Parquet. Uma cópia da pasta em outro caminho não abre, nem para ler nem para gravar:
+`sus.load`, `sus.read`, `sus.LakeReader` e `sus.Lake.local` param com
+`StorageMismatchError`, que mostra os dois caminhos, em vez de ler os arquivos da pasta
+original. Copiar a pasta de volta para o mesmo caminho funciona (#87).
+
 O lake é um só porque uma taxa precisa de duas bases: óbitos por 100 mil habitantes
 lê `sim_obitos` e `ibge_populacao`
 (`notebooks/ibge_populacao.py`, tabela `obitos_por_100_mil`). Veja

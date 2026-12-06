@@ -167,10 +167,12 @@ def test_each_tab_downloads_a_workbook_of_its_columns_and_of_the_codes_it_labels
         assert not [n for n in folhas if b"<hyperlink" in planilha.read(n)]
 
 
-def test_the_workbook_lists_every_column_of_the_table_also_those_the_dictionary_lacks(
+def test_the_workbook_lists_every_column_of_the_table_and_marks_the_described_ones(
     monkeypatch, tmp_path
 ):
-    """The CNES dictionary describes a few of the columns of the ST file."""
+    """The ST dictionary describes every column of the lake table: the 208 of STRR2401
+    and the 4 the import adds (#70). Until then it lacked 199, and this test checked them
+    marked "não"; no real fixture of a dataset now has a column its dictionary lacks."""
     arquivo = ROOT / "tests" / "fixtures" / "dbc" / "cnes_rr_2024_01_mini.dbc"
     escopo = ScopeKey(uf="RR", ano=2024, mes=1)
     fake_datasus.serve(monkeypatch, "cnes_estabelecimentos", {escopo: arquivo.read_bytes()})
@@ -184,9 +186,9 @@ def test_the_workbook_lists_every_column_of_the_table_also_those_the_dictionary_
     }
 
     assert colunas["coluna"].to_list() == list(definidos["esquemas"]["cnes_estabelecimentos"])
-    fora = set(colunas.filter(no_dicionario="não")["coluna"])
-    assert fora == set(colunas["coluna"]) - descritas
-    assert len(fora) > len(descritas)
+    assert colunas.height == 212
+    assert set(colunas["coluna"]) == descritas
+    assert colunas["no_dicionario"].unique().to_list() == ["sim"]
 
 
 def test_a_table_outside_the_dataset_registry_offers_its_packaged_dictionary(

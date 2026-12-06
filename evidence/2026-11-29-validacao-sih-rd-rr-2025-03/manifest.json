@@ -1,0 +1,15 @@
+[
+  {
+    "dataset": "sih_aih_reduzida",
+    "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/RDRR2503.dbc",
+    "sha256": "6e163b2f3989fc7186a8a1a34f5c7163c7b46cb81846bcbd734cd1f98d97b909",
+    "size_bytes": 258435,
+    "server_modified": "2026-04-07T07:25:00",
+    "scope": {
+      "uf": "RR",
+      "ano": 2025,
+      "mes": 3
+    },
+    "release": "final"
+  }
+]

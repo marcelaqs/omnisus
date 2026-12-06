@@ -13,7 +13,7 @@ name, type and width: ``ANRR1401`` has exactly those 60, and ``ANPA1410`` a 61st
 from __future__ import annotations
 
 import re
-from importlib.resources import files
+from pathlib import Path
 
 import pytest
 
@@ -24,6 +24,7 @@ from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import parse_def
 from omnisus.transforms.dictionaries import load_dicionario
 
+ROOT = Path(__file__).resolve().parents[2]
 AN = "sia_apac_nefrologia"
 FIXTURE = "sia_an_pa_2014_10_mini"
 FIXTURE_RR = "sia_an_rr_2014_01_mini"
@@ -118,7 +119,7 @@ def test_ap_cnspcn_is_marked_as_the_cipher_anpa1410_publishes(dbc_fixture) -> No
 def test_the_def_binds_ap_tippre_to_three_tables_and_the_issue_says_which_one_is_the_map() -> None:
     """APAC_Nefrologia.DEF lines 216-218 and 220. The map is TIPOPRES.CNV's, one row per
     code; the open issue records the two ESFERA tables the same field is bound to."""
-    member = files("omnisus").joinpath("data/dicionarios/sources/cnv/sia/APAC_Nefrologia.DEF")
+    member = ROOT.joinpath("sources/cnv/sia/APAC_Nefrologia.DEF")
     lines = member.read_bytes().decode("latin-1").splitlines()
     bound = {n: parse_def(lines[n - 1])[0] for n in (216, 217, 218, 220)}
     assert {b.field for b in bound.values()} == {"AP_TIPPRE"}
@@ -169,7 +170,7 @@ def test_the_two_competencias_are_yearmonth_as_the_informe_writes_and_the_files_
     assert claim["status"] == "unreviewed" and claim["reviewer"] is None
     informe, tabwin = claim["evidence"]
     assert informe == {"source_id": "siasus-70fe69dbd4cf", "pages": [page], "locator": locator}
-    member = files("omnisus").joinpath("data/dicionarios/sources/cnv/sia/APAC_Nefrologia.DEF")
+    member = ROOT.joinpath("sources/cnv/sia/APAC_Nefrologia.DEF")
     lines = member.read_bytes().decode("latin-1").splitlines()
     for n in (line, line + 1):
         (binding,) = parse_def(lines[n - 1])

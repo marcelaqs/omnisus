@@ -15,7 +15,8 @@ como conferir um rótulo antes de usá-lo.
 | --- | --- |
 | Dicionário de uma base (colunas, tipos, códigos em `x-decode`, afirmações e evidências) | `src/omnisus/data/dicionarios/<base>.yaml` |
 | Documentos oficiais citados, com URL, SHA-256, tamanho e data | `src/omnisus/data/dicionarios/sources/registry.json` |
-| Tabelas CNV e DEF do TabWin de onde saem muitos rótulos | `src/omnisus/data/dicionarios/sources/cnv/` |
+| Tabelas CNV e DEF do TabWin de onde saem muitos rótulos | `sources/cnv/` |
+| `tb_cid.txt` do SIGTAP, que completa a `aux_cid10` | `sources/sigtap/` |
 | Auditorias das regras de idade, sexo e datas | [`evidence/`](https://github.com/raphaelfh/omnisus/tree/main/evidence) |
 
 Os arquivos vão dentro do pacote instalado: a biblioteca lê tudo offline.

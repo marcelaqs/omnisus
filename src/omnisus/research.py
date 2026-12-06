@@ -419,6 +419,8 @@ def _ftp_paragraph(
     dataset = str(row.get("dataset") or "(dataset desconhecido)")
     execucao = run_id or row.get("run_id") or "(run_id desconhecido)"
     titulo = _title(dataset) if row.get("dataset") else dataset
+    # A table without a dictionary (cnes_master) is named once, not "x (x)".
+    nome = dataset if titulo == dataset else f"{titulo} ({dataset})"
     files = row.get("sources") or []
     if len(files) > 1:
         arquivos = "; ".join(
@@ -429,9 +431,11 @@ def _ftp_paragraph(
     else:
         uri = row.get("source_uri")
         sha = row.get("source_sha256") or "(SHA-256 desconhecido)"
-        origem = f"arquivo {_filename(uri)} ({uri}), SHA-256 {sha}, acessado"
+        # A file whose origin is unknown is recorded by name only: no "(name)" after it.
+        onde = "" if uri == _filename(uri) else f" ({uri})"
+        origem = f"arquivo {_filename(uri)}{onde}, SHA-256 {sha}, acessado"
     return (
-        f"{titulo} ({dataset}), {origem} em {accessed_on} pelo DATASUS. "
+        f"{nome}, {origem} em {accessed_on} pelo DATASUS. "
         f"Importado com omnisus {__version__}, lake snapshot {snapshot_id}, "
         f"execução {execucao}."
     )

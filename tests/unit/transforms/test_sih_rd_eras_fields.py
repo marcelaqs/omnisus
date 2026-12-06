@@ -16,7 +16,6 @@ from __future__ import annotations
 import csv
 import re
 from collections import Counter
-from importlib.resources import files
 from pathlib import Path
 
 import polars as pl
@@ -70,8 +69,11 @@ def census(dataset: str) -> dict[str, set[tuple[str, int]]]:
 
 
 def declared(dataset: str) -> dict[str, str]:
+    """The type staging writes: a `date` field is staged as text, like a `string` (#12)."""
     return {
-        f["name"]: f["type"] for f in load_dicionario(dataset).fields if not is_library_field(f)
+        f["name"]: "string" if f["type"] == "date" else f["type"]
+        for f in load_dicionario(dataset).fields
+        if not is_library_field(f)
     }
 
 
@@ -155,7 +157,7 @@ def test_the_census_reads_ap_exactly_where_the_listing_has_no_rr():
 
 # CID-9 and CID-10 in one column. The 6-digit codes are not decomposed into CID-9 codes
 # here: the CID-9 tables RD.DEF names are not packaged.
-CNV = files("omnisus.data.dicionarios") / "sources" / "cnv"
+CNV = ROOT / "sources" / "cnv"
 ERA_PACKAGES = ["sih_199201_199712", "sih_199801_200307", "sih_200308_200712"]
 LEADING_ZERO = {
     "cid_morte": {"0I64": 6, "0I10": 3, "0B24": 2, "0D77": 1},

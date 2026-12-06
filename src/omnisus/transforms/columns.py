@@ -45,7 +45,8 @@ def check_columns(dataset: str, df: pl.DataFrame) -> pl.DataFrame:
     Answers "can I trust this column?" before an analysis: how much is empty,
     which published codes have no label, and whether dates parse and fall in a
     plausible range (impossible dates such as ``1899-12-30`` parse, so look at
-    ``date_min``). A value counts as empty when it is null or an empty string.
+    ``date_min`` and ``date_max``). A value counts as empty when it is null or an
+    empty string.
 
     Args:
         dataset: Dataset name, e.g. ``"sim_obitos"``; see ``sus.datasets()``.
@@ -60,7 +61,9 @@ def check_columns(dataset: str, df: pl.DataFrame) -> pl.DataFrame:
         ``example_code`` and ``example_label`` (the first filled value and its
         label); ``unlabelled_codes`` (list of filled codes the code map does not
         label) and ``unlabelled_rows``; ``pct_invalid_dates``, ``date_min`` and
-        ``date_max`` (``Date``) for date fields, ``None`` otherwise.
+        ``date_max`` (``Date``) for date fields, ``None`` otherwise. A column that is
+        already a ``Date``, as the DBF ``D`` fields of SINAN are, has the range and no
+        ``pct_invalid_dates``: there is no text left to convert.
 
     Raises:
         FileNotFoundError: ``dataset`` has no packaged dictionary.
@@ -93,7 +96,10 @@ def check_columns(dataset: str, df: pl.DataFrame) -> pl.DataFrame:
                     unlabelled_rows += count
         invalid = date_min = date_max = None
         pattern = DATE_FORMATS.get(field.get("x-format", "")) if field else None
-        if field and field.get("type") == "date" and pattern:
+        if df[column].dtype == pl.Date:
+            # A DBF D field: the reader already made the date, so no text can fail a format.
+            date_min, date_max = df[column].min(), df[column].max()
+        elif field and field.get("type") == "date" and pattern:
             # The same guard as analytical_projection: a non-strict pattern reads '1012023'.
             raw = filled.str.strip_chars()
             dates = raw.str.strptime(pl.Date, pattern, strict=False).set(

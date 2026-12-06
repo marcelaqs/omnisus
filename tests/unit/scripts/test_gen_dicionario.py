@@ -44,3 +44,25 @@ def test_fields_of_maps_every_dbf_type_the_generator_claims_to_know(
         {"name": "vl", "type": "number"},
         {"name": "dt", "type": "date"},
     ]
+
+
+def test_fields_of_stops_at_the_header_length_when_the_terminator_is_missing(
+    monkeypatch: pytest.MonkeyPatch, dbc_fixture
+) -> None:
+    """STRR2401 (FIXTURES.md) declares a 6,689-byte header whose last byte is 0x00, not
+    the 0x0D terminator (the CNES quirk `dbf_contract._ensure_dbf_terminator` patches),
+    so a reader that only looks for 0x0D walks past the 208 descriptors."""
+    from omnisus.sources.datasus_ftp import dbc
+
+    dbf = dbc.decompress_bytes(dbc_fixture("cnes_rr_2024_01_mini").read_bytes())
+    assert int.from_bytes(dbf[8:10], "little") == 6689 and dbf[6688] == 0x00
+    module = _load(monkeypatch)
+
+    fields = module.fields_of(dbf)
+
+    assert len(fields) == 208
+    assert (fields[0], fields[-1]) == (
+        {"name": "cnes", "type": "string"},
+        {"name": "nat_jur", "type": "string"},
+    )
+    assert sum(field["type"] == "integer" for field in fields) == 55

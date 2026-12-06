@@ -9,7 +9,7 @@ continua sendo a do descritor DBF, mais as colunas que a importação acrescenta
 Um campo com `x-decode` recebe uma claim `/field/codes` (`method: page-read`) cujas
 evidências são as `fontes` do bloco. Antes de escrever, o gerador confere que a união
 dos `codigos` das fontes é exatamente o conjunto de chaves de `x-decode` e que cada
-código de uma fonte com `membro` está no CNV empacotado, e nenhum campo do bloco está
+código de uma fonte com `membro` está no CNV de `sources/cnv/`, e nenhum campo do bloco está
 em `campos` de `sources/cnv/vinculos.json` (o CNV e o bloco nunca escrevem o mesmo
 campo). Um campo com claim `page-read` sem entrada no bloco faz o gerador parar: tirar
 um mapa do bloco não deixa o mapa antigo para trás. Uma entrada de `comum` que nenhum
@@ -49,7 +49,7 @@ def definition_for(
 ) -> dict[str, Any]:
     """The dictionary field an entry of the block describes, with its codes claim.
 
-    `membros` is the packaged-member table of `vinculos.json`, used to read a cited CNV.
+    `membros` is the member table of `vinculos.json`, used to read a cited CNV.
     """
     field = {k: v for k, v in entry.items() if k not in ("fontes", "nota")}
     decode = field.get("x-decode")

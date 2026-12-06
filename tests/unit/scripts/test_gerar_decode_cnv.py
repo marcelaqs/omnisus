@@ -18,7 +18,7 @@ from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
 from omnisus.transforms.cnv import DefBinding, cnv_map, parse_cnv, parse_def
 
 ROOT = Path(__file__).resolve().parents[3]
-CNV = ROOT / "src/omnisus/data/dicionarios/sources/cnv"
+CNV = ROOT / "sources/cnv"
 
 
 def _load(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
@@ -74,17 +74,13 @@ def test_every_hand_map_a_def_binds_is_generated_or_excused(monkeypatch):
 # Issues #7 (decision 4) and #137: every field RD2008.DEF and RJ2008.DEF bind to a CNV,
 # at any start column, has a map (`x-decode` or `campos`) or a reason in `sem_cnv`. Since
 # #6 gave the RJ cod_idade a map, no field is left out.
-# Issue #7: fields waiting for the choice of a member, with the values the fixtures
-# publish, which their reasons cite: the RR 2024-01 ones, and for gestor_cod of the RJ
-# the three RJ fixtures, whose 32 rows its reason counts. gestor_cod of the RD is
-# related to DBF/LIBGESTOR.DBF (a lookup, decision 6), not bound to a CNV, so it is not
-# here.
+# Issue #7: fields waiting for a member, with the values the fixtures publish, which
+# their reasons cite. Since nat_jur and cnaer took natjurc.cnv and CNAE.CNV in the RD and
+# the RJ (decisions 5 and 2), only gestor_cod of the RJ is left: the three RJ fixtures,
+# whose 32 rows its reason counts. gestor_cod of the RD is related to DBF/LIBGESTOR.DBF
+# (a lookup, decision 6), not bound to a CNV, so it is not here.
 _RJ_FIXTURES = ("sih_rj_rr_2024_01_mini", "sih_rj_sp_2022_03_excerpt", "sih_rj_sp_2022_07_excerpt")
 SIH_FIELDS_WAITING_FOR_A_MEMBER = {
-    ("sih_aih_reduzida", "nat_jur"): (("sih_rr_2024_01_mini",), {"1236", "1244", "2062"}),
-    ("sih_aih_reduzida", "cnaer"): (("sih_rr_2024_01_mini",), {"000"}),
-    ("sih_aih_rejeitada", "nat_jur"): (("sih_rj_rr_2024_01_mini",), {"1236", "1244"}),
-    ("sih_aih_rejeitada", "cnaer"): (("sih_rj_rr_2024_01_mini",), {"000"}),
     ("sih_aih_rejeitada", "gestor_cod"): (_RJ_FIXTURES, {""}),
 }
 # The wording of a `sem_cnv` reason; each formula is checked against the packaged DEF,
