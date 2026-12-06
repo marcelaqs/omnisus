@@ -5,8 +5,8 @@
 Every source is a file of ``SIM/CID10/TABELAS`` registered in
 ``sources/registry.json``, plus the TabWin members ``sources/cnv/sim/CBO2002.CNV`` and
 ``sources/cnv/sim/CID10-grup_d.cnv`` of the repository root. Two newer registered files
-fill what the TABELAS (CADMUN of 2011, CID10 of 2020) lack: the six municipalities CADMUN does not
-have, from ``tb_municip.dbf`` of the DATASUS territorial base, and every CID-10 code of
+fill what the TABELAS (CADMUN of 2011, CID10 of 2020) lack: ``NEW_MUNICIPALITIES``, from
+``tb_municip.dbf`` of the DATASUS territorial base, and every CID-10 code of
 ``tb_cid.txt`` of the SIGTAP that ``CID10.DBF`` does not have. Each download, and each
 TabWin member, must match its registered SHA-256, else the build stops. A CID-10 code
 that the SIM writes and neither table has enters with the description of a registered
@@ -63,7 +63,10 @@ Health, 1st revised edition, 2026 (registered, ``PROTOCOLOS``): Quadro 7 of the 
 2019 updates (p. 33 of the PDF) and Annex A (p. 104). Read by a person, not parsed: the
 build does not download the PDF (issue #151)."""
 NEW_MUNICIPALITIES = ("150475", "220672", "421265", "422000", "431454", "500627")
-"""Municipalities that CADMUN.DBF (2011) lacks and the SIM, SINASC and SIH code."""
+"""Municipalities that CADMUN.DBF (2011) lacks and the SIM, SINASC and SIH code. tb_municip.dbf
+has 74 codes that CADMUN lacks, 7 of them ATIVO: these six and 510183 Boa Esperança do Norte
+(MT), which ``br_municgestor.cnv`` of the SIH does not list
+(``evidence/2026-11-29-tb-municip-fora-do-cadmun/``). Issue #180 decides whether it enters."""
 # The DBF headers do not state these reliably (CID10 declares none); read from the text.
 ENCODING = {
     "TABUF.DBF": "ascii",
