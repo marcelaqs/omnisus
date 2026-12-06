@@ -142,7 +142,10 @@ Os dicionários dessas linhas partem do inventário físico do descritor DBF de 
   fantasia, e grava em `cnes_master` o arquivo, o SHA-256 e a competência. Quando ela mesma
   baixa o arquivo (`download_dir`), grava também a URL do servidor (`url`) e o `MDTM` do
   arquivo (`modificado_em`); um ZIP passado em `zip_path` tem origem desconhecida e fica sem
-  esses dois campos. `aux_cnes` expõe
+  esses dois campos. Cada carga também grava uma publicação de `cnes_master`, com a
+  competência como escopo, e `sus.cite` cita a base completa
+  ([Reprodutibilidade](../pesquisa/reprodutibilidade.md#como-citar)); os nomes da API não
+  têm arquivo nem SHA-256 e ficam fora da citação. `aux_cnes` expõe
   `nome` (fantasia ou razão), `nome_fantasia`, `razao_social`, `competencia_nome` e
   `fonte_nome`. O nome é o da competência do arquivo, não o do último mês do código no ST.
   Carregar um mês recente primeiro e meses antigos depois só preenche os códigos sem nome.

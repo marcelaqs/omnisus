@@ -637,7 +637,10 @@ def import_cnes_master(
     The CNES-ST DBF has no establishment names; this pulls them from
     ``apidadosabertos.saude.gov.br`` and joins them into the ``aux_cnes`` view. It
     is an idempotent upsert, not a publication: no ``run_id``, no ``policy``, no
-    manifest row. To finish an interrupted run, run it again.
+    manifest row, because an API answer has no file or SHA-256 to record, so
+    :func:`cite` does not name these names. To finish an interrupted run, run it again.
+    A publication of :func:`import_cnes_master_ftp` whose file no longer gives any name
+    (every one replaced or removed here) is retired in the same transaction.
 
     Only a pessoa jurídica gets a name: a code that ``cnes_estabelecimentos`` marks
     ``pf_pj = '3'`` in every imported month. A pessoa física (``'1'``, whose names are the
@@ -710,6 +713,14 @@ def import_cnes_master_ftp(
     one-request-per-code of :func:`import_cnes_master`. The result is joined into the
     ``aux_cnes`` view. Each row records the file, its SHA-256 and the competência the name
     reflects; a file downloaded here also records the server URL and its ``MDTM``.
+    Each load is also a publication of ``cnes_master`` in ``Lake.publications()``, so
+    :func:`cite` names the file: the competência's national scope, the server URL (or,
+    for ``zip_path``, only the file name), the SHA-256, the size and the ``MDTM``. Its
+    ``rows`` are the table's rows from that file. It is written whenever a name of the
+    file is in the table after the load, even when the load wrote none, so running the
+    same load again publishes a file loaded before publications existed. It replaces an
+    active publication of the same file, and a publication whose file no longer gives
+    any name is retired.
     Only a row with ``TP_PFPJ=3`` (pessoa jurídica) gives a name. A pessoa física
     (``TP_PFPJ=1``, whose names are the professional's), any other or empty value, a row
     whose nome fantasia or razão social holds a valid CPF and a row with no name at all

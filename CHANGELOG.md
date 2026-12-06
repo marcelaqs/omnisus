@@ -10,6 +10,21 @@
 
 ### API
 
+- `import_cnes_master_ftp` records each load as a publication of `cnes_master`: the
+  competência's national scope (`{"_source_ano":2023,"_source_mes":12}`), the server URL
+  (only the file name for a `zip_path`, whose origin is unknown), the SHA-256, the size
+  and the `MDTM`. `cite` now names the full CNES base the names in `aux_cnes` come from,
+  as `cnes_master, arquivo BASE_DE_DADOS_CNES_AAAAMM.ZIP (...)`; a dataset without a
+  dictionary is named once instead of `x (x)`, and a file known only by name gets no
+  `(name)` after it. A load replaces the active publication of the same file, and a
+  publication whose file no longer gives any name, after another file or
+  `import_cnes_master` replaced or removed them all, is retired. `import_cnes_master`
+  writes no publication: an API answer has no file or SHA-256. A lake whose
+  `cnes_master` was loaded before this change has no publication for it, and `cite`
+  leaves it out; running the same load again with the same file writes the publication
+  without changing a name, because it is written whenever a name of the file is in the
+  table, even when `only_missing` wrote none. A file downloaded again with other bytes
+  has another SHA-256 and publishes nothing until it gives a name (#160).
 - `check_columns` reports `date_min` and `date_max` for every column that is already a
   date, such as the DBF `D` fields of SINAN, with or without `x-format`; before, they had
   no date statistics, which is how the years 4602 to 4616 of `HANSBR26` passed unseen.

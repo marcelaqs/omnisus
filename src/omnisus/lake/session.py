@@ -145,14 +145,16 @@ class Session:
               then: a later write outside the manifest (``Lake.ingest`` or SQL) does
               not change it, so compare ``rows`` with the table to check the scope
               today. Every policy but ``append`` refuses a scope that is not managed.
-            - ``rows``: the rows this publication wrote.
+            - ``rows``: the rows this publication wrote; for ``cnes_master``, upserted
+              by code, the table's rows from the file when it was published.
             - ``run_id`` and ``batch_id``: the import run and the transaction batch.
             - ``published_at``: UTC time of the write, ISO 8601 text.
             - ``parser_version``: the parser identity ``skip_same`` compares.
             - ``release``: ``"final"`` or ``"prelim"`` from the file's directory, or
               ``None``.
             - ``source_uri`` and ``source_sha256``: the first file and the
-              publication's digest.
+              publication's digest. A ``cnes_master`` file the caller passed in has no
+              known origin: ``source_uri`` is only its name.
             - ``sources``: every file, in order, with ``ordinal``, ``source_uri``,
               ``source_sha256``, ``source_bytes`` and ``source_modified`` (size and
               server time are ``None`` when not recorded).

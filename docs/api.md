@@ -212,6 +212,9 @@ scope validation, source identity and replay policy to that write.
 publication within it in the same transaction; a yearly scope on a monthly
 table covers all its months. `import_ibge_populacao` and `import_cnes_master` do not
 take part in this manifest — see their docstrings for how each reconciles.
+`import_cnes_master_ftp` records each load as a publication of `cnes_master` (the
+competência's national scope, the file and its SHA-256), so `cite` names the full CNES
+base; the API rows of `import_cnes_master` have no file to record.
 
 `Lake.optimize(table)` merges adjacent files. `Lake.expire_snapshots` and
 `Lake.cleanup_files` take `older_than` as a timezone-aware datetime and default

@@ -31,6 +31,8 @@ import structlog
 
 from omnisus._loop import run_sync
 from omnisus.lake import Lake
+from omnisus.lake.publication import MANIFEST
+from omnisus.lake.sql import qualified
 
 logger = structlog.get_logger(__name__)
 
@@ -211,6 +213,20 @@ def _delete_cpf_names(lake: Lake) -> int:
     return _delete_master_codes(lake, codes)
 
 
+def _retire_unused_publications(lake: Lake) -> None:
+    """Retire every active ``cnes_master`` publication whose file no longer gives a row
+    (no row carries its SHA-256). A name the API or another file
+    replaced, or a removal, can leave a file with none, and ``cite`` names only files the
+    names come from."""
+    if MANIFEST not in lake.tables():
+        return
+    lake.connect().execute(
+        f"UPDATE {qualified(lake.alias, MANIFEST)} SET active = false "
+        "WHERE dataset = 'cnes_master' AND active AND source_sha256 NOT IN "
+        f"(SELECT sha256 FROM {lake.alias}.cnes_master WHERE sha256 IS NOT NULL)"
+    )
+
+
 def _ensure_master_table(lake: Lake) -> None:
     """Create ``cnes_master`` if it doesn't exist yet (idempotent)."""
     lake.connect().execute(
@@ -339,6 +355,7 @@ def import_cnes_master(
             removed = _delete_master_codes(lake, not_pessoa_juridica)
             removed_cpf = _delete_cpf_names(lake)
             _upsert_master(lake, records)
+            _retire_unused_publications(lake)
             lake.ensure_aux_cnes_view()
         if removed or removed_cpf:
             logger.info(
