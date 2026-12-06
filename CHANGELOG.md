@@ -10,6 +10,15 @@
 
 ### API
 
+- `contract()` and `omnisus contract` export, as one JSON document, what a reader of the
+  lake outside Python needed from Python calls: every product with its
+  `describe_datasets()` row and `describe_dataset()` dictionary, the SQL of
+  `analytical_projection` for validated sources, the `reference_join_sql` of every field
+  that declares a vocabulary and the `municipality_join_key_sql` template. It carries
+  `contract_version` 1.0.0, the package version and `content_sha256`, the SHA-256 of its
+  content, and validates against `docs/dicionario/schemas/contract.schema.json`. The
+  projection SQL assumes no date input is `DATE`; the committed fixtures of the ten
+  datasets with rules agree (#250).
 - Behaviour change: a local lake opened from a copy of its folder at another path now
   raises `StorageMismatchError`, a subclass of `CatalogAttachError` exported as
   `omnisus.StorageMismatchError`, from `LakeReader`, `load` and `read`. Before, the

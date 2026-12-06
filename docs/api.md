@@ -261,6 +261,38 @@ which year that is, before importing.
 ::: omnisus.ESTIMATE_UNAVAILABLE_YEARS
 ::: omnisus.latest_estimate_edition
 
+## Readers outside Python
+
+A program in another language that reads the lake through DuckDB needs what the calls
+above return. `contract()` puts them in one JSON document, offline: every product with
+its `describe_datasets()` row, its `describe_dataset()` dictionary, the SQL of its
+`analytical_projection` for validated sources, the `reference_join_sql` of each field
+that declares a vocabulary, and the `municipality_join_key_sql` template.
+`omnisus contract` prints the same document as one line of UTF-8 JSON with sorted keys,
+so two runs of one version print the same bytes:
+
+```bash
+omnisus contract > omnisus-contract.json
+```
+
+The document validates against
+[contract.schema.json](dicionario/schemas/contract.schema.json). `contract_version`
+names its shape; `content_sha256` changes only when the content does. Three things stay
+with the reader:
+
+- **Validated sources.** The projection SQL is for a relation whose every source is in
+  the dictionary's `analytics.validated_sources`, by scope, release and SHA-256
+  ([ADR 0003](decisions/0003-harmonised-categories-only-for-validated-sources.md)).
+  Compare them with the publications of the snapshot you read.
+- **Types.** The SQL assumes every column in `inputs` is present and no date input
+  (`analytics.dates`) is `DATE` in `DESCRIBE`; the other inputs are cast to text, so
+  their type does not matter. For any other relation, call `analytical_projection`.
+- **Snapshots.** `reference_joins` read the vocabulary at the attach's snapshot. To pin
+  it, attach the lake at that snapshot, or put `AT (VERSION => N)` after the join's
+  `AS "ref_<field>"`, as `reference_join_sql(..., snapshot_id=N)` does.
+
+::: omnisus.contract
+
 ## Errors
 
 A `WriterBusyError` means another handle already has the lake open for writing. Inside

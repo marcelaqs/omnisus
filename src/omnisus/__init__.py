@@ -11,6 +11,7 @@ import polars as pl
 
 from omnisus._loop import run_sync
 from omnisus._version import __version__
+from omnisus.contract import contract
 from omnisus.lake import (
     CatalogAttachError,
     CommitOutcomeUnknown,
@@ -873,6 +874,7 @@ __all__ = [
     "check_columns",
     "citation_from_publications",
     "cite",
+    "contract",
     "datasets",
     "describe_dataset",
     "describe_datasets",
