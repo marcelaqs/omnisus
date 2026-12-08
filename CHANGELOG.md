@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2
 
@@ -165,6 +165,8 @@
 
 ### Packaging
 
+- `omnisus` requires `omnisus-dbf>=0.2.2,<0.3` (it was `>=0.2.0`) on the platforms with a
+  native wheel, so an install or upgrade brings the reader of D fields described above.
 - The TabWin DEF, CNV and DBF members and `vinculos.json` move from
   `src/omnisus/data/dicionarios/sources/cnv/` to `sources/cnv/` at the repository root,
   out of the wheel and the sdist: no module of the library reads them, and each map they

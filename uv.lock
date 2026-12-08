@@ -1703,7 +1703,7 @@ requires-dist = [
     { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.7.7" },
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'docs'", specifier = ">=1.0.6" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=2.3.1" },
-    { name = "omnisus-dbf", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or sys_platform == 'darwin'", specifier = ">=0.2.0,<0.3" },
+    { name = "omnisus-dbf", marker = "(platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or sys_platform == 'darwin'", specifier = ">=0.2.2,<0.3" },
     { name = "polars", specifier = ">=1.44.2,<3.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.6.2" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'postgres'", specifier = ">=3.3.5" },
@@ -1730,17 +1730,17 @@ provides-extras = ["colab", "dev", "docs", "notebooks", "postgres"]
 
 [[package]]
 name = "omnisus-dbf"
-version = "0.2.1"
+version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyarrow" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/50/8c31174ad9fc916ab2d268ac5e0a13d38f3abe5c32ef689b61877137b711/omnisus_dbf-0.2.1.tar.gz", hash = "sha256:c41b9b1e29f8d94c535ea65d1a206e93d441d0b6d247f58b894e02c59a39b556", size = 26605, upload-time = "2026-10-02T19:49:45.151Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/81/c5/f2134372e49d286349ebeb6506e407fb87be01657f0d03dca597df005741/omnisus_dbf-0.2.2.tar.gz", hash = "sha256:4d0af4f47a7fdf42f557ce223e09d3939d4cb37f1170312067435956627ede0f", size = 28447, upload-time = "2026-12-06T23:50:33.558Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8b/95/1b4df88a736eaf5297b67fe0e79795b03b8c6db2e159c2d36480cfd1ae9c/omnisus_dbf-0.2.1-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:a580b6711f15788fffa7b41bde68ffba6e7d424b95332e62a3aa7440ec5aea26", size = 369526, upload-time = "2026-10-02T19:49:39.05Z" },
-    { url = "https://files.pythonhosted.org/packages/df/2d/13fbc367e0a29ad3ccd2820e2d34066430c03032d2c3d814bc136b38d0d3/omnisus_dbf-0.2.1-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:399ed515b00b0ae99a398242cdbda27afb9c1ca971e576011d7383ddd477f7f3", size = 358041, upload-time = "2026-10-02T19:49:40.552Z" },
-    { url = "https://files.pythonhosted.org/packages/99/fb/409892a99f81b96bf6893ba73bd28117b1271081ef771c50aea4dd310077/omnisus_dbf-0.2.1-cp312-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:562b9bd379fd574d27b077a3014d0b5de41008b83cf580ec4526b478e34630bb", size = 403238, upload-time = "2026-10-02T19:49:42.183Z" },
-    { url = "https://files.pythonhosted.org/packages/29/cd/670efb85d186e534996f4e13801b6c3f9559bbbba1ef3e1d3b1274694e8b/omnisus_dbf-0.2.1-cp312-abi3-win_amd64.whl", hash = "sha256:4f220efc896b4bd1a662eeb3e05b3067d66214bd15680f762e499734e12abe23", size = 267976, upload-time = "2026-10-02T19:49:43.642Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/05/61b9f3c783f76b7ab7d8b6b4685c5c81f135e6c698183d3b5a2d014764ae/omnisus_dbf-0.2.2-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:7f67a314d10221945b9ba91e2c38292225a8342d05e0a7fe629f4f155431b731", size = 378150, upload-time = "2026-12-06T23:50:28.678Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/42/0b96f487b69e65111157a0a54b1330253446a55a292959d59beb000c50fe/omnisus_dbf-0.2.2-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:a5c22d08973671dc33d8cf447a67aeb8151fbc0477bf694c603e4e6b1a67c095", size = 368316, upload-time = "2026-12-06T23:50:29.955Z" },
+    { url = "https://files.pythonhosted.org/packages/03/6d/2c90ec4afa7855adadf3e717629f069ba80b3effdade31e8e4045841aa35/omnisus_dbf-0.2.2-cp312-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:e0697143c57af88f2d77d202ad9bc5dec28e621b8c6a0726cb7853d766985e61", size = 410730, upload-time = "2026-12-06T23:50:31.321Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/c0/1658df16269e18e3925388baf50d031848161c383a315e67c569f0c9b459/omnisus_dbf-0.2.2-cp312-abi3-win_amd64.whl", hash = "sha256:2987b406b23c153280aa80035e995aa27ccf9d7a936ba572cced8ab14aa15557", size = 275776, upload-time = "2026-12-06T23:50:32.492Z" },
 ]
 
 [[package]]
