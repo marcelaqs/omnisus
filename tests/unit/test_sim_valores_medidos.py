@@ -158,6 +158,40 @@ def test_the_three_do_documents_are_registered_with_their_origin() -> None:
     assert all(sources[i]["category"] == "SIM" for i in (DO_9801, DO_1208, MANUAL_DO_2011))
 
 
+CID9_DOCS = "sim-cid9-docs-f12880f8aae5"
+ESTRUTURA_DADOS_ABERTOS = "sim-estrutura-ed92a702800e"
+ZERO_IN_DORR2002 = sorted(
+    n for n, extra in NOT_IN_THE_MAP.items() if extra.get("0") and n not in {"esc", "escmae"}
+)
+
+
+@pytest.mark.parametrize("name", ZERO_IN_DORR2002)
+def test_the_0_of_2002_points_at_the_ignorado_of_the_cid9_system_as_a_hypothesis(name) -> None:
+    """MORT98.HLP, the help of the 1979-1998 files, gives "0 ou 9: Ignorado" for coded fields."""
+    text = _issue(name, "valores-fora-do-mapa")
+    assert CID9_DOCS in text and "0 ou 9: Ignorado" in text and "hipótese" in text
+
+
+def test_the_0_of_1999_in_esc_points_at_instrucao_of_the_cid9_system() -> None:
+    text = _issue("esc", "valores-fora-do-mapa")
+    assert CID9_DOCS in text and "INSTRUCAO" in text
+
+
+def test_the_7_and_8_of_gestacao_point_at_the_coding_of_1995() -> None:
+    """SEMANGEST from 1995: 7 = 37 a 41 semanas, 8 = 42 semanas e mais (two documents agree)."""
+    text = _issue("gestacao", "valores-fora-do-mapa")
+    assert CID9_DOCS in text and f"{ESTRUTURA_DADOS_ABERTOS}, p. 5" in text
+    assert "7 = 37 a 41 semanas" in text and "8 = 42 semanas e mais" in text and "hipótese" in text
+
+
+def test_the_cid9_docs_and_the_open_data_structure_are_registered() -> None:
+    sources = {s["id"]: s for s in sources_registry()["sources"]}
+    docs, estrutura = sources[CID9_DOCS], sources[ESTRUTURA_DADOS_ABERTOS]
+    assert docs["url"].endswith("/SIM/CID9/DOCS/Docs-Tabs-CID9.zip") and docs["bytes"] == 746_737
+    assert "MORT98.HLP" in docs["title"]
+    assert estrutura["url"].startswith("https://diaad.s3.") and estrutura["bytes"] == 577_864
+
+
 def test_tppos_is_never_the_1_or_2_of_the_document() -> None:
     assert set(_counts("value")["tppos"]) == {"", "N", "S"}
     assert CITATION in _issue("tppos", "tppos-codigos-divergem-do-pdf")

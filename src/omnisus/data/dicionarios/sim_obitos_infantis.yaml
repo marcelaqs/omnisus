@@ -571,9 +571,11 @@ schema:
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 19 só 1 a 5 e 9, e
           o da versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39 do PDF) também. O ''0'' de 2009 a 2014
           pode vir do nível ''0 – Sem escolaridade'' da DO nova, que o arquivo grava em esc2010 (sim-manual-74dd9dff7d89,
-          p. 18); é hipótese, porque o manual não trata do campo antigo. Os valores ficam como publicados
-          e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com
-          o formulário da DO).'
+          p. 18); é hipótese, porque o manual não trata do campo antigo. O ''0'' de 1999 pode seguir a convenção
+          do sistema anterior, da CID-9, em que INSTRUCAO tinha ''0 ou 9: Ignorado'' (MORT98.HLP do sim-cid9-docs-f12880f8aae5;
+          sim-estrutura-ed92a702800e, p. 3); é hipótese. Os valores ficam como publicados e sem rótulo;
+          nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
+          da DO).'
   - name: esc2010
     type: string
     label: Escolaridade (2010)
@@ -1211,9 +1213,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 38 só 1, 2, 3 e 9.
-          O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e
-          sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com
-          o formulário da DO).'
+          O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0
+          valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou
+          9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese.
+          Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão
+          de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: semagestac
     type: integer
     label: Semanas de gestação
@@ -1293,9 +1297,16 @@ schema:
           2005 (sim-anterior-13cabba0b9a1, p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 9).
           O formulário da DO em uso no período, versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do
           PDF), traz no campo 37 só 1 a 6 e 9, e o da versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39
-          do PDF) também. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como
-          publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09,
-          com o formulário da DO).'
+          do PDF) também. O campo entra no arquivo em 1996 (sim-estrutura-ed92a702800e, p. 3). Nos arquivos
+          anteriores, da CID-9, SEMANGEST tinha a partir de 1995 outra codificação, com 7 = 37 a 41 semanas
+          e 8 = 42 semanas e mais (MORT98.HLP do sim-cid9-docs-f12880f8aae5; sim-estrutura-ed92a702800e,
+          p. 5). O ''7'' e o ''8'' de 1996 a 2000 podem ser essa codificação levada aos primeiros anos da
+          CID-10; é hipótese, e o ''8'' soma 3.214 registros, muito para 42 semanas e mais. O ''0'' de 2002
+          vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia Ignorado:
+          a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: parto
     type: string
     label: Tipo de parto
@@ -1346,9 +1357,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 39 só 1, 2 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: obitoparto
     type: string
     label: Morte em relação ao parto
@@ -1524,9 +1537,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 43 só 1, 2 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: obitopuerp
     type: string
     label: Óbito no puerpério
@@ -1629,9 +1644,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 45 só 1, 2 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: exame
     type: string
     label: Exame
@@ -1682,9 +1699,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 46 só 1, 2 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: cirurgia
     type: string
     label: Cirurgia
@@ -1735,9 +1754,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 47 só 1, 2 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: necropsia
     type: string
     label: Necropsia
@@ -1788,9 +1809,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 48 só 1, 2 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: linhaa
     type: string
     label: Causa — Linha A
@@ -2026,9 +2049,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 56 só 1 a 4 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: acidtrab
     type: string
     label: Acidente de trabalho
@@ -2080,9 +2105,11 @@ schema:
           do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1, p. 3 e 7) e o Estrutura
           do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período, versão 09/98-01 (sim-manual-3ce919884f5f,
           p. 38 e 39 do PDF), traz no campo 57 só 1, 2 e 9, e o da versão 12/08 (sim-manual-308b6fa78dc0,
-          p. 38 e 39 do PDF) também. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores
-          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
-          em 2026-12-09, com o formulário da DO).'
+          p. 38 e 39 do PDF) também. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema
+          anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: fonte
     type: string
     label: Fonte da informação
@@ -2138,9 +2165,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 58 só 1 a 4 e 9. O
-          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem
-          rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia
+          Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: numerolote
     type: string
     label: Número do lote
@@ -2426,9 +2455,11 @@ schema:
           lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
           p. 4 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período,
           versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF), traz no campo 52 só 1 a 5. O ''0''
-          de 2002 vem do DORR2002, que o grava em 12 campos. Os valores ficam como publicados e sem rótulo;
-          nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
-          da DO).'
+          de 2002 vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia Ignorado:
+          a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: stcodifica
     type: string
     label: Status codificação

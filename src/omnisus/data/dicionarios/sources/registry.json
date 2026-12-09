@@ -705,6 +705,34 @@
       "last_checked_on": "2026-12-09"
     },
     {
+      "id": "sim-cid9-docs-f12880f8aae5",
+      "category": "SIM",
+      "title": "Docs-Tabs-CID9.zip (DOCS/MORT98.HLP, ajuda dos arquivos de mortalidade de 1979 a 1998; DOCS/INTRO.pdf; DOCS/MTAB16M.pdf; TABELAS/)",
+      "publisher": "Ministério da Saúde / DATASUS",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/DOCS/Docs-Tabs-CID9.zip",
+      "sha256": "f12880f8aae557609ac865d16c4918e032960b130a3fc0a7250d4f94f89cc77e",
+      "bytes": 746737,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "id": "sim-estrutura-ed92a702800e",
+      "category": "SIM",
+      "title": "Mortalidade_Geral - Estrutura.pdf — Estrutura do SIM com o ano inicial e as alterações de cada campo, de 1979 em diante (Portal de Dados Abertos do SUS)",
+      "publisher": "Ministério da Saúde / SVS / DASNT / CGIAE",
+      "authority": "official",
+      "url": "https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral+-+Estrutura.pdf",
+      "sha256": "ed92a702800e860e2dc6b89dcb94d6f00ae29f9dd0d1404c6ce34cf8965f7214",
+      "bytes": 577864,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
       "id": "sinasc-5956ea4d8e89",
       "category": "SINASC",
       "title": "Declaração de Nascido Vivo: manual de instruções para preenchimento, 4ª edição (2022)",

@@ -20,6 +20,13 @@
   documento necessário e importante" in its 2006 edition (form 09/98-01; the copy is the one
   the SVO of USP hosts) and its 2009 edition (form 12/08; copy hosted by SES-DF), and the
   "Manual de Instruções para o Preenchimento da Declaração de Óbito" of 2011.
+- `sources/registry.json` also registers `SIM/CID9/DOCS/Docs-Tabs-CID9.zip`, whose
+  `MORT98.HLP` describes the files of 1979 to 1998, and `Mortalidade_Geral - Estrutura.pdf`
+  of the open data portal, which gives the year each field entered the file. The issue
+  `valores-fora-do-mapa` cites them for two hypotheses, kept as such: the `0` of DORR2002
+  (12 fields) and of `esc` in 1999 may follow the "0 ou 9: Ignorado" of the CID-9 system,
+  and the `7` and `8` of `gestacao` from 1996 to 2000 may be the coding `SEMANGEST` had
+  from 1995 (7 = 37 a 41 semanas, 8 = 42 semanas e mais).
   - D4: `versaosist` stays without a map and declares the open issue
     `versao-cnv-nao-cobre-os-arquivos`: `VERSAO.CNV` goes from 1.8.02 to 3.2.01, and the
     five SIM fixtures of 2022 and 2023 write 3.2.30 in 95% or more of their rows.
