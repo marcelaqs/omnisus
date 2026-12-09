@@ -164,6 +164,30 @@ def test_the_three_do_documents_are_registered_with_their_origin() -> None:
     assert all(sources[i]["category"] == "SIM" for i in (DO_9801, DO_1208, MANUAL_DO_2011))
 
 
+COPIES = Path(__file__).resolve().parents[2] / "evidence/2026-12-09-sim-copias-do/comparacoes.csv"
+
+
+def test_copies_kept_since_2014_and_2017_agree_with_the_registered_documents() -> None:
+    """marcelaqs's own copies of the DO documents, kept since 2014 and 2017 (#309).
+
+    The 2011 manual of 2014 is the registered file byte for byte; the 2009 edition saved in
+    2017 has the text of the SES-DF copy word for word; the 40-page export of 2009 she kept
+    since 2014 differs in the presentation, which another official signs, and in the order
+    pdftotext reads two filled-in examples; the form is the same.
+    """
+    sources = {s["id"]: s for s in sources_registry()["sources"]}
+    with COPIES.open(encoding="utf-8") as handle:
+        rows = {row["copy"]: row for row in csv.DictReader(handle)}
+    registered = {sources[DO_1208]["sha256"], sources[MANUAL_DO_2011]["sha256"]}
+    assert {row["reference_sha256"] for row in rows.values()} == registered
+    manual = rows["Manual_Instr_Preench_DO_2011_jan.pdf (2014)"]
+    assert manual["copy_sha256"] == manual["reference_sha256"]
+    web = rows["Declaracao-de-Obito-WEB.pdf (2017)"]
+    assert web["copy_sha256"] != web["reference_sha256"] and web["differing_words"] == "0"
+    export = rows["MANUAL declaracao_de_obito_final.pdf (2014)"]
+    assert export["copy_pages"] == "40" and 0 < int(export["differing_words"]) < 100
+
+
 CID9_DOCS = "sim-cid9-docs-f12880f8aae5"
 ESTRUTURA_DADOS_ABERTOS = "sim-estrutura-ed92a702800e"
 ZERO_IN_DORR2002 = sorted(

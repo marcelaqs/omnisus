@@ -20,6 +20,8 @@
   documento necessário e importante" in its 2006 edition (form 09/98-01; the copy is the one
   the SVO of USP hosts) and its 2009 edition (form 12/08; copy hosted by SES-DF), and the
   "Manual de Instruções para o Preenchimento da Declaração de Óbito" of 2011.
+  `evidence/2026-12-09-sim-copias-do/` compares them with copies the reviewer kept since
+  2014 and 2017: the 2011 manual is the same file, and the 2009 edition has the same text.
 - `sources/registry.json` also registers `SIM/CID9/DOCS/Docs-Tabs-CID9.zip`, whose
   `MORT98.HLP` describes the files of 1979 to 1998, and `Mortalidade_Geral - Estrutura.pdf`
   of the open data portal, which gives the year each field entered the file. The issue

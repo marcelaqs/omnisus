@@ -1,0 +1,4 @@
+copy,copy_sha256,copy_bytes,copy_pages,copy_created,copy_modified,reference_sha256,reference_bytes,reference_pages,reference_modified,differing_words
+Manual_Instr_Preench_DO_2011_jan.pdf (2014),74dd9dff7d8989c858c996af755ca665b7095c64fc3efa6f82a0414c4df88906,3065868,55,Wed Jan 26 18:39:19 2011 -02,,74dd9dff7d8989c858c996af755ca665b7095c64fc3efa6f82a0414c4df88906,3065868,55,,0
+Declaracao-de-Obito-WEB.pdf (2017),ea8ee27562befe9c46420517c7cd70ed1431e67ee744671ac52d6b1da159cf30,1191195,42,Fri Aug 14 17:35:46 2009 -03,Wed Oct 18 14:12:11 2017 -02,308b6fa78dc05f12913248e33f12d844d9c5629d2ff621ccc5eb0d95050797bf,1191348,42,Fri Aug 14 17:38:50 2009 -03,0
+MANUAL declaracao_de_obito_final.pdf (2014),8025a4695c462a50ea369e5ed435419ee5073eafbb26f8d9bc7b2fad44be2cf7,1116426,40,Thu Aug 13 11:45:52 2009 -03,Fri Aug 14 17:11:50 2009 -03,308b6fa78dc05f12913248e33f12d844d9c5629d2ff621ccc5eb0d95050797bf,1191348,42,Fri Aug 14 17:38:50 2009 -03,55
