@@ -112,7 +112,8 @@ def test_a_reviewer_closes_the_conflict_between_the_cnv_and_the_document(name) -
     field = _field("sim_obitos", name)
     (claim,) = [c for c in field["x-metadata"]["claims"] if c["target"] == "/field/codes"]
     assert (claim["status"], claim["method"]) == ("verified_in_source", "cnv-parse")
-    issues = field["x-metadata"]["issues"]
+    # `valores-fora-do-mapa` is another question, about values the map lacks (D11 of #309).
+    issues = [i for i in field["x-metadata"]["issues"] if i["id"] != "valores-fora-do-mapa"]
     assert issues and all(i["status"] == "resolved" for i in issues)
     assert all("marcelaqs" in i["description"] for i in issues)
 
