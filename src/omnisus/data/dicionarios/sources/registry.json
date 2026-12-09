@@ -159,6 +159,34 @@
       "last_checked_on": "2026-11-30"
     },
     {
+      "id": "sim-boletim-35c075c45afc",
+      "category": "SIM",
+      "title": "Boletim do Centro Brasileiro de Classificação de Doenças, vol. 28, janeiro-dezembro de 2010, nº único: atualizações da CID-10 com data de início de vigência (pp. 9 e 10 do PDF, digitalizado)",
+      "publisher": "Centro Colaborador da OMS para a Família de Classificações Internacionais em Português (CBCD) / Faculdade de Saúde Pública da USP / Ministério da Saúde",
+      "authority": "official",
+      "url": "https://svs.aids.gov.br/download/SIM/70_VOL_28_JANEIRO_DEZEMBRO_2010_N_UNICO.pdf",
+      "sha256": "35c075c45afc204c28c37636d98b13685b984122e5d2f45c41a616a59457b5ea",
+      "bytes": 1489951,
+      "edition": "vol. 28, 2010",
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "id": "sim-protocolos-dd5f24aa3e64",
+      "category": "SIM",
+      "title": "Protocolos de codificações especiais em mortalidade, 1ª edição (2013): O98.7 a partir de 2013 (p. 13 do PDF) e Anexos 2 e 4 (pp. 58 e 60 do PDF)",
+      "publisher": "Ministério da Saúde / SVS / Coordenação Geral de Informação e Análise Epidemiológica",
+      "authority": "official",
+      "url": "https://svs.aids.gov.br/daent/cgiae/coesv/sistemas-informacao/sim/documentacao/protocolos-codificacoes-especiais-mortalidade.pdf",
+      "sha256": "dd5f24aa3e649fda1a91738f52eb442a62e9cbecd13a6615919f6bbc0132d5fa",
+      "bytes": 537472,
+      "edition": "1ª edição, 2013",
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
       "id": "sim-1d8f5ac2aaa5",
       "category": "SIM",
       "title": "Protocolos de codificações especiais em mortalidade: materna, perinatal, neoplasias, causas externas, complicação de assistência médica e cirúrgica, códigos U e notas específicas, 1ª edição revisada",

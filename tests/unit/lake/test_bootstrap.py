@@ -41,7 +41,9 @@ def test_bootstrap_loads_the_five_vocabularies(lake: Lake) -> None:
     assert set(lake.tables()) >= TABLES
     counts = {t: one(lake, f"SELECT count(*) FROM lake.{t}")[0] for t in sorted(TABLES)}
     assert counts == {
-        "aux_cid10": 14257 + 25 + 1,  # CID10.DBF, tb_cid.txt, O987 (#151)
+        "aux_cid10": 14257
+        + 25
+        + 14,  # CID10.DBF, tb_cid.txt, O987 and 13 of the Boletim 28 (#151)
         "aux_municipios": 5652 + 6,
         "aux_ocupacoes": 2458 + 3564,
         "aux_paises": 264,
@@ -149,8 +151,8 @@ def test_situacao_stays_within_the_dictionary_enum(lake: Lake) -> None:
 def test_cid10_gains_the_codes_sigtap_lists(lake: Lake) -> None:
     """tb_cid of the SIGTAP (202610) has 25 codes CID10.DBF (2020) lacks, all of them in
     the table. N181 and O987 are in neither file: O987 comes from the Protocolos de
-    codificações especiais em mortalidade (2026); N181 has no registered document and
-    stays out (#151)."""
+    codificações especiais em mortalidade (2026), N181 from the Boletim 28 of the CBCD
+    (2010, p. 9), with 12 other codes of the 2010 update the SIM writes (#151)."""
     assert lake.connect().execute(
         "SELECT codigo, descricao, capitulo, bloco FROM lake.aux_cid10 WHERE codigo IN "
         "('A97', 'C824', 'N185', 'P354', 'U099', 'U10', 'W469') ORDER BY codigo"
@@ -175,8 +177,9 @@ def test_cid10_gains_the_codes_sigtap_lists(lake: Lake) -> None:
         ("W469", "Contato com agulha hipodérmica - local não especificado", 20, "W20-W49"),
     ]
     assert lake.connect().execute(
-        "SELECT codigo, capitulo, bloco FROM lake.aux_cid10 WHERE codigo IN ('N181', 'O987')"
-    ).fetchall() == [("O987", 15, "O94-O99")]
+        "SELECT codigo, capitulo, bloco FROM lake.aux_cid10 WHERE codigo IN ('N181', 'O987') "
+        "ORDER BY codigo"
+    ).fetchall() == [("N181", 14, "N17-N19"), ("O987", 15, "O94-O99")]
 
 
 def test_occupations_keep_both_schemes(lake: Lake) -> None:

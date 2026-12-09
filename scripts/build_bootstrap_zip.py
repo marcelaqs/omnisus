@@ -14,7 +14,7 @@ the old name then answers 550 (#162). Each download must match its registered SH
 and each member of ``sources/`` the SHA-256 of ``vinculos.json`` or ``membros.json``,
 else the build stops. A CID-10 code
 that the SIM writes and neither table has enters with the description of a registered
-document, read by a person (``CID10_FROM_PROTOCOLOS``). The zip carries
+document, read by a person (``CID10_FROM_DOCUMENTS``). The zip carries
 one Parquet file per table and ``manifest.json`` (table -> rows and sources).
 
 ``main`` downloads the other sources from the server; :func:`assemble` builds the zip from sources
@@ -51,18 +51,63 @@ PROTOCOLOS = (
     "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/"
     "doencas-cronicas-nao-transmissiveis-dcnt/protocolos-de-codificacoes-especiais-em-mortalidade.pdf"
 )
-CID10_FROM_PROTOCOLOS = (
+BOLETIM_28 = "https://svs.aids.gov.br/download/SIM/70_VOL_28_JANEIRO_DEZEMBRO_2010_N_UNICO.pdf"
+CID10_FROM_DOCUMENTS = (
     (
         "O987",
         "Doença causada pelo vírus da imunodeficiência humana [HIV] complicando a gravidez, "
         "o parto e o puerpério",
+        PROTOCOLOS,
     ),
+    ("L890", "Úlcera de decúbito e área de pressão, estadio I", BOLETIM_28),
+    ("L899", "Úlcera de decúbito e área de pressão, não especificada", BOLETIM_28),
+    ("N181", "Doença renal crônica, estadio 1", BOLETIM_28),
+    ("O142", "Síndrome HELLP", BOLETIM_28),
+    (
+        "O969",
+        "Morte materna que ocorre depois de 42 dias, mas antes de um ano, devida a causa "
+        "obstétrica não especificada",
+        BOLETIM_28,
+    ),
+    ("O970", "Morte materna por seqüelas de causa obstétrica direta", BOLETIM_28),
+    ("R263", "Imobilidade", BOLETIM_28),
+    ("R572", "Choque séptico", BOLETIM_28),
+    (
+        "R650",
+        "Síndrome de resposta inflamatória sistêmica de origem infecciosa sem "
+        "insuficiência orgânica",
+        BOLETIM_28,
+    ),
+    (
+        "R651",
+        "Síndrome de resposta inflamatória sistêmica de origem infecciosa com "
+        "insuficiência orgânica",
+        BOLETIM_28,
+    ),
+    (
+        "R652",
+        "Síndrome de resposta inflamatória sistêmica de origem não infecciosa sem "
+        "insuficiência orgânica",
+        BOLETIM_28,
+    ),
+    (
+        "R653",
+        "Síndrome de resposta inflamatória sistêmica de origem não infecciosa com "
+        "insuficiência orgânica",
+        BOLETIM_28,
+    ),
+    ("R659", "Síndrome de resposta inflamatória sistêmica, não especificada", BOLETIM_28),
 )
 """CID-10 codes the SIM writes that neither CID10.DBF (2020) nor tb_cid.txt has, with the
-description of the Protocolos de codificações especiais em mortalidade of the Ministry of
-Health, 1st revised edition, 2026 (registered, ``PROTOCOLOS``): Quadro 7 of the CID-10
-2019 updates (p. 33 of the PDF) and Annex A (p. 104). Read by a person, not parsed: the
-build does not download the PDF (issue #151)."""
+description of a registered document and its URL, read by a person, not parsed: the build
+does not download the documents (issue #151). O987: the Protocolos de codificações
+especiais em mortalidade of the Ministry of Health, 1st revised edition, 2026
+(``PROTOCOLOS``), Quadro 7 of the CID-10 2019 updates (p. 33 of the PDF) and Annex A
+(p. 104). The others: the Boletim of the CBCD, vol. 28, 2010 (``BOLETIM_28``), which lists
+the CID-10 update in force from January 2009 and 2010, titles as printed: L890, L899 and
+N181 on p. 9, O142, O969, O970, R263 and R572 on p. 10, R650 to R659 on p. 11. Only the
+codes of that update that the SIM files hold enter
+(``evidence/2026-12-09-cid10-codigos-de-2010/``)."""
 NEW_MUNICIPALITIES = ("150475", "220672", "421265", "422000", "431454", "500627")
 """Municipalities that CADMUN.DBF (2011) lacks and the SIM, SINASC and SIH code. tb_municip.dbf
 has 74 codes that CADMUN lacks, 7 of them ATIVO: these six and 510183 Boa Esperança do Norte
@@ -132,13 +177,13 @@ def sigtap_cid10(layout: list[str], lines: list[str], have: set[str]) -> list[tu
     return [(c, d) for c, d in codes.items() if c not in have]
 
 
-def protocolos_cid10(have: set[str]) -> list[tuple[str, str]]:
-    """``CID10_FROM_PROTOCOLOS``; the build stops if ``have`` (CID10.DBF and tb_cid.txt)
+def documented_cid10(have: set[str]) -> list[tuple[str, str]]:
+    """``CID10_FROM_DOCUMENTS``; the build stops if ``have`` (CID10.DBF and tb_cid.txt)
     already lists one of its codes, whose text is then the table's."""
-    for code, _ in CID10_FROM_PROTOCOLOS:
+    for code, _, _ in CID10_FROM_DOCUMENTS:
         if code in have:
             raise SystemExit(f"{code} is already in CID10.DBF or tb_cid.txt")
-    return list(CID10_FROM_PROTOCOLOS)
+    return [(code, description) for code, description, _ in CID10_FROM_DOCUMENTS]
 
 
 def registered(url: str) -> dict[str, str]:
@@ -303,7 +348,7 @@ def aux_cid10(
     for r in rows:
         if not r["DESCR"].startswith(display(r["CID10"])):
             raise SystemExit(f"CID-10 {r['CID10']}: DESCR does not start with its code")
-    # ``added`` (tb_cid.txt and CID10_FROM_PROTOCOLOS) writes the description without the
+    # ``added`` (tb_cid.txt and CID10_FROM_DOCUMENTS) writes the description without the
     # code in front, unlike CID10.DESCR.
     rows = [
         {"CID10": r["CID10"], "DESCR": r["DESCR"][len(display(r["CID10"])) :].strip()}
@@ -382,14 +427,14 @@ def assemble(
     layout, lines, sigtap_source = tb_cid
     cid10 = {r["CID10"] for r in read["CID10.DBF"][0]}
     sigtap = sigtap_cid10(layout, lines, cid10)
-    protocolos = protocolos_cid10(cid10 | set(parse_tb_cid(layout, lines)))
+    documented = documented_cid10(cid10 | set(parse_tb_cid(layout, lines)))
     ocupacoes, cbo_source = aux_ocupacoes(read["TABOCUP.DBF"][0])
     blocks, blocks_source = cid10_blocks()
     tables = {
         "aux_uf": (aux_uf(read["TABUF.DBF"][0]), ["TABUF.DBF"]),
         "aux_municipios": (aux_municipios(read["CADMUN.DBF"][0], territorial), ["CADMUN.DBF"]),
         "aux_cid10": (
-            aux_cid10(read["CID10.DBF"][0], read["CIDCAP10.DBF"][0], blocks, sigtap + protocolos),
+            aux_cid10(read["CID10.DBF"][0], read["CIDCAP10.DBF"][0], blocks, sigtap + documented),
             ["CID10.DBF", "CIDCAP10.DBF"],
         ),
         "aux_ocupacoes": (ocupacoes, ["TABOCUP.DBF"]),
@@ -416,7 +461,9 @@ def assemble(
             if table == "aux_municipios":
                 sources.append(territorial_source)
             if table == "aux_cid10":
-                sources.extend([blocks_source, sigtap_source, registered(PROTOCOLOS)])
+                sources.extend([blocks_source, sigtap_source])
+                documents = dict.fromkeys(url for _, _, url in CID10_FROM_DOCUMENTS)
+                sources.extend(registered(url) for url in documents)
             manifest[table] = {"rows": frame.height, "sources": sources}
             print(f"  {table}: {frame.height} rows")
         zf.writestr(
