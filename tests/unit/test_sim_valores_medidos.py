@@ -149,6 +149,9 @@ def test_the_three_do_documents_are_registered_with_their_origin() -> None:
         "1ª edição, 2006",
     )
     assert "USP" in sources[DO_9801]["publisher"] and "09/98-01" in sources[DO_9801]["title"]
+    # marcelaqs compared the PDF with a printed copy (catalogue card: ISBN 85-334-1170-7).
+    assert "conferida com o exemplar impresso" in sources[DO_9801]["publisher"]
+    assert "ISBN 85-334-1170-7" in sources[DO_9801]["publisher"]
     assert (sources[DO_1208]["bytes"], sources[DO_1208]["edition"]) == (
         1_191_348,
         "3ª edição, 2009",
