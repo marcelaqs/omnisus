@@ -677,6 +677,20 @@
       "last_checked_on": "2026-12-09"
     },
     {
+      "id": "sim-manual-e0dadd257137",
+      "category": "SIM",
+      "title": "Manual de Procedimentos do Sistema de Informações sobre Mortalidade, com o modelo da DO versão 09/98-01 no Anexo I (p. 27 do PDF)",
+      "publisher": "Ministério da Saúde / Fundação Nacional de Saúde (FUNASA)",
+      "authority": "official",
+      "url": "https://svs.aids.gov.br/daent/cgiae/coesv/sistemas-informacao/sim/instrutivos/manual-de-procedimentos-do-sistema-de-informacoes-sobre-mortalidade.pdf",
+      "sha256": "e0dadd2571370f1cdac3eb5c1746915da4c8ae4c9f961ccdff2c8f3b4b58ffb3",
+      "bytes": 974097,
+      "edition": "1ª edição, agosto de 2001",
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
       "id": "sim-manual-308b6fa78dc0",
       "category": "SIM",
       "title": "A Declaração de Óbito: documento necessário e importante, com o formulário da DO versão 12/08 (pp. 38 e 39 do PDF)",

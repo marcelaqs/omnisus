@@ -104,6 +104,9 @@ def test_a_field_with_values_outside_its_map_has_an_issue_that_lists_them(name) 
 DO_9801 = "sim-manual-3ce919884f5f"
 DO_1208 = "sim-manual-308b6fa78dc0"
 MANUAL_DO_2011 = "sim-manual-74dd9dff7d89"
+# The same form, as Anexo I of the FUNASA "Manual de Procedimentos do SIM" of August 2001,
+# on a server of the Ministério da Saúde (p. 27 of the PDF).
+PROCEDIMENTOS_2001 = "sim-manual-e0dadd257137"
 FORM_9801 = {
     "esc": ("19", "1 a 5 e 9"),
     "escmae": ("34", "1 a 5 e 9"),
@@ -162,6 +165,23 @@ def test_the_three_do_documents_are_registered_with_their_origin() -> None:
     assert "ISBN 978-85-334-1614-7" in sources[DO_1208]["publisher"]
     assert sources[MANUAL_DO_2011]["url"].startswith("https://svs.aids.gov.br/")
     assert all(sources[i]["category"] == "SIM" for i in (DO_9801, DO_1208, MANUAL_DO_2011))
+
+
+@pytest.mark.parametrize("name", sorted(FORM_9801))
+def test_the_form_of_9801_is_also_cited_from_the_ministry_server(name) -> None:
+    """The FUNASA manual of 2001 prints the form 09/98-01 too, from svs.aids.gov.br."""
+    text = _issue(name, "valores-fora-do-mapa")
+    assert f"{DO_9801}, p. 38 e 39 do PDF; {PROCEDIMENTOS_2001}, p. 27 do PDF" in text
+
+
+def test_the_funasa_manual_of_2001_is_registered() -> None:
+    source = {s["id"]: s for s in sources_registry()["sources"]}[PROCEDIMENTOS_2001]
+    assert source["url"] == (
+        "https://svs.aids.gov.br/daent/cgiae/coesv/sistemas-informacao/sim/instrutivos/"
+        "manual-de-procedimentos-do-sistema-de-informacoes-sobre-mortalidade.pdf"
+    )
+    assert source["bytes"] == 974_097 and source["sha256"].startswith("e0dadd257137")
+    assert "09/98-01" in source["title"] and source["category"] == "SIM"
 
 
 COPIES = Path(__file__).resolve().parents[2] / "evidence/2026-12-09-sim-copias-do/comparacoes.csv"
