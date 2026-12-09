@@ -11,7 +11,15 @@
     `acidtrab` `3` and `4`; `obitopuerp` `8`; `tpmorteoco` `6`; `versaoscb` `4.880`)
     declare the open issue `valores-fora-do-mapa`, with the records and years of each value
     in `evidence/2026-11-18-sim-valores-do/` and the pages of the registered layouts that do
-    not list them. No label is added.
+    not list them. No label is added. The 15 of them that come from the paper form also
+    cite the DO form of version 09/98-01, in use while the files write `8` and `A`, which
+    offers none of these values; five cite the form of 12/08 too, and `esc` and `escmae`
+    say, as a hypothesis, that their `0` of 2009/2010 to 2014 may come from the `0 – Sem
+    escolaridade` of the new form.
+- `sources/registry.json` registers three documents of the DO: "A Declaração de Óbito:
+  documento necessário e importante" in its 2006 edition (form 09/98-01; the copy is the one
+  the SVO of USP hosts) and its 2009 edition (form 12/08; copy hosted by SES-DF), and the
+  "Manual de Instruções para o Preenchimento da Declaração de Óbito" of 2011.
   - D4: `versaosist` stays without a map and declares the open issue
     `versao-cnv-nao-cobre-os-arquivos`: `VERSAO.CNV` goes from 1.8.02 to 3.2.01, and the
     five SIM fixtures of 2022 and 2023 write 3.2.30 in 95% or more of their rows.

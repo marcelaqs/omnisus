@@ -17,6 +17,7 @@ from pathlib import Path
 import pytest
 
 import omnisus as sus
+from omnisus.metadata import sources_registry
 
 EVIDENCE = Path(__file__).resolve().parents[2] / "evidence/2026-11-18-sim-valores-do"
 CITATION = "evidence/2026-11-18-sim-valores-do"
@@ -95,6 +96,66 @@ def test_a_field_with_values_outside_its_map_has_an_issue_that_lists_them(name) 
     assert CITATION in text
     for value, records in NOT_IN_THE_MAP[name].items():
         assert f"'{value}' ({_pt(records)} registro" in text
+
+
+# The DO form of version 09/98-01, in use while the files write 8 and A, reproduced in the
+# 2006 edition of "A Declaração de Óbito: documento necessário e importante" (pp. 38 and 39
+# of the PDF): field -> (number on the form, the options it prints).
+DO_9801 = "sim-manual-3ce919884f5f"
+DO_1208 = "sim-manual-308b6fa78dc0"
+MANUAL_DO_2011 = "sim-manual-74dd9dff7d89"
+FORM_9801 = {
+    "esc": ("19", "1 a 5 e 9"),
+    "escmae": ("34", "1 a 5 e 9"),
+    "gestacao": ("37", "1 a 6 e 9"),
+    "gravidez": ("38", "1, 2, 3 e 9"),
+    "parto": ("39", "1, 2 e 9"),
+    "obitograv": ("43", "1, 2 e 9"),
+    "obitopuerp": ("44", "1, 2, 3 e 9"),
+    "assistmed": ("45", "1, 2 e 9"),
+    "exame": ("46", "1, 2 e 9"),
+    "cirurgia": ("47", "1, 2 e 9"),
+    "necropsia": ("48", "1, 2 e 9"),
+    "atestante": ("52", "1 a 5"),
+    "circobito": ("56", "1 a 4 e 9"),
+    "acidtrab": ("57", "1, 2 e 9"),
+    "fonte": ("58", "1 a 4 e 9"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(FORM_9801))
+def test_the_issue_says_the_do_form_of_the_era_has_no_such_option(name) -> None:
+    """Human review of #315: the paper form never offered the values the files hold."""
+    number, options = FORM_9801[name]
+    text = _issue(name, "valores-fora-do-mapa")
+    assert DO_9801 in text and f"campo {number} " in text and f"só {options}" in text
+
+
+@pytest.mark.parametrize("name", ["esc", "escmae", "gestacao", "obitopuerp", "acidtrab"])
+def test_the_issue_says_the_form_of_12_08_agrees(name) -> None:
+    assert DO_1208 in _issue(name, "valores-fora-do-mapa")
+
+
+@pytest.mark.parametrize("name", ["esc", "escmae"])
+def test_the_0_of_the_old_schooling_field_points_at_the_new_form_as_a_hypothesis(name) -> None:
+    text = _issue(name, "valores-fora-do-mapa")
+    assert MANUAL_DO_2011 in text and "hipótese" in text
+
+
+def test_the_three_do_documents_are_registered_with_their_origin() -> None:
+    sources = {s["id"]: s for s in sources_registry()["sources"]}
+    assert (sources[DO_9801]["bytes"], sources[DO_9801]["edition"]) == (
+        1_825_155,
+        "1ª edição, 2006",
+    )
+    assert "USP" in sources[DO_9801]["publisher"] and "09/98-01" in sources[DO_9801]["title"]
+    assert (sources[DO_1208]["bytes"], sources[DO_1208]["edition"]) == (
+        1_191_348,
+        "3ª edição, 2009",
+    )
+    assert "SES-DF" in sources[DO_1208]["publisher"] and "12/08" in sources[DO_1208]["title"]
+    assert sources[MANUAL_DO_2011]["url"].startswith("https://svs.aids.gov.br/")
+    assert all(sources[i]["category"] == "SIM" for i in (DO_9801, DO_1208, MANUAL_DO_2011))
 
 
 def test_tppos_is_never_the_1_or_2_of_the_document() -> None:

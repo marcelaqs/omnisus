@@ -663,6 +663,48 @@
       "last_checked_on": "2026-11-18"
     },
     {
+      "id": "sim-manual-3ce919884f5f",
+      "category": "SIM",
+      "title": "A Declaração de Óbito: documento necessário e importante, com o formulário da DO versão 09/98-01 (pp. 38 e 39 do PDF)",
+      "publisher": "Ministério da Saúde / Conselho Federal de Medicina (cópia hospedada pelo SVO da USP)",
+      "authority": "official",
+      "url": "https://sites.usp.br/svoi/wp-content/uploads/sites/869/2021/01/declaracao_obito.pdf",
+      "sha256": "3ce919884f5f3d6a0a0ade3b6e47f628c6f6c39e957f10ff8a3bef0c45a0ef48",
+      "bytes": 1825155,
+      "edition": "1ª edição, 2006",
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "id": "sim-manual-308b6fa78dc0",
+      "category": "SIM",
+      "title": "A Declaração de Óbito: documento necessário e importante, com o formulário da DO versão 12/08 (pp. 38 e 39 do PDF)",
+      "publisher": "Ministério da Saúde / Conselho Federal de Medicina / CBCD (cópia hospedada pela SES-DF)",
+      "authority": "official",
+      "url": "https://www.saude.df.gov.br/documents/d/saude/declaracao_obito_3ed-pdf",
+      "sha256": "308b6fa78dc05f12913248e33f12d844d9c5629d2ff621ccc5eb0d95050797bf",
+      "bytes": 1191348,
+      "edition": "3ª edição, 2009",
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
+      "id": "sim-manual-74dd9dff7d89",
+      "category": "SIM",
+      "title": "Manual de Instruções para o Preenchimento da Declaração de Óbito",
+      "publisher": "Ministério da Saúde / Secretaria de Vigilância em Saúde",
+      "authority": "official",
+      "url": "https://svs.aids.gov.br/download/manuais/Manual_Instr_Preench_DO_2011_jan.pdf",
+      "sha256": "74dd9dff7d8989c858c996af755ca665b7095c64fc3efa6f82a0414c4df88906",
+      "bytes": 3065868,
+      "edition": "2011",
+      "published_on": null,
+      "retrieved_on": "2026-12-09",
+      "last_checked_on": "2026-12-09"
+    },
+    {
       "id": "sinasc-5956ea4d8e89",
       "category": "SINASC",
       "title": "Declaração de Nascido Vivo: manual de instruções para preenchimento, 4ª edição (2022)",
