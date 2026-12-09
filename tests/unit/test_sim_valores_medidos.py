@@ -84,6 +84,19 @@ def test_every_value_outside_a_map_is_listed_here() -> None:
     assert outside == NOT_IN_THE_MAP
 
 
+def _pt(records: int) -> str:
+    return f"{records:,}".replace(",", ".")
+
+
+@pytest.mark.parametrize("name", sorted(NOT_IN_THE_MAP))
+def test_a_field_with_values_outside_its_map_has_an_issue_that_lists_them(name) -> None:
+    """D11 of #309: no label is invented; the field says which values its files hold."""
+    text = _issue(name, "valores-fora-do-mapa")
+    assert CITATION in text
+    for value, records in NOT_IN_THE_MAP[name].items():
+        assert f"'{value}' ({_pt(records)} registro" in text
+
+
 def test_tppos_is_never_the_1_or_2_of_the_document() -> None:
     assert set(_counts("value")["tppos"]) == {"", "N", "S"}
     assert CITATION in _issue("tppos", "tppos-codigos-divergem-do-pdf")

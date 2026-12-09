@@ -88,8 +88,13 @@ publicados = sus.available_releases("sim_obitos", ufs=["RR"], refresh=True)
 Os subconjuntos não leem `SIM/PRELIM/DOFET`: em 2026-09-22 o ano de 2025 estava nos dois
 diretórios, com o mesmo tamanho e data, e a biblioteca recusa um escopo publicado duas
 vezes; os arquivos preliminares de 2026 ficam de fora até o DATASUS remover a cópia.
-`DOREXT` (2013–2025, no mesmo diretório) fica de fora enquanto a documentação não disser o
-que é. `DORBR79`–`DORBR95` são o Brasil, não uma UF.
+`DOREXT` (2013–2025, no mesmo diretório; 2025 e 2026 no preliminar) fica de fora: nenhum
+documento registrado diz o que é. Medido em 2021, ele traz óbitos ocorridos no Brasil de
+residentes no exterior, de qualquer causa: os 411 registros do `DOREXT21` têm `codmunres`
+começando por `90` e a coluna `codpaisres`, que nenhum outro arquivo `DO` tem; 69 são de
+causa externa, e nenhum deles está no `DOEXT21` (`evidence/2026-12-09-sim-dorext/`). Quem
+soma os arquivos por UF, ou usa `sim_obitos_externos`, não conta esses óbitos. Importar o
+`DOREXT` é decisão em aberto (#309). `DORBR79`–`DORBR95` são o Brasil, não uma UF.
 
 `sim_obitos_infantis`, `sim_obitos_maternos` e `sim_obitos_externos` usam os campos de
 `sim_obitos`, copiados por `scripts/metadados/gerar_subconjuntos_sim.py`: os

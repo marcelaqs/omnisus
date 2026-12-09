@@ -72,3 +72,38 @@ def test_a_documented_field_no_file_carries_says_so(name) -> None:
 
 def test_no_primary_key_while_no_file_carries_numerodo() -> None:
     assert load_dicionario("sim_obitos").primary_key == []
+
+
+DOREXT = Path(__file__).resolve().parents[2] / "evidence/2026-12-09-sim-dorext/contagens.csv"
+
+
+def test_codpaisres_is_only_in_the_dorext_files() -> None:
+    """D10 of #309: the column of the country of residence is what sets DOREXT apart."""
+    carry = [
+        (r["directory"].split("/")[-2], r["file"])
+        for r in _every_file()
+        if "CODPAISRES" in r["columns"].upper().split()
+    ]
+    assert carry == [("CID10", f"DOREXT{year}.dbc") for year in range(13, 26)] + [
+        ("PRELIM", "DOREXT25.dbc"),
+        ("PRELIM", "DOREXT26.dbc"),
+    ]
+
+
+def test_dorext21_holds_residents_abroad_of_every_cause_and_doext21_none() -> None:
+    """D10 of #309: DOREXT is deaths of residents abroad; DOEXT is residents in Brazil."""
+    with DOREXT.open(encoding="utf-8", newline="") as rows:
+        files = {r["file"]: r for r in csv.DictReader(rows)}
+    rext, ext = files["DOREXT21.dbc"], files["DOEXT21.dbc"]
+    assert all(len(f["sha256"]) == 64 for f in (rext, ext))
+    assert (rext["records"], rext["residentes_no_exterior"], rext["causa_externa"]) == (
+        "411",
+        "411",
+        "69",
+    )
+    assert (ext["records"], ext["residentes_no_exterior"], ext["causa_externa"]) == (
+        "149322",
+        "0",
+        "149322",
+    )
+    assert rext["tambem_no_outro"] == ext["tambem_no_outro"] == "0"

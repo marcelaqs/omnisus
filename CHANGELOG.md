@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+### Dictionaries
+
+- Decisions D4, D10 and D11 of #309 (human review by marcelaqs). `sim_obitos` 2.18.0 and
+  the three subsets 1.13.0:
+  - D11: the 17 fields whose files hold values their map does not label (`esc` and
+    `escmae` `0`, `8` and `A`; `gestacao` `7`, `8` and `A`; `0` in 12 fields of DORR2002;
+    `acidtrab` `3` and `4`; `obitopuerp` `8`; `tpmorteoco` `6`; `versaoscb` `4.880`)
+    declare the open issue `valores-fora-do-mapa`, with the records and years of each value
+    in `evidence/2026-11-18-sim-valores-do/` and the pages of the registered layouts that do
+    not list them. No label is added.
+  - D4: `versaosist` stays without a map and declares the open issue
+    `versao-cnv-nao-cobre-os-arquivos`: `VERSAO.CNV` goes from 1.8.02 to 3.2.01, and the
+    five SIM fixtures of 2022 and 2023 write 3.2.30 in 95% or more of their rows.
+- D10: `evidence/2026-12-09-sim-dorext/` measures `DOREXT21` against `DOEXT21`. The 411
+  records of `DOREXT21` are deaths in Brazil of residents abroad (`codmunres` starting with
+  `90`, and `codpaisres`, a column only the `DOREXT` files carry), of every cause; 69 are
+  external causes, and none of them is in `DOEXT21`. `docs/sources/sim_obitos.md` says so;
+  whether omnisus imports `DOREXT` stays open (#309).
+- `evidence/2026-11-18-sim-colunas-do/README.md` counted 15 `DOREXT` files in
+  `SIM/CID10/DOFET`; there are 13, and `SIM/PRELIM/DOFET` has two more.
+
 ## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2
