@@ -157,6 +157,9 @@ def test_the_three_do_documents_are_registered_with_their_origin() -> None:
         "3ª edição, 2009",
     )
     assert "SES-DF" in sources[DO_1208]["publisher"] and "12/08" in sources[DO_1208]["title"]
+    # marcelaqs compared the copy with her printed copy (ISBN 978-85-334-1614-7).
+    assert "conferida com o exemplar impresso" in sources[DO_1208]["publisher"]
+    assert "ISBN 978-85-334-1614-7" in sources[DO_1208]["publisher"]
     assert sources[MANUAL_DO_2011]["url"].startswith("https://svs.aids.gov.br/")
     assert all(sources[i]["category"] == "SIM" for i in (DO_9801, DO_1208, MANUAL_DO_2011))
 
