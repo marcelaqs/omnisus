@@ -2,7 +2,7 @@ name: sim_obitos_infantis
 title: SIM — Óbitos infantis (DOINF), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.12.0
+x-version: 1.13.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_doinf_br_2023_excerpt.dbc, 87 fields; observed 2026-09-22
@@ -3557,6 +3557,337 @@ schema:
           - 8
           locator: CONTADOR não aparece na coluna de nome do campo
         note: Nenhum dos quatro documentos lista o campo.
+  - name: codbaiocor
+    type: string
+    label: Bairro de ocorrência (código)
+    description: Código do bairro de ocorrência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 16a5b74222949b251357f2e95f9873584011741e892d938364840242e1b25f72
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 3
+          locator: 'CODBAIOCOR, Caracter 8: Código do bairro de ocorrência'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: '78 CODBAIOCOR C 10: Código do bairro de ocorrência., ano inicial 2006'
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 140 arquivos DO<UF>, de 2006 a 2010; 5 arquivos DOINF, de 2006 a 2010; 5 arquivos
+          DOMAT, de 2006 a 2010; 5 arquivos DOEXT, de 2006 a 2010; 8 arquivos DOFET, de 1999 a 2010; nos
+          outros anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOBR2010, 131.783 de 1.136.947 registros; DOMAT06 a DOMAT10 (5 arquivos), 135 de 8.485 registros;
+          DOFET00 a DOFET99 (8 arquivos), 24.058 de 279.752 registros.
+  - name: codbaires
+    type: string
+    label: Bairro de residência (código)
+    description: Código do bairro de residência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 9c3b982584b8053471d29ac2f25700b5d20f5f41e681521dbe6cf71bc26e2c0b
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 2
+          locator: 'CODBAIRES, Caracter 8: Código do bairro de residência'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: '56 CODBAIRES C 9: Código do Bairro de residência, ano inicial 1996'
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 393 arquivos DO<UF>, de 1996 a 2010; 14 arquivos DOINF, de 1996 a 2010; 14 arquivos
+          DOMAT, de 1996 a 2010; 14 arquivos DOEXT, de 1996 a 2010; 12 arquivos DOFET, de 1997 a 2010; nos
+          outros anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOBR2010, 575.928 de 1.136.947 registros; DOMAT00 a DOMAT99 (14 arquivos), 6.495 de 23.943 registros;
+          DOFET00 a DOFET99 (12 arquivos), 169.459 de 428.912 registros.
+  - name: codcart
+    type: string
+    label: Cartório (código)
+    description: Código do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4eeca573458edd45b50094a93dd28e96c651ca972b592e740b35984bceb92195
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'CODCART, Caracter 8: Código do cartório'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: 103 CODCART C 7, ano inicial 2012, sem descrição
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 46 arquivos DO<UF>, de 2012 a 2013; 2 arquivos DOINF, de 2012 a 2013; 2 arquivos DOMAT,
+          de 2012 a 2013; 2 arquivos DOEXT, de 2012 a 2013; 15 arquivos DOFET, de 2013 a 2026; nos outros
+          anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOMAT12 a DOMAT13 (2 arquivos), 439 de 3.269 registros; DOFET13 a DOFET24 (12 arquivos), 15.437
+          de 354.366 registros.
+  - name: codmuncart
+    type: string
+    label: Município do cartório
+    description: Código do município do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 2a4152a56c03bb0107115d797c23afddc9bedd3b0da1e364d324c236c11a2cf3
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'CODMUNCART, Caracter 7: Código do município do cartório'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: '102 CODMUNCART C 10: Código do município do cartório, ano inicial 2012'
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 46 arquivos DO<UF>, de 2012 a 2013; 2 arquivos DOINF, de 2012 a 2013; 2 arquivos DOMAT,
+          de 2012 a 2013; 2 arquivos DOEXT, de 2012 a 2013; 15 arquivos DOFET, de 2013 a 2026; nos outros
+          anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOMAT12 a DOMAT13 (2 arquivos), 450 de 3.269 registros; DOFET13 a DOFET24 (12 arquivos), 15.996
+          de 354.366 registros.
+  - name: crm
+    type: string
+    label: CRM do médico atestante
+    description: Número de inscrição do médico atestante no Conselho Regional de Medicina.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 80d4831807c5e732445e0e2fb886f783075c237535681043eb92aa2affccdac1
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 4
+          locator: 'CRM, Caracter 15: Nº do CRM'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '119 CRM C 15: Número de inscrição do Médico atestante no Conselho Regional de Medicina,
+            ano inicial 2014'
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 140 arquivos DO<UF>, de 2014 a 2018; 5 arquivos DOINF, de 2014 a 2018; 5 arquivos
+          DOMAT, de 2014 a 2018; 5 arquivos DOEXT, de 2014 a 2018; 5 arquivos DOFET, de 2014 a 2018; nos
+          outros anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOBR2014, 1.183.152 de 1.227.039 registros; DOMAT14 a DOMAT18 (5 arquivos), 8.359 de 8.523 registros;
+          DOFET14 a DOFET18 (5 arquivos), 153.790 de 156.659 registros.
+      - id: identificador-de-pessoa
+        status: open
+        description: A coluna guarda o número de inscrição do médico que atestou o óbito no Conselho Regional
+          de Medicina, que identifica o profissional. DOBR2014 a preenche em 1.183.152 de 1.227.039 registros
+          (evidence/2026-12-10-sim-colunas-nao-declaradas/), e o servidor a publica de 2014 a 2018 nos arquivos
+          do DO e dos subconjuntos. O omnisus mantém o valor como publicado, e a evidência não copia nenhum
+          valor.
+  - name: dtrecorig
+    type: string
+    label: Data do recebimento original
+    description: Data do recebimento original.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: eb4174d2ad8227789e8030237feb7e26f516e0f6c8684e13282358d00cba5e94
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 6
+          locator: 'DTRECORIG, Dia 1º Recebimento, DIAS.CNV, Caracter 8: Data do recebimento original: dd
+            mm aaaa'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '95 DTRECORIG C 9: Data do recebimento original. (Data no padrão ddmmaaaa), ano inicial
+            2011'
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 74 arquivos DO<UF>, de 2011 a 2013; 3 arquivos DOINF, de 2011 a 2013; 3 arquivos DOMAT,
+          de 2011 a 2013; 3 arquivos DOEXT, de 2011 a 2013; 16 arquivos DOFET, de 2011 a 2026; nos outros
+          anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOMAT11 a DOMAT13 (3 arquivos), 4.054 de 4.879 registros; DOFET11 a DOFET24 (13 arquivos), 95.639
+          de 385.979 registros.
+  - name: dtregcart
+    type: string
+    label: Data do registro no cartório
+    description: Data do registro do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 70777468af128fcff9b6fa406fc68b615722d83503c6dc4214285e2cbc132f64
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'DTREGCART, Caracter 8: Data do registro do cartório: dd mm aaaa'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '105 DTREGCART C 9: Data do registro do cartório (Data no padrão ddmmaaaa), ano inicial
+            2012'
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 46 arquivos DO<UF>, de 2012 a 2013; 2 arquivos DOINF, de 2012 a 2013; 2 arquivos DOMAT,
+          de 2012 a 2013; 2 arquivos DOEXT, de 2012 a 2013; 15 arquivos DOFET, de 2013 a 2026; nos outros
+          anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOMAT12 a DOMAT13 (2 arquivos), 430 de 3.269 registros; DOFET13 a DOFET24 (12 arquivos), 15.055
+          de 354.366 registros.
+  - name: expdifdata
+    type: string
+    label: EXPDIFDATA
+    x-metadata:
+      issues:
+      - id: sem-descricao
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) lista EXPDIFDATA C 10
+          desde 2012, sem descrição; o Dicionário de dados da tabela DO (sim-tabdo-5d1852acb228) não a lista.
+          Nenhum documento registrado diz o que o campo guarda.
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 18 arquivos DO<UF>, de 2012 a 2012; 1 arquivos DOINF, de 2012 a 2012; 1 arquivos DOMAT,
+          de 2012 a 2012; 1 arquivos DOEXT, de 2012 a 2012; nos outros anos o arquivo não a tem. Preenchimento
+          nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/), DOMAT12,
+          758 de 1.583 registros.
+  - name: numregcart
+    type: string
+    label: Registro no cartório (número)
+    description: Número do registro do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 3694f5abbbb85c40d0dc3af0f26ef2f1f960b9945922df27ac182518ea339ff0
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'NUMREGCART, Caracter 8: Número do registro do cartório'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 4
+          locator: '104 NUMREGCART C 10: Número do registro do cartório, ano inicial 2012'
+        note: Transcrição feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 46 arquivos DO<UF>, de 2012 a 2013; 2 arquivos DOINF, de 2012 a 2013; 2 arquivos DOMAT,
+          de 2012 a 2013; 2 arquivos DOEXT, de 2012 a 2013; 15 arquivos DOFET, de 2013 a 2026; nos outros
+          anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOMAT12 a DOMAT13 (2 arquivos), 442 de 3.269 registros; DOFET13 a DOFET24 (12 arquivos), 15.320
+          de 354.366 registros.
+  - name: tpassina
+    type: string
+    label: TPASSINA
+    x-metadata:
+      issues:
+      - id: sem-descricao
+        status: open
+        description: O Dicionário de dados da tabela DO (sim-tabdo-5d1852acb228, p. 4) lista TPASSINA com
+          Caracter 1 e a descrição em branco; a Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p.
+          6) lista TPASSINA C 8 desde 2006, com a descrição '-'. Nenhum documento registrado diz o que o
+          campo guarda.
+      - id: so-em-alguns-anos
+        status: open
+        description: O dicionário não declarava a coluna, que o import já carregava como publicada. Nos
+          cabeçalhos dos 1.011 arquivos DO do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          ela está em 84 arquivos DO<UF>, de 2006 a 2008; 3 arquivos DOINF, de 2006 a 2008; 3 arquivos DOMAT,
+          de 2006 a 2008; 3 arquivos DOEXT, de 2006 a 2008; 1 arquivos DOFET, de 2008 a 2008; nos outros
+          anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
+          DOMAT06 a DOMAT08 (3 arquivos), 0 de 4.894 registros; DOFET08, 0 de 32.065 registros.
+  - name: ufinform
+    type: string
+    label: UF informante
+    description: Código da UF que informou o registro.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 5d4864610d8f561a2fc222b70809929447eb282133702fbfe7c6281cf7a57194
+        status: verified_in_source
+        checked_at: '2026-12-03'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-anterior-13cabba0b9a1
+          pages:
+          - 4
+          locator: UFINFORM, coluna Descrição
+        note: Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do
+          documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. As edições de 07/2025 e 12/2019 não listam UFINFORM; a descrição é a da estrutura
+          do arquivo de Mortalidade 2006. A estrutura até 2005, no mesmo PDF (p. 7), diz 'Código da UF que
+          informou, conforme código IBGE'.
+      issues:
+      - id: absent-in-audited-snapshot
+        status: resolved
+        description: 'Ausente de DORR2022 e DORR2023. Resolvido em 2026-11-18: a coluna está no cabeçalho
+          dos 28 arquivos de cada ano de 2002 a 2010 e de um de 2001, e de nenhum de 2011 em diante (evidence/2026-11-18-sim-colunas-do/).'
   - name: _source_ano
     type: integer
     label: Ano do arquivo de origem

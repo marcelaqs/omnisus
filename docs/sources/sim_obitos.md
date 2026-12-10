@@ -126,6 +126,21 @@ com o ano inicial de cada campo descreve as cinco primeiras (issue
 `DOFET15` em diante vêm vazias (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`).
 `medico` é o nome do médico: `DOFET14` publica 31.403 valores (issue `nome-de-pessoa`).
 
+Doze colunas que o servidor publica só em alguns anos não estavam em nenhum dicionário do SIM,
+embora o import já as carregasse como publicadas: as do cartório (`codcart`, `codmuncart`,
+`numregcart`, `dtregcart`) e `dtrecorig`, de 2011 a 2013; `codbaires` e `codbaiocor`, até
+2010; `crm`, de 2014 a 2018; `numerodn` (só no DO), `ufinform`, `tpassina` e `expdifdata`.
+Elas passam a ser declaradas, com a descrição do Dicionário de dados da tabela DO da SVS e
+da Estrutura do SIM da CGIAE com o ano inicial de cada campo; `tpassina` e `expdifdata` não
+têm descrição em nenhum documento (issue `sem-descricao`). Cada uma tem a issue
+`so-em-alguns-anos`, com os anos e o preenchimento medido
+(`evidence/2026-12-10-sim-colunas-nao-declaradas/`).
+
+`crm` é o número do médico atestante no CRM e o identifica: o `DOBR2014` o traz em
+1.183.152 dos 1.227.039 registros (issue `identificador-de-pessoa`). O DOFET tem ainda
+outras 23 colunas do leiaute de 1996 a 2010 que o dicionário dele não declara; ficam para
+outra mudança.
+
 No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
 algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).
 `datanasc` tem 8 algarismos em 911 dos 963 valores preenchidos de `DORRR95` e só os 4 do

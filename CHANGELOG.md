@@ -4,6 +4,17 @@
 
 ### Dictionaries
 
+- `sim_obitos` 2.18.0, `sim_obitos_infantis`, `sim_obitos_maternos` and
+  `sim_obitos_externos` 1.13.0, `sim_obitos_fetais` 1.5.0: twelve columns the server
+  publishes in some years, and the import already loaded, are now declared: `codcart`,
+  `codmuncart`, `numregcart`, `dtregcart`, `dtrecorig`, `codbaires`, `codbaiocor`, `crm`,
+  `numerodn` (DO only), `ufinform` (subsets), `tpassina` and `expdifdata`, all `string`.
+  Descriptions come from the SVS Dicionário de dados da tabela DO and the CGIAE Estrutura
+  (reviewed by marcelaqs); `tpassina` and `expdifdata` have none (issue `sem-descricao`). Each
+  has the issue `so-em-alguns-anos` with its years and measured fill
+  (`evidence/2026-12-10-sim-colunas-nao-declaradas/`). `crm` identifies the certifying
+  physician and fills 1,183,152 of the 1,227,039 records of `DOBR2014` (issue
+  `identificador-de-pessoa`).
 - `sim_obitos_fetais` 1.4.0: the eight issues `formato-sem-documento` are resolved. The
   Estrutura do SIM 2025 describes the DO record, fetal deaths included (`TIPOBITO` 1), and
   the reviewer (marcelaqs) read it as covering DOFET; the format claims are now
