@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Dictionaries
+
+- `sim_obitos_fetais` 1.3.1: the eight open issues `formato-sem-documento` report the 29
+  DOFET files of 1996 to 2024 (`evidence/2026-12-10-sim-dofet-datas/`, 965,292 records),
+  not only `DOFET23`: every filled date is a whole `ddmmaaaa` date but 468 `dtobito` of
+  1996 to 2000 and 2003 that hold only the year or the month and year; none reads only as
+  `aaaammdd`. No registered document names DOFET, so the issues stay open.
+
 ## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2

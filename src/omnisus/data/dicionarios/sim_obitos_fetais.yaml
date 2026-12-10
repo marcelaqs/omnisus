@@ -2,7 +2,7 @@ name: sim_obitos_fetais
 title: SIM — Óbitos fetais (DOFET), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.3.0
+x-version: 1.3.1
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_dofet_br_2023_excerpt.dbc, 98 fields; observed 2026-09-22
@@ -78,7 +78,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 1, dá DTOBITO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 1, dá DTOBITO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 1996 a 2024; dos 965.292 valores preenchidos, 964.824 são data ddmmaaaa inteira e 468 só o ano ou o mês e o ano (4 ou 6 caracteres), de DOFET96 a DOFET00 e em DOFET03; nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: horaobito
     type: string
   - name: natural
@@ -400,7 +400,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 5, dá DTATESTADO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 999 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 5, dá DTATESTADO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 999 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 575.902 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: circobito
     type: string
   - name: acidtrab
@@ -465,7 +465,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTINVESTIG como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 552 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTINVESTIG como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 552 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 220.157 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: linhaa_o
     type: string
   - name: linhab_o
@@ -514,7 +514,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTCADASTRO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTCADASTRO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 571.245 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: atestante
     type: string
     x-decode:
@@ -664,7 +664,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECEBIM como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 997 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECEBIM como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 997 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 541.680 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: atestado
     type: string
   - name: dtrecorig
@@ -705,7 +705,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECORIGA como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECORIGA como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2011 a 2012, 2014 a 2024; os 386.139 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: causamat
     type: string
   - name: escmaeagr1
@@ -833,7 +833,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCADINF como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 861 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCADINF como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 861 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2010 a 2024; os 326.765 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: morteparto
     type: string
   - name: dtconcaso
@@ -872,7 +872,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCONCASO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 797 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCONCASO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 797 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2012 a 2024; os 207.807 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
   - name: fontesinf
     type: string
   - name: altcausa
