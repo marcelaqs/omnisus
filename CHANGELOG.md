@@ -4,12 +4,17 @@
 
 ### Dictionaries
 
-- `sim_obitos` 2.17.1 and the `externos`, `infantis` and `maternos` subsets 1.12.1: the
-  open issue `causamat-descricao-diverge-do-cnv` (#184) records what the files hold.
+- `sim_obitos` 2.17.2 and the `externos`, `infantis` and `maternos` subsets 1.12.2: two
+  open issues of #184 record what the files hold. `causamat-descricao-diverge-do-cnv`:
   `evidence/2026-12-10-sim-causamat/` reads the `DOMAT` of 1996 to 2024 and the `DOBR` of
   2010, 2014, 2019 and 2023: the 80 filled values of `causamat` are all `O93` codes, and
   in the 77 of the `DOBR` the underlying cause is an external cause, matching the `O93`
-  marker of the Protocolos of 2013. The description keeps the documents' text.
+  marker of the Protocolos of 2013. `natural-descricao-diverge-do-tamanho`:
+  `Obito_1996_CID10.def` binds `NATURAL` to `NAT1213.CNV` (`800` Brazil with the state
+  unknown, `811` to `853` a state, the rest countries), and
+  `evidence/2026-12-10-sim-natural/` finds that, where `CODMUNNATU` is filled, a state code
+  is `8` followed by the IBGE code of the state that starts `CODMUNNATU` in all but 1,136
+  of 3,746,216 records. Both descriptions keep the documents' text.
 
 ## v0.5.3 — 2026-12-06
 

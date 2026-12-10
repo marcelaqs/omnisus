@@ -32,6 +32,7 @@ ESTRUTURA_2006 = "sim-anterior-13cabba0b9a1"
 DICIONARIO_DOM = "sim-dom-fb396a277981"
 EVERY_PAGE = list(range(1, 10))
 CAUSAMAT = Path(__file__).parents[2] / "evidence" / "2026-12-10-sim-causamat" / "registros.csv"
+NATURAL = Path(__file__).parents[2] / "evidence" / "2026-12-10-sim-natural"
 
 # Field -> the page of the Estrutura do SIM 2025 whose "Descrição" column describes it.
 DESCRIBED = {
@@ -272,6 +273,22 @@ def test_natural_keeps_the_document_text_with_an_issue() -> None:
     3 numeric characters; the municipality is in CODMUNNATU."""
     issue = _open_issue("natural", "natural-descricao-diverge-do-tamanho")["description"]
     assert "3" in issue and "CODMUNNATU" in issue
+    assert "NAT1213.CNV" in issue and "evidence/2026-12-10-sim-natural/" in issue
+
+
+def test_natural_is_8_and_the_state_code_or_a_country() -> None:
+    """Real data (evidence/2026-12-10-sim-natural/, DOMAT 1996-2024 and DOBR 2010, 2014,
+    2019 and 2023): every filled NATURAL is a code NAT1213.CNV lists by itself (800, a
+    state 811-853 or a country) but 000, 001 and 999; and where CODMUNNATU is filled, a
+    state code ends with the two digits that start CODMUNNATU in all but 1,136 of
+    3,746,216 records."""
+    with (NATURAL / "outros.csv").open(encoding="utf-8") as f:
+        assert {r["natural"] for r in csv.DictReader(f)} == {"000", "001", "999"}
+    with (NATURAL / "uf.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    filled = sum(int(r["com_codmunnatu"]) for r in rows)
+    same = sum(int(r["mesma_uf"]) for r in rows)
+    assert (filled, filled - same) == (3_746_216, 1_136)
 
 
 @pytest.mark.parametrize(

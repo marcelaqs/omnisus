@@ -2,7 +2,7 @@ name: sim_obitos_maternos
 title: SIM — Óbitos maternos (DOMAT), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.12.1
+x-version: 1.12.2
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_domat_br_2023_mini.dbc, 87 fields; observed 2026-09-22
@@ -228,7 +228,17 @@ schema:
           Federação onde o falecido nasceu. Se estrangeiro informar País'' e declara o campo com 3 caracteres
           numéricos (Caracter 3, Números). Três dígitos não guardam um município: o código do município
           de naturalidade fica em CODMUNNATU. Nenhuma fonte registrada descreve o código de 3 dígitos; a
-          descrição fica a do documento. Aberto em 2026-12-03 na revisão humana de marcelaqs (#184).'
+          descrição fica a do documento. Aberto em 2026-12-03 na revisão humana de marcelaqs (#184). Visto
+          em 2026-12-10: o Obito_1996_CID10.def de OBITOS_CID10_TAB.zip (sim-tab-bb1c9f02668e) liga NATURAL
+          ao NAT1213.CNV, que rotula 800 ''BRASIL - UF IGN'', 811 a 853 com o nome de uma UF (Rondônia 811,
+          São Paulo 835, Distrito Federal 853), os demais códigos com um país e, pela faixa 000-999, todo
+          outro código ''IGNORADO''. Medido em evidence/2026-12-10-sim-natural/ (DOMAT 1996-2024 e DOBR
+          2010, 2014, 2019 e 2023, 5.228.911 registros): todo NATURAL preenchido é um código que o CNV lista,
+          menos 000, 001 e 999 (5.445 registros); onde CODMUNNATU está preenchido (a partir de 2014), o
+          código de UF termina nos dois dígitos que começam CODMUNNATU, o código IBGE da UF, em todos os
+          registros menos 1.136 de 3.746.216. Os arquivos gravam 8 seguido do código da UF, ou o código
+          do país; o mapa do CNV fica fora do dicionário até o mantenedor decidir como tratar a faixa 000-999,
+          que daria rótulo a códigos que o CNV não lista um a um.'
   - name: codmunnatu
     type: string
     label: Município de naturalidade
