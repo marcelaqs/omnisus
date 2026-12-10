@@ -127,7 +127,10 @@ ano em 52, como `1945` (issue `data-incompleta`). O Manual do Usuário do TAB
 `DATAOBITO` são `aammdd` e `DATANASC` é `aaaammdd` (p. 80 do PDF); quando não se sabe a data
 inteira, o dia ou o mês faltante fica com zeros ou em branco (p. 86). O mesmo manual, nas
 pp. 80 a 84, descreve campo a campo os arquivos de 1979 a 1995, e é a fonte das descrições de
-`sim_obitos_cid9`; `contador`, `racacor` e `etnia` não estão nele.
+`sim_obitos_cid9`; `contador`, `racacor` e `etnia` não estão nele. `racacor` e `etnia` estão no
+arquivo de ajuda do CD-ROM de 1979 a 1998, `MORT98.HLP`, da mesma pasta (`sim-057f761988f5`),
+campos 48 e 49. Ali `racacor` tem 1 amarela, 2 branca, 3 indígena, 4 parda e 5 preta: os
+códigos não querem dizer a mesma cor que no `sim_obitos` (issue `codigos-diferem-do-cid10`).
 
 ## Armadilhas
 

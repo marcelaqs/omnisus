@@ -2,7 +2,7 @@ name: sim_obitos_cid9
 title: SIM — Óbitos por residência, CID-9 (DOR), 1979 a 1995
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.5.0
+x-version: 1.5.1
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_cid9_rr_1995_mini.dbc, 50 fields; observed 2026-09-22
@@ -1461,44 +1461,50 @@ schema:
           não foi conferida.
   - name: racacor
     type: string
+    description: 'Indica a raça/cor do falecido: 1, amarela; 2, branca; 3, indígena; 4, parda; 5, preta;
+      0 ou 9, ignorado.'
     x-metadata:
       claims:
       - target: /field/description
-        value_sha256: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
-        status: not_found
+        value_sha256: 28122d1c590fa1be9eaa281f7902b2a32bb299fb7316551c4d6392082d2aa3f9
+        status: unreviewed
         checked_at: '2026-12-10'
-        method: Leitura das páginas 80 a 84 do PDF oficial, feita por agente; sem revisor humano
+        method: Leitura do texto do arquivo de ajuda oficial e transcrição da descrição do campo, feita
+          por agente; sem revisor humano
         reviewer: null
         evidence:
-        - source_id: sim-163079b12443
-          pages:
-          - 80
-          - 81
-          - 82
-          - 83
-          - 84
-          locator: RACACOR não aparece na coluna NOME
-        note: O documento não lista o campo.
+        - source_id: sim-057f761988f5
+          pages: []
+          locator: RACACOR, campo 48 do tópico 'Definição dos registros de óbito'
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. O MTAB16M.pdf (sim-163079b12443, pp. 80 a 84) não lista o campo.
+      issues:
+      - id: codigos-diferem-do-cid10
+        status: open
+        description: 'O MORT98.HLP (sim-057f761988f5, campo 48 de ''Definição dos registros de óbito'')
+          dá a RACACOR de 1979 a 1998 os códigos 1 amarela, 2 branca, 3 indígena, 4 parda e 5 preta, e 0
+          ou 9 ignorado. O sim_obitos, de 1996 em diante, rotula pelo RACACOR.CNV 1 branca, 2 preta, 3 amarela,
+          4 parda e 5 indígena: o mesmo código não quer dizer a mesma cor nas duas eras. O DORRR95 (sim_cid9_rr_1995_mini)
+          deixa o campo em branco nos 967 registros, e nenhum CNV do OBITOS_CID9_TAB.zip liga RACACOR; o
+          campo fica sem mapa até um arquivo da era preenchê-lo. Aberto em 2026-12-10 (#184).'
   - name: etnia
     type: string
+    description: Código da etnia indígena, caso o código de RACACOR seja 3, conforme a tabela de etnias.
     x-metadata:
       claims:
       - target: /field/description
-        value_sha256: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
-        status: not_found
+        value_sha256: a93b3b6534a2113662bb3ec22343c050acf5b090f492372c7f20d950e54d7750
+        status: unreviewed
         checked_at: '2026-12-10'
-        method: Leitura das páginas 80 a 84 do PDF oficial, feita por agente; sem revisor humano
+        method: Leitura do texto do arquivo de ajuda oficial e transcrição da descrição do campo, feita
+          por agente; sem revisor humano
         reviewer: null
         evidence:
-        - source_id: sim-163079b12443
-          pages:
-          - 80
-          - 81
-          - 82
-          - 83
-          - 84
-          locator: ETNIA não aparece na coluna NOME
-        note: O documento não lista o campo.
+        - source_id: sim-057f761988f5
+          pages: []
+          locator: ETNIA, campo 49 do tópico 'Definição dos registros de óbito'
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. O MTAB16M.pdf (sim-163079b12443, pp. 80 a 84) não lista o campo.
   - name: ufinform
     type: string
     description: UF que coletou e informou o óbito, conforme a classificação de UF. Este campo não faz parte

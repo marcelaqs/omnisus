@@ -39,7 +39,11 @@ LISTED = {
     ),
     **dict.fromkeys(["locacid", "critica", "numexport", "crsocor", "crsres", "ufinform"], 84),
 }  # fmt: skip
-NOT_LISTED = ["contador", "racacor", "etnia"]
+NOT_LISTED = ["contador"]
+# MORT98.HLP, the help file of the 1979-1998 CD-ROM (same SIM/CID9/DOCS), lists the same
+# layout with RACACOR (field 48) and ETNIA (field 49) before UFINFORM.
+HELP = "sim-057f761988f5"
+LISTED_IN_HELP = {"racacor": "RACACOR", "etnia": "ETNIA"}
 DATES = {"datareg": "data-aammdd-sem-seculo", "dataobito": "data-aammdd-sem-seculo",
          "datanasc": "data-incompleta"}  # fmt: skip
 
@@ -61,7 +65,7 @@ def test_the_manual_is_a_registered_official_document() -> None:
 
 def test_every_physical_field_is_listed_or_not_found() -> None:
     derived = {"ano", "uf", "_source_release"}
-    assert sorted([*LISTED, *NOT_LISTED]) == sorted(set(_fields()) - derived)
+    assert sorted([*LISTED, *LISTED_IN_HELP, *NOT_LISTED]) == sorted(set(_fields()) - derived)
 
 
 @pytest.mark.parametrize(("name", "page"), sorted(LISTED.items()))
@@ -73,6 +77,22 @@ def test_a_listed_field_cites_its_page(name: str, page: int) -> None:
         {"source_id": MANUAL, "pages": [page], "locator": claim["evidence"][0]["locator"]}
     ]
     assert claim["evidence"][0]["locator"].endswith(", coluna DESCRICAO")
+
+
+@pytest.mark.parametrize(("name", "doc_name"), sorted(LISTED_IN_HELP.items()))
+def test_racacor_and_etnia_come_from_the_help_file(name: str, doc_name: str) -> None:
+    column = _fields()[name]
+    assert column["field"]["description"]
+    claim = _description_claim(column)
+    assert [e["source_id"] for e in claim["evidence"]] == [HELP]
+    assert claim["evidence"][0]["locator"].startswith(f"{doc_name}, ")
+
+
+def test_racacor_warns_that_its_codes_are_not_those_of_sim_obitos() -> None:
+    """The help file gives 1 Amarela, 2 Branca, 3 Indígena, 4 Parda, 5 Preta; sim_obitos
+    labels 1 Branca, 2 Preta, 3 Amarela, 4 Parda, 5 Indígena."""
+    (issue,) = [i for i in _fields()["racacor"]["issues"] if i["id"] == "codigos-diferem-do-cid10"]
+    assert issue["status"] == "open" and HELP in issue["description"]
 
 
 @pytest.mark.parametrize("name", NOT_LISTED)
