@@ -149,6 +149,14 @@ ano em 52, como `1945` (issue `data-incompleta`).
   (Estrutura do SIM 2025, p. 9); `semagestac` traz as semanas com dois algarismos
   (p. 4).
 - `peso` é o peso ao nascer em gramas (Estrutura do SIM 2025, p. 4).
+- `sim_obitos_maternos` (DOMAT) não traz os óbitos maternos associados a causas externas.
+  Nesses óbitos a causa básica continua a causa externa, e o código O93 entra depois dela
+  como marcador (Protocolos de codificações especiais em mortalidade, 2013, pp. 15 e 19 do
+  PDF); nenhum DOMAT de 1996 a 2024 tem causa básica externa. Eles estão em `sim_obitos` e
+  em `sim_obitos_externos`, com `causamat` preenchido por um código O93: 77 nos DOBR de
+  2014, 2019 e 2023 e 29 no DOEXT21 (`evidence/2026-12-10-sim-causamat/`). O campo existe
+  a partir de 2011 no DOMAT e não existe no DOBR2010. Os Protocolos dizem que a razão de
+  mortalidade materna oficial não inclui esses óbitos (p. 19 do PDF).
 - `horaobito` vem como quatro dígitos, HHMM, sem os dois-pontos (`0600`): o documento declara
   5 caracteres no padrão `00:00` (Estrutura do SIM 2025, p. 1), e os arquivos de Roraima de
   2022 e 2023 gravam 4 (`tests/unit/test_sim_descricoes.py`).

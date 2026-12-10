@@ -2,11 +2,12 @@
 
     uv run --locked python evidence/2026-12-10-sim-causamat/medir.py DOMAT96.DBC ...
 
-Every file comes from the DATASUS server (``SIM/CID10/DOFET`` for DOMAT, ``SIM/CID10/DORES``
-for DOBR). For every record whose ``causamat`` is not blank the script writes, next to
+Every file comes from the DATASUS server (``SIM/CID10/DOFET`` for DOMAT and DOEXT,
+``SIM/CID10/DORES`` for DOBR). For every record whose ``causamat`` is not blank the script writes, next to
 itself:
 
-- ``arquivos.csv``: each file with its SHA-256, bytes, records, whether it has the field
+- ``arquivos.csv``: each file with its SHA-256, bytes, records, the records whose
+  ``causabas`` is an external cause (``V01`` to ``Y98``), whether it has the field
   ``causamat`` and the records where it is not blank;
 - ``registros.csv``: one line per such record: the file, ``causamat``, ``causabas``,
   the group of ``causabas`` in the table of the Protocolos of 2013 (PDF page 15), the
@@ -62,23 +63,15 @@ def main() -> int:
         path = Path(arg)
         data = path.read_bytes()
         frame = dbc_bytes_to_lazyframe(data, dataset="sim_obitos").collect()
+        cat = frame["causabas"].fill_null("").str.slice(0, 3)
+        externa = ((cat >= "V01") & (cat <= "Y98")).sum()
+        head = [path.name, hashlib.sha256(data).hexdigest(), len(data), frame.height, externa]
         if "causamat" not in frame.columns:
-            arquivos.append(
-                [path.name, hashlib.sha256(data).hexdigest(), len(data), frame.height, False, 0]
-            )
+            arquivos.append([*head, False, 0])
             continue
         cols = [c for c in ("causabas", "causamat", "atestado") if c in frame.columns]
         rows = frame.select(cols).fill_null("").filter(frame["causamat"].fill_null("") != "")
-        arquivos.append(
-            [
-                path.name,
-                hashlib.sha256(data).hexdigest(),
-                len(data),
-                frame.height,
-                True,
-                rows.height,
-            ]
-        )
+        arquivos.append([*head, True, rows.height])
         for row in rows.iter_rows(named=True):
             mat, bas, ates = row["causamat"], row["causabas"], row.get("atestado", "")
             esperado = group(bas)
@@ -90,7 +83,10 @@ def main() -> int:
             )  # fmt: skip
     with (HERE / "arquivos.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["arquivo", "sha256", "bytes", "registros", "tem_campo", "com_causamat"])
+        w.writerow(
+            ["arquivo", "sha256", "bytes", "registros", "causabas_externa", "tem_campo",
+             "com_causamat"]
+        )  # fmt: skip
         w.writerows(arquivos)
     with (HERE / "registros.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")

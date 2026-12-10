@@ -2,7 +2,7 @@ name: sim_obitos_maternos
 title: SIM — Óbitos maternos (DOMAT), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.12.2
+x-version: 1.12.3
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_domat_br_2023_mini.dbc, 87 fields; observed 2026-09-22
@@ -2652,13 +2652,14 @@ schema:
           Os dois lados sugerem que o campo guarda a causa materna associada a uma causa externa, o contrário
           do texto. A descrição fica a do documento até uma fonte dizer o que o campo guarda. Aberto em
           2026-12-03 na revisão humana de marcelaqs (#184). Medido em 2026-12-10 (evidence/2026-12-10-sim-causamat/,
-          DOMAT 1996-2024 e DOBR 2010, 2014, 2019 e 2023): o campo existe a partir do DOMAT11 e do DOBR2014;
-          os 80 registros preenchidos guardam só códigos O93 (nenhuma causa externa, nenhum O987); nos 77
-          do DOBR a CAUSABAS é sempre uma causa externa (V01-Y98) e, em 75, o O93 é o que o quadro dos Protocolos
-          de codificações especiais em mortalidade de 2013 (p. 15 do PDF) liga ao grupo dessa causa externa.
-          Os Protocolos (p. 15 e 19 do PDF) dizem que, no óbito materno associado a causa externa, a causa
-          básica continua a causa externa e o O93 é um marcador escrito depois dela, mas não nomeiam o campo
-          CAUSAMAT. A medição diz o que o campo guarda; a troca da descrição fica para a revisão do mantenedor.'
+          DOMAT 1996-2024, DOBR 2010, 2014, 2019 e 2023 e DOEXT21): o campo existe a partir do DOMAT11 e
+          do DOBR2014; os 109 registros preenchidos guardam só códigos O93 (nenhuma causa externa, nenhum
+          O987); nos 106 do DOBR e do DOEXT21 a CAUSABAS é sempre uma causa externa (V01-Y98) e, em 103,
+          o O93 é o que o quadro dos Protocolos de codificações especiais em mortalidade de 2013 (p. 15
+          do PDF) liga ao grupo dessa causa externa. Os Protocolos (p. 15 e 19 do PDF) dizem que, no óbito
+          materno associado a causa externa, a causa básica continua a causa externa e o O93 é um marcador
+          escrito depois dela, mas não nomeiam o campo CAUSAMAT. A medição diz o que o campo guarda; a troca
+          da descrição fica para a revisão do mantenedor.'
   - name: escmaeagr1
     type: string
     label: Escolaridade da mãe agregada

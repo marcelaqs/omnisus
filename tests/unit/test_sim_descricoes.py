@@ -249,18 +249,31 @@ def test_causamat_keeps_the_document_text_with_an_issue() -> None:
 
 
 def test_causamat_holds_the_o93_marker_of_an_external_cause() -> None:
-    """Real data (evidence/2026-12-10-sim-causamat/registros.csv, read from DOMAT 1996-2024
-    and DOBR 2010, 2014, 2019 and 2023): every value of CAUSAMAT is an O93 code. In the
-    DOBR files the underlying cause is always an external cause (V01-Y98) and, but for two
-    records, the O93 code is the one the Protocolos of 2013 (PDF p. 15) give its group."""
+    """Real data (evidence/2026-12-10-sim-causamat/registros.csv, read from DOMAT 1996-2024,
+    DOBR 2010, 2014, 2019 and 2023 and DOEXT21): every value of CAUSAMAT is an O93 code. In
+    the DOBR and DOEXT files the underlying cause is always an external cause (V01-Y98)
+    and, but for three records, the O93 code is the one the Protocolos of 2013 (PDF p. 15)
+    give its group."""
     with CAUSAMAT.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 80
+    assert len(rows) == 109
     assert all(r["causamat"].startswith("O93") for r in rows)
-    dobr = [r for r in rows if r["arquivo"].startswith("DOBR")]
-    assert len(dobr) == 77
-    assert all("V01" <= r["causabas"][:3] <= "Y98" for r in dobr)
-    assert sum(r["igual"] == "True" for r in dobr) == 75
+    outside = [r for r in rows if not r["arquivo"].startswith("DOMAT")]
+    assert len(outside) == 106
+    assert all("V01" <= r["causabas"][:3] <= "Y98" for r in outside)
+    assert sum(r["igual"] == "True" for r in outside) == 103
+
+
+def test_the_maternal_subset_has_no_external_underlying_cause() -> None:
+    """Real data (evidence/2026-12-10-sim-causamat/arquivos.csv): no DOMAT of 1996 to 2024
+    has an external underlying cause, so the maternal deaths associated with an external
+    cause, whose underlying cause stays the external one, are only in DO and DOEXT."""
+    with (CAUSAMAT.parent / "arquivos.csv").open(encoding="utf-8") as f:
+        files = {r["arquivo"]: r for r in csv.DictReader(f)}
+    domat = [r for name, r in files.items() if name.startswith("DOMAT")]
+    assert len(domat) == 29
+    assert all(r["causabas_externa"] == "0" for r in domat)
+    assert files["DOEXT21.dbc"]["com_causamat"] == "29"
 
 
 def test_every_described_field_was_reviewed() -> None:
