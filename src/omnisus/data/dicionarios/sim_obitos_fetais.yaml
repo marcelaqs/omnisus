@@ -2,7 +2,7 @@ name: sim_obitos_fetais
 title: SIM — Óbitos fetais (DOFET), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.3.1
+x-version: 1.4.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_dofet_br_2023_excerpt.dbc, 98 fields; observed 2026-09-22
@@ -17,12 +17,104 @@ schema:
     type: string
   - name: codmuncart
     type: string
+    description: Código do município do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 2a4152a56c03bb0107115d797c23afddc9bedd3b0da1e364d324c236c11a2cf3
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'CODMUNCART, Caracter 7: Código do município do cartório'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: '102 CODMUNCART C 10: Código do município do cartório, ano inicial 2012'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista CODMUNCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.996 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 1, também lista a coluna, desde 2012. Desses valores, 119 têm só letras e espaços, não um código numérico.
   - name: numregcart
     type: string
+    description: Número do registro do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 3694f5abbbb85c40d0dc3af0f26ef2f1f960b9945922df27ac182518ea339ff0
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'NUMREGCART, Caracter 8: Número do registro do cartório'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 4
+          locator: '104 NUMREGCART C 10: Número do registro do cartório, ano inicial 2012'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista NUMREGCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.320 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 4, também lista a coluna, desde 2012.
   - name: codcart
     type: string
+    description: Código do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4eeca573458edd45b50094a93dd28e96c651ca972b592e740b35984bceb92195
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'CODCART, Caracter 8: Código do cartório'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: '103 CODCART C 7, ano inicial 2012 (C 7), sem descrição'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista CODCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.437 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 1, também lista a coluna, desde 2012.
   - name: dtregcart
     type: string
+    description: Data do registro do cartório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 70777468af128fcff9b6fa406fc68b615722d83503c6dc4214285e2cbc132f64
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 1
+          locator: 'DTREGCART, Caracter 8: Data do registro do cartório: dd mm aaaa'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '105 DTREGCART C 9: Data do registro do cartório (Data no padrão ddmmaaaa), ano inicial 2012'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista DTREGCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.055 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. Todos são data ddmmaaaa inteira, o formato que o Dicionário (dd mm aaaa) e a Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 2, dão. O campo segue string, sem x-format, porque a fixture de DOFET23 não o preenche.
   - name: tipobito
     type: string
     x-decode:
@@ -49,16 +141,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 1
           locator: 'Linha DTOBITO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTOBITO do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -77,8 +169,11 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 1, dá DTOBITO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 1996 a 2024; dos 965.292 valores preenchidos, 964.824 são data ddmmaaaa inteira e 468 só o ano ou o mês e o ano (4 ou 6 caracteres), de DOFET96 a DOFET00 e em DOFET03; nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+      - id: data-sem-dia
         status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 1, dá DTOBITO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 1996 a 2024; dos 965.292 valores preenchidos, 964.824 são data ddmmaaaa inteira e 468 só o ano ou o mês e o ano (4 ou 6 caracteres), de DOFET96 a DOFET00 e em DOFET03; nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        description: Dos 965.292 valores preenchidos de DTOBITO nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), 468 têm só o ano ou o mês e o ano (4 ou 6 caracteres), de DOFET96 a DOFET00 e em DOFET03. Não são data inteira nem leem como ddMMyyyy, e check_columns os conta como datas inválidas. Os arquivos de 2004 em diante não têm valor assim.
   - name: horaobito
     type: string
   - name: natural
@@ -362,6 +457,28 @@ schema:
     type: string
   - name: medico
     type: string
+    description: Nome do médico.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: cc89a7f90f6e20ef242df0e3cd8b1013be4f9328385d0a7821f4aa56da7c3274
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 4
+          locator: 'MEDICO, Caracter 10: Nome do médico'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista MEDICO. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela aparece em 14 arquivos DOFET, de DOFET14 em diante, com os preliminares, e só nos arquivos DOFET. Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 4, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 31.403 valores preenchidos, em DOFET14; nos arquivos seguintes a coluna vem vazia.
+      - id: nome-de-pessoa
+        status: open
+        description: O Dicionário de dados da tabela DO (sim-tabdo-5d1852acb228), p. 4, descreve MEDICO como nome do médico. DOFET14 publica 31.403 valores preenchidos, 31.299 deles só com letras e espaços, até 10 caracteres, a forma de nomes cortados; os outros 28 DOFET não a preenchem (evidence/2026-12-10-sim-dofet-datas/, colunas.csv). É dado pessoal no arquivo do servidor. O omnisus mantém o valor como publicado, e a evidência não copia nenhum valor.
   - name: comunsvoim
     type: string
   - name: dtatestado
@@ -371,16 +488,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 5
           locator: 'Linha DTATESTADO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTATESTADO do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -399,8 +516,8 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
-        status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 5, dá DTATESTADO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 999 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 575.902 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 5, dá DTATESTADO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 999 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 575.902 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: circobito
     type: string
   - name: acidtrab
@@ -436,16 +553,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 6
           locator: 'Linha DTINVESTIG, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTINVESTIG do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -464,18 +581,113 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
-        status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTINVESTIG como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 552 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 220.157 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTINVESTIG como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 552 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 220.157 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: linhaa_o
     type: string
+    description: CIDs informados, originalmente, na Linha A da DO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: b39d1e5a960b827f79c0663c325c9dd092c7f439a0405a4068713e40fa7c08d6
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 5
+          locator: 'LINHAA_O, Caracter 20: CIDs informados, originalmente, na Linha A da DO.'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista LINHAA_O. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela aparece em 14 arquivos DOFET, de DOFET14 em diante, com os preliminares, e só nos arquivos DOFET. Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 5, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 30.831 valores preenchidos, em DOFET14; nos arquivos seguintes a coluna vem vazia.
   - name: linhab_o
     type: string
+    description: CIDs informados, originalmente, na Linha B da DO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 2ac920ec7ffc5606ea79f07b13d27870f9ec2665a126935706c2f72014f54c7b
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 5
+          locator: 'LINHAB_O, Caracter 20: CIDs informados, originalmente, na Linha B da DO.'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista LINHAB_O. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela aparece em 14 arquivos DOFET, de DOFET14 em diante, com os preliminares, e só nos arquivos DOFET. Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 5, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 11.746 valores preenchidos, em DOFET14; nos arquivos seguintes a coluna vem vazia.
   - name: linhac_o
     type: string
+    description: CIDs informados, originalmente, na Linha C da DO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: d7302fc6dfd64c0f86fefb96277d6120421f47e63997d3724540bab233d82584
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 5
+          locator: 'LINHAC_O, Caracter 20: CIDs informados, originalmente, na Linha C da DO.'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista LINHAC_O. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela aparece em 14 arquivos DOFET, de DOFET14 em diante, com os preliminares, e só nos arquivos DOFET. Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 5, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 3.893 valores preenchidos, em DOFET14; nos arquivos seguintes a coluna vem vazia.
   - name: linhad_o
     type: string
+    description: CIDs informados, originalmente, na Linha D da DO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ef904a6afa1bb6e0592fa56b8e4956f43883a1e216b3d8f4e31c783370f39edd
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 5
+          locator: 'LINHAD_O, Caracter 20: CIDs informados, originalmente, na Linha D da DO.'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista LINHAD_O. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela aparece em 14 arquivos DOFET, de DOFET14 em diante, com os preliminares, e só nos arquivos DOFET. Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 5, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 1.090 valores preenchidos, em DOFET14; nos arquivos seguintes a coluna vem vazia.
   - name: linhaii_o
     type: string
+    description: CIDs informados, originalmente, na Parte II da DO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f405b19eb10ad1f64d9bc1692ae651dc9f3af7fb87d47af61e1304600e6e5dd9
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 5
+          locator: 'LINHAII_O, Caracter 20: CIDs informados, originalmente, na Parte II da DO.'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista LINHAII_O. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela aparece em 14 arquivos DOFET, de DOFET14 em diante, com os preliminares, e só nos arquivos DOFET. Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 5, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 1.907 valores preenchidos, em DOFET14; nos arquivos seguintes a coluna vem vazia.
   - name: causabas_o
     type: string
   - name: dtcadastro
@@ -485,16 +697,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 6
           locator: 'Linha DTCADASTRO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTCADASTRO do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -513,8 +725,8 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
-        status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTCADASTRO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 571.245 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTCADASTRO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 571.245 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: atestante
     type: string
     x-decode:
@@ -635,16 +847,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 6
           locator: 'Linha DTRECEBIM, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTRECEBIM do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -663,12 +875,35 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
-        status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECEBIM como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 997 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 541.680 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECEBIM como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 997 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 541.680 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: atestado
     type: string
   - name: dtrecorig
     type: string
+    description: Data do recebimento original.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: eb4174d2ad8227789e8030237feb7e26f516e0f6c8684e13282358d00cba5e94
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-tabdo-5d1852acb228
+          pages:
+          - 6
+          locator: 'DTRECORIG, Dia 1º Recebimento, DIAS.CNV, Caracter 8: Data do recebimento original: dd mm aaaa'
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '95 DTRECORIG C 9: Data do recebimento original. (Data no padrão ddmmaaaa), ano inicial 2011'
+        note: Transcrição do Dicionário de dados da tabela DO, feita por agente e revista pela revisora marcelaqs nas páginas citadas.
+      issues:
+      - id: fora-da-estrutura-do-sim
+        status: resolved
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista DTRECORIG como campo; a de 2025 só o cita, p. 7, na descrição de DIFDATA, a diferença entre DTOBITO e DTRECORIG. sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 16 arquivos DOFET, DOFET11 e de DOFET13 em diante, com os preliminares, e em 83 outros arquivos do SIM, os de 2011 a 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 6, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 95.639 valores preenchidos, em DOFET11, DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. Todos são data ddmmaaaa inteira, o formato que o Dicionário (dd mm aaaa) e a Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 2, dão. O campo segue string, sem x-format, porque a fixture de DOFET23 não o preenche.
   - name: dtrecoriga
     type: date
     x-format: ddMMyyyy
@@ -676,16 +911,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 6
           locator: 'Linha DTRECORIGA, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTRECORIGA do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -704,8 +939,8 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
-        status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECORIGA como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2011 a 2012, 2014 a 2024; os 386.139 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECORIGA como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2011 a 2012, 2014 a 2024; os 386.139 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: causamat
     type: string
   - name: escmaeagr1
@@ -804,16 +1039,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 8
           locator: 'Linha DTCADINF, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTCADINF do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -832,8 +1067,8 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
-        status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCADINF como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 861 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2010 a 2024; os 326.765 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCADINF como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 861 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2010 a 2024; os 326.765 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: morteparto
     type: string
   - name: dtconcaso
@@ -843,16 +1078,16 @@ schema:
       claims:
       - target: /field/format
         value_sha256: a13ca65b57465876bc69a130063253d83bccd0866f370e742ede623e4f79dd74
-        status: unreviewed
-        checked_at: '2026-11-29'
-        method: fixture-measure
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-b4195ac8e0f8
           pages:
           - 8
           locator: 'Linha DTCONCASO, colunas Tipo/Tamanho e Valores: Data no padrão ddmmaaaa'
-        note: Medido, não lido (issue formato-sem-documento). A Estrutura do SIM 2025 dá ddmmaaaa ao DTCONCASO do DO; não foi conferido que o documento descreva o DOFET.
+        note: Lido na Estrutura do SIM 2025, que descreve a DO com o óbito fetal (TIPOBITO 1), e revisto pela revisora marcelaqs em 2026-12-10, com a medição dos 29 DOFET (issue formato-sem-documento, resolvida).
       observations:
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
@@ -871,8 +1106,8 @@ schema:
           also_valid_as_ddMMyyyy: 0
       issues:
       - id: formato-sem-documento
-        status: open
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCONCASO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 797 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2012 a 2024; os 207.807 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele; a issue segue aberta.
+        status: resolved
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCONCASO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 797 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2012 a 2024; os 207.807 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: fontesinf
     type: string
   - name: altcausa

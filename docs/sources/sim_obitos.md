@@ -107,11 +107,24 @@ liga o campo e todo valor não branco da fixture é chave do mapa
 fica sem rótulo no DOFET e no CID-9: `SEXO.CNV` rotula só com as letras M, F e I.
 
 No DOFET, `dtobito`, `dtatestado`, `dtinvestig`, `dtcadastro`, `dtrecebim`, `dtrecoriga`,
-`dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO, mas medidas, não lidas: todo valor
-preenchido do excerto de `DOFET23` é uma data válida nesse padrão e nenhum lê como
-`yyyyMMdd`. A Estrutura do SIM 2025 dá o formato para o DO, e não foi conferido que ela
-descreva o DOFET (issue `formato-sem-documento` de cada campo). As outras datas do DOFET
-seguem texto: o excerto não as preenche.
+`dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO. A Estrutura do SIM 2025 descreve
+o registro da DO, que inclui o óbito fetal (`TIPOBITO` 1), e dá esse formato às oito; não
+nomeia o arquivo DOFET, e a revisora leu o documento como válido para ele (issue
+`formato-sem-documento` de cada campo, resolvida em 2026-12-10). Os 29 DOFET de 1996 a 2024
+confirmam o formato (`evidence/2026-12-10-sim-dofet-datas/`): nenhum valor lê só como
+`yyyyMMdd`, e só 468 `dtobito` de 1996 a 2000 e de 2003 guardam o ano ou o mês e o ano, sem
+o dia (issue `data-sem-dia`). As outras datas do DOFET seguem texto: o excerto não as
+preenche.
+
+Onze colunas do DOFET não estão em nenhuma Estrutura do SIM: as do cartório (`codcart`,
+`codmuncart`, `numregcart`, `dtregcart`) e `dtrecorig`, que os arquivos do DO por UF e os
+subconjuntos também trouxeram de 2011 a 2013, e `medico` e as linhas `linhaa_o` a
+`linhaii_o`, que só o DOFET traz, de 2014 em diante (`evidence/2026-11-18-sim-colunas-do/`).
+O Dicionário de dados da tabela DO da SVS descreve as onze, e a Estrutura do SIM da CGIAE
+com o ano inicial de cada campo descreve as cinco primeiras (issue
+`fora-da-estrutura-do-sim`, resolvida). Nos 29 DOFET elas só têm valor de 2011 a 2014; de
+`DOFET15` em diante vêm vazias (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`).
+`medico` é o nome do médico: `DOFET14` publica 31.403 valores (issue `nome-de-pessoa`).
 
 No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
 algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).

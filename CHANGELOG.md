@@ -4,11 +4,21 @@
 
 ### Dictionaries
 
-- `sim_obitos_fetais` 1.3.1: the eight open issues `formato-sem-documento` report the 29
-  DOFET files of 1996 to 2024 (`evidence/2026-12-10-sim-dofet-datas/`, 965,292 records),
-  not only `DOFET23`: every filled date is a whole `ddmmaaaa` date but 468 `dtobito` of
-  1996 to 2000 and 2003 that hold only the year or the month and year; none reads only as
-  `aaaammdd`. No registered document names DOFET, so the issues stay open.
+- `sim_obitos_fetais` 1.4.0: the eight issues `formato-sem-documento` are resolved. The
+  Estrutura do SIM 2025 describes the DO record, fetal deaths included (`TIPOBITO` 1), and
+  the reviewer (marcelaqs) read it as covering DOFET; the format claims are now
+  `page-read`, `verified_in_source`. The 29 DOFET files of 1996 to 2024
+  (`evidence/2026-12-10-sim-dofet-datas/`, 965,292 records) agree: every filled date is a
+  whole `ddmmaaaa` date but 468 `dtobito` of 1996 to 2000 and 2003 that hold only the year
+  or the month and year (new open issue `data-sem-dia`); none reads only as `aaaammdd`.
+  The eleven columns no Estrutura lists (`codcart`, `codmuncart`, `numregcart`,
+  `dtregcart`, `dtrecorig`, `medico`, `linhaa_o` to `linhaii_o`) take their description
+  from two newly registered official documents, the SVS Dicionário de dados da tabela DO
+  (`sim-tabdo-5d1852acb228`) and the CGIAE Estrutura with the first year of each field
+  (`sim-mortgeral-ed92a702800e`), reviewed by marcelaqs. Their issue
+  `fora-da-estrutura-do-sim` is resolved and says which files fill them: only 2011 to
+  2014 (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`). `medico` is the physician's
+  name, and `DOFET14` publishes 31,403 of them (new open issue `nome-de-pessoa`).
 
 ## v0.5.3 — 2026-12-06
 
