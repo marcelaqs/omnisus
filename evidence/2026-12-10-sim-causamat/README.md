@@ -25,7 +25,7 @@ whose `causamat` is not blank.
   `atestado`) and `DOMAT22` (1, `O935` with `O759`, not in `atestado`).
 
 The Protocolos de codificações especiais em mortalidade of 2013 (Ministério da Saúde,
-`https://svs.aids.gov.br/download/SIM/protocolos-codificacoes-especiais-mortalidade.pdf`,
+`https://svs.aids.gov.br/daent/cgiae/coesv/sistemas-informacao/sim/documentacao/protocolos-codificacoes-especiais-mortalidade.pdf`,
 537,472 bytes, SHA-256
 `dd5f24aa3e649fda1a91738f52eb442a62e9cbecd13a6615919f6bbc0132d5fa`, registered in PR #316
 as `sim-protocolos-dd5f24aa3e64`) say, on PDF page 15 (printed page 13), that in a maternal
