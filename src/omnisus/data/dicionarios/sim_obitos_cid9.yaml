@@ -2,7 +2,7 @@ name: sim_obitos_cid9
 title: SIM — Óbitos por residência, CID-9 (DOR), 1979 a 1995
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.4.0
+x-version: 1.5.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_cid9_rr_1995_mini.dbc, 50 fields; observed 2026-09-22
@@ -101,23 +101,8 @@ schema:
   - name: tipobito
     type: string
     description: 'Tipo do óbito: 1, óbito fetal; 2, óbito não fetal.'
-    x-decode:
-      '1': Fetal
-      '2': Não Fetal
-      '9': Ignorado
     x-metadata:
       claims:
-      - target: /field/codes
-        value_sha256: 0a34ad70ca563c98dfbbbd5784ba66e4958a2deae30440a18c75e01d873867dc
-        status: verified_in_source
-        checked_at: '2026-09-21'
-        method: cnv-parse
-        reviewer: scripts/metadados/gerar_decode_cnv.py
-        evidence:
-        - source_id: sim-tab-bb1c9f02668e
-          pages: []
-          locator: 'Obito_1979_95_CID-09.DEF: TTipo do Obito, TIPOBITO, 1, TIPOBITO.CNV; OBITOS_CID10_TAB/tabdo/TIPOBITO.CNV'
-        note: Mapa do CNV.
       - target: /field/description
         value_sha256: 873b7029234af46e36d28c0fa44dd94108d9e384af5c183c11287a8a12ee0d40
         status: unreviewed
@@ -132,6 +117,28 @@ schema:
           locator: TIPOBITO, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: 8bb4425d57917eb94baf989e0fb57b5f7060403ecb29c14c81bb80cde31bac1f
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XTipo de Óbito, TIPOBITO, 1, TIPOBITO.CNV; TIPOBITO.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Fetal
+      '2': Não Fetal
+      '3': Ignorado
+      '4': Ignorado
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: dataobito
     type: string
     description: Data do óbito, no formato aammdd.
@@ -162,29 +169,8 @@ schema:
   - name: estcivil
     type: string
     description: Estado civil.
-    x-decode:
-      ? ''
-      : N Inf
-      '0': Ignorado
-      '1': Solteiro
-      '2': Casado
-      '3': Viúvo
-      '4': Separado jud
-      '5': U.Estável
-      '9': Ignorado
     x-metadata:
       claims:
-      - target: /field/codes
-        value_sha256: 977f42fcdf08afe550ad2cb50cedc5847acd6c7e5fe72279c2409a09c1e310e1
-        status: verified_in_source
-        checked_at: '2026-09-21'
-        method: cnv-parse
-        reviewer: scripts/metadados/gerar_decode_cnv.py
-        evidence:
-        - source_id: sim-tab-bb1c9f02668e
-          pages: []
-          locator: 'Obito_1979_95_CID-09.DEF: TEstado Civil, ESTCIVIL, 1, ESTCIV.CNV; OBITOS_CID10_TAB/tabdo/ESTCIV.CNV'
-        note: Mapa do CNV.
       - target: /field/description
         value_sha256: 603cea6756c9c89b8b2cf9cc63f573fbc36191ada6f01e91477b2c93602aec80
         status: unreviewed
@@ -199,6 +185,40 @@ schema:
           locator: ESTCIVIL, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: fd904eb0d1b86742d45fe5b4f0cc1d9ea75ea3e75258516cc7ae75074c6e1084
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XEstado Civil, ESTCIVIL, 1, ESTCIV.CNV; ESTCIV.CNV'
+        note: Mapa do CNV.
+      issues:
+      - id: def-liga-por-linha-x
+        status: open
+        description: 'Os mapas dos 22 campos que vinculos.json liga ao OBITOS_CID9_TAB.zip (sim-tab-bcac6e41514a)
+          vêm de linhas que começam com X no OBITO.DEF, como ''XEstado Civil, ESTCIVIL, 1, ESTCIV.CNV''.
+          O TAB - Manual do Usuário (MTAB16M.pdf, sim-163079b12443, p. 55 do PDF) lista as letras S, L,
+          C, Q, D, T e I, e o TabWin.pdf (p. 87) não lista X; é a mesma ressalva do issue def-liga-por-linha-x
+          de sim_obitos. Os códigos dos CNVs são os das tabelas do leiaute do mesmo manual (pp. 80 a 84
+          do PDF), como 0 = Ignorado e, aqui, 5 = Outro. Antes, os mapas de tipobito, estcivil, assistmed,
+          obitofe1, obitofe2 e tipoacid vinham dos CNVs do OBITOS_CID10_TAB.zip, que o Obito_1979_95_CID-09.DEF
+          liga em linhas T e S: ali 5 era ''U.Estável'', que não existe no leiaute de 1979 a 1995, e 0 não
+          tinha rótulo. Aberto em 2026-12-10 (#184).'
+    x-decode:
+      '0': Ignorado
+      '1': Solteiro
+      '2': Casado
+      '3': Viúvo
+      '4': Separado jud
+      '5': Outro
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: sexo
     type: string
     description: Sexo.
@@ -218,6 +238,28 @@ schema:
           locator: SEXO, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: fc478106ea563df26e1c7588d31a498b3981271ee6125e682cc266102ccbc0b8
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XSexo, SEXO, 1, SEXOC.CNV; SEXOC.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Masculino
+      '2': Feminino
+      '3': Ignorado
+      '4': Ignorado
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: datanasc
     type: string
     description: Data de nascimento, no formato aaaammdd.
@@ -287,6 +329,28 @@ schema:
           locator: LOCOCOR, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: 6783aa55d99126580299a277ae37eac6692b8333fb0219b13b5686c6087b99b0
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XLocal Ocorrência, LOCOCOR, 1, LOCOCOR.CNV; LOCOCOR.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Hospital
+      '2': Via pública
+      '3': Domicílio
+      '4': Outro
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: codigo
     type: string
     description: Código do estabelecimento onde ocorreu o óbito, se LOCOCOR = 1. Este código é atribuído
@@ -444,6 +508,28 @@ schema:
           locator: INSTRUCAO, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: 985cb3cc90333962ab1bce6c912fedfa654d0e55cbe7a19751ab31fb82151590
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XInstrução, INSTRUCAO, 1, INSTRUC.CNV; INSTRUC.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Nenhuma
+      '2': 1o. grau
+      '3': 2o. grau
+      '4': Superior
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: ocuppai
     type: string
     description: Ocupação do pai, na codificação de OCUPACAO. Preenchido só para óbitos fetais ou de menores
@@ -486,6 +572,28 @@ schema:
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
           20 a 30 (p. 82).
+      - target: /field/codes
+        value_sha256: 985cb3cc90333962ab1bce6c912fedfa654d0e55cbe7a19751ab31fb82151590
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XInstrução Pai, INSTRPAI, 1, INSTRUC.CNV; INSTRUC.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Nenhuma
+      '2': 1o. grau
+      '3': 2o. grau
+      '4': Superior
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: ocupmae
     type: string
     description: Ocupação da mãe, na codificação de OCUPACAO. Preenchido só para óbitos fetais ou de menores
@@ -548,6 +656,28 @@ schema:
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
           20 a 30 (p. 82).
+      - target: /field/codes
+        value_sha256: 985cb3cc90333962ab1bce6c912fedfa654d0e55cbe7a19751ab31fb82151590
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XInstrução Mãe, INSTRMAE, 1, INSTRUC.CNV; INSTRUC.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Nenhuma
+      '2': 1o. grau
+      '3': 2o. grau
+      '4': Superior
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: filhvivos
     type: string
     description: Número de filhos vivos. O valor zero corresponde a ignorado; nenhum filho vivo está codificado
@@ -612,6 +742,28 @@ schema:
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
           20 a 30 (p. 82).
+      - target: /field/codes
+        value_sha256: 9b678a6bea6c222eeca6b85703b4f1f3b003dd518b6cef19cbad17df0af1d5b9
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XSemanas Gestação, SEMANGEST, 1, SEMANAS.CNV; SEMANAS.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Menos 20
+      '2': 20 a 27
+      '3': 28 e mais
+      '4': Menos 22
+      '5': 22 a 27
+      '6': 28 a 36
+      '7': 37 a 41
+      '8': 42 e mais
+      '9': Ignorado
   - name: tipograv
     type: string
     description: Tipo de gravidez. Preenchido só para óbitos fetais ou de menores de 1 ano.
@@ -632,6 +784,28 @@ schema:
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
           20 a 30 (p. 82).
+      - target: /field/codes
+        value_sha256: 78c6b3d06775386fe9d284f2806ee4f4a31ff9c0b8b64084870f8cc8856bd070
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XGravidez, TIPOGRAV, 1, GRAVIDEZ.CNV; GRAVIDEZ.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Única
+      '2': Dupla
+      '3': Tríplice
+      '4': Mais de 3
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: tipoparto
     type: string
     description: Tipo de parto. Preenchido só para óbitos fetais ou de menores de 1 ano.
@@ -652,6 +826,28 @@ schema:
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
           20 a 30 (p. 82).
+      - target: /field/codes
+        value_sha256: c53f2bf952ebacb8798aaebce5739f82812a3f9266fce9ee335a09f75d335e60
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XTipo Parto, TIPOPARTO, 1, PARTO.CNV; PARTO.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Espontâneo
+      '2': Operatório
+      '3': Fórceps
+      '4': Outro
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: pesonasc
     type: string
     description: Peso ao nascer, em gramas. Preenchido só para óbitos fetais ou de menores de 1 ano.
@@ -675,25 +871,8 @@ schema:
   - name: assistmed
     type: string
     description: Indica se houve assistência médica.
-    x-decode:
-      ? ''
-      : N Inf
-      '1': Sim
-      '2': Não
-      '9': Ign
     x-metadata:
       claims:
-      - target: /field/codes
-        value_sha256: 3422606b95b81313902f1103a41cfa99757b2781f730bca8f24722d56acc3807
-        status: verified_in_source
-        checked_at: '2026-09-21'
-        method: cnv-parse
-        reviewer: scripts/metadados/gerar_decode_cnv.py
-        evidence:
-        - source_id: sim-tab-bb1c9f02668e
-          pages: []
-          locator: 'Obito_1979_95_CID-09.DEF: TAssist Medica, ASSISTMED, 1, ASSMEDIC.CNV; OBITOS_CID10_TAB/tabdo/ASSMEDIC.CNV'
-        note: Mapa do CNV.
       - target: /field/description
         value_sha256: 0b453ec5a6e1c7b75229e76b9dd9f4eb11925c42199cfb3322fef2a788f7e1f7
         status: unreviewed
@@ -708,6 +887,28 @@ schema:
           locator: ASSISTMED, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: ba2b396bea61e0c0ed29b01dfa420622dfaeb4564444ef9138f98bd6b5d1e5ae
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XAssist Médica, ASSISTMED, 1, ASSMEDIC.CNV; ASSMEDIC.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Sim
+      '2': Não
+      '3': Ignorado
+      '4': Ignorado
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: atestante
     type: string
     description: Indica o médico atestante.
@@ -727,6 +928,28 @@ schema:
           locator: ATESTANTE, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: 4848dc5a5f1eb996c5efe62fd69c26d4f28d6e1f2d049c9f34705d87520fc02c
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XAtestante, ATESTANTE, 1, ATESTANT.CNV; ATESTANT.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Sim
+      '2': Substituto
+      '3': IML
+      '4': SVO
+      '5': Outro
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: exame
     type: string
     description: Indica se houve exame complementar.
@@ -746,6 +969,28 @@ schema:
           locator: EXAME, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XExame Complement, EXAME, 1, EXAME.CNV; EXAME.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ign
+      '1': Sim
+      '2': Não
+      '3': Ign
+      '4': Ign
+      '5': Ign
+      '6': Ign
+      '7': Ign
+      '8': Ign
+      '9': Ign
   - name: cirurgia
     type: string
     description: Indica se houve cirurgia.
@@ -765,6 +1010,28 @@ schema:
           locator: CIRURGIA, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XCirurgia, CIRURGIA, 1, CIRURGIA.CNV; CIRURGIA.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ign
+      '1': Sim
+      '2': Não
+      '3': Ign
+      '4': Ign
+      '5': Ign
+      '6': Ign
+      '7': Ign
+      '8': Ign
+      '9': Ign
   - name: necropsia
     type: string
     description: Indica se houve necropsia.
@@ -784,28 +1051,33 @@ schema:
           locator: NECROPSIA, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
-  - name: obitofe1
-    type: string
-    description: Para óbitos femininos em idade fértil, indica se estava grávida no momento da morte.
-    x-decode:
-      ? ''
-      : Nao Informado
-      '1': Sim
-      '2': Não
-      '9': Ignorado
-    x-metadata:
-      claims:
       - target: /field/codes
-        value_sha256: 962690742dc2273086425a96def7ae685e26701325c55d297c8283092717f3e3
+        value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
         status: verified_in_source
-        checked_at: '2026-09-21'
+        checked_at: '2026-12-10'
         method: cnv-parse
         reviewer: scripts/metadados/gerar_decode_cnv.py
         evidence:
-        - source_id: sim-tab-bb1c9f02668e
+        - source_id: sim-tab-bcac6e41514a
           pages: []
-          locator: 'Obito_1979_95_CID-09.DEF: TObito Femin 1, OBITOFE1, 1, OBITOFE1.CNV; OBITOS_CID10_TAB/tabdo/OBITOFE1.CNV'
+          locator: 'OBITO.DEF: XNecrópsia, NECROPSIA, 1, NECROPS.CNV; NECROPS.CNV'
         note: Mapa do CNV.
+    x-decode:
+      '0': Ign
+      '1': Sim
+      '2': Não
+      '3': Ign
+      '4': Ign
+      '5': Ign
+      '6': Ign
+      '7': Ign
+      '8': Ign
+      '9': Ign
+  - name: obitofe1
+    type: string
+    description: Para óbitos femininos em idade fértil, indica se estava grávida no momento da morte.
+    x-metadata:
+      claims:
       - target: /field/description
         value_sha256: 974faf66f4d8b63420c4ea4d9c7eeed05a4ae71a048b9412be1e6e13eb8bd907
         status: unreviewed
@@ -820,29 +1092,34 @@ schema:
           locator: OBITOFE1, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: ba2b396bea61e0c0ed29b01dfa420622dfaeb4564444ef9138f98bd6b5d1e5ae
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XÓbito Femin 1, OBITOFE1, 1, OBITOFE1.CNV; OBITOFE1.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Sim
+      '2': Não
+      '3': Ignorado
+      '4': Ignorado
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: obitofe2
     type: string
     description: Para óbitos femininos em idade fértil, indica se esteve grávida nos 12 meses anteriores
       à morte.
-    x-decode:
-      ? ''
-      : Nao Informado
-      '1': Sim
-      '2': Não
-      '9': Ignorado
     x-metadata:
       claims:
-      - target: /field/codes
-        value_sha256: 962690742dc2273086425a96def7ae685e26701325c55d297c8283092717f3e3
-        status: verified_in_source
-        checked_at: '2026-09-21'
-        method: cnv-parse
-        reviewer: scripts/metadados/gerar_decode_cnv.py
-        evidence:
-        - source_id: sim-tab-bb1c9f02668e
-          pages: []
-          locator: 'Obito_1979_95_CID-09.DEF: TObito Femin 2, OBITOFE2, 1, OBITOFE2.CNV; OBITOS_CID10_TAB/tabdo/OBITOFE2.CNV'
-        note: Mapa do CNV.
       - target: /field/description
         value_sha256: a887d04fedcbed8de76506b9faa85c614736f6d818639a66e8fe05932e895e18
         status: unreviewed
@@ -857,6 +1134,28 @@ schema:
           locator: OBITOFE2, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: ba2b396bea61e0c0ed29b01dfa420622dfaeb4564444ef9138f98bd6b5d1e5ae
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XÓbito Femin 2, OBITOFE2, 1, OBITOFE2.CNV; OBITOFE2.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Sim
+      '2': Não
+      '3': Ignorado
+      '4': Ignorado
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: causabas
     type: string
     description: Causa básica, conforme a Classificação Internacional de Doenças (CID), 9ª Revisão.
@@ -896,31 +1195,33 @@ schema:
           locator: TIPOVIOL, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
-  - name: tipoacid
-    type: string
-    description: Indica o tipo de acidente, se cabível.
-    x-decode:
-      ? ''
-      : Em branco
-      '1': Atropelamento
-      '2': Demais acid trânsito
-      '3': Queda
-      '4': Afogamento
-      '5': Outro
-      '9': Ignorado
-    x-metadata:
-      claims:
       - target: /field/codes
-        value_sha256: 29d18d2cbf91cb6869ae47f2af8e03fb8814f26c24d5c45cdf1eb40c7696b0eb
+        value_sha256: 87daae0e46718ef71707b1cfb77c430e063900833f2275f44a88d0f81f8a047c
         status: verified_in_source
-        checked_at: '2026-09-21'
+        checked_at: '2026-12-10'
         method: cnv-parse
         reviewer: scripts/metadados/gerar_decode_cnv.py
         evidence:
-        - source_id: sim-tab-bb1c9f02668e
+        - source_id: sim-tab-bcac6e41514a
           pages: []
-          locator: 'Obito_1979_95_CID-09.DEF: TTipo Acidente, TIPOACID, 1, TIPOACID.CNV; OBITOS_CID10_TAB/tabdo/TIPOACID.CNV'
+          locator: 'OBITO.DEF: XTipo Violencia, TIPOVIOL, 1, TIPOVIOL.CNV; TIPOVIOL.CNV'
         note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Homicídio
+      '2': Suicídio
+      '3': Acidente
+      '4': Outro
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
+  - name: tipoacid
+    type: string
+    description: Indica o tipo de acidente, se cabível.
+    x-metadata:
+      claims:
       - target: /field/description
         value_sha256: 856003267223505050739eed55b0770b1fc66aa54d7ad740fb03c7e365aea6e2
         status: unreviewed
@@ -935,6 +1236,28 @@ schema:
           locator: TIPOACID, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: 041cb7cead182e78e3fe4920b7c766117a896bd0dd4747643f24928211ee49f1
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XTipo Acidente, TIPOACID, 1, TIPOACID.CNV; TIPOACID.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Atropelamento
+      '2': Demais acid trânsito
+      '3': Queda
+      '4': Afogamento
+      '5': Outro
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: fontinfo
     type: string
     description: Fonte da informação.
@@ -954,6 +1277,28 @@ schema:
           locator: FONTINFO, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: 82db56d805b74539be41959337231d5e17af7a99f86d2282e4ca960c388b1d7e
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XFonte Informação, FONTINFO, 1, FONTINFO.CNV; FONTINFO.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Boletim Ocorrência
+      '2': Hospital
+      '3': Família
+      '4': Outro
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: acidtrab
     type: string
     description: Indica se foi acidente de trabalho.
@@ -973,6 +1318,28 @@ schema:
           locator: ACIDTRAB, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XAcid Trabalho, ACIDTRAB, 1, ACIDTRAB.CNV; ACIDTRAB.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ign
+      '1': Sim
+      '2': Não
+      '3': Ign
+      '4': Ign
+      '5': Ign
+      '6': Ign
+      '7': Ign
+      '8': Ign
+      '9': Ign
   - name: locacid
     type: string
     description: Indica o local do acidente, se cabível.
@@ -992,6 +1359,28 @@ schema:
           locator: LOCACID, coluna DESCRICAO
         note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      - target: /field/codes
+        value_sha256: 608e7839301df4adc247f8327eb1fe660845aac8925a015e09c71a72b79e7de5
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sim-tab-bcac6e41514a
+          pages: []
+          locator: 'OBITO.DEF: XLocal Acidente, LOCACID, 1, LOCACID.CNV; LOCACID.CNV'
+        note: Mapa do CNV.
+    x-decode:
+      '0': Ignorado
+      '1': Via Pública
+      '2': Domicílio
+      '3': Outro
+      '4': Local de Trabalho
+      '5': Ignorado
+      '6': Ignorado
+      '7': Ignorado
+      '8': Ignorado
+      '9': Ignorado
   - name: critica
     type: string
     description: Dado para controle interno.

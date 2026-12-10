@@ -104,7 +104,13 @@ outra era: os dicionários deles partem do inventário físico do descritor DBF 
 real (`scripts/gen_dicionario.py`). Os rótulos de categoria vêm do CNV do TabWin quando o DEF
 liga o campo e todo valor não branco da fixture é chave do mapa
 (`sources/cnv/vinculos.json`); calendários, cadastros e faixas não são copiados. `sexo`
-fica sem rótulo no DOFET e no CID-9: `SEXO.CNV` rotula só com as letras M, F e I.
+fica sem rótulo no DOFET: `SEXO.CNV` rotula só com as letras M, F e I. No CID-9 os mapas
+vêm do pacote do TabWin da própria era, `SIM/CID9/TAB/OBITOS_CID9_TAB.zip`
+(`sim-tab-bcac6e41514a`), cujo `OBITO.DEF` liga 22 campos, `sexo` incluído, a CNVs que
+rotulam 0 como Ignorado, como o leiaute do Manual do Usuário do TAB (`MTAB16M.pdf`, pp. 80 a
+84 do PDF). O `ESTCIV.CNV` do pacote do CID-10 dava a 5 o rótulo "U.Estável", que não
+existe no leiaute de 1979 a 1995; ali, 5 é "Outro". Os vínculos vêm de linhas X do DEF
+(issue `def-liga-por-linha-x` de `estcivil`).
 
 No DOFET, `dtobito`, `dtatestado`, `dtinvestig`, `dtcadastro`, `dtrecebim`, `dtrecoriga`,
 `dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO, mas medidas, não lidas: todo valor

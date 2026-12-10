@@ -1,4 +1,5 @@
-"""Every `sim_obitos_cid9` field says what the TAB user manual says about it.
+"""Every `sim_obitos_cid9` field says what the TAB user manual says about it, and its codes
+come from the TabWin package of the CID-9 era.
 
 `MTAB16M.pdf` (`sim-163079b12443`, `SIM/CID9/DOCS` of the DATASUS server) gives, on PDF
 pages 80 to 84, the fields of the mortality files of 1979 to 1995 (DOFET, DOR and DOI),
@@ -91,3 +92,36 @@ def test_the_date_issues_cite_the_manual(name: str, issue: str) -> None:
     (found,) = [i for i in _fields()[name]["issues"] if i["id"] == issue]
     assert found["status"] == "open"
     assert MANUAL in found["description"] and "p. 86" in found["description"]
+
+
+TAB_CID9 = "sim-tab-bcac6e41514a"
+# Field -> CNV that OBITO.DEF of OBITOS_CID9_TAB.zip binds to it, at position 1.
+CID9_CNV = {
+    "tipobito": "TIPOBITO.CNV", "sexo": "SEXOC.CNV", "estcivil": "ESTCIV.CNV",
+    "lococor": "LOCOCOR.CNV", "instrucao": "INSTRUC.CNV", "instrpai": "INSTRUC.CNV",
+    "instrmae": "INSTRUC.CNV", "semangest": "SEMANAS.CNV", "tipograv": "GRAVIDEZ.CNV",
+    "tipoparto": "PARTO.CNV", "assistmed": "ASSMEDIC.CNV", "atestante": "ATESTANT.CNV",
+    "exame": "EXAME.CNV", "cirurgia": "CIRURGIA.CNV", "necropsia": "NECROPS.CNV",
+    "obitofe1": "OBITOFE1.CNV", "obitofe2": "OBITOFE2.CNV", "tipoviol": "TIPOVIOL.CNV",
+    "tipoacid": "TIPOACID.CNV", "fontinfo": "FONTINFO.CNV", "acidtrab": "ACIDTRAB.CNV",
+    "locacid": "LOCACID.CNV",
+}  # fmt: skip
+
+
+@pytest.mark.parametrize(("name", "cnv"), sorted(CID9_CNV.items()))
+def test_codes_come_from_the_cid9_tabwin_package(name: str, cnv: str) -> None:
+    """OBITOS_CID9_TAB.zip (SIM/CID9/TAB) binds these fields; its CNVs label 0 as ignored,
+    as the manual does (MTAB16M.pdf, pp. 80 to 84), where the CID-10 package has no 0."""
+    column = _fields()[name]
+    assert column["field"]["codes"]
+    (claim,) = [c for c in column["claims"] if c["target"] == "/field/codes"]
+    assert claim["method"] == "cnv-parse"
+    assert [e["source_id"] for e in claim["evidence"]] == [TAB_CID9]
+    assert claim["evidence"][0]["locator"].endswith(f"; {cnv}")
+
+
+def test_estcivil_5_is_other_as_in_the_cid9_era() -> None:
+    """The CID-10 ESTCIV.CNV labels 5 'U.Estável'; the CID-9 one and the manual (p. 80),
+    'Outro'. DORRR95 has 6 records with 5."""
+    codes = {c["value"]: c["label"] for c in _fields()["estcivil"]["field"]["codes"]}
+    assert codes["5"] == "Outro" and codes["0"] == "Ignorado"

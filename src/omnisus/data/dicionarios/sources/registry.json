@@ -425,6 +425,20 @@
       "last_checked_on": "2026-12-10"
     },
     {
+      "id": "sim-tab-bcac6e41514a",
+      "category": "SIM",
+      "title": "OBITOS_CID9_TAB.zip",
+      "publisher": "Ministério da Saúde / DATASUS",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/TAB/OBITOS_CID9_TAB.zip",
+      "sha256": "bcac6e41514a4eb341788fe5ba209251751e9e29a668cff3ea5e643584672224",
+      "bytes": 431152,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
       "id": "sim-tab-bb1c9f02668e",
       "category": "SIM",
       "title": "OBITOS_CID10_TAB.zip",

@@ -269,7 +269,27 @@ REMAINING = {
         ("tpnivelinv", "", 90),
         ("tpresginfo", "", 115),
     ],
-    ("sim_obitos_cid9", "sim_cid9_rr_1995_mini"): [],
+    # OBITOS_CID9_TAB.zip: its CNVs name no blank code.
+    ("sim_obitos_cid9", "sim_cid9_rr_1995_mini"): [
+        ("acidtrab", "", 838),
+        ("cirurgia", "", 5),
+        ("estcivil", "", 2),
+        ("exame", "", 4),
+        ("fontinfo", "", 707),
+        ("instrmae", "", 776),
+        ("instrpai", "", 775),
+        ("instrucao", "", 9),
+        ("locacid", "", 704),
+        ("lococor", "", 3),
+        ("necropsia", "", 4),
+        ("obitofe1", "", 781),
+        ("obitofe2", "", 781),
+        ("semangest", "", 764),
+        ("tipoacid", "", 841),
+        ("tipograv", "", 764),
+        ("tipoparto", "", 763),
+        ("tipoviol", "", 696),
+    ],
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1994_12_mini"): [],
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1997_09_mini"): [],
     ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2004_07_excerpt"): [],
@@ -288,6 +308,27 @@ REMAINING = {
 # the field's CNV in vinculos.json (issue #31). REMAINING counts these values as covered,
 # but a range such as 0-9 labels every code of its width, known or not.
 RANGE_ONLY = {
+    # OBITOS_CID9_TAB.zip: every CNV opens with "Ignorado 0-9"; the TAB manual
+    # (MTAB16M.pdf, pp. 80 to 84) gives 0 as "Ignorado" for these fields.
+    ("sim_obitos_cid9", "sim_cid9_rr_1995_mini"): [
+        ("acidtrab", "0", 47),
+        ("assistmed", "9", 395),
+        ("atestante", "0", 307),
+        ("cirurgia", "0", 539),
+        ("estcivil", "0", 82),
+        ("exame", "0", 493),
+        ("fontinfo", "0", 30),
+        ("instrmae", "0", 165),
+        ("instrpai", "0", 171),
+        ("instrucao", "0", 359),
+        ("locacid", "0", 60),
+        ("lococor", "0", 6),
+        ("necropsia", "0", 520),
+        ("semangest", "0", 126),
+        ("tipograv", "0", 114),
+        ("tipoparto", "0", 113),
+        ("tipoviol", "0", 35),
+    ],
     # tiposegm.cnv: "TIPO DO SEGMENTO INVÁLIDO ,0,3-9".
     ("cnes_equipes", "cnes_ep_rr_2024_01_mini"): [("tiposegm", "9", 13)],
     # TAB_SIH: INSTRU and VINCPREV 0-9, NATUREZA 00-99 "Ignorado", CONTRAC 00-99
