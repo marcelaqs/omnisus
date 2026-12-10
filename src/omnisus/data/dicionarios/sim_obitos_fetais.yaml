@@ -2,7 +2,7 @@ name: sim_obitos_fetais
 title: SIM — Óbitos fetais (DOFET), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.5.0
+x-version: 1.6.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_dofet_br_2023_excerpt.dbc, 98 fields; observed 2026-09-22
@@ -1260,6 +1260,609 @@ schema:
           outros anos o arquivo não a tem. Preenchimento nos arquivos medidos em 2026-12-10 (evidence/2026-12-10-sim-colunas-nao-declaradas/),
           DOBR2010, 0 de 1.136.947 registros; DOMAT02 a DOMAT10 (9 arquivos), 11.371 de 14.985 registros;
           DOFET02 a DOFET98 (11 arquivos), 320.182 de 386.488 registros.
+  - name: areares
+    type: string
+    x-metadata:
+      issues:
+      - id: sem-descricao
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 1) lista a coluna (16 AREARES
+          C 7, ano inicial 1979, sem descrição). Nenhum outro documento registrado a descreve.
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 5.562 valores preenchidos de 40.434 registros; DOFET98, 10.363 valores preenchidos de
+          40.321 registros.'
+  - name: baires
+    type: string
+    description: Bairro de residência. Este código é atribuído por cada estado e/ou município, não fazendo
+      parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4f27fdf860eccecfd72780c6dd6980053a4f8647f71b9fe6c565b94b165518c2
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: '15 BAIRES C 6: Bairro de residencia. Este codigo e atribuido por cada estado e/ou municipio,
+            nao fazendo parte da base nacional'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 6.051 valores preenchidos de 40.434 registros; DOFET98, 7.818 valores preenchidos de
+          40.321 registros.'
+  - name: codigo
+    type: string
+    description: Código do estabelecimento onde ocorreu o óbito, se LOCOCOR = 1. Este código é atribuído
+      por cada estado e/ou município, não fazendo parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ea3f20fb6cda1a1451d06d0a6afa67749e7c8d1bb733a907ca8d6462cf6e8184
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 1
+          locator: '12 CODIGO C 7: Codigo do estabelecimento onde ocorreu o obito, se LOCOCOR = 1. Este
+            codigo e atribuido por cada estado e/ou municipio, nao fazendo parte da base nacional'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 15.162 valores preenchidos de 40.434 registros; DOFET98, 18.964 valores preenchidos de
+          40.321 registros.'
+  - name: critica
+    type: string
+    description: Dado para controle interno.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '44 CRITICA C 7: Dado para controle interno'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 0 valores preenchidos de 40.434 registros; DOFET98, 37.160 valores preenchidos de 40.321
+          registros.'
+  - name: crsocor
+    type: string
+    description: Regional de Saúde de ocorrência. Este código é atribuído por cada estado e/ou município,
+      não fazendo parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f28c8955a77feefc065e8b7326d4be8313b3db2f2c82a464dcf6f2a848bf3d6b
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '46 CRSOCOR C 7: Regional de Saude de ocorrencia. Este codigo e atribuido por cada estado
+            e/ou municipio, nao fazendo parte da base nacional'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 2 valores preenchidos de 40.434 registros; DOFET98, 29.232 valores preenchidos de 40.321
+          registros.'
+  - name: crsres
+    type: string
+    description: Regional de Saúde de residência. Este código é atribuído por cada estado e/ou município,
+      não fazendo parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 79b6a0537aa6d985261fa19d34687df73e2671106016d560a2c284be3203fbdd
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 2
+          locator: '47 CRSRES C 6: Regional de Saude de residencia. Este codigo e atribuido por cada estado
+            e/ou municipio, nao fazendo parte da base nacional'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 0 valores preenchidos de 40.434 registros; DOFET98, 27.491 valores preenchidos de 40.321
+          registros.'
+  - name: etnia
+    type: string
+    x-metadata:
+      issues:
+      - id: sem-descricao
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) lista a coluna (50 ETNIA
+          C 5, ano inicial 1995, sem descrição). Nenhum outro documento registrado a descreve.
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 0 valores preenchidos de 40.434 registros; DOFET98, 3 valores preenchidos de 40.321 registros.'
+  - name: filhmort
+    type: string
+    description: Número de filhos mortos ignorados, não incluindo o próprio. O valor zero corresponde a
+      nenhum filho morto e está codificado como XX.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: aa4252e6932734299ca90c9fd91596e6ee8e59283fe592fb2ce772a35a20749f
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 3
+          locator: '26 FILHMORT C 8: Numero de filhos morto ignorados, nao incluindo o proprio. O valor
+            zero corresponde a Nenhum filho morto e está codificado como XX.'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 29.493 valores preenchidos de 40.434 registros; DOFET98, 29.569 valores preenchidos de
+          40.321 registros.'
+  - name: filhvivos
+    type: string
+    description: Número de filhos vivos. O valor zero corresponde a ignorado. Nenhum filho vivo está codificado
+      como XX.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ad2fb3586f3d204d9b47d98556b8ca40f3929e17d01bfe97807f34d35bb7323a
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 3
+          locator: '25 FILHVIVOS C 9: Numero de filhos vivos. O valor zero corresponde a ignorado. Nenhum
+            filho vivo esta codificado como XX.'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 26.619 valores preenchidos de 40.434 registros; DOFET98, 28.578 valores preenchidos de
+          40.321 registros.'
+  - name: fontinfo
+    type: string
+    x-metadata:
+      issues:
+      - id: sem-descricao
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) lista a coluna (41 FONTINFO
+          C 8, ano inicial 1979, sem descrição). Nenhum outro documento registrado a descreve.
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 7.770 valores preenchidos de 40.434 registros; DOFET98, 5.235 valores preenchidos de
+          40.321 registros.'
+  - name: instrmae
+    type: string
+    description: Instrução da mãe, conforme a codificação de INSTRUCAO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: cbe225ae78c8336de6d995a16ca1bc8febffff745310869260fa04e330f99477
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 3
+          locator: '24 INSTRMAE C 8: Instrução da mae, conforme codificação de INSTRUCAO'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 34.500 valores preenchidos de 40.434 registros; DOFET98, 31.533 valores preenchidos de
+          40.321 registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) dá uma tabela de códigos
+          para a coluna (a de INSTRUCAO). O dicionário não a aplica, porque os valores dos dois arquivos
+          não foram comparados com ela; a coluna tem 6 valores distintos em DOFET96; 6 valores distintos
+          em DOFET98.
+  - name: instrpai
+    type: string
+    description: Instrução do pai, conforme a codificação de INSTRUCAO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 144fd9572b6a8e12e4b77e986ccbe9c5c044a9f6bb1b39d919a430b030f8ca60
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 3
+          locator: '21 INSTRPAI C 8: Instrução do pai, conforme codificação de INSTRUCAO'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 31.999 valores preenchidos de 40.434 registros; DOFET98, 28.122 valores preenchidos de
+          40.321 registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) dá uma tabela de códigos
+          para a coluna (a de INSTRUCAO). O dicionário não a aplica, porque os valores dos dois arquivos
+          não foram comparados com ela; a coluna tem 6 valores distintos em DOFET96; 6 valores distintos
+          em DOFET98.
+  - name: instrucao
+    type: string
+    description: Instrução, conforme a tabela do documento.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 58d2ede8fe07f0885a1a5272b1abb38dca591bfc787c8b385b35d66382710c30
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 3
+          locator: '19 INSTRUCAO C 9: Instrução, conforme a tabela (0 a 4)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 5.138 valores preenchidos de 40.434 registros; DOFET98, 6 valores preenchidos de 40.321
+          registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) dá uma tabela de códigos
+          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
+          com ela; a coluna tem 3 valores distintos em DOFET96; 3 valores distintos em DOFET98.
+  - name: locacid
+    type: string
+    description: Indica o local do acidente, se cabível, conforme a tabela do documento.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f8b5c032b9232f46afccc3a77d088c4f836e99d35d257baf79577a226e0fa55f
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 4
+          locator: '43 LOCACID C 7: Indica o local do acidente, se cabivel, conforme a tabela (0 a 4)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 7.658 valores preenchidos de 40.434 registros; DOFET98, 5.051 valores preenchidos de
+          40.321 registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 4) dá uma tabela de códigos
+          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
+          com ela; a coluna tem 5 valores distintos em DOFET96; 5 valores distintos em DOFET98.
+  - name: numexport
+    type: string
+    description: Dado para controle interno.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 4
+          locator: '45 NUMEXPORT C 9: Dado para controle interno'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 0 valores preenchidos de 40.434 registros; DOFET98, 9.482 valores preenchidos de 40.321
+          registros.'
+  - name: ocupacao
+    type: string
+    description: Ocupação, conforme a Classificação Brasileira de Ocupações (CBO).
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f04b022ff992abb9bfff5ca9efd43db9c0cddeb14f6d683d76d9f790b673f65f
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 5
+          locator: '17 OCUPACAO C 8: Ocupação, conforme a Classificação Brasileira de Ocupações (CBO)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 8.252 valores preenchidos de 40.434 registros; DOFET98, 1.797 valores preenchidos de
+          40.321 registros.'
+  - name: ocuppai
+    type: string
+    description: Ocupação do pai, conforme a codificação de OCUPACAO.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 28f24c0e122cc9e29c53015e119328314d1ac4a8c3de7286f48f15634c85c136
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 5
+          locator: '20 OCUPPAI C 7: Ocupação do pai, conforme codificação de OCUPACAO'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 33.250 valores preenchidos de 40.434 registros; DOFET98, 28.974 valores preenchidos de
+          40.321 registros.'
+  - name: pesonasc
+    type: string
+    description: Peso ao nascer, em gramas.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 773f67fd103e3fb22d49ca9d5f2cfac8cb1878b8b466372695c19a74cb410036
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 5
+          locator: '30 PESONASC C 8: Peso ao nascer, em gramas'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 28.304 valores preenchidos de 40.434 registros; DOFET98, 30.503 valores preenchidos de
+          40.321 registros.'
+  - name: semangest
+    type: string
+    description: Semanas de gestação, conforme as tabelas do documento.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 0c7ca0c32284ebd37dde4abe643e75d58b828bbff16d17415dac91d18ca4ce59
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 5
+          locator: '27 SEMANGEST C 9: Semanas de gestação, conforme as tabelas (1979 a 1994 e a partir de
+            1995)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 36.229 valores preenchidos de 40.434 registros; DOFET98, 35.123 valores preenchidos de
+          40.321 registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 5) dá uma tabela de códigos
+          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
+          com ela; a coluna tem 10 valores distintos em DOFET96; 10 valores distintos em DOFET98.
+  - name: tipoacid
+    type: string
+    description: Indica o tipo de acidente, se cabível, conforme a tabela do documento.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 7280c025d55a7fd02e94d0f45de822d2608274a8e70555908c6ba405e500adeb
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 6
+          locator: '40 TIPOACID C 8: Indica o tipo de acidente, se cabivel (0 a 5)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 331 valores preenchidos de 40.434 registros; DOFET98, 131 valores preenchidos de 40.321
+          registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
+          com ela; a coluna tem 4 valores distintos em DOFET96; 4 valores distintos em DOFET98.
+  - name: tipograv
+    type: string
+    description: Tipo de gravidez, conforme a tabela do documento.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: e115ea097fd89cf941646b5c768051b09f67b799490e68577dd32fa895db6861
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 6
+          locator: '28 TIPOGRAV C 8: Tipo de gravidez, conforme a tabela (0 a 4)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 36.726 valores preenchidos de 40.434 registros; DOFET98, 35.560 valores preenchidos de
+          40.321 registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
+          com ela; a coluna tem 6 valores distintos em DOFET96; 6 valores distintos em DOFET98.
+  - name: tipoparto
+    type: string
+    description: Tipo de parto, conforme a tabela do documento.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 76dc3c57e75f3f7a34bb485b54d772f6b603f3b91d149ca0989b6fc2c3928799
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 6
+          locator: '29 TIPOPARTO C 9: Tipo de parto, conforme a tabela (0 a 4)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 36.758 valores preenchidos de 40.434 registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
+          com ela; a coluna tem 6 valores distintos em DOFET96.
+  - name: tipoviol
+    type: string
+    description: Indica o tipo de violência, se cabível, conforme a tabela do documento.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: caa24711b0004151517a42754176b2e39b8a8cba8dc73fba76512e04aa683da5
+        status: verified_in_source
+        checked_at: '2026-12-10'
+        method: page-read
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sim-mortgeral-ed92a702800e
+          pages:
+          - 6
+          locator: '39 TIPOVIOL C 8: Indica o tipo de violencia, se cabivel, conforme a tabela (0 a 4)'
+        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+      issues:
+      - id: so-em-alguns-anos
+        status: open
+        description: 'O dicionário, feito a partir de DOFET23, não declarava a coluna, que o import já carregava
+          como publicada. Dos 1.011 arquivos DO do servidor cujos cabeçalhos foram lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/),
+          só DOFET96 e DOFET98 a têm, no leiaute de antes de 1996. Preenchimento (evidence/2026-12-10-sim-dofet-leiaute-antigo/):
+          DOFET96, 7.647 valores preenchidos de 40.434 registros; DOFET98, 5.068 valores preenchidos de
+          40.321 registros.'
+      - id: tabela-nao-aplicada
+        status: open
+        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
+          com ela; a coluna tem 5 valores distintos em DOFET96; 5 valores distintos em DOFET98.
   - name: _source_ano
     type: integer
     label: Ano do arquivo de origem

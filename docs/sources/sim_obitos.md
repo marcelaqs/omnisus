@@ -137,9 +137,12 @@ têm descrição em nenhum documento (issue `sem-descricao`). Cada uma tem a iss
 (`evidence/2026-12-10-sim-colunas-nao-declaradas/`).
 
 `crm` é o número do médico atestante no CRM e o identifica: o `DOBR2014` o traz em
-1.183.152 dos 1.227.039 registros (issue `identificador-de-pessoa`). O DOFET tem ainda
-outras 23 colunas do leiaute de 1996 a 2010 que o dicionário dele não declara; ficam para
-outra mudança.
+1.183.152 dos 1.227.039 registros (issue `identificador-de-pessoa`). O DOFET96 e o DOFET98
+trazem ainda 23 colunas do leiaute de antes de 1996 (`areares`, `baires`, `codigo`,
+`instrucao`, `tipoparto`, `tipoviol` e outras), únicos dos 1.011 arquivos a tê-las; o
+dicionário do DOFET as declara com a descrição da Estrutura da CGIAE
+(`evidence/2026-12-10-sim-dofet-leiaute-antigo/`). Nove têm tabela de códigos no documento,
+que o dicionário não aplica (issue `tabela-nao-aplicada`).
 
 No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
 algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).

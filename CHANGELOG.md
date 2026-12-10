@@ -4,6 +4,14 @@
 
 ### Dictionaries
 
+- `sim_obitos_fetais` 1.6.0: the 23 columns of the layout of before 1996 that only
+  `DOFET96` and `DOFET98` carry (`areares`, `baires`, `codigo`, `critica`, `crsocor`,
+  `crsres`, `etnia`, `filhmort`, `filhvivos`, `fontinfo`, `instrmae`, `instrpai`,
+  `instrucao`, `locacid`, `numexport`, `ocupacao`, `ocuppai`, `pesonasc`, `semangest`,
+  `tipoacid`, `tipograv`, `tipoparto`, `tipoviol`) are declared, all `string`, with the
+  description of the CGIAE Estrutura (reviewed by marcelaqs); `areares`, `etnia` and `fontinfo` have none. Each has
+  the issue `so-em-alguns-anos` with its fill (`evidence/2026-12-10-sim-dofet-leiaute-antigo/`);
+  the nine with a code table in the document have `tabela-nao-aplicada`.
 - `sim_obitos` 2.18.0, `sim_obitos_infantis`, `sim_obitos_maternos` and
   `sim_obitos_externos` 1.13.0, `sim_obitos_fetais` 1.5.0: twelve columns the server
   publishes in some years, and the import already loaded, are now declared: `codcart`,
