@@ -4,7 +4,7 @@
 
 ### Dictionaries
 
-- `sim_obitos_cid9` 1.5.1: `racacor` and `etnia`, which the manual does not list, take the
+- `sim_obitos_cid9` 1.5.2: `racacor` and `etnia`, which the manual does not list, take the
   description of `MORT98.HLP` (`SIM/CID9/DOCS`, registered as `sim-057f761988f5`), fields 48
   and 49; an open issue on `racacor` warns that its codes of 1979 to 1998 (1 amarela, 2
   branca, 3 indígena, 4 parda, 5 preta) are not those of `sim_obitos`. The code maps come from the TabWin package of the CID-9 era,
@@ -18,7 +18,8 @@
   without a consumer: `Obito_1979_95_CID-09.DEF`, `OBITOFE1.CNV`, `OBITOFE2.CNV` and
   `TIPOACID.CNV`. Also in this version, 47 fields take the description of the TAB user manual
   (`MTAB16M.pdf`, `SIM/CID9/DOCS`, registered as `sim-163079b12443`, PDF pages 80 to 84),
-  each with an `unreviewed` `/field/description` claim that cites the page; `contador`,
+  each with a `/field/description` claim that cites the page, reviewed by marcelaqs
+  (`verified_in_source`); `contador`,
   which the manual does not list, is `not_found`. The open issues
   `data-aammdd-sem-seculo` (`datareg`, `dataobito`) and `data-incompleta` (`datanasc`) cite
   the manual, which gives `aammdd` and `aaaammdd` (p. 80) and the zeros or blanks of an

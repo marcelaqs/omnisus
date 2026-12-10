@@ -77,6 +77,7 @@ def test_a_listed_field_cites_its_page(name: str, page: int) -> None:
         {"source_id": MANUAL, "pages": [page], "locator": claim["evidence"][0]["locator"]}
     ]
     assert claim["evidence"][0]["locator"].endswith(", coluna DESCRICAO")
+    assert (claim["status"], claim["reviewer"]) == ("verified_in_source", "marcelaqs")
 
 
 @pytest.mark.parametrize(("name", "doc_name"), sorted(LISTED_IN_HELP.items()))
@@ -86,6 +87,7 @@ def test_racacor_and_etnia_come_from_the_help_file(name: str, doc_name: str) -> 
     claim = _description_claim(column)
     assert [e["source_id"] for e in claim["evidence"]] == [HELP]
     assert claim["evidence"][0]["locator"].startswith(f"{doc_name}, ")
+    assert (claim["status"], claim["reviewer"]) == ("verified_in_source", "marcelaqs")
 
 
 def test_racacor_warns_that_its_codes_are_not_those_of_sim_obitos() -> None:

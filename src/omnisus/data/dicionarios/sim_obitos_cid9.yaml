@@ -2,7 +2,7 @@ name: sim_obitos_cid9
 title: SIM — Óbitos por residência, CID-9 (DOR), 1979 a 1995
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.5.1
+x-version: 1.5.2
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_cid9_rr_1995_mini.dbc, 50 fields; observed 2026-09-22
@@ -40,18 +40,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 8431699b42e53eb4e0fa67ce6f8a4a2ed4c81c220f1c3212c5d1e32dddba044d
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: CARTORIO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: registro
     type: string
     description: Número de registro do óbito.
@@ -59,18 +58,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 05bd4ddb85005037dba83ac2c0f740d096c19d31fa2ba27c5710aa2720b6857a
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: REGISTRO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: datareg
     type: string
     description: Data do registro em cartório, no formato aammdd.
@@ -78,18 +76,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 655dbf8568bb8f007965e7a20b9a2dd0b08fbd4b996215016e74439d7685a56b
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: DATAREG, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       issues:
       - id: data-aammdd-sem-seculo
         status: open
@@ -105,18 +102,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 873b7029234af46e36d28c0fa44dd94108d9e384af5c183c11287a8a12ee0d40
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: TIPOBITO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 8bb4425d57917eb94baf989e0fb57b5f7060403ecb29c14c81bb80cde31bac1f
         status: verified_in_source
@@ -146,18 +142,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4d98c72f8981da3fe24fa463b67171f138a833a3f3fed9d3f54cfd067685b3ff
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: DATAOBITO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       issues:
       - id: data-aammdd-sem-seculo
         status: open
@@ -173,18 +168,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 603cea6756c9c89b8b2cf9cc63f573fbc36191ada6f01e91477b2c93602aec80
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: ESTCIVIL, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: fd904eb0d1b86742d45fe5b4f0cc1d9ea75ea3e75258516cc7ae75074c6e1084
         status: verified_in_source
@@ -226,18 +220,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4586209f26b815a5c600c89b90f883b67d8df6eeaab73512543d07403e0bc6f4
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: SEXO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: fc478106ea563df26e1c7588d31a498b3981271ee6125e682cc266102ccbc0b8
         status: verified_in_source
@@ -267,18 +260,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 28281d880138849360c9bf8f96c5efd36fe26d5d8ef8bdeff5808dfcf4500fcf
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 80
           locator: DATANASC, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       issues:
       - id: data-incompleta
         status: open
@@ -298,18 +290,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ec873c44f195adcb357b6b9d17b4f2f4846218edde8569b8ef891fcd82477a5e
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: IDADE, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. Os exemplos do documento (000, 103, 204, 305, 400, 410, 505) ficaram de fora.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. Os exemplos do documento (000,
+          103, 204, 305, 400, 410, 505) ficaram de fora.
   - name: lococor
     type: string
     description: Local de ocorrência do óbito.
@@ -317,18 +309,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4d397d3641667b21633c78ddbe9efa2468b427648c030857c68632844c9018e9
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: LOCOCOR, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 6783aa55d99126580299a277ae37eac6692b8333fb0219b13b5686c6087b99b0
         status: verified_in_source
@@ -359,18 +350,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ea3f20fb6cda1a1451d06d0a6afa67749e7c8d1bb733a907ca8d6462cf6e8184
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: CODIGO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: muniocor
     type: string
     description: Município de ocorrência do óbito, conforme a codificação do IBGE.
@@ -378,18 +368,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 179bcdf500f3fd46eab62a6abfa92bf79d2a80b9b3f689cc1f07c8b501250ad7
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: MUNIOCOR, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: munires
     type: string
     description: Município de residência, na mesma codificação de MUNIOCOR. Os óbitos de residentes no exterior
@@ -398,18 +387,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 431b458b4d180d1dd08753f8a9fa3d7eb4a8667f503b589bd072f7be990143c8
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: MUNIRES, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: baires
     type: string
     description: Bairro de residência. Este código é atribuído por cada estado e/ou município, não fazendo
@@ -418,18 +406,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4f27fdf860eccecfd72780c6dd6980053a4f8647f71b9fe6c565b94b165518c2
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: BAIRES, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: areares
     type: string
     description: Área de residência. Este código é atribuído por cada estado e/ou município, não fazendo
@@ -438,18 +425,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 64e44876afae41a86294ecb72e4c6dc4f081880e8385e7ac44092cd4d084de86
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: AREARES, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: ocupacao
     type: string
     description: Ocupação, conforme a Classificação Brasileira de Ocupações (CBO).
@@ -457,18 +443,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: f04b022ff992abb9bfff5ca9efd43db9c0cddeb14f6d683d76d9f790b673f65f
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: OCUPACAO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: natural
     type: string
     description: Naturalidade, conforme a tabela de países. Se for brasileiro, o primeiro dígito contém
@@ -477,18 +462,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: e3b89392ef23bac491b284db7412758d33d0448ad702c4ed535ac12d205032d3
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: NATURAL, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: instrucao
     type: string
     description: Instrução.
@@ -496,18 +480,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 029827511cc2901b1f11ba9a7d895c872457e35b139123a169506cb512541065
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 81
           locator: INSTRUCAO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 985cb3cc90333962ab1bce6c912fedfa654d0e55cbe7a19751ab31fb82151590
         status: verified_in_source
@@ -538,19 +521,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 943ed244715a8d71ca7b12233385f095aad415d14e8e30510b1446b43af4041a
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: OCUPPAI, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
   - name: instrpai
     type: string
     description: Instrução do pai, na codificação de INSTRUCAO. Preenchido só para óbitos fetais ou de menores
@@ -559,19 +541,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4443e4b7d93832494e3866a6d8736be444b049923d62e5353dfe0d48dc832eda
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: INSTRPAI, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
       - target: /field/codes
         value_sha256: 985cb3cc90333962ab1bce6c912fedfa654d0e55cbe7a19751ab31fb82151590
         status: verified_in_source
@@ -602,19 +583,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 19d3a614a4637bb9dcb9cc339dc9713967ca44d9d150027c0d20c1e61778dee1
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: OCUPMAE, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
   - name: idademae
     type: string
     description: Idade da mãe, em anos. Preenchido só para óbitos fetais ou de menores de 1 ano.
@@ -622,19 +602,19 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 490a130070b3e3104e1cb6bab61ff043ac226add4fa7c1e055c9b477289e07aa
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: IDADMAE, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. O documento chama o campo de IDADMAE; o arquivo, de IDADEMAE. A frase sobre
-          óbitos fetais e menores de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. O documento chama o campo de IDADMAE;
+          o arquivo, de IDADEMAE. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: instrmae
     type: string
     description: Instrução da mãe, na codificação de INSTRUCAO. Preenchido só para óbitos fetais ou de menores
@@ -643,19 +623,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 30f0392ff1fbf388e29caeb1f972c33fc25d91501e9ee8c997b942280bba9a32
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: INSTRMAE, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
       - target: /field/codes
         value_sha256: 985cb3cc90333962ab1bce6c912fedfa654d0e55cbe7a19751ab31fb82151590
         status: verified_in_source
@@ -686,19 +665,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: df6e12e0e22a8f93e2122bda803015631132778906e2d7ca862fb4a64fa361ed
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: FILHVIVOS, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
   - name: filhmort
     type: string
     description: Número de filhos mortos, não incluindo o próprio. Preenchido só para óbitos fetais ou de
@@ -707,20 +685,19 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4dbb3d7809f6b77509c12036d62e1fce5374f1c270d3ed6ef655d03fdde9c59a
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: FILHMORT, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. O resto da frase do documento está truncado ('O valor zero corresponde a Nenhum
-          filho morto e está codificado como XX') e ficou de fora. A frase sobre óbitos fetais e menores
-          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. O resto da frase do documento está
+          truncado ('O valor zero corresponde a Nenhum filho morto e está codificado como XX') e ficou de
+          fora. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
   - name: semangest
     type: string
     description: Semanas de gestação, com uma tabela para os anos de 1979 a 1994 e outra a partir de 1995.
@@ -729,19 +706,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: b98fab3bdcfffe8be4da9b701a58c5f51d009db93640b657c509c1d9d505d62e
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: SEMANGEST, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
       - target: /field/codes
         value_sha256: 9b678a6bea6c222eeca6b85703b4f1f3b003dd518b6cef19cbad17df0af1d5b9
         status: verified_in_source
@@ -771,19 +747,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 7d8439ae54412b9a2111b3f9525c0ea074a32ef1f676248d612ca566632dc42d
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: TIPOGRAV, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
       - target: /field/codes
         value_sha256: 78c6b3d06775386fe9d284f2806ee4f4a31ff9c0b8b64084870f8cc8856bd070
         status: verified_in_source
@@ -813,19 +788,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ba6d32f14c97a874e29f7e5279084ba1502c6676fe42eda26e36f0a7405f447b
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: TIPOPARTO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
       - target: /field/codes
         value_sha256: c53f2bf952ebacb8798aaebce5739f82812a3f9266fce9ee335a09f75d335e60
         status: verified_in_source
@@ -855,19 +829,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 0bf5991bff50b9f33553bb614a7f2adf922dc73e54d2d8d5e950214beddf7c69
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: PESONASC, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
-          20 a 30 (p. 82).
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
   - name: assistmed
     type: string
     description: Indica se houve assistência médica.
@@ -875,18 +848,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 0b453ec5a6e1c7b75229e76b9dd9f4eb11925c42199cfb3322fef2a788f7e1f7
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: ASSISTMED, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: ba2b396bea61e0c0ed29b01dfa420622dfaeb4564444ef9138f98bd6b5d1e5ae
         status: verified_in_source
@@ -916,18 +888,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: b523ae8994aaed41bd894c70edca47c6ab52690391d59613a2444c1ee77652b6
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 82
           locator: ATESTANTE, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 4848dc5a5f1eb996c5efe62fd69c26d4f28d6e1f2d049c9f34705d87520fc02c
         status: verified_in_source
@@ -957,18 +928,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: a2d203446f3e5feeae78b2ada05d74f9665e5e6532d754bbed069fe4eaae75a5
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: EXAME, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
         status: verified_in_source
@@ -998,18 +968,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: eac0ccd838e1da8c3ed70467d062ba6ace2de66383fdd6446de0c005de88e97a
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: CIRURGIA, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
         status: verified_in_source
@@ -1039,18 +1008,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 8c50e472b12324f4e31cad41da9f6582b7dc5f1bebe4bd4eeb589f6017994b36
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: NECROPSIA, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
         status: verified_in_source
@@ -1080,18 +1048,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 974faf66f4d8b63420c4ea4d9c7eeed05a4ae71a048b9412be1e6e13eb8bd907
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: OBITOFE1, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: ba2b396bea61e0c0ed29b01dfa420622dfaeb4564444ef9138f98bd6b5d1e5ae
         status: verified_in_source
@@ -1122,18 +1089,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: a887d04fedcbed8de76506b9faa85c614736f6d818639a66e8fe05932e895e18
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: OBITOFE2, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: ba2b396bea61e0c0ed29b01dfa420622dfaeb4564444ef9138f98bd6b5d1e5ae
         status: verified_in_source
@@ -1163,19 +1129,19 @@ schema:
       claims:
       - target: /field/description
         value_sha256: b0eeb9a566b2a8b8bfdef0edde657c5beb3788508c9682e6bb3c5971f2fdf9f6
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: CAUSABAS, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. O documento diz ainda que, quando a causa básica contiver a subcategoria de
-          4 algarismos, a quarta posição deve conter 'X'; a frase parece trocada e ficou de fora da descrição.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. O documento diz ainda que, quando
+          a causa básica contiver a subcategoria de 4 algarismos, a quarta posição deve conter 'X'; a frase
+          parece trocada e ficou de fora da descrição.
   - name: tipoviol
     type: string
     description: Indica o tipo de violência, se cabível.
@@ -1183,18 +1149,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 70f90dd79e381e54c09b8287c383883fb4551bb722b80ae27ec2e13e76c82c33
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: TIPOVIOL, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 87daae0e46718ef71707b1cfb77c430e063900833f2275f44a88d0f81f8a047c
         status: verified_in_source
@@ -1224,18 +1189,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 856003267223505050739eed55b0770b1fc66aa54d7ad740fb03c7e365aea6e2
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: TIPOACID, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 041cb7cead182e78e3fe4920b7c766117a896bd0dd4747643f24928211ee49f1
         status: verified_in_source
@@ -1265,18 +1229,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: fe10a38beb6686ae35a1c0d4d35361e0e33fb306160faf1203ee38d5f54aa812
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: FONTINFO, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 82db56d805b74539be41959337231d5e17af7a99f86d2282e4ca960c388b1d7e
         status: verified_in_source
@@ -1306,18 +1269,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: b8f2202d0ec068046aa4167f0775332e3f9ae680e78fbe56a5d435d3ea34d6f1
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 83
           locator: ACIDTRAB, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: d819ffc35b16fe144f56127d74aabc678d27aea381336d8dab089f4f437ea340
         status: verified_in_source
@@ -1347,18 +1309,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 05d40dde076deffb5bb8e80ca8a68a04653d331e43bc0a9ad264fc5dce607ebe
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 84
           locator: LOCACID, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
       - target: /field/codes
         value_sha256: 608e7839301df4adc247f8327eb1fe660845aac8925a015e09c71a72b79e7de5
         status: verified_in_source
@@ -1388,18 +1349,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 84
           locator: CRITICA, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: numexport
     type: string
     description: Dado para controle interno.
@@ -1407,18 +1367,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 84
           locator: NUMEXPORT, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: crsocor
     type: string
     description: Regional de saúde de ocorrência. Este código é atribuído por cada estado e/ou município,
@@ -1427,18 +1386,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 824277370dae46c694e6031fd396225dfa74a548aed16de5ed87ed861a31c537
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 84
           locator: CRSOCOR, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: crsres
     type: string
     description: Regional de saúde de residência. Este código é atribuído por cada estado e/ou município,
@@ -1447,18 +1405,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 9979ce414589dd6b98f891f6b40fbd518e0155673ace16b5fcae4a7b729fda1b
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 84
           locator: CRSRES, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: racacor
     type: string
     description: 'Indica a raça/cor do falecido: 1, amarela; 2, branca; 3, indígena; 4, parda; 5, preta;
@@ -1467,17 +1424,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 28122d1c590fa1be9eaa281f7902b2a32bb299fb7316551c4d6392082d2aa3f9
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do texto do arquivo de ajuda oficial e transcrição da descrição do campo, feita
-          por agente; sem revisor humano
-        reviewer: null
+        method: Leitura do texto do arquivo de ajuda oficial; transcrição feita por agente e aceita por
+          pessoa no trecho citado
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-057f761988f5
           pages: []
           locator: RACACOR, campo 48 do tópico 'Definição dos registros de óbito'
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. O MTAB16M.pdf (sim-163079b12443, pp. 80 a 84) não lista o campo.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. O MTAB16M.pdf (sim-163079b12443,
+          pp. 80 a 84) não lista o campo.
       issues:
       - id: codigos-diferem-do-cid10
         status: open
@@ -1494,17 +1452,18 @@ schema:
       claims:
       - target: /field/description
         value_sha256: a93b3b6534a2113662bb3ec22343c050acf5b090f492372c7f20d950e54d7750
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do texto do arquivo de ajuda oficial e transcrição da descrição do campo, feita
-          por agente; sem revisor humano
-        reviewer: null
+        method: Leitura do texto do arquivo de ajuda oficial; transcrição feita por agente e aceita por
+          pessoa no trecho citado
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-057f761988f5
           pages: []
           locator: ETNIA, campo 49 do tópico 'Definição dos registros de óbito'
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida. O MTAB16M.pdf (sim-163079b12443, pp. 80 a 84) não lista o campo.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida. O MTAB16M.pdf (sim-163079b12443,
+          pp. 80 a 84) não lista o campo.
   - name: ufinform
     type: string
     description: UF que coletou e informou o óbito, conforme a classificação de UF. Este campo não faz parte
@@ -1513,18 +1472,17 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 897b9dbaa1682b6a942c34356cb6ca12bcf2646f27a31206de5144a3318c83fa
-        status: unreviewed
+        status: verified_in_source
         checked_at: '2026-12-10'
-        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
-          humano
-        reviewer: null
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
         evidence:
         - source_id: sim-163079b12443
           pages:
           - 84
           locator: UFINFORM, coluna DESCRICAO
-        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
-          não foi conferida.
+        note: Revisão humana de marcelaqs em 2026-12-10. Transcrição do documento, com ortografia e acentos
+          corrigidos; a aplicabilidade a cada arquivo não foi conferida.
   - name: ano
     type: integer
     label: Ano
