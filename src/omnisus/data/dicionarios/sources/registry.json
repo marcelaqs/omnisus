@@ -411,6 +411,20 @@
       "last_checked_on": "2026-09-21"
     },
     {
+      "id": "sim-163079b12443",
+      "category": "SIM",
+      "title": "MTAB16M.pdf: TAB - Manual do Usuário, com a estrutura das bases de mortalidade de 1979 a 1995 (pp. 79 a 86 do PDF)",
+      "publisher": "Ministério da Saúde / DATASUS",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/DOCS/MTAB16M.pdf",
+      "sha256": "163079b12443e4c47e47ec87f65fcd9bd4f21ba0e6e30fd1959e5bc9edbd0c27",
+      "bytes": 2275869,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
       "id": "sim-tab-bb1c9f02668e",
       "category": "SIM",
       "title": "OBITOS_CID10_TAB.zip",

@@ -116,7 +116,12 @@ seguem texto: o excerto não as preenche.
 No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
 algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).
 `datanasc` tem 8 algarismos em 911 dos 963 valores preenchidos de `DORRR95` e só os 4 do
-ano em 52, como `1945` (issue `data-incompleta`).
+ano em 52, como `1945` (issue `data-incompleta`). O Manual do Usuário do TAB
+(`MTAB16M.pdf`, `SIM/CID9/DOCS`, registrado como `sim-163079b12443`) confirma: `DATAREG` e
+`DATAOBITO` são `aammdd` e `DATANASC` é `aaaammdd` (p. 80 do PDF); quando não se sabe a data
+inteira, o dia ou o mês faltante fica com zeros ou em branco (p. 86). O mesmo manual, nas
+pp. 80 a 84, descreve campo a campo os arquivos de 1979 a 1995, e é a fonte das descrições de
+`sim_obitos_cid9`; `contador`, `racacor` e `etnia` não estão nele.
 
 ## Armadilhas
 

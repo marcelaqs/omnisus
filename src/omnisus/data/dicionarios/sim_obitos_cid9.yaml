@@ -2,32 +2,105 @@ name: sim_obitos_cid9
 title: SIM — Óbitos por residência, CID-9 (DOR), 1979 a 1995
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.3.0
+x-version: 1.4.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_cid9_rr_1995_mini.dbc, 50 fields; observed 2026-09-22
   semantic_status: Physical inventory. Category maps only where a TabWin CNV binds the
     field and decodes every non-blank value of the fixture (vinculos.json); no inferred
     mappings.
-  dictionary_url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/DOCS/INTRO.pdf
+  dictionary_url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/DOCS/MTAB16M.pdf
   source_url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/DORES/DORRR95.DBC
 schema:
   fields:
   - name: contador
     type: string
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+        status: not_found
+        checked_at: '2026-12-10'
+        method: Leitura das páginas 80 a 84 do PDF oficial, feita por agente; sem revisor humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          - 81
+          - 82
+          - 83
+          - 84
+          locator: CONTADOR não aparece na coluna NOME
+        note: O documento não lista o campo.
   - name: cartorio
     type: string
+    description: Código do cartório onde o óbito foi registrado.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 8431699b42e53eb4e0fa67ce6f8a4a2ed4c81c220f1c3212c5d1e32dddba044d
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: CARTORIO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: registro
     type: string
+    description: Número de registro do óbito.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 05bd4ddb85005037dba83ac2c0f740d096c19d31fa2ba27c5710aa2720b6857a
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: REGISTRO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: datareg
     type: string
+    description: Data do registro em cartório, no formato aammdd.
     x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 655dbf8568bb8f007965e7a20b9a2dd0b08fbd4b996215016e74439d7685a56b
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: DATAREG, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
       issues:
       - id: data-aammdd-sem-seculo
         status: open
-        description: 'A coluna grava a data com 6 algarismos (aammdd): os 17 valores preenchidos de DORRR95 (sim_cid9_rr_1995_mini), de 967 registros, têm 6 algarismos, como ''950108''. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (INTRO.pdf) não está registrado. Sem o século, o campo continua string, sem x-format.'
+        description: 'A coluna grava a data com 6 algarismos (aammdd): os 17 valores preenchidos de DORRR95
+          (sim_cid9_rr_1995_mini), de 967 registros, têm 6 algarismos, como ''950108''. O MTAB16M.pdf (sim-163079b12443)
+          dá o campo como C(06), ''no formato aammdd'' (p. 80), e diz que as datas estão sempre no formato
+          aammdd e que, quando não se sabe a data completa, o dia ou o mês faltante fica com zeros ou em
+          branco, como 940900 (p. 86). Sem o século, o campo continua string, sem x-format.'
   - name: tipobito
     type: string
+    description: 'Tipo do óbito: 1, óbito fetal; 2, óbito não fetal.'
     x-decode:
       '1': Fetal
       '2': Não Fetal
@@ -45,15 +118,50 @@ schema:
           pages: []
           locator: 'Obito_1979_95_CID-09.DEF: TTipo do Obito, TIPOBITO, 1, TIPOBITO.CNV; OBITOS_CID10_TAB/tabdo/TIPOBITO.CNV'
         note: Mapa do CNV.
+      - target: /field/description
+        value_sha256: 873b7029234af46e36d28c0fa44dd94108d9e384af5c183c11287a8a12ee0d40
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: TIPOBITO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: dataobito
     type: string
+    description: Data do óbito, no formato aammdd.
     x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4d98c72f8981da3fe24fa463b67171f138a833a3f3fed9d3f54cfd067685b3ff
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: DATAOBITO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
       issues:
       - id: data-aammdd-sem-seculo
         status: open
-        description: 'A coluna grava a data com 6 algarismos (aammdd): os 967 valores de DORRR95 (sim_cid9_rr_1995_mini) têm 6 algarismos, como ''951210''. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (INTRO.pdf) não está registrado. Sem o século, o campo continua string, sem x-format.'
+        description: 'A coluna grava a data com 6 algarismos (aammdd): os 967 valores de DORRR95 (sim_cid9_rr_1995_mini)
+          têm 6 algarismos, como ''951210''. O MTAB16M.pdf (sim-163079b12443) dá o campo como C(06), ''no
+          formato aammdd'' (p. 80), e diz que as datas estão sempre no formato aammdd e que, quando não
+          se sabe a data completa, o dia ou o mês faltante fica com zeros ou em branco, como 940900 (p.
+          86). Sem o século, o campo continua string, sem x-format.'
   - name: estcivil
     type: string
+    description: Estado civil.
     x-decode:
       ? ''
       : N Inf
@@ -77,59 +185,496 @@ schema:
           pages: []
           locator: 'Obito_1979_95_CID-09.DEF: TEstado Civil, ESTCIVIL, 1, ESTCIV.CNV; OBITOS_CID10_TAB/tabdo/ESTCIV.CNV'
         note: Mapa do CNV.
+      - target: /field/description
+        value_sha256: 603cea6756c9c89b8b2cf9cc63f573fbc36191ada6f01e91477b2c93602aec80
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: ESTCIVIL, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: sexo
     type: string
+    description: Sexo.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4586209f26b815a5c600c89b90f883b67d8df6eeaab73512543d07403e0bc6f4
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: SEXO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: datanasc
     type: string
+    description: Data de nascimento, no formato aaaammdd.
     x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 28281d880138849360c9bf8f96c5efd36fe26d5d8ef8bdeff5808dfcf4500fcf
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          locator: DATANASC, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
       issues:
       - id: data-incompleta
         status: open
-        description: 'Dos 963 valores preenchidos de DORRR95 (sim_cid9_rr_1995_mini), 911 têm 8 algarismos e leem como yyyyMMdd (de 1894-04-15 a 1995-12-25), e 52 têm só os 4 algarismos do ano, como ''1945''. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (INTRO.pdf) não está registrado. Com valores que não são data inteira, o campo continua string, sem x-format.'
+        description: 'Dos 963 valores preenchidos de DORRR95 (sim_cid9_rr_1995_mini), 911 têm 8 algarismos
+          e leem como yyyyMMdd (de 1894-04-15 a 1995-12-25), e 52 têm só os 4 algarismos do ano, como ''1945''.
+          O MTAB16M.pdf (sim-163079b12443) dá DATANASC como C(08), ''no formato aaaammdd'' (p. 80), e diz
+          que, quando não se sabe a data completa, só o ano ou o ano e o mês, o dia ou o mês faltante fica
+          com zeros ou em branco (p. 86). Os 52 valores de 4 algarismos são o ano com o mês e o dia em branco:
+          o campo tem 8 posições e a ingestão tira os brancos à direita dos campos de caracteres. Com valores
+          que não são data inteira, o campo continua string, sem x-format.'
   - name: idade
     type: string
+    description: Idade, composta de dois subcampos. O primeiro, de 1 dígito, indica a unidade da idade (0
+      ignorada, 1 horas, 2 dias, 3 meses, 4 anos, 5 anos acima de 100); o segundo, de 2 dígitos, indica
+      a quantidade de unidades.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ec873c44f195adcb357b6b9d17b4f2f4846218edde8569b8ef891fcd82477a5e
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: IDADE, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. Os exemplos do documento (000, 103, 204, 305, 400, 410, 505) ficaram de fora.
   - name: lococor
     type: string
+    description: Local de ocorrência do óbito.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4d397d3641667b21633c78ddbe9efa2468b427648c030857c68632844c9018e9
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: LOCOCOR, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: codigo
     type: string
+    description: Código do estabelecimento onde ocorreu o óbito, se LOCOCOR = 1. Este código é atribuído
+      por cada estado e/ou município, não fazendo parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ea3f20fb6cda1a1451d06d0a6afa67749e7c8d1bb733a907ca8d6462cf6e8184
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: CODIGO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: muniocor
     type: string
+    description: Município de ocorrência do óbito, conforme a codificação do IBGE.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 179bcdf500f3fd46eab62a6abfa92bf79d2a80b9b3f689cc1f07c8b501250ad7
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: MUNIOCOR, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: munires
     type: string
+    description: Município de residência, na mesma codificação de MUNIOCOR. Os óbitos de residentes no exterior
+      ou de residência completamente ignorada foram desprezados nos anos de 1979 a 1992.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 431b458b4d180d1dd08753f8a9fa3d7eb4a8667f503b589bd072f7be990143c8
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: MUNIRES, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: baires
     type: string
+    description: Bairro de residência. Este código é atribuído por cada estado e/ou município, não fazendo
+      parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4f27fdf860eccecfd72780c6dd6980053a4f8647f71b9fe6c565b94b165518c2
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: BAIRES, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: areares
     type: string
+    description: Área de residência. Este código é atribuído por cada estado e/ou município, não fazendo
+      parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 64e44876afae41a86294ecb72e4c6dc4f081880e8385e7ac44092cd4d084de86
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: AREARES, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: ocupacao
     type: string
+    description: Ocupação, conforme a Classificação Brasileira de Ocupações (CBO).
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f04b022ff992abb9bfff5ca9efd43db9c0cddeb14f6d683d76d9f790b673f65f
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: OCUPACAO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: natural
     type: string
+    description: Naturalidade, conforme a tabela de países. Se for brasileiro, o primeiro dígito contém
+      8 e os demais, o código da UF de naturalidade.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: e3b89392ef23bac491b284db7412758d33d0448ad702c4ed535ac12d205032d3
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: NATURAL, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: instrucao
     type: string
+    description: Instrução.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 029827511cc2901b1f11ba9a7d895c872457e35b139123a169506cb512541065
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 81
+          locator: INSTRUCAO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: ocuppai
     type: string
+    description: Ocupação do pai, na codificação de OCUPACAO. Preenchido só para óbitos fetais ou de menores
+      de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 943ed244715a8d71ca7b12233385f095aad415d14e8e30510b1446b43af4041a
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: OCUPPAI, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: instrpai
     type: string
+    description: Instrução do pai, na codificação de INSTRUCAO. Preenchido só para óbitos fetais ou de menores
+      de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4443e4b7d93832494e3866a6d8736be444b049923d62e5353dfe0d48dc832eda
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: INSTRPAI, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: ocupmae
     type: string
+    description: Ocupação da mãe, na codificação de OCUPACAO. Preenchido só para óbitos fetais ou de menores
+      de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 19d3a614a4637bb9dcb9cc339dc9713967ca44d9d150027c0d20c1e61778dee1
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: OCUPMAE, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: idademae
     type: string
+    description: Idade da mãe, em anos. Preenchido só para óbitos fetais ou de menores de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 490a130070b3e3104e1cb6bab61ff043ac226add4fa7c1e055c9b477289e07aa
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: IDADMAE, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. O documento chama o campo de IDADMAE; o arquivo, de IDADEMAE. A frase sobre
+          óbitos fetais e menores de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
   - name: instrmae
     type: string
+    description: Instrução da mãe, na codificação de INSTRUCAO. Preenchido só para óbitos fetais ou de menores
+      de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 30f0392ff1fbf388e29caeb1f972c33fc25d91501e9ee8c997b942280bba9a32
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: INSTRMAE, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: filhvivos
     type: string
+    description: Número de filhos vivos. O valor zero corresponde a ignorado; nenhum filho vivo está codificado
+      como XX. Preenchido só para óbitos fetais ou de menores de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: df6e12e0e22a8f93e2122bda803015631132778906e2d7ca862fb4a64fa361ed
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: FILHVIVOS, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: filhmort
     type: string
+    description: Número de filhos mortos, não incluindo o próprio. Preenchido só para óbitos fetais ou de
+      menores de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4dbb3d7809f6b77509c12036d62e1fce5374f1c270d3ed6ef655d03fdde9c59a
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: FILHMORT, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. O resto da frase do documento está truncado ('O valor zero corresponde a Nenhum
+          filho morto e está codificado como XX') e ficou de fora. A frase sobre óbitos fetais e menores
+          de 1 ano vem do cabeçalho dos campos 20 a 30 (p. 82).
   - name: semangest
     type: string
+    description: Semanas de gestação, com uma tabela para os anos de 1979 a 1994 e outra a partir de 1995.
+      Preenchido só para óbitos fetais ou de menores de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: b98fab3bdcfffe8be4da9b701a58c5f51d009db93640b657c509c1d9d505d62e
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: SEMANGEST, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: tipograv
     type: string
+    description: Tipo de gravidez. Preenchido só para óbitos fetais ou de menores de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 7d8439ae54412b9a2111b3f9525c0ea074a32ef1f676248d612ca566632dc42d
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: TIPOGRAV, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: tipoparto
     type: string
+    description: Tipo de parto. Preenchido só para óbitos fetais ou de menores de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ba6d32f14c97a874e29f7e5279084ba1502c6676fe42eda26e36f0a7405f447b
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: TIPOPARTO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: pesonasc
     type: string
+    description: Peso ao nascer, em gramas. Preenchido só para óbitos fetais ou de menores de 1 ano.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 0bf5991bff50b9f33553bb614a7f2adf922dc73e54d2d8d5e950214beddf7c69
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: PESONASC, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. A frase sobre óbitos fetais e menores de 1 ano vem do cabeçalho dos campos
+          20 a 30 (p. 82).
   - name: assistmed
     type: string
+    description: Indica se houve assistência médica.
     x-decode:
       ? ''
       : N Inf
@@ -149,16 +694,99 @@ schema:
           pages: []
           locator: 'Obito_1979_95_CID-09.DEF: TAssist Medica, ASSISTMED, 1, ASSMEDIC.CNV; OBITOS_CID10_TAB/tabdo/ASSMEDIC.CNV'
         note: Mapa do CNV.
+      - target: /field/description
+        value_sha256: 0b453ec5a6e1c7b75229e76b9dd9f4eb11925c42199cfb3322fef2a788f7e1f7
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: ASSISTMED, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: atestante
     type: string
+    description: Indica o médico atestante.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: b523ae8994aaed41bd894c70edca47c6ab52690391d59613a2444c1ee77652b6
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 82
+          locator: ATESTANTE, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: exame
     type: string
+    description: Indica se houve exame complementar.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: a2d203446f3e5feeae78b2ada05d74f9665e5e6532d754bbed069fe4eaae75a5
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: EXAME, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: cirurgia
     type: string
+    description: Indica se houve cirurgia.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: eac0ccd838e1da8c3ed70467d062ba6ace2de66383fdd6446de0c005de88e97a
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: CIRURGIA, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: necropsia
     type: string
+    description: Indica se houve necropsia.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 8c50e472b12324f4e31cad41da9f6582b7dc5f1bebe4bd4eeb589f6017994b36
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: NECROPSIA, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: obitofe1
     type: string
+    description: Para óbitos femininos em idade fértil, indica se estava grávida no momento da morte.
     x-decode:
       ? ''
       : Nao Informado
@@ -178,8 +806,24 @@ schema:
           pages: []
           locator: 'Obito_1979_95_CID-09.DEF: TObito Femin 1, OBITOFE1, 1, OBITOFE1.CNV; OBITOS_CID10_TAB/tabdo/OBITOFE1.CNV'
         note: Mapa do CNV.
+      - target: /field/description
+        value_sha256: 974faf66f4d8b63420c4ea4d9c7eeed05a4ae71a048b9412be1e6e13eb8bd907
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: OBITOFE1, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: obitofe2
     type: string
+    description: Para óbitos femininos em idade fértil, indica se esteve grávida nos 12 meses anteriores
+      à morte.
     x-decode:
       ? ''
       : Nao Informado
@@ -199,12 +843,62 @@ schema:
           pages: []
           locator: 'Obito_1979_95_CID-09.DEF: TObito Femin 2, OBITOFE2, 1, OBITOFE2.CNV; OBITOS_CID10_TAB/tabdo/OBITOFE2.CNV'
         note: Mapa do CNV.
+      - target: /field/description
+        value_sha256: a887d04fedcbed8de76506b9faa85c614736f6d818639a66e8fe05932e895e18
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: OBITOFE2, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: causabas
     type: string
+    description: Causa básica, conforme a Classificação Internacional de Doenças (CID), 9ª Revisão.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: b0eeb9a566b2a8b8bfdef0edde657c5beb3788508c9682e6bb3c5971f2fdf9f6
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: CAUSABAS, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida. O documento diz ainda que, quando a causa básica contiver a subcategoria de
+          4 algarismos, a quarta posição deve conter 'X'; a frase parece trocada e ficou de fora da descrição.
   - name: tipoviol
     type: string
+    description: Indica o tipo de violência, se cabível.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 70f90dd79e381e54c09b8287c383883fb4551bb722b80ae27ec2e13e76c82c33
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: TIPOVIOL, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: tipoacid
     type: string
+    description: Indica o tipo de acidente, se cabível.
     x-decode:
       ? ''
       : Em branco
@@ -227,26 +921,215 @@ schema:
           pages: []
           locator: 'Obito_1979_95_CID-09.DEF: TTipo Acidente, TIPOACID, 1, TIPOACID.CNV; OBITOS_CID10_TAB/tabdo/TIPOACID.CNV'
         note: Mapa do CNV.
+      - target: /field/description
+        value_sha256: 856003267223505050739eed55b0770b1fc66aa54d7ad740fb03c7e365aea6e2
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: TIPOACID, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: fontinfo
     type: string
+    description: Fonte da informação.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: fe10a38beb6686ae35a1c0d4d35361e0e33fb306160faf1203ee38d5f54aa812
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: FONTINFO, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: acidtrab
     type: string
+    description: Indica se foi acidente de trabalho.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: b8f2202d0ec068046aa4167f0775332e3f9ae680e78fbe56a5d435d3ea34d6f1
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 83
+          locator: ACIDTRAB, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: locacid
     type: string
+    description: Indica o local do acidente, se cabível.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 05d40dde076deffb5bb8e80ca8a68a04653d331e43bc0a9ad264fc5dce607ebe
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 84
+          locator: LOCACID, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: critica
     type: string
+    description: Dado para controle interno.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 84
+          locator: CRITICA, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: numexport
     type: string
+    description: Dado para controle interno.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 84
+          locator: NUMEXPORT, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: crsocor
     type: string
+    description: Regional de saúde de ocorrência. Este código é atribuído por cada estado e/ou município,
+      não fazendo parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 824277370dae46c694e6031fd396225dfa74a548aed16de5ed87ed861a31c537
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 84
+          locator: CRSOCOR, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: crsres
     type: string
+    description: Regional de saúde de residência. Este código é atribuído por cada estado e/ou município,
+      não fazendo parte da base nacional.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 9979ce414589dd6b98f891f6b40fbd518e0155673ace16b5fcae4a7b729fda1b
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 84
+          locator: CRSRES, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: racacor
     type: string
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+        status: not_found
+        checked_at: '2026-12-10'
+        method: Leitura das páginas 80 a 84 do PDF oficial, feita por agente; sem revisor humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          - 81
+          - 82
+          - 83
+          - 84
+          locator: RACACOR não aparece na coluna NOME
+        note: O documento não lista o campo.
   - name: etnia
     type: string
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+        status: not_found
+        checked_at: '2026-12-10'
+        method: Leitura das páginas 80 a 84 do PDF oficial, feita por agente; sem revisor humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 80
+          - 81
+          - 82
+          - 83
+          - 84
+          locator: ETNIA não aparece na coluna NOME
+        note: O documento não lista o campo.
   - name: ufinform
     type: string
+    description: UF que coletou e informou o óbito, conforme a classificação de UF. Este campo não faz parte
+      dos arquivos padrão do SIM.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 897b9dbaa1682b6a942c34356cb6ca12bcf2646f27a31206de5144a3318c83fa
+        status: unreviewed
+        checked_at: '2026-12-10'
+        method: Leitura do PDF oficial e transcrição da coluna DESCRICAO, feita por agente; sem revisor
+          humano
+        reviewer: null
+        evidence:
+        - source_id: sim-163079b12443
+          pages:
+          - 84
+          locator: UFINFORM, coluna DESCRICAO
+        note: Transcrição do documento, com ortografia e acentos corrigidos; a aplicabilidade a cada arquivo
+          não foi conferida.
   - name: ano
     type: integer
     label: Ano

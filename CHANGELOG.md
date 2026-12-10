@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Dictionaries
+
+- `sim_obitos_cid9` 1.4.0: 47 fields take the description of the TAB user manual
+  (`MTAB16M.pdf`, `SIM/CID9/DOCS`, registered as `sim-163079b12443`, PDF pages 80 to 84),
+  each with an `unreviewed` `/field/description` claim that cites the page; `contador`,
+  `racacor` and `etnia`, which the manual does not list, are `not_found`. The open issues
+  `data-aammdd-sem-seculo` (`datareg`, `dataobito`) and `data-incompleta` (`datanasc`) cite
+  the manual, which gives `aammdd` and `aaaammdd` (p. 80) and the zeros or blanks of an
+  incomplete date (p. 86); the fields stay strings. `dictionary_url` points to the manual instead of `INTRO.pdf`.
+
 ## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2
