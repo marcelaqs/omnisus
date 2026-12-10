@@ -14,6 +14,9 @@ evidence as a description (AGENTS.md rule 1).
 
 from __future__ import annotations
 
+import csv
+from pathlib import Path
+
 import pytest
 
 import omnisus as sus
@@ -28,6 +31,7 @@ ESTRUTURA_2025_OPEN_DATA = "sim-2177e17cf20b"
 ESTRUTURA_2006 = "sim-anterior-13cabba0b9a1"
 DICIONARIO_DOM = "sim-dom-fb396a277981"
 EVERY_PAGE = list(range(1, 10))
+CAUSAMAT = Path(__file__).parents[2] / "evidence" / "2026-12-10-sim-causamat" / "registros.csv"
 
 # Field -> the page of the Estrutura do SIM 2025 whose "Descrição" column describes it.
 DESCRIBED = {
@@ -240,6 +244,22 @@ def test_causamat_keeps_the_document_text_with_an_issue() -> None:
     only maternal codes, say the reverse."""
     issue = _open_issue("causamat", "causamat-descricao-diverge-do-cnv")["description"]
     assert "Matern Assoc C Ext" in issue and "CAUSAMAT1.cnv" in issue
+    assert "evidence/2026-12-10-sim-causamat/" in issue
+
+
+def test_causamat_holds_the_o93_marker_of_an_external_cause() -> None:
+    """Real data (evidence/2026-12-10-sim-causamat/registros.csv, read from DOMAT 1996-2024
+    and DOBR 2010, 2014, 2019 and 2023): every value of CAUSAMAT is an O93 code. In the
+    DOBR files the underlying cause is always an external cause (V01-Y98) and, but for two
+    records, the O93 code is the one the Protocolos of 2013 (PDF p. 15) give its group."""
+    with CAUSAMAT.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 80
+    assert all(r["causamat"].startswith("O93") for r in rows)
+    dobr = [r for r in rows if r["arquivo"].startswith("DOBR")]
+    assert len(dobr) == 77
+    assert all("V01" <= r["causabas"][:3] <= "Y98" for r in dobr)
+    assert sum(r["igual"] == "True" for r in dobr) == 75
 
 
 def test_every_described_field_was_reviewed() -> None:

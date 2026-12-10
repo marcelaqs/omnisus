@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Dictionaries
+
+- `sim_obitos` 2.17.1 and the `externos`, `infantis` and `maternos` subsets 1.12.1: the
+  open issue `causamat-descricao-diverge-do-cnv` (#184) records what the files hold.
+  `evidence/2026-12-10-sim-causamat/` reads the `DOMAT` of 1996 to 2024 and the `DOBR` of
+  2010, 2014, 2019 and 2023: the 80 filled values of `causamat` are all `O93` codes, and
+  in the 77 of the `DOBR` the underlying cause is an external cause, matching the `O93`
+  marker of the Protocolos of 2013. The description keeps the documents' text.
+
 ## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2
