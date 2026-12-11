@@ -2,7 +2,7 @@ name: sim_obitos_infantis
 title: SIM — Óbitos infantis (DOINF), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.12.0
+x-version: 1.13.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_doinf_br_2023_excerpt.dbc, 87 fields; observed 2026-09-22
@@ -561,6 +561,21 @@ schema:
           ''3'' era ''4 a 7 anos'', CNV ''04-07''; ''4'' era ''8 a 11 anos'', CNV ''08-11''; ''5'' era ''12+
           anos'', CNV ''12 e+''; ''9'' era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa anterior
           não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (3.330 registros, 1999, 2009
+          a 2012 e 2014), ''8'' (3.836 registros, 1996 a 2001) e ''A'' (4.958 registros, 1999 e 2001), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 1 e 5) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 19 só 1 a 5 e 9, e o da versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39
+          do PDF) também. O ''0'' de 2009 a 2014 pode vir do nível ''0 – Sem escolaridade'' da DO nova,
+          que o arquivo grava em esc2010 (sim-manual-74dd9dff7d89, p. 18); é hipótese, porque o manual não
+          trata do campo antigo. O ''0'' de 1999 pode seguir a convenção do sistema anterior, da CID-9,
+          em que INSTRUCAO tinha ''0 ou 9: Ignorado'' (MORT98.HLP do sim-cid9-docs-f12880f8aae5; sim-estrutura-ed92a702800e,
+          p. 3); é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado
+          (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: esc2010
     type: string
     label: Escolaridade (2010)
@@ -945,6 +960,19 @@ schema:
           ''3'' era ''4 a 7 anos'', CNV ''04-07''; ''4'' era ''8 a 11 anos'', CNV ''08-11''; ''5'' era ''12+
           anos'', CNV ''12 e+''; ''9'' era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa anterior
           não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (364 registros, 2010 a 2014),
+          ''8'' (1.125 registros, 1996 a 2000) e ''A'' (1.007 registros, 1997 e 1999), contados em 186 arquivos
+          DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados lista esses
+          valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1, p.
+          2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 34 só 1 a 5 e 9, e o da versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39
+          do PDF) também. O ''0'' de 2010 a 2014 pode vir do nível ''0 – Sem escolaridade'' da DO nova,
+          que o arquivo grava em escmae2010 (sim-manual-74dd9dff7d89, p. 21); é hipótese, porque o manual
+          não trata do campo antigo. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado
+          (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: escmae2010
     type: string
     label: Escolaridade da mãe (2010)
@@ -1178,6 +1206,18 @@ schema:
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''3'' era ''Tripla ou mais'', CNV ''Tripla
           e+''; ''9'' era ''Ignorada'', CNV ''Ignorado''. Resolvido em 2026-11-18: o mapa anterior não tinha
           claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (35 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 38 só 1, 2, 3 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: semagestac
     type: integer
     label: Semanas de gestação
@@ -1248,6 +1288,25 @@ schema:
           a 31''; ''4'' era ''32 a 36 semanas'', CNV ''32 a 36''; ''5'' era ''37 a 41 semanas'', CNV ''37
           a 41''; ''6'' era ''42+ semanas'', CNV ''42 e +''. Resolvido em 2026-11-18: o mapa anterior não
           tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (35 registros, 2002), ''7''
+          (21 registros, 1997 e 1999 a 2002), ''8'' (3.214 registros, 1996 a 2000) e ''A'' (2 registros,
+          2000 e 2001), contados em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum
+          dos layouts registrados lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até
+          2005 (sim-anterior-13cabba0b9a1, p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 9).
+          O formulário da DO em uso no período, versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do
+          PDF; sim-manual-e0dadd257137, p. 27 do PDF), traz no campo 37 só 1 a 6 e 9, e o da versão 12/08
+          (sim-manual-308b6fa78dc0, p. 38 e 39 do PDF) também. O campo entra no arquivo em 1996 (sim-estrutura-ed92a702800e,
+          p. 3). Nos arquivos anteriores, da CID-9, SEMANGEST tinha a partir de 1995 outra codificação,
+          com 7 = 37 a 41 semanas e 8 = 42 semanas e mais (MORT98.HLP do sim-cid9-docs-f12880f8aae5; sim-estrutura-ed92a702800e,
+          p. 5). O ''7'' e o ''8'' de 1996 a 2000 podem ser essa codificação levada aos primeiros anos da
+          CID-10; é hipótese, e o ''8'' soma 3.214 registros, muito para 42 semanas e mais. O ''0'' de 2002
+          vem do DORR2002, que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia Ignorado:
+          a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado''
+          em quase todos os campos codificados; que o DORR2002 siga essa convenção é hipótese. Os valores
+          ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs
+          em 2026-12-09, com o formulário da DO).'
   - name: parto
     type: string
     label: Tipo de parto
@@ -1291,6 +1350,18 @@ schema:
         status: resolved
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''2'' era ''Cesáreo'', CNV ''Cesário''.
           Resolvido em 2026-11-18: o mapa anterior não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (35 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 39 só 1, 2 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: obitoparto
     type: string
     label: Morte em relação ao parto
@@ -1408,6 +1479,13 @@ schema:
           a 1 ano pós-parto'', CNV ''43d-01a apos parto''; ''8'' era ''Não nestes períodos'', CNV ''Nao
           ocorreu nestes periodos''; ''9'' era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa
           anterior não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''6'' (1 registro, 2015), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). O Estrutura do SIM 2025 (sim-b4195ac8e0f8,
+          p. 4) lista 1 a 5, 8 e 9; nenhum documento registrado traz o 6. Os valores ficam como publicados
+          e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com
+          o formulário da DO).'
   - name: obitograv
     type: string
     label: Óbito na gravidez
@@ -1452,6 +1530,18 @@ schema:
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''2'' era ''Não'', CNV ''Nao''; ''9''
           era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa anterior não tinha claim; vale
           o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (35 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 2 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 43 só 1, 2 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: obitopuerp
     type: string
     label: Óbito no puerpério
@@ -1498,6 +1588,16 @@ schema:
           ''00-42''; ''2'' era ''Sim, 43 dias a 1 ano'', CNV ''43-1a''; ''3'' era ''Não'', CNV ''Nao'';
           ''9'' era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa anterior não tinha claim;
           vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''8'' (108 registros, 1996 a 2000),
+          contados em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts
+          registrados lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 3 e 6) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 44 só 1, 2, 3 e 9, e o da versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39
+          do PDF) também. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11
+          de #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: assistmed
     type: string
     label: Assistência médica
@@ -1536,6 +1636,19 @@ schema:
         note: Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 2). Transcrição do
           documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      issues:
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (16 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 45 só 1, 2 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: exame
     type: string
     label: Exame
@@ -1579,6 +1692,18 @@ schema:
         status: resolved
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''9'' era ''Ignorado'', CNV ''Ign''.
           Resolvido em 2026-11-18: o mapa anterior não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (4 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 46 só 1, 2 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: cirurgia
     type: string
     label: Cirurgia
@@ -1622,6 +1747,18 @@ schema:
         status: resolved
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''9'' era ''Ignorado'', CNV ''Ign''.
           Resolvido em 2026-11-18: o mapa anterior não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (4 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 47 só 1, 2 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: necropsia
     type: string
     label: Necropsia
@@ -1665,6 +1802,18 @@ schema:
         status: resolved
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''9'' era ''Ignorado'', CNV ''Ign''.
           Resolvido em 2026-11-18: o mapa anterior não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (4 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 4). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 48 só 1, 2 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: linhaa
     type: string
     label: Causa — Linha A
@@ -1893,6 +2042,18 @@ schema:
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''3'' era ''Homicídio'', CNV ''Homicidio'';
           ''9'' era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa anterior não tinha claim;
           vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (18 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 56 só 1 a 4 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: acidtrab
     type: string
     label: Acidente de trabalho
@@ -1936,6 +2097,20 @@ schema:
         status: resolved
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''9'' era ''Ignorado'', CNV ''Ign''.
           Resolvido em 2026-11-18: o mapa anterior não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (20 registros, 2002), ''3''
+          (135 registros, 2008 e 2009) e ''4'' (2 registros, 2009), contados em 186 arquivos DO de dez UF
+          (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados lista esses valores: a estrutura
+          do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1, p. 3 e 7) e o Estrutura
+          do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período, versão 09/98-01 (sim-manual-3ce919884f5f,
+          p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do PDF), traz no campo 57 só 1, 2 e 9, e o da
+          versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39 do PDF) também. O ''0'' de 2002 vem do DORR2002,
+          que o grava em 12 campos. No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP
+          do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado'' em quase todos os campos
+          codificados; que o DORR2002 siga essa convenção é hipótese. Os valores ficam como publicados e
+          sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com
+          o formulário da DO).'
   - name: fonte
     type: string
     label: Fonte da informação
@@ -1984,6 +2159,18 @@ schema:
         description: 'Mapa anterior sem fonte substituído pelo CNV: ''1'' era ''Ocorrência policial'', CNV
           ''Boletim Ocorrência''; ''9'' era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa anterior
           não tinha claim; vale o CNV, que o DEF liga ao campo.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (18 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 3 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 58 só 1 a 4 e 9. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos.
+          No sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: numerolote
     type: string
     label: Número do lote
@@ -2262,6 +2449,18 @@ schema:
           o Obito_1979_95_CID-09.DEF, do mesmo OBITOS_CID10_TAB/tabdo, liga ATESTANTE ao ATESTANT.CNV em
           linhas T e S, que têm função definida: ''TAtestante, ATESTANTE, 1, ATESTANT.CNV'' e ''SAtestante,
           ATESTANTE, 1, ATESTANT.CNV''.'
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (4 registros, 2002), contados
+          em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados
+          lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1,
+          p. 4 e 7) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período,
+          versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do
+          PDF), traz no campo 52 só 1 a 5. O ''0'' de 2002 vem do DORR2002, que o grava em 12 campos. No
+          sistema anterior, da CID-9, o 0 valia Ignorado: a ajuda MORT98.HLP do Docs-Tabs-CID9.zip (sim-cid9-docs-f12880f8aae5)
+          dá ''0 ou 9: Ignorado'' em quase todos os campos codificados; que o DORR2002 siga essa convenção
+          é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de
+          #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: stcodifica
     type: string
     label: Status codificação
@@ -2362,6 +2561,16 @@ schema:
         note: Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do
           documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      issues:
+      - id: versao-cnv-nao-cobre-os-arquivos
+        status: open
+        description: 'O Obito_1996_CID10.def liga VERSAOSIST ao VERSAO.CNV (tabdo/VERSAO.CNV do OBITOS_CID10_TAB.zip,
+          sim-tab-bb1c9f02668e; SHA-256 8106841f1f362fc7b3eab040d29b4acad55ab6b0be9d581e0202e072f950f097),
+          que vai de 1.8.02 a 3.2.01. As cinco fixtures de 2022 e 2023 (DORR2022, DORR2023 e os excertos
+          de DOEXT23, DOINF23 e DOMAT23) gravam 3.2.30 em 95% a quase 100% das linhas, e também 3.2.50,
+          3.2.00 e 3.2.02; só 3.2.00 é chave do CNV. Um mapa parcial rotularia quase nada, então o campo
+          fica sem mapa. O Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6) descreve o campo como "Números;
+          .", sem lista de versões (D4 de #309, revisão de marcelaqs em 2026-12-09).'
   - name: versaoscb
     type: string
     label: Versão SCB
@@ -2416,6 +2625,15 @@ schema:
         note: Revisão humana de marcelaqs em 2026-12-03, na página citada (#184, bloco 3). Transcrição do
           documento, com ortografia, artigos e concordância corrigidos; a aplicabilidade a cada arquivo
           não foi conferida.
+      issues:
+      - id: valores-fora-do-mapa
+        status: open
+        description: 'Os arquivos gravam valores que o mapa não rotula: ''4.880'' (53 registros, 2015 e
+          2016), contados em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). O VERSCB.CNV,
+          de onde vem o mapa, não tem essa chave, e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6) descreve
+          o campo como "Números; .", sem lista de versões. Os valores ficam como publicados e sem rótulo;
+          nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário
+          da DO).'
   - name: fonteinv
     type: string
     label: Fonte de investigação

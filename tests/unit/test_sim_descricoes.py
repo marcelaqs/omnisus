@@ -360,3 +360,24 @@ def test_the_2006_structure_is_registered_with_both_layouts() -> None:
     (source,) = [s for s in sources_registry()["sources"] if s["id"] == ESTRUTURA_2006]
     assert "2005" in source["title"] and "2006" in source["title"]
     assert source["edition"] == "2006 e até 2005"
+
+
+# Keys of tabdo/VERSAO.CNV (SHA-256 8106841f1f362fc7b3eab040d29b4acad55ab6b0be9d581e0202e072f950f097),
+# a member of OBITOS_CID10_TAB.zip (sim-tab-bb1c9f02668e) that Obito_1996_CID10.def binds
+# to VERSAOSIST. Not packaged: the dictionary does not use it (D4 of #309).
+VERSAO_CNV = {
+    "1.8.02", "1.8.03", "1.8.04", "1.8.04a", "1.8.05", "1.8.06", "1.8.07", "1.8.08",
+    "1.8.09", "1.8.10", "1.8.11", "1.8.12", "1.9.00", "2.0.00", "2.0.01", "2.2.00",
+    "2.2.01", "2.2.02", "2.2.03", "2.2.04", "2.2.05", "2.2.06", "2.2.07", "2.2.08",
+    "2.2.09", "3.0.00", "3.2.00", "3.2.01",
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("fixture", SIM_FIXTURES)
+def test_versaosist_has_no_map_because_versao_cnv_stops_at_3_2_01(dbc_fixture, fixture) -> None:
+    """D4 of #309: the versions the files write are not keys of the CNV the DEF binds."""
+    values = _values(dbc_fixture, fixture, "versaosist")
+    assert "3.2.30" in values and not {"3.2.30", "3.2.50", "3.2.02"} & VERSAO_CNV
+    assert not _columns()["versaosist"]["field"]["codes"]
+    text = _open_issue("versaosist", "versao-cnv-nao-cobre-os-arquivos")["description"]
+    assert "sim-tab-bb1c9f02668e" in text and "3.2.01" in text and "3.2.30" in text

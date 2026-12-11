@@ -15,6 +15,44 @@
 - `sources/registry.json` registers the Boletim 28 and the 1st edition (2013) of the
   Protocolos de codificações especiais em mortalidade. `docs/sources/vocabularios.md`
   gives both dates the two editions set for `O987` and the year the files switch, 2020.
+- Decisions D4, D10 and D11 of #309 (human review by marcelaqs). `sim_obitos` 2.18.0 and
+  the three subsets 1.13.0:
+  - D11: the 17 fields whose files hold values their map does not label (`esc` and
+    `escmae` `0`, `8` and `A`; `gestacao` `7`, `8` and `A`; `0` in 12 fields of DORR2002;
+    `acidtrab` `3` and `4`; `obitopuerp` `8`; `tpmorteoco` `6`; `versaoscb` `4.880`)
+    declare the open issue `valores-fora-do-mapa`, with the records and years of each value
+    in `evidence/2026-11-18-sim-valores-do/` and the pages of the registered layouts that do
+    not list them. No label is added. The 15 of them that come from the paper form also
+    cite the DO form of version 09/98-01, in use while the files write `8` and `A`, which
+    offers none of these values; five cite the form of 12/08 too, and `esc` and `escmae`
+    say, as a hypothesis, that their `0` of 2009/2010 to 2014 may come from the `0 – Sem
+    escolaridade` of the new form.
+- `sources/registry.json` registers three documents of the DO: "A Declaração de Óbito:
+  documento necessário e importante" in its 2006 edition (form 09/98-01; the copy is the one
+  the SVO of USP hosts) and its 2009 edition (form 12/08; copy hosted by SES-DF), and the
+  "Manual de Instruções para o Preenchimento da Declaração de Óbito" of 2011.
+  `evidence/2026-12-09-sim-copias-do/` compares them with copies the reviewer kept since
+  2014 and 2017: the 2011 manual is the same file, and the 2009 edition has the same text.
+- `sources/registry.json` registers the FUNASA "Manual de Procedimentos do Sistema de
+  Informações sobre Mortalidade" of August 2001, on svs.aids.gov.br, whose Anexo I prints the
+  DO form of version 09/98-01; the 15 issues that cite that form cite it too.
+- `sources/registry.json` also registers `SIM/CID9/DOCS/Docs-Tabs-CID9.zip`, whose
+  `MORT98.HLP` describes the files of 1979 to 1998, and `Mortalidade_Geral - Estrutura.pdf`
+  of the open data portal, which gives the year each field entered the file. The issue
+  `valores-fora-do-mapa` cites them for two hypotheses, kept as such: the `0` of DORR2002
+  (12 fields) and of `esc` in 1999 may follow the "0 ou 9: Ignorado" of the CID-9 system,
+  and the `7` and `8` of `gestacao` from 1996 to 2000 may be the coding `SEMANGEST` had
+  from 1995 (7 = 37 a 41 semanas, 8 = 42 semanas e mais).
+  - D4: `versaosist` stays without a map and declares the open issue
+    `versao-cnv-nao-cobre-os-arquivos`: `VERSAO.CNV` goes from 1.8.02 to 3.2.01, and the
+    five SIM fixtures of 2022 and 2023 write 3.2.30 in 95% or more of their rows.
+- D10: `evidence/2026-12-09-sim-dorext/` measures `DOREXT21` against `DOEXT21`. The 411
+  records of `DOREXT21` are deaths in Brazil of residents abroad (`codmunres` starting with
+  `90`, and `codpaisres`, a column only the `DOREXT` files carry), of every cause; 69 are
+  external causes, and none of them is in `DOEXT21`. `docs/sources/sim_obitos.md` says so;
+  whether omnisus imports `DOREXT` stays open (#309).
+- `evidence/2026-11-18-sim-colunas-do/README.md` counted 15 `DOREXT` files in
+  `SIM/CID10/DOFET`; there are 13, and `SIM/PRELIM/DOFET` has two more.
 
 ## v0.5.3 — 2026-12-06
 
