@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Dictionaries
+
+- `aux_cid10` 2.5.0 (#151): 13 codes of the CID-10 update of 2009-2010 that the SIM files
+  write and neither `CID10.DBF` (2008 edition) nor the SIGTAP has enter with the title of
+  the Boletim of the CBCD, vol. 28 (2010, pp. 9 to 11): `L890`, `L899`, `N181`, `O142`,
+  `O969`, `O970`, `R263`, `R572` and `R650` to `R659`. `evidence/2026-12-09-cid10-codigos-de-2010/`
+  counts them in the `DOMAT` of 1996 to 2024 and the `DOBR` of 2010, 2014, 2019 and 2023,
+  and records two pages of the 2008 CID-10 of the DATASUS that lack them.
+  `scripts/build_bootstrap_zip.py` takes them, with `O987`, from `CID10_FROM_DOCUMENTS`
+  (formerly `CID10_FROM_PROTOCOLOS`).
+- `sources/registry.json` registers the Boletim 28 and the 1st edition (2013) of the
+  Protocolos de codificações especiais em mortalidade. `docs/sources/vocabularios.md`
+  gives both dates the two editions set for `O987` and the year the files switch, 2020.
+
 ## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2

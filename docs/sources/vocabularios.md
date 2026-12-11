@@ -18,7 +18,7 @@ exceto a CBO 2002 e os blocos da CID-10, que vêm de `CBO2002.CNV` e `CID10-grup
 | --- | --- | ---: | --- |
 | `aux_uf` | `TABUF.DBF` | 27 | `codigo_ibge` (2 dígitos) |
 | `aux_municipios` | `CADMUN.DBF` + `tb_municip.dbf` da base territorial | 5.652 + 6 | `codigo_ibge` (7 dígitos); `codigo_6` também é único |
-| `aux_cid10` | `CID10.DBF` + `CIDCAP10.DBF` + `CID10-grup_d.cnv` + `tb_cid.txt` do SIGTAP | 14.257 + 25 | `codigo` sem ponto (`B571`) |
+| `aux_cid10` | `CID10.DBF` + `CIDCAP10.DBF` + `CID10-grup_d.cnv` + `tb_cid.txt` do SIGTAP + dois documentos do Ministério | 14.257 + 25 + 14 | `codigo` sem ponto (`B571`) |
 | `aux_ocupacoes` | `CBO2002.CNV` + `TABOCUP.DBF` | 2.458 + 3.564 | `(esquema, codigo)` só em `cbo2002` |
 | `aux_paises` | `TABPAIS.DBF` | 264 | nenhuma: 3 códigos têm dois nomes |
 
@@ -124,21 +124,37 @@ que não resolve (`tests/unit/test_references.py`).
   (`evidence/2026-10-31-cid10-sigtap-e-s-cid/`). O `tb_cid.txt` e o seu layout ficam em
   `sources/sigtap/`, com o SHA-256 de cada um e o zip de onde saíram em `membros.json`: o
   DATASUS troca o zip quando republica o mês, e o nome antigo deixa de existir no
-  servidor (issue #162). `N181` e `O987` aparecem nos dados, mas não estão em nenhum dos
-  dois arquivos (issue #151).
-  - `O987` entra com o texto dos *Protocolos de codificações especiais em mortalidade* do
+  servidor (issue #162).
+- **Códigos que nenhum dos dois arquivos tem (issue #151).** O `CID10.DBF` segue a CID-10
+  do DATASUS de 2008, anterior à atualização da OMS em vigor desde janeiro de 2010: a
+  página N17-N19 da versão 2008 lista só `N18.0`, `N18.8` e `N18.9`, e a O94-O99 vai de
+  `O98.0` a `O98.6`, `O98.8` e `O98.9`, com o HIV (B20-B24) excluído da O98
+  (`evidence/2026-12-09-cid10-codigos-de-2010/`, com o SHA-256 das duas páginas). Os
+  arquivos do SIM lidos em 2026-12-09 (DOMAT de 1996 a 2024 e DOBR de 2010, 2014, 2019 e
+  2023) gravam 1.204 códigos que a `aux_cid10` 2.4.0 não tinha; quase todos não existem
+  na CID-10 (`I649`, `I100`) e ficam sem rótulo. Entram 14, cada um com o texto de um
+  documento registrado:
+  - `O987`, com o texto dos *Protocolos de codificações especiais em mortalidade* do
     Ministério da Saúde (1ª edição revisada, 2026; `sim-1d8f5ac2aaa5`): "Doença causada
     pelo vírus da imunodeficiência humana [HIV] complicando a gravidez, o parto e o
     puerpério", no Quadro 7, das atualizações da CID-10 de 2019 (p. 33 do PDF), e no Anexo
-    A (p. 104). O código é causa básica de óbitos maternos: o protocolo manda codificar ali
-    o óbito de mulher em idade fértil com aids no ciclo gravídico-puerperal e diz que, para
-    a razão de mortalidade materna, até 2020 entram também os B20-B24 desse período (menos
-    o puerpério tardio) e, a partir de 2021, só os codificados em `O987` (p. 17).
-    Capítulo XV, grupo O94-O99.
-  - `N181` (doença renal crônica, estádio 1) continua sem linha: nenhum documento oficial
-    registrado traz o código em português. O SIGTAP e o protocolo clínico de doença renal
-    crônica do Ministério da Saúde começam no estádio 2. No SIM, o `N181` nunca é causa
-    básica e só aparece nas linhas da declaração.
+    A (p. 104). Capítulo XV, grupo O94-O99.
+  - `L890`, `L899`, `N181`, `O142`, `O969`, `O970`, `R263`, `R572` e `R650` a `R659`, os
+    códigos da atualização de 2010 que os arquivos gravam, com o título que o Boletim do
+    CBCD vol. 28 (2010; `sim-boletim-35c075c45afc`) imprime nas p. 9 a 11, como impresso
+    (`N181`: "Doença renal crônica, estadio 1"; o SIGTAP escreve "estádio" de 2 a 5).
+    Nos arquivos lidos, `O142` é causa básica de 8 óbitos do DOMAT de 2024; os demais só
+    aparecem nas linhas da declaração (`atestado`). `R572` (choque séptico) está em 157
+    declarações de 2023.
+- **Quando o `O987` passou a ser usado.** As duas edições dos *Protocolos* dão datas
+  diferentes. A 1ª edição (2013; `sim-protocolos-dd5f24aa3e64`) manda codificar em `O98.7`
+  os óbitos de mulheres com aids no ciclo gravídico-puerperal "a partir de 2013" (p. 13
+  do PDF) e, para a razão de mortalidade materna, conta os B20-B24 desse período até 2013
+  e só o `O98.7` a partir de 2014 (Anexo 4). A edição revisada (2026) conta os B20-B24 até
+  2020 e só o `O987` a partir de 2021 (p. 17). Nos DOMAT, a causa básica `O987` aparece
+  de 2020 (12 óbitos) em diante e nenhum ano antes; os B20-B24 vão de 13 a 77 óbitos por
+  ano até 2019, nenhum de 2020 a 2022 e 1 em 2023 (`hiv.csv` da mesma evidência). Quem
+  calcula a razão numa série que cruza 2020 soma os dois grupos.
 - **`N182` e `N185` no S_CID do SIH.** O `DBF/S_CID.DBF` do `TAB_SIH.zip` rotula os dois
   "CID NÃO IDENTIFICADO", como rotula `N181`, e não tem `N183` nem `N184`. Vale o
   `tb_cid.txt` do SIGTAP: "CID NÃO IDENTIFICADO" diz que a tabela do TabWin não tem nome

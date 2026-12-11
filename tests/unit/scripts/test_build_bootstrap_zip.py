@@ -17,7 +17,8 @@ import pytest
 import scripts.build_bootstrap_zip as build
 from dbfread2 import DBF
 from scripts.build_bootstrap_zip import (
-    CID10_FROM_PROTOCOLOS,
+    BOLETIM_28,
+    CID10_FROM_DOCUMENTS,
     CNV_MEMBERS,
     ENCODING,
     NEW_MUNICIPALITIES,
@@ -30,8 +31,8 @@ from scripts.build_bootstrap_zip import (
     assemble,
     aux_cid10,
     aux_municipios,
+    documented_cid10,
     parse_tb_cid,
-    protocolos_cid10,
     sigtap_cid10,
     sigtap_tb_cid,
 )
@@ -269,16 +270,15 @@ def test_the_built_aux_cid10_holds_every_sigtap_code_cid10_lacks(
     sigtap = set(parse_tb_cid(*tb_cid_files()))
     codes = list(_table(built, "aux_cid10")["codigo"])
     assert len(codes) == len(set(codes))
-    assert set(codes) == cid10 | sigtap | {"O987"}
+    assert set(codes) == cid10 | sigtap | {code for code, _, _ in CID10_FROM_DOCUMENTS}
     assert {"A97", "N185", "W469"} <= set(codes) - cid10
 
 
 def test_the_built_aux_cid10_takes_o987_from_the_protocolos(built: zipfile.ZipFile) -> None:
     """#151: neither CID10.DBF (2020) nor tb_cid.txt (202610) has O987, which the SIM writes
     as the underlying cause of maternal deaths. The Protocolos de codificações especiais em
-    mortalidade of the Ministry of Health (2026) gives its description (PDF pp. 33 and 104);
-    N181 has no registered document and stays out."""
-    rows = _table(built, "aux_cid10").filter(pl.col("codigo").is_in(["O987", "N181"])).rows()
+    mortalidade of the Ministry of Health (2026) gives its description (PDF pp. 33 and 104)."""
+    rows = _table(built, "aux_cid10").filter(pl.col("codigo") == "O987").rows()
     assert rows == [
         (
             "O987",
@@ -292,11 +292,71 @@ def test_the_built_aux_cid10_takes_o987_from_the_protocolos(built: zipfile.ZipFi
     ]
 
 
-def test_a_protocolos_code_a_table_already_has_stops_the_build() -> None:
-    """Once CID10.DBF or the SIGTAP lists O987, the table's text is the one to use."""
-    have = {code for code, _ in CID10_FROM_PROTOCOLOS}
-    with pytest.raises(SystemExit, match=r"O987 is already in CID10\.DBF or tb_cid\.txt"):
-        protocolos_cid10(have)
+def test_the_built_aux_cid10_takes_n181_from_the_boletim_28(built: zipfile.ZipFile) -> None:
+    """#151: N181 is in neither table either; the Boletim of the CBCD, vol. 28 (2010), p. 9,
+    lists the CID-10 update of January 2010 that created it, with this title."""
+    rows = _table(built, "aux_cid10").filter(pl.col("codigo") == "N181").rows()
+    assert rows == [
+        (
+            "N181",
+            "Doença renal crônica, estadio 1",
+            14,
+            "XIV. DOENCAS DO APARELHO GENITURINARIO",
+            "N17-N19",
+            "Insuficiência renal",
+        )
+    ]
+
+
+# Codes of the CID-10 update of 2009-2010 that the SIM files read on 2026-12-09 hold and
+# the aux_cid10 lacked (evidence/2026-12-09-cid10-codigos-de-2010/codigos.csv).
+MEASURED = ROOT / "evidence" / "2026-12-09-cid10-codigos-de-2010" / "codigos.csv"
+
+
+def test_every_documented_code_but_o987_is_one_the_sim_files_hold() -> None:
+    """A document's code enters only if the SIM writes it (#151). O987 entered before the
+    measure, which read it from the bootstrap's own aux_cid10."""
+    import csv
+
+    with MEASURED.open(encoding="utf-8") as handle:
+        held = {row["codigo"] for row in csv.DictReader(handle)}
+    documented = {code for code, _, _ in CID10_FROM_DOCUMENTS} - {"O987"}
+    assert documented == held & documented
+    assert documented == {
+        "L890", "L899", "N181", "O142", "O969", "O970", "R263", "R572",
+        "R650", "R651", "R652", "R653", "R659",
+    }  # fmt: skip
+
+
+def test_the_built_aux_cid10_places_the_boletim_codes_in_their_blocks(
+    built: zipfile.ZipFile,
+) -> None:
+    """Boletim 28, p. 10 (O14.2, R57.2) and p. 11 (R65.1): titles as printed."""
+    rows = (
+        _table(built, "aux_cid10")
+        .filter(pl.col("codigo").is_in(["O142", "R572", "R651"]))
+        .select("codigo", "descricao", "capitulo", "bloco")
+        .sort("codigo")
+        .rows()
+    )
+    assert rows == [
+        ("O142", "Síndrome HELLP", 15, "O10-O16"),
+        ("R572", "Choque séptico", 18, "R50-R69"),
+        (
+            "R651",
+            "Síndrome de resposta inflamatória sistêmica de origem infecciosa com "
+            "insuficiência orgânica",
+            18,
+            "R50-R69",
+        ),
+    ]
+
+
+def test_a_documented_code_a_table_already_has_stops_the_build() -> None:
+    """Once CID10.DBF or the SIGTAP lists one of them, the table's text is the one to use."""
+    for code, _, _ in CID10_FROM_DOCUMENTS:
+        with pytest.raises(SystemExit, match=rf"{code} is already in CID10\.DBF or tb_cid\.txt"):
+            documented_cid10({code})
 
 
 def test_the_built_aux_municipios_appends_the_six(built: zipfile.ZipFile) -> None:
@@ -319,6 +379,7 @@ def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -
             blocks,
             _member(SIGTAP_MEMBERS, "tb_cid.txt")[1],
             _registered(PROTOCOLOS),
+            _registered(BOLETIM_28),
         ],
         "aux_ocupacoes": [tabelas["TABOCUP.DBF"], cbo],
         "aux_paises": [tabelas["TABPAIS.DBF"]],
