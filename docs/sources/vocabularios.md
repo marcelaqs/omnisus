@@ -156,7 +156,8 @@ que não resolve (`tests/unit/test_references.py`).
   de 2020 (12 óbitos) em diante e nenhum ano antes; os B20-B24 vão de 13 a 77 óbitos por
   ano até 2019, nenhum de 2020 a 2022 e 1 em 2023 (`hiv.csv` da mesma evidência, que
   conta todo B20-B24 do DOMAT, sem separar o puerpério tardio). Numa série que cruza 2020,
-  esses óbitos estão em B20-B24 até 2019 e em `O987` de 2020 em diante.
+  esses óbitos estão em B20-B24 até 2019 e em `O987` de 2020 em diante; quem segue a
+  edição revisada (B20-B24 até 2020) deixa de contar os `O987` de 2020.
 - **`N182` e `N185` no S_CID do SIH.** O `DBF/S_CID.DBF` do `TAB_SIH.zip` rotula os dois
   "CID NÃO IDENTIFICADO", como rotula `N181`, e não tem `N183` nem `N184`. Vale o
   `tb_cid.txt` do SIGTAP: "CID NÃO IDENTIFICADO" diz que a tabela do TabWin não tem nome
