@@ -2,7 +2,7 @@ name: sim_obitos_externos
 title: SIM — Óbitos por causas externas (DOEXT), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.13.0
+x-version: 1.13.1
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_doext_br_2023_excerpt.dbc, 87 fields; observed 2026-09-22
@@ -228,7 +228,17 @@ schema:
           Federação onde o falecido nasceu. Se estrangeiro informar País'' e declara o campo com 3 caracteres
           numéricos (Caracter 3, Números). Três dígitos não guardam um município: o código do município
           de naturalidade fica em CODMUNNATU. Nenhuma fonte registrada descreve o código de 3 dígitos; a
-          descrição fica a do documento. Aberto em 2026-12-03 na revisão humana de marcelaqs (#184).'
+          descrição fica a do documento. Aberto em 2026-12-03 na revisão humana de marcelaqs (#184). Visto
+          em 2026-12-10: o Obito_1996_CID10.def de OBITOS_CID10_TAB.zip (sim-tab-bb1c9f02668e) liga NATURAL
+          ao NAT1213.CNV, que rotula 800 ''BRASIL - UF IGN'', 811 a 853 com o nome de uma UF (Rondônia 811,
+          São Paulo 835, Distrito Federal 853), os demais códigos com um país e, pela faixa 000-999, todo
+          outro código ''IGNORADO''. Medido em evidence/2026-12-10-sim-natural/ (DOMAT 1996-2024 e DOBR
+          2010, 2014, 2019 e 2023, 5.228.911 registros): todo NATURAL preenchido é um código que o CNV lista,
+          menos 000, 001 e 999 (5.445 registros); onde CODMUNNATU está preenchido (a partir de 2014), o
+          código de UF termina nos dois dígitos que começam CODMUNNATU, o código IBGE da UF, em todos os
+          registros menos 1.136 de 3.746.216. Os arquivos gravam 8 seguido do código da UF, ou o código
+          do país; o mapa do CNV fica fora do dicionário até o mantenedor decidir como tratar a faixa 000-999,
+          que daria rótulo a códigos que o CNV não lista um a um.'
   - name: codmunnatu
     type: string
     label: Município de naturalidade
@@ -2859,7 +2869,15 @@ schema:
           ao campo (OBITOS_CID10_TAB.zip, tabdo) rotula só códigos maternos: O93.0 a O93.9 e a chave 0987.
           Os dois lados sugerem que o campo guarda a causa materna associada a uma causa externa, o contrário
           do texto. A descrição fica a do documento até uma fonte dizer o que o campo guarda. Aberto em
-          2026-12-03 na revisão humana de marcelaqs (#184).'
+          2026-12-03 na revisão humana de marcelaqs (#184). Medido em 2026-12-10 (evidence/2026-12-10-sim-causamat/,
+          DOMAT 1996-2024, DOBR 2010, 2014, 2019 e 2023 e DOEXT21): o campo existe a partir do DOMAT11 e
+          do DOBR2014; os 109 registros preenchidos guardam só códigos O93 (nenhuma causa externa, nenhum
+          O987); nos 106 do DOBR e do DOEXT21 a CAUSABAS é sempre uma causa externa (V01-Y98) e, em 103,
+          o O93 é o que o quadro dos Protocolos de codificações especiais em mortalidade de 2013 (p. 15
+          do PDF) liga ao grupo dessa causa externa. Os Protocolos (p. 15 e 19 do PDF) dizem que, no óbito
+          materno associado a causa externa, a causa básica continua a causa externa e o O93 é um marcador
+          escrito depois dela, mas não nomeiam o campo CAUSAMAT. A medição diz o que o campo guarda; a troca
+          da descrição fica para a revisão do mantenedor.'
   - name: escmaeagr1
     type: string
     label: Escolaridade da mãe agregada

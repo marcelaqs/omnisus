@@ -53,6 +53,19 @@
   whether omnisus imports `DOREXT` stays open (#309).
 - `evidence/2026-11-18-sim-colunas-do/README.md` counted 15 `DOREXT` files in
   `SIM/CID10/DOFET`; there are 13, and `SIM/PRELIM/DOFET` has two more.
+- `sim_obitos` 2.18.1 and the `externos`, `infantis` and `maternos` subsets 1.13.1: two
+  open issues of #184 record what the files hold. `causamat-descricao-diverge-do-cnv`:
+  `evidence/2026-12-10-sim-causamat/` reads the `DOMAT` of 1996 to 2024, the `DOBR` of
+  2010, 2014, 2019 and 2023 and `DOEXT21`: the 109 filled values of `causamat` are all
+  `O93` codes, and in the 106 of the `DOBR` and `DOEXT21` the underlying cause is an
+  external cause, matching the `O93` marker of the Protocolos of 2013. No `DOMAT` has an
+  external underlying cause: `docs/sources/sim_obitos.md` warns that the maternal deaths
+  associated with an external cause are not in `sim_obitos_maternos`. `natural-descricao-diverge-do-tamanho`:
+  `Obito_1996_CID10.def` binds `NATURAL` to `NAT1213.CNV` (`800` Brazil with the state
+  unknown, `811` to `853` a state, the rest countries), and
+  `evidence/2026-12-10-sim-natural/` finds that, where `CODMUNNATU` is filled, a state code
+  is `8` followed by the IBGE code of the state that starts `CODMUNNATU` in all but 1,136
+  of 3,746,216 records. Both descriptions keep the documents' text.
 
 ## v0.5.3 — 2026-12-06
 

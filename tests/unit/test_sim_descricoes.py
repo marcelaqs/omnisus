@@ -14,6 +14,9 @@ evidence as a description (AGENTS.md rule 1).
 
 from __future__ import annotations
 
+import csv
+from pathlib import Path
+
 import pytest
 
 import omnisus as sus
@@ -28,6 +31,8 @@ ESTRUTURA_2025_OPEN_DATA = "sim-2177e17cf20b"
 ESTRUTURA_2006 = "sim-anterior-13cabba0b9a1"
 DICIONARIO_DOM = "sim-dom-fb396a277981"
 EVERY_PAGE = list(range(1, 10))
+CAUSAMAT = Path(__file__).parents[2] / "evidence" / "2026-12-10-sim-causamat" / "registros.csv"
+NATURAL = Path(__file__).parents[2] / "evidence" / "2026-12-10-sim-natural"
 
 # Field -> the page of the Estrutura do SIM 2025 whose "Descrição" column describes it.
 DESCRIBED = {
@@ -240,6 +245,35 @@ def test_causamat_keeps_the_document_text_with_an_issue() -> None:
     only maternal codes, say the reverse."""
     issue = _open_issue("causamat", "causamat-descricao-diverge-do-cnv")["description"]
     assert "Matern Assoc C Ext" in issue and "CAUSAMAT1.cnv" in issue
+    assert "evidence/2026-12-10-sim-causamat/" in issue
+
+
+def test_causamat_holds_the_o93_marker_of_an_external_cause() -> None:
+    """Real data (evidence/2026-12-10-sim-causamat/registros.csv, read from DOMAT 1996-2024,
+    DOBR 2010, 2014, 2019 and 2023 and DOEXT21): every value of CAUSAMAT is an O93 code. In
+    the DOBR and DOEXT files the underlying cause is always an external cause (V01-Y98)
+    and, but for three records, the O93 code is the one the Protocolos of 2013 (PDF p. 15)
+    give its group."""
+    with CAUSAMAT.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 109
+    assert all(r["causamat"].startswith("O93") for r in rows)
+    outside = [r for r in rows if not r["arquivo"].startswith("DOMAT")]
+    assert len(outside) == 106
+    assert all("V01" <= r["causabas"][:3] <= "Y98" for r in outside)
+    assert sum(r["igual"] == "True" for r in outside) == 103
+
+
+def test_the_maternal_subset_has_no_external_underlying_cause() -> None:
+    """Real data (evidence/2026-12-10-sim-causamat/arquivos.csv): no DOMAT of 1996 to 2024
+    has an external underlying cause, so the maternal deaths associated with an external
+    cause, whose underlying cause stays the external one, are only in DO and DOEXT."""
+    with (CAUSAMAT.parent / "arquivos.csv").open(encoding="utf-8") as f:
+        files = {r["arquivo"]: r for r in csv.DictReader(f)}
+    domat = [r for name, r in files.items() if name.startswith("DOMAT")]
+    assert len(domat) == 29
+    assert all(r["causabas_externa"] == "0" for r in domat)
+    assert files["DOEXT21.dbc"]["com_causamat"] == "29"
 
 
 def test_every_described_field_was_reviewed() -> None:
@@ -252,6 +286,22 @@ def test_natural_keeps_the_document_text_with_an_issue() -> None:
     3 numeric characters; the municipality is in CODMUNNATU."""
     issue = _open_issue("natural", "natural-descricao-diverge-do-tamanho")["description"]
     assert "3" in issue and "CODMUNNATU" in issue
+    assert "NAT1213.CNV" in issue and "evidence/2026-12-10-sim-natural/" in issue
+
+
+def test_natural_is_8_and_the_state_code_or_a_country() -> None:
+    """Real data (evidence/2026-12-10-sim-natural/, DOMAT 1996-2024 and DOBR 2010, 2014,
+    2019 and 2023): every filled NATURAL is a code NAT1213.CNV lists by itself (800, a
+    state 811-853 or a country) but 000, 001 and 999; and where CODMUNNATU is filled, a
+    state code ends with the two digits that start CODMUNNATU in all but 1,136 of
+    3,746,216 records."""
+    with (NATURAL / "outros.csv").open(encoding="utf-8") as f:
+        assert {r["natural"] for r in csv.DictReader(f)} == {"000", "001", "999"}
+    with (NATURAL / "uf.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    filled = sum(int(r["com_codmunnatu"]) for r in rows)
+    same = sum(int(r["mesma_uf"]) for r in rows)
+    assert (filled, filled - same) == (3_746_216, 1_136)
 
 
 @pytest.mark.parametrize(
