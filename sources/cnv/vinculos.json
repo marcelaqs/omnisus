@@ -840,25 +840,10 @@
       "sha256": "420390e92f0ddad0066d757131f36f3d8af2b00dba9a80001b6ac8e55708f655",
       "mesmo_que": "sim/ASSMEDIC.CNV"
     },
-    "sim/OBITOFE1.CNV": {
-      "fonte": "sim-tab-bb1c9f02668e",
-      "membro": "OBITOS_CID10_TAB/tabdo/OBITOFE1.CNV",
-      "sha256": "a34593926ee18f7e1a99d47324c8dbb9e367193926eb50db10997e9d09be4fb4"
-    },
-    "sim/OBITOFE2.CNV": {
-      "fonte": "sim-tab-bb1c9f02668e",
-      "membro": "OBITOS_CID10_TAB/tabdo/OBITOFE2.CNV",
-      "sha256": "842a3f2ebccbb985461f6adf88086f2cae0461a11a62ce92edb313afee1f9c4e"
-    },
     "sim/OMUFER.CNV": {
       "fonte": "sim-tab-bb1c9f02668e",
       "membro": "OBITOS_CID10_TAB/tabdo/OMUFER.CNV",
       "sha256": "f1e17dd3a69684d8ee554a3db6a8eca28b4c151a312947dead3bf5639dd9e3d1"
-    },
-    "sim/Obito_1979_95_CID-09.DEF": {
-      "fonte": "sim-tab-bb1c9f02668e",
-      "membro": "OBITOS_CID10_TAB/tabdo/Obito_1979_95_CID-09.DEF",
-      "sha256": "f9c2b4d94d5a8e1df4f23a39863121c7a36f6dd2e12f4083109922e3903cc9b2"
     },
     "sim/Obito_1996_CID10.def": {
       "fonte": "sim-tab-bb1c9f02668e",
@@ -884,11 +869,6 @@
       "fonte": "sim-tab-bb1c9f02668e",
       "membro": "OBITOS_CID10_TAB/tabdo/SERIEFAL.CNV",
       "sha256": "19cf0127a446b461fee6b090f60237a9a59a6b450c2b31384648dee744cf106b"
-    },
-    "sim/TIPOACID.CNV": {
-      "fonte": "sim-tab-bb1c9f02668e",
-      "membro": "OBITOS_CID10_TAB/tabdo/TIPOACID.CNV",
-      "sha256": "3bfc6783cd937dffff0e98b6b3e4a4b3c160a6d4a9f86b05363de6fe09dd4162"
     },
     "sim/TIPOBITO.CNV": {
       "fonte": "sim-tab-bb1c9f02668e",
@@ -919,6 +899,116 @@
       "fonte": "sim-tab-bb1c9f02668e",
       "membro": "OBITOS_CID10_TAB/tabdo/oparto.cnv",
       "sha256": "949148fb9272532e4d2a8b09c7c49974e5560bba64bb53fa1b676db424659325"
+    },
+    "sim_cid9/ACIDTRAB.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "ACIDTRAB.CNV",
+      "sha256": "d0bf0c42bf6126750199883cfce3c2b5d20ed58be7469b05fa93f092f06bc214"
+    },
+    "sim_cid9/ASSMEDIC.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "ASSMEDIC.CNV",
+      "sha256": "f73c440dd3deb46739192ec8536de9ab3cf32d8d22484a41e2839c30522689d6"
+    },
+    "sim_cid9/ATESTANT.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "ATESTANT.CNV",
+      "sha256": "600f7aef67c8c62da2f1782004327326f9f431131ea96c6adf5bc1fc377546e8"
+    },
+    "sim_cid9/CIRURGIA.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "CIRURGIA.CNV",
+      "sha256": "d0bf0c42bf6126750199883cfce3c2b5d20ed58be7469b05fa93f092f06bc214",
+      "mesmo_que": "sim_cid9/ACIDTRAB.CNV"
+    },
+    "sim_cid9/ESTCIV.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "ESTCIV.CNV",
+      "sha256": "c0e6d751eac5d2d6e68fb7f1f26832f75ec952263ce6761f8ce71a8337c16c13"
+    },
+    "sim_cid9/EXAME.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "EXAME.CNV",
+      "sha256": "d0bf0c42bf6126750199883cfce3c2b5d20ed58be7469b05fa93f092f06bc214",
+      "mesmo_que": "sim_cid9/ACIDTRAB.CNV"
+    },
+    "sim_cid9/FONTINFO.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "FONTINFO.CNV",
+      "sha256": "5d26a4d804e3b8cd3aff0b6338952dca4c89503ac1e592d43b4fac32486b9b0e"
+    },
+    "sim_cid9/GRAVIDEZ.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "GRAVIDEZ.CNV",
+      "sha256": "3e5c418b1954183db77f311bcfa12477abaa36b102717bcff0fa02b3014d843e"
+    },
+    "sim_cid9/INSTRUC.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "INSTRUC.CNV",
+      "sha256": "cea27d04c8c2a130d9fc2399dff6d68d2507a4b3784c22734ae9da43b26bd1a6"
+    },
+    "sim_cid9/LOCACID.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "LOCACID.CNV",
+      "sha256": "c98b0a725dcd462e4a242553b27a7748e902e6f91612f7d797a8bf2af9a55aec"
+    },
+    "sim_cid9/LOCOCOR.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "LOCOCOR.CNV",
+      "sha256": "fbe9eb5606967305dc2c2fa4aa61846b167af34bbd855d808853ee624616b643"
+    },
+    "sim_cid9/NECROPS.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "NECROPS.CNV",
+      "sha256": "d0bf0c42bf6126750199883cfce3c2b5d20ed58be7469b05fa93f092f06bc214",
+      "mesmo_que": "sim_cid9/ACIDTRAB.CNV"
+    },
+    "sim_cid9/OBITO.DEF": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "OBITO.DEF",
+      "sha256": "ad6a0173f62e08ced1021ef56fff2a241182085ca6b53dba9949654a19851fb6"
+    },
+    "sim_cid9/OBITOFE1.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "OBITOFE1.CNV",
+      "sha256": "f73c440dd3deb46739192ec8536de9ab3cf32d8d22484a41e2839c30522689d6",
+      "mesmo_que": "sim_cid9/ASSMEDIC.CNV"
+    },
+    "sim_cid9/OBITOFE2.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "OBITOFE2.CNV",
+      "sha256": "f73c440dd3deb46739192ec8536de9ab3cf32d8d22484a41e2839c30522689d6",
+      "mesmo_que": "sim_cid9/ASSMEDIC.CNV"
+    },
+    "sim_cid9/PARTO.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "PARTO.CNV",
+      "sha256": "3602ced1b29f2e74add76c6eaf919e34049d50074556c4560b319c5f0ba861e6"
+    },
+    "sim_cid9/SEMANAS.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "SEMANAS.CNV",
+      "sha256": "33ec8c583efec61e9af8430083466e2c7d8e8813c467e978e7602fb6dd44131e"
+    },
+    "sim_cid9/SEXOC.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "SEXOC.CNV",
+      "sha256": "8ed934f3ed1509d4022b593bdb2a5b550c045065b4c73ec1502265cf85286ec4"
+    },
+    "sim_cid9/TIPOACID.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "TIPOACID.CNV",
+      "sha256": "ac473c94db6b1b69e5875c308b3e57b2b447cbdc90e178d2503eb9f1c5c39dfb"
+    },
+    "sim_cid9/TIPOBITO.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "TIPOBITO.CNV",
+      "sha256": "9673c109d28d75c0d1794740c800abc817c0b288dc55d483862e89906287cc93"
+    },
+    "sim_cid9/TIPOVIOL.CNV": {
+      "fonte": "sim-tab-bcac6e41514a",
+      "membro": "TIPOVIOL.CNV",
+      "sha256": "1b24152499c48828f425540e75bd208a3ecb74bbd8385700213f662bf3de6f67"
     },
     "sinan/AvaliaN.cnv": {
       "fonte": "sinan-tab-cad66ee38781",
@@ -1811,18 +1901,31 @@
     },
     "sim_obitos_cid9": {
       "def": [
-        "sim/Obito_1979_95_CID-09.DEF"
+        "sim_cid9/OBITO.DEF"
       ],
       "campos": {
-        "assistmed": "sim/ASSMEDIC.CNV",
-        "estcivil": "sim/ESTCIV.CNV",
-        "obitofe1": "sim/OBITOFE1.CNV",
-        "obitofe2": "sim/OBITOFE2.CNV",
-        "tipoacid": "sim/TIPOACID.CNV",
-        "tipobito": "sim/TIPOBITO.CNV"
-      },
-      "sem_cnv": {
-        "sexo": "SEXO.CNV rotula s\u00f3 com as letras M, F e I; sim_obitos tamb\u00e9m n\u00e3o usa este CNV."
+        "acidtrab": "sim_cid9/ACIDTRAB.CNV",
+        "assistmed": "sim_cid9/ASSMEDIC.CNV",
+        "atestante": "sim_cid9/ATESTANT.CNV",
+        "cirurgia": "sim_cid9/CIRURGIA.CNV",
+        "estcivil": "sim_cid9/ESTCIV.CNV",
+        "exame": "sim_cid9/EXAME.CNV",
+        "fontinfo": "sim_cid9/FONTINFO.CNV",
+        "instrmae": "sim_cid9/INSTRUC.CNV",
+        "instrpai": "sim_cid9/INSTRUC.CNV",
+        "instrucao": "sim_cid9/INSTRUC.CNV",
+        "locacid": "sim_cid9/LOCACID.CNV",
+        "lococor": "sim_cid9/LOCOCOR.CNV",
+        "necropsia": "sim_cid9/NECROPS.CNV",
+        "obitofe1": "sim_cid9/OBITOFE1.CNV",
+        "obitofe2": "sim_cid9/OBITOFE2.CNV",
+        "semangest": "sim_cid9/SEMANAS.CNV",
+        "sexo": "sim_cid9/SEXOC.CNV",
+        "tipoacid": "sim_cid9/TIPOACID.CNV",
+        "tipobito": "sim_cid9/TIPOBITO.CNV",
+        "tipograv": "sim_cid9/GRAVIDEZ.CNV",
+        "tipoparto": "sim_cid9/PARTO.CNV",
+        "tipoviol": "sim_cid9/TIPOVIOL.CNV"
       }
     },
     "sia_apac_acompanhamento_bariatrica": {

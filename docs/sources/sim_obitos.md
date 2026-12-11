@@ -109,7 +109,13 @@ outra era: os dicionários deles partem do inventário físico do descritor DBF 
 real (`scripts/gen_dicionario.py`). Os rótulos de categoria vêm do CNV do TabWin quando o DEF
 liga o campo e todo valor não branco da fixture é chave do mapa
 (`sources/cnv/vinculos.json`); calendários, cadastros e faixas não são copiados. `sexo`
-fica sem rótulo no DOFET e no CID-9: `SEXO.CNV` rotula só com as letras M, F e I.
+fica sem rótulo no DOFET: `SEXO.CNV` rotula só com as letras M, F e I. No CID-9 os mapas
+vêm do pacote do TabWin da própria era, `SIM/CID9/TAB/OBITOS_CID9_TAB.zip`
+(`sim-tab-bcac6e41514a`), cujo `OBITO.DEF` liga 22 campos, `sexo` incluído, a CNVs que
+rotulam 0 como Ignorado, como o leiaute do Manual do Usuário do TAB (`MTAB16M.pdf`, pp. 80 a
+84 do PDF). O `ESTCIV.CNV` do pacote do CID-10 dava a 5 o rótulo "U.Estável", que não
+existe no leiaute de 1979 a 1995; ali, 5 é "Outro". Os vínculos vêm de linhas X do DEF
+(issue `def-liga-por-linha-x` de `estcivil`).
 
 No DOFET, `dtobito`, `dtatestado`, `dtinvestig`, `dtcadastro`, `dtrecebim`, `dtrecoriga`,
 `dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO, mas medidas, não lidas: todo valor
@@ -121,7 +127,15 @@ seguem texto: o excerto não as preenche.
 No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
 algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).
 `datanasc` tem 8 algarismos em 911 dos 963 valores preenchidos de `DORRR95` e só os 4 do
-ano em 52, como `1945` (issue `data-incompleta`).
+ano em 52, como `1945` (issue `data-incompleta`). O Manual do Usuário do TAB
+(`MTAB16M.pdf`, `SIM/CID9/DOCS`, registrado como `sim-163079b12443`) confirma: `DATAREG` e
+`DATAOBITO` são `aammdd` e `DATANASC` é `aaaammdd` (p. 80 do PDF); quando não se sabe a data
+inteira, o dia ou o mês faltante fica com zeros ou em branco (p. 86). O mesmo manual, nas
+pp. 80 a 84, descreve campo a campo os arquivos de 1979 a 1995, e é a fonte das descrições de
+`sim_obitos_cid9`; `contador`, `racacor` e `etnia` não estão nele. `racacor` e `etnia` estão no
+arquivo de ajuda do CD-ROM de 1979 a 1998, `MORT98.HLP`, da mesma pasta (`sim-057f761988f5`),
+campos 48 e 49. Ali `racacor` tem 1 amarela, 2 branca, 3 indígena, 4 parda e 5 preta: os
+códigos não querem dizer a mesma cor que no `sim_obitos` (issue `codigos-diferem-do-cid10`).
 
 ## Armadilhas
 

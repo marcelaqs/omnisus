@@ -439,6 +439,48 @@
       "last_checked_on": "2026-09-21"
     },
     {
+      "id": "sim-057f761988f5",
+      "category": "SIM",
+      "title": "MORT98.HLP: ajuda (WinHelp) do CD-ROM Mortalidade 1979 - 1998, com a definição dos registros de óbito, campos 1 a 50",
+      "publisher": "Ministério da Saúde / DATASUS / FNS-CENEPI",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/DOCS/MORT98.HLP",
+      "sha256": "057f761988f500e1ff49b0664ac7d3cdb36f983584a4ed00c1ae52aa12ebb7e6",
+      "bytes": 136584,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "id": "sim-163079b12443",
+      "category": "SIM",
+      "title": "MTAB16M.pdf: TAB - Manual do Usuário, com a estrutura das bases de mortalidade de 1979 a 1995 (pp. 79 a 86 do PDF)",
+      "publisher": "Ministério da Saúde / DATASUS",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/DOCS/MTAB16M.pdf",
+      "sha256": "163079b12443e4c47e47ec87f65fcd9bd4f21ba0e6e30fd1959e5bc9edbd0c27",
+      "bytes": 2275869,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "id": "sim-tab-bcac6e41514a",
+      "category": "SIM",
+      "title": "OBITOS_CID9_TAB.zip",
+      "publisher": "Ministério da Saúde / DATASUS",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID9/TAB/OBITOS_CID9_TAB.zip",
+      "sha256": "bcac6e41514a4eb341788fe5ba209251751e9e29a668cff3ea5e643584672224",
+      "bytes": 431152,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
       "id": "sim-tab-bb1c9f02668e",
       "category": "SIM",
       "title": "OBITOS_CID10_TAB.zip",

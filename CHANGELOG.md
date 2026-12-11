@@ -66,6 +66,26 @@
   `evidence/2026-12-10-sim-natural/` finds that, where `CODMUNNATU` is filled, a state code
   is `8` followed by the IBGE code of the state that starts `CODMUNNATU` in all but 1,136
   of 3,746,216 records. Both descriptions keep the documents' text.
+- `sim_obitos_cid9` 1.5.2: `racacor` and `etnia`, which the manual does not list, take the
+  description of `MORT98.HLP` (`SIM/CID9/DOCS`, registered as `sim-057f761988f5`), fields 48
+  and 49; an open issue on `racacor` warns that its codes of 1979 to 1998 (1 amarela, 2
+  branca, 3 indígena, 4 parda, 5 preta) are not those of `sim_obitos`. The code maps come from the TabWin package of the CID-9 era,
+  `SIM/CID9/TAB/OBITOS_CID9_TAB.zip` (registered as `sim-tab-bcac6e41514a`), whose
+  `OBITO.DEF` binds 22 fields; `sources/cnv/sim_cid9/` holds the DEF and its 20 CNVs.
+  `estcivil` 5 becomes "Outro", as in the manual (MTAB16M.pdf, p. 80), instead of the
+  "U.Estável" of the CID-10 `ESTCIV.CNV`; 0 is "Ignorado" in every field that had no label
+  for it (`lococor`, `instrucao`, `atestante`, `exame`, `necropsia` and others); blanks lose
+  the "N Inf" label the CID-10 CNVs gave four fields. The bindings come from X lines of the
+  DEF (issue `def-liga-por-linha-x` of `estcivil`). Deleted from `sources/cnv/sim/`, left
+  without a consumer: `Obito_1979_95_CID-09.DEF`, `OBITOFE1.CNV`, `OBITOFE2.CNV` and
+  `TIPOACID.CNV`. Also in this version, 47 fields take the description of the TAB user manual
+  (`MTAB16M.pdf`, `SIM/CID9/DOCS`, registered as `sim-163079b12443`, PDF pages 80 to 84),
+  each with a `/field/description` claim that cites the page, reviewed by marcelaqs
+  (`verified_in_source`); `contador`,
+  which the manual does not list, is `not_found`. The open issues
+  `data-aammdd-sem-seculo` (`datareg`, `dataobito`) and `data-incompleta` (`datanasc`) cite
+  the manual, which gives `aammdd` and `aaaammdd` (p. 80) and the zeros or blanks of an
+  incomplete date (p. 86); the fields stay strings. `dictionary_url` points to the manual instead of `INTRO.pdf`.
 
 ## v0.5.3 — 2026-12-06
 
