@@ -118,11 +118,42 @@ existe no leiaute de 1979 a 1995; ali, 5 é "Outro". Os vínculos vêm de linhas
 (issue `def-liga-por-linha-x` de `estcivil`).
 
 No DOFET, `dtobito`, `dtatestado`, `dtinvestig`, `dtcadastro`, `dtrecebim`, `dtrecoriga`,
-`dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO, mas medidas, não lidas: todo valor
-preenchido do excerto de `DOFET23` é uma data válida nesse padrão e nenhum lê como
-`yyyyMMdd`. A Estrutura do SIM 2025 dá o formato para o DO, e não foi conferido que ela
-descreva o DOFET (issue `formato-sem-documento` de cada campo). As outras datas do DOFET
-seguem texto: o excerto não as preenche.
+`dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO. A Estrutura do SIM 2025 descreve
+o registro da DO, que inclui o óbito fetal (`TIPOBITO` 1), e dá esse formato às oito; não
+nomeia o arquivo DOFET, e a revisora leu o documento como válido para ele (issue
+`formato-sem-documento` de cada campo, resolvida em 2026-12-10). Os 29 DOFET de 1996 a 2024
+confirmam o formato (`evidence/2026-12-10-sim-dofet-datas/`): nenhum valor lê só como
+`yyyyMMdd`, e só 468 `dtobito` de 1996 a 2000 e de 2003 guardam o ano ou o mês e o ano, sem
+o dia (issue `data-sem-dia`). As outras datas do DOFET seguem texto: o excerto não as
+preenche.
+
+Onze colunas do DOFET não estão em nenhuma Estrutura do SIM: as do cartório (`codcart`,
+`codmuncart`, `numregcart`, `dtregcart`) e `dtrecorig`, que os arquivos do DO por UF e os
+subconjuntos também trouxeram de 2011 a 2013, e `medico` e as linhas `linhaa_o` a
+`linhaii_o`, que só o DOFET traz, de 2014 em diante (`evidence/2026-11-18-sim-colunas-do/`).
+O Dicionário de dados da tabela DO da SVS descreve as onze, e a Estrutura do SIM da CGIAE
+com o ano inicial de cada campo descreve as cinco primeiras (issue
+`fora-da-estrutura-do-sim`, resolvida). Nos 29 DOFET elas só têm valor de 2011 a 2014; de
+`DOFET15` em diante vêm vazias (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`).
+`medico` é o nome do médico: `DOFET14` publica 31.403 valores (issue `nome-de-pessoa`).
+
+Doze colunas que o servidor publica só em alguns anos não estavam em nenhum dicionário do SIM,
+embora o import já as carregasse como publicadas: as do cartório (`codcart`, `codmuncart`,
+`numregcart`, `dtregcart`) e `dtrecorig`, de 2011 a 2013; `codbaires` e `codbaiocor`, até
+2010; `crm`, de 2014 a 2018; `numerodn` (só no DO), `ufinform`, `tpassina` e `expdifdata`.
+Elas passam a ser declaradas, com a descrição do Dicionário de dados da tabela DO da SVS e
+da Estrutura do SIM da CGIAE com o ano inicial de cada campo; `tpassina` e `expdifdata` não
+têm descrição em nenhum documento (issue `sem-descricao`). Cada uma tem a issue
+`so-em-alguns-anos`, com os anos e o preenchimento medido
+(`evidence/2026-12-10-sim-colunas-nao-declaradas/`).
+
+`crm` é o número do médico atestante no CRM e o identifica: o `DOBR2014` o traz em
+1.183.152 dos 1.227.039 registros (issue `identificador-de-pessoa`). O DOFET96 e o DOFET98
+trazem ainda 23 colunas do leiaute de antes de 1996 (`areares`, `baires`, `codigo`,
+`instrucao`, `tipoparto`, `tipoviol` e outras), únicos dos 1.011 arquivos a tê-las; o
+dicionário do DOFET as declara com a descrição da Estrutura da CGIAE
+(`evidence/2026-12-10-sim-dofet-leiaute-antigo/`). Nove têm tabela de códigos no documento,
+que o dicionário não aplica (issue `tabela-nao-aplicada`).
 
 No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
 algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).

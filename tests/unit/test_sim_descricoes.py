@@ -24,6 +24,7 @@ from omnisus.metadata import sources_registry
 from omnisus.sources.datasus_ftp.datasets import REGISTRY
 from omnisus.sources.datasus_ftp.library_columns import library_columns
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
+from tests.unit.test_sim_colunas_nao_declaradas import GAINED
 
 ESTRUTURA_2025 = "sim-b4195ac8e0f8"
 ESTRUTURA_2019 = "sim-b014389eca62"
@@ -188,6 +189,10 @@ NOT_LISTED = ["contador", "estabdescr", "fontesinf", "nudiasinf"]
 # documents do not (the CBO eras, the `aux_cnes` lookup, the `*J189*A419` form), so it stays.
 AUTHORED_BEFORE = ["ocup", "codestab", "linhaa", "linhab", "linhac", "linhad"]
 
+# Published in some years and declared from 2026-12-10, with the SVS Dicionário de dados da
+# tabela DO and the CGIAE Estrutura: tests/unit/test_sim_colunas_nao_declaradas.py.
+DECLARED_FROM_THE_HEADERS = GAINED["sim_obitos"]
+
 # Columns the import adds; the document is about the DBF.
 ADDED_BY_THE_IMPORT = [c.name for c in library_columns(REGISTRY["sim_obitos"])]
 
@@ -208,6 +213,7 @@ def test_every_field_is_in_exactly_one_group() -> None:
         "tp_altera",
         *NOT_LISTED,
         *AUTHORED_BEFORE,
+        *DECLARED_FROM_THE_HEADERS,
         *ADDED_BY_THE_IMPORT,
     ]
     assert sorted(groups) == sorted(_columns())

@@ -299,6 +299,34 @@
       "last_checked_on": "2026-11-28"
     },
     {
+      "id": "sim-tabdo-5d1852acb228",
+      "category": "SIM",
+      "title": "Dicionario_de_Dados_SIM_tabela_DO.pdf — Dicionário de dados da tabela DO (SVS)",
+      "publisher": "Ministério da Saúde / SVS",
+      "authority": "official",
+      "url": "https://svs.aids.gov.br/download/Dicionario_de_Dados_SIM_tabela_DO.pdf",
+      "sha256": "5d1852acb228c2d868132249455757a35fda7d916310ea3bc0c7cb8fe6d153e6",
+      "bytes": 129652,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
+      "id": "sim-mortgeral-ed92a702800e",
+      "category": "SIM",
+      "title": "Mortalidade_Geral - Estrutura.pdf — Estrutura do SIM com o ano inicial de cada campo (CGIAE)",
+      "publisher": "Ministério da Saúde / SVS / CGIAE",
+      "authority": "official",
+      "url": "https://diaad.s3.sa-east-1.amazonaws.com/sim/Mortalidade_Geral+-+Estrutura.pdf",
+      "sha256": "ed92a702800e860e2dc6b89dcb94d6f00ae29f9dd0d1404c6ce34cf8965f7214",
+      "bytes": 577864,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
       "id": "sim-anterior-13cabba0b9a1",
       "category": "SIM",
       "title": "Estrutura SIM anterior — Mortalidade 2006 e até 2005",
