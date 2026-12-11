@@ -2,7 +2,7 @@ name: sim_obitos_infantis
 title: SIM — Óbitos infantis (DOINF), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.14.0
+x-version: 1.14.1
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_doinf_br_2023_excerpt.dbc, 87 fields; observed 2026-09-22
@@ -3810,7 +3810,7 @@ schema:
           pages:
           - 3
           locator: 'CODBAIOCOR, Caracter 8: Código do bairro de ocorrência'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '78 CODBAIOCOR C 10: Código do bairro de ocorrência., ano inicial 2006'
@@ -3842,7 +3842,7 @@ schema:
           pages:
           - 2
           locator: 'CODBAIRES, Caracter 8: Código do bairro de residência'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '56 CODBAIRES C 9: Código do Bairro de residência, ano inicial 1996'
@@ -3874,7 +3874,7 @@ schema:
           pages:
           - 1
           locator: 'CODCART, Caracter 8: Código do cartório'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: 103 CODCART C 7, ano inicial 2012, sem descrição
@@ -3906,7 +3906,7 @@ schema:
           pages:
           - 1
           locator: 'CODMUNCART, Caracter 7: Código do município do cartório'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '102 CODMUNCART C 10: Código do município do cartório, ano inicial 2012'
@@ -3938,7 +3938,7 @@ schema:
           pages:
           - 4
           locator: 'CRM, Caracter 15: Nº do CRM'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '119 CRM C 15: Número de inscrição do Médico atestante no Conselho Regional de Medicina,
@@ -3979,7 +3979,7 @@ schema:
           - 6
           locator: 'DTRECORIG, Dia 1º Recebimento, DIAS.CNV, Caracter 8: Data do recebimento original: dd
             mm aaaa'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '95 DTRECORIG C 9: Data do recebimento original. (Data no padrão ddmmaaaa), ano inicial
@@ -4012,7 +4012,7 @@ schema:
           pages:
           - 1
           locator: 'DTREGCART, Caracter 8: Data do registro do cartório: dd mm aaaa'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '105 DTREGCART C 9: Data do registro do cartório (Data no padrão ddmmaaaa), ano inicial
@@ -4035,7 +4035,7 @@ schema:
       issues:
       - id: sem-descricao
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) lista EXPDIFDATA C 10
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 3) lista EXPDIFDATA C 10
           desde 2012, sem descrição; o Dicionário de dados da tabela DO (sim-tabdo-5d1852acb228) não a lista.
           Nenhum documento registrado diz o que o campo guarda.
       - id: so-em-alguns-anos
@@ -4063,7 +4063,7 @@ schema:
           pages:
           - 1
           locator: 'NUMREGCART, Caracter 8: Número do registro do cartório'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 4
           locator: '104 NUMREGCART C 10: Número do registro do cartório, ano inicial 2012'
@@ -4086,7 +4086,7 @@ schema:
       - id: sem-descricao
         status: open
         description: O Dicionário de dados da tabela DO (sim-tabdo-5d1852acb228, p. 4) lista TPASSINA com
-          Caracter 1 e a descrição em branco; a Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p.
+          Caracter 1 e a descrição em branco; a Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p.
           6) lista TPASSINA C 8 desde 2006, com a descrição '-'. Nenhum documento registrado diz o que o
           campo guarda.
       - id: so-em-alguns-anos

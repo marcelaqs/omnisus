@@ -114,12 +114,20 @@
   or the month and year (new open issue `data-sem-dia`); none reads only as `aaaammdd`.
   The eleven columns no Estrutura lists (`codcart`, `codmuncart`, `numregcart`,
   `dtregcart`, `dtrecorig`, `medico`, `linhaa_o` to `linhaii_o`) take their description
-  from two newly registered official documents, the SVS Dicionário de dados da tabela DO
+  from two official documents, the newly registered SVS Dicionário de dados da tabela DO
   (`sim-tabdo-5d1852acb228`) and the CGIAE Estrutura with the first year of each field
-  (`sim-mortgeral-ed92a702800e`), reviewed by marcelaqs. Their issue
+  (`sim-estrutura-ed92a702800e`, registered by #315), reviewed by marcelaqs. Their issue
   `fora-da-estrutura-do-sim` is resolved and says which files fill them: only 2011 to
   2014 (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`). `medico` is the physician's
   name, and `DOFET14` publishes 31,403 of them (new open issue `nome-de-pessoa`).
+
+### API
+
+- The sources registry refuses a document registered under two identifiers (the same
+  SHA-256), as it refuses a repeated identifier: #315 and #320 had each registered
+  `Mortalidade_Geral - Estrutura.pdf`, now cited only as `sim-estrutura-ed92a702800e`
+  (`sim_obitos` 2.19.1, its three subsets 1.14.1 and `sim_obitos_fetais` 1.6.1 change
+  only that identifier).
 
 ## v0.5.3 — 2026-12-06
 

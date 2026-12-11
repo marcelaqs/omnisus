@@ -30,6 +30,9 @@ def sources_registry() -> dict[str, Any]:
     ids = [source["id"] for source in registry["sources"]]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate source identifiers")
+    hashes = [source["sha256"] for source in registry["sources"]]
+    if len(hashes) != len(set(hashes)):
+        raise ValueError("A document is registered under two identifiers")
     return registry
 
 

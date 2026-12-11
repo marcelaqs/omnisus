@@ -3,7 +3,7 @@
 The dictionary was built from `DOFET23`. Of the 1,011 DO files whose headers were read on
 2026-11-18 (`evidence/2026-11-18-sim-colunas-do/`), only `DOFET96` and `DOFET98` carry these
 columns, from the layout of before 1996; the import already staged them as published. The
-CGIAE Estrutura with the first year of each field (`sim-mortgeral-ed92a702800e`) describes
+CGIAE Estrutura with the first year of each field (`sim-estrutura-ed92a702800e`) describes
 twenty and lists `areares`, `etnia` and `fontinfo` with no description. Nine have a code
 table in that document; the dictionary does not apply it, since the values of the two files
 were not compared with it. `evidence/2026-12-10-sim-dofet-leiaute-antigo/` counts how the
@@ -23,7 +23,7 @@ from omnisus.transforms.dictionaries import load_dicionario
 ROOT = Path(__file__).resolve().parents[2]
 HEADERS = ROOT / "evidence/2026-11-18-sim-colunas-do/colunas.csv"
 FILL = ROOT / "evidence/2026-12-10-sim-dofet-leiaute-antigo"
-ESTRUTURA_ANO = "sim-mortgeral-ed92a702800e"
+ESTRUTURA_ANO = "sim-estrutura-ed92a702800e"
 DATASET = "sim_obitos_fetais"
 
 # column -> (page of the CGIAE Estrutura, description); description None when it has none.

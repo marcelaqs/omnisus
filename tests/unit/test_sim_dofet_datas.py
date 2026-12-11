@@ -96,7 +96,7 @@ def test_dtobito_keeps_open_the_values_without_the_day() -> None:
 
 
 DICIONARIO = "sim-tabdo-5d1852acb228"  # Dicionario_de_Dados_SIM_tabela_DO.pdf, SVS
-ESTRUTURA_ANO = "sim-mortgeral-ed92a702800e"  # Mortalidade_Geral - Estrutura.pdf, CGIAE
+ESTRUTURA_ANO = "sim-estrutura-ed92a702800e"  # Mortalidade_Geral - Estrutura.pdf, CGIAE
 # column -> (page of the Dicionário, description it gives)
 DOCUMENTED = {
     "codmuncart": (1, "Código do município do cartório."),

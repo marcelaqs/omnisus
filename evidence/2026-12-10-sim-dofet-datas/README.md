@@ -44,5 +44,5 @@ date and those with only letters and spaces. No value is copied: `medico` holds 
 - `codmuncart` has 119 values with only letters and spaces.
 
 The SVS Dicionário de dados da tabela DO (`sim-tabdo-5d1852acb228`) describes the eleven;
-the CGIAE Estrutura with the first year of each field (`sim-mortgeral-ed92a702800e`)
+the CGIAE Estrutura with the first year of each field (`sim-estrutura-ed92a702800e`)
 describes the cartório columns and `dtrecorig`.

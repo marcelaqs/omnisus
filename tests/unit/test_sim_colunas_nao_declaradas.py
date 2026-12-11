@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HEADERS = ROOT / "evidence/2026-11-18-sim-colunas-do/colunas.csv"
 FILL = ROOT / "evidence/2026-12-10-sim-colunas-nao-declaradas"
 DICIONARIO = "sim-tabdo-5d1852acb228"
-ESTRUTURA_ANO = "sim-mortgeral-ed92a702800e"
+ESTRUTURA_ANO = "sim-estrutura-ed92a702800e"
 DO, SUBSETS = "sim_obitos", ("sim_obitos_infantis", "sim_obitos_maternos", "sim_obitos_externos")
 
 # column -> (description, {source: page}); None when no document describes it.

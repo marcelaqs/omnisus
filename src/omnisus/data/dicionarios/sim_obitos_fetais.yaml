@@ -2,7 +2,7 @@ name: sim_obitos_fetais
 title: SIM — Óbitos fetais (DOFET), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.6.0
+x-version: 1.6.1
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_dofet_br_2023_excerpt.dbc, 98 fields; observed 2026-09-22
@@ -31,7 +31,7 @@ schema:
           pages:
           - 1
           locator: 'CODMUNCART, Caracter 7: Código do município do cartório'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '102 CODMUNCART C 10: Código do município do cartório, ano inicial 2012'
@@ -39,7 +39,7 @@ schema:
       issues:
       - id: fora-da-estrutura-do-sim
         status: resolved
-        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista CODMUNCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.996 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 1, também lista a coluna, desde 2012. Desses valores, 119 têm só letras e espaços, não um código numérico.
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista CODMUNCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.996 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e), p. 1, também lista a coluna, desde 2012. Desses valores, 119 têm só letras e espaços, não um código numérico.
   - name: numregcart
     type: string
     description: Número do registro do cartório.
@@ -56,7 +56,7 @@ schema:
           pages:
           - 1
           locator: 'NUMREGCART, Caracter 8: Número do registro do cartório'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 4
           locator: '104 NUMREGCART C 10: Número do registro do cartório, ano inicial 2012'
@@ -64,7 +64,7 @@ schema:
       issues:
       - id: fora-da-estrutura-do-sim
         status: resolved
-        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista NUMREGCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.320 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 4, também lista a coluna, desde 2012.
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista NUMREGCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.320 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e), p. 4, também lista a coluna, desde 2012.
   - name: codcart
     type: string
     description: Código do cartório.
@@ -81,7 +81,7 @@ schema:
           pages:
           - 1
           locator: 'CODCART, Caracter 8: Código do cartório'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '103 CODCART C 7, ano inicial 2012 (C 7), sem descrição'
@@ -89,7 +89,7 @@ schema:
       issues:
       - id: fora-da-estrutura-do-sim
         status: resolved
-        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista CODCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.437 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 1, também lista a coluna, desde 2012.
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista CODCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.437 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e), p. 1, também lista a coluna, desde 2012.
   - name: dtregcart
     type: string
     description: Data do registro do cartório.
@@ -106,7 +106,7 @@ schema:
           pages:
           - 1
           locator: 'DTREGCART, Caracter 8: Data do registro do cartório: dd mm aaaa'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '105 DTREGCART C 9: Data do registro do cartório (Data no padrão ddmmaaaa), ano inicial 2012'
@@ -114,7 +114,7 @@ schema:
       issues:
       - id: fora-da-estrutura-do-sim
         status: resolved
-        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista DTREGCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.055 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. Todos são data ddmmaaaa inteira, o formato que o Dicionário (dd mm aaaa) e a Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 2, dão. O campo segue string, sem x-format, porque a fixture de DOFET23 não o preenche.
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista DTREGCART, e sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 15 arquivos DOFET, de DOFET13 em diante, com os preliminares, e em 52 outros arquivos do SIM, os de 2012 e 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 1, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 15.055 valores preenchidos, em DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. Todos são data ddmmaaaa inteira, o formato que o Dicionário (dd mm aaaa) e a Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e), p. 2, dão. O campo segue string, sem x-format, porque a fixture de DOFET23 não o preenche.
   - name: tipobito
     type: string
     x-decode:
@@ -895,7 +895,7 @@ schema:
           pages:
           - 6
           locator: 'DTRECORIG, Dia 1º Recebimento, DIAS.CNV, Caracter 8: Data do recebimento original: dd mm aaaa'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '95 DTRECORIG C 9: Data do recebimento original. (Data no padrão ddmmaaaa), ano inicial 2011'
@@ -903,7 +903,7 @@ schema:
       issues:
       - id: fora-da-estrutura-do-sim
         status: resolved
-        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista DTRECORIG como campo; a de 2025 só o cita, p. 7, na descrição de DIFDATA, a diferença entre DTOBITO e DTRECORIG. sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 16 arquivos DOFET, DOFET11 e de DOFET13 em diante, com os preliminares, e em 83 outros arquivos do SIM, os de 2011 a 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 6, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 95.639 valores preenchidos, em DOFET11, DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. Todos são data ddmmaaaa inteira, o formato que o Dicionário (dd mm aaaa) e a Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e), p. 2, dão. O campo segue string, sem x-format, porque a fixture de DOFET23 não o preenche.
+        description: Nenhuma das Estruturas do SIM registradas, a de 2025 (sim-b4195ac8e0f8), a de 12/2019 (sim-b014389eca62) e a anterior (sim-anterior-13cabba0b9a1), lista DTRECORIG como campo; a de 2025 só o cita, p. 7, na descrição de DIFDATA, a diferença entre DTOBITO e DTRECORIG. sim_obitos não declara a coluna. Nos cabeçalhos dos arquivos do servidor lidos em 2026-11-18 (evidence/2026-11-18-sim-colunas-do/), ela está em 16 arquivos DOFET, DOFET11 e de DOFET13 em diante, com os preliminares, e em 83 outros arquivos do SIM, os de 2011 a 2013 (DO por UF, DOEXT, DOINF e DOMAT). Resolvida em 2026-12-10. O Dicionário de dados da tabela DO da SVS (sim-tabdo-5d1852acb228), p. 6, lista a coluna e a descreve. Nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/, colunas.csv) há 95.639 valores preenchidos, em DOFET11, DOFET13 e DOFET14; nos arquivos seguintes a coluna vem vazia. Todos são data ddmmaaaa inteira, o formato que o Dicionário (dd mm aaaa) e a Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e), p. 2, dão. O campo segue string, sem x-format, porque a fixture de DOFET23 não o preenche.
   - name: dtrecoriga
     type: date
     x-format: ddMMyyyy
@@ -1130,7 +1130,7 @@ schema:
           pages:
           - 3
           locator: 'CODBAIOCOR, Caracter 8: Código do bairro de ocorrência'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '78 CODBAIOCOR C 10: Código do bairro de ocorrência., ano inicial 2006'
@@ -1161,7 +1161,7 @@ schema:
           pages:
           - 2
           locator: 'CODBAIRES, Caracter 8: Código do bairro de residência'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '56 CODBAIRES C 9: Código do Bairro de residência, ano inicial 1996'
@@ -1192,7 +1192,7 @@ schema:
           pages:
           - 4
           locator: 'CRM, Caracter 15: Nº do CRM'
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '119 CRM C 15: Número de inscrição do Médico atestante no Conselho Regional de Medicina,
@@ -1222,7 +1222,7 @@ schema:
       - id: sem-descricao
         status: open
         description: O Dicionário de dados da tabela DO (sim-tabdo-5d1852acb228, p. 4) lista TPASSINA com
-          Caracter 1 e a descrição em branco; a Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p.
+          Caracter 1 e a descrição em branco; a Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p.
           6) lista TPASSINA C 8 desde 2006, com a descrição '-'. Nenhum documento registrado diz o que o
           campo guarda.
       - id: so-em-alguns-anos
@@ -1245,7 +1245,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 7
           locator: '48 UFINFORM C 8: Código da UF que informou o registro., ano inicial 1979'
@@ -1266,7 +1266,7 @@ schema:
       issues:
       - id: sem-descricao
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 1) lista a coluna (16 AREARES
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 1) lista a coluna (16 AREARES
           C 7, ano inicial 1979, sem descrição). Nenhum outro documento registrado a descreve.
       - id: so-em-alguns-anos
         status: open
@@ -1288,7 +1288,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '15 BAIRES C 6: Bairro de residencia. Este codigo e atribuido por cada estado e/ou municipio,
@@ -1315,7 +1315,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 1
           locator: '12 CODIGO C 7: Codigo do estabelecimento onde ocorreu o obito, se LOCOCOR = 1. Este
@@ -1341,7 +1341,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '44 CRITICA C 7: Dado para controle interno'
@@ -1367,7 +1367,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '46 CRSOCOR C 7: Regional de Saude de ocorrencia. Este codigo e atribuido por cada estado
@@ -1394,7 +1394,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 2
           locator: '47 CRSRES C 6: Regional de Saude de residencia. Este codigo e atribuido por cada estado
@@ -1414,7 +1414,7 @@ schema:
       issues:
       - id: sem-descricao
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) lista a coluna (50 ETNIA
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 3) lista a coluna (50 ETNIA
           C 5, ano inicial 1995, sem descrição). Nenhum outro documento registrado a descreve.
       - id: so-em-alguns-anos
         status: open
@@ -1435,7 +1435,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 3
           locator: '26 FILHMORT C 8: Numero de filhos morto ignorados, nao incluindo o proprio. O valor
@@ -1462,7 +1462,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 3
           locator: '25 FILHVIVOS C 9: Numero de filhos vivos. O valor zero corresponde a ignorado. Nenhum
@@ -1482,7 +1482,7 @@ schema:
       issues:
       - id: sem-descricao
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) lista a coluna (41 FONTINFO
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 3) lista a coluna (41 FONTINFO
           C 8, ano inicial 1979, sem descrição). Nenhum outro documento registrado a descreve.
       - id: so-em-alguns-anos
         status: open
@@ -1503,7 +1503,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 3
           locator: '24 INSTRMAE C 8: Instrução da mae, conforme codificação de INSTRUCAO'
@@ -1518,7 +1518,7 @@ schema:
           40.321 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 3) dá uma tabela de códigos
           para a coluna (a de INSTRUCAO). O dicionário não a aplica, porque os valores dos dois arquivos
           não foram comparados com ela; a coluna tem 6 valores distintos em DOFET96; 6 valores distintos
           em DOFET98.
@@ -1534,7 +1534,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 3
           locator: '21 INSTRPAI C 8: Instrução do pai, conforme codificação de INSTRUCAO'
@@ -1549,7 +1549,7 @@ schema:
           40.321 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 3) dá uma tabela de códigos
           para a coluna (a de INSTRUCAO). O dicionário não a aplica, porque os valores dos dois arquivos
           não foram comparados com ela; a coluna tem 6 valores distintos em DOFET96; 6 valores distintos
           em DOFET98.
@@ -1565,7 +1565,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 3
           locator: '19 INSTRUCAO C 9: Instrução, conforme a tabela (0 a 4)'
@@ -1580,7 +1580,7 @@ schema:
           registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 3) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 3) dá uma tabela de códigos
           para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
           com ela; a coluna tem 3 valores distintos em DOFET96; 3 valores distintos em DOFET98.
   - name: locacid
@@ -1595,7 +1595,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 4
           locator: '43 LOCACID C 7: Indica o local do acidente, se cabivel, conforme a tabela (0 a 4)'
@@ -1610,7 +1610,7 @@ schema:
           40.321 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 4) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 4) dá uma tabela de códigos
           para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
           com ela; a coluna tem 5 valores distintos em DOFET96; 5 valores distintos em DOFET98.
   - name: numexport
@@ -1625,7 +1625,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 4
           locator: '45 NUMEXPORT C 9: Dado para controle interno'
@@ -1650,7 +1650,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 5
           locator: '17 OCUPACAO C 8: Ocupação, conforme a Classificação Brasileira de Ocupações (CBO)'
@@ -1675,7 +1675,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 5
           locator: '20 OCUPPAI C 7: Ocupação do pai, conforme codificação de OCUPACAO'
@@ -1700,7 +1700,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 5
           locator: '30 PESONASC C 8: Peso ao nascer, em gramas'
@@ -1725,7 +1725,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 5
           locator: '27 SEMANGEST C 9: Semanas de gestação, conforme as tabelas (1979 a 1994 e a partir de
@@ -1741,7 +1741,7 @@ schema:
           40.321 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 5) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 5) dá uma tabela de códigos
           para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
           com ela; a coluna tem 10 valores distintos em DOFET96; 10 valores distintos em DOFET98.
   - name: tipoacid
@@ -1756,7 +1756,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 6
           locator: '40 TIPOACID C 8: Indica o tipo de acidente, se cabivel (0 a 5)'
@@ -1771,7 +1771,7 @@ schema:
           registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 6) dá uma tabela de códigos
           para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
           com ela; a coluna tem 4 valores distintos em DOFET96; 4 valores distintos em DOFET98.
   - name: tipograv
@@ -1786,7 +1786,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 6
           locator: '28 TIPOGRAV C 8: Tipo de gravidez, conforme a tabela (0 a 4)'
@@ -1801,7 +1801,7 @@ schema:
           40.321 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 6) dá uma tabela de códigos
           para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
           com ela; a coluna tem 6 valores distintos em DOFET96; 6 valores distintos em DOFET98.
   - name: tipoparto
@@ -1816,7 +1816,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 6
           locator: '29 TIPOPARTO C 9: Tipo de parto, conforme a tabela (0 a 4)'
@@ -1830,7 +1830,7 @@ schema:
           DOFET96, 36.758 valores preenchidos de 40.434 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 6) dá uma tabela de códigos
           para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
           com ela; a coluna tem 6 valores distintos em DOFET96.
   - name: tipoviol
@@ -1845,7 +1845,7 @@ schema:
         method: page-read
         reviewer: marcelaqs
         evidence:
-        - source_id: sim-mortgeral-ed92a702800e
+        - source_id: sim-estrutura-ed92a702800e
           pages:
           - 6
           locator: '39 TIPOVIOL C 8: Indica o tipo de violencia, se cabivel, conforme a tabela (0 a 4)'
@@ -1860,7 +1860,7 @@ schema:
           40.321 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-mortgeral-ed92a702800e, p. 6) dá uma tabela de códigos
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 6) dá uma tabela de códigos
           para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
           com ela; a coluna tem 5 valores distintos em DOFET96; 5 valores distintos em DOFET98.
   - name: _source_ano
