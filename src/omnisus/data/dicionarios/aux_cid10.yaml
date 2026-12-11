@@ -11,7 +11,7 @@ schema:
     - name: descricao
       type: string
       constraints: { required: true }
-      description: "CID10.DESCR sem o código impresso no início (abreviada como publicada); tb_cid.NO_CID do SIGTAP 202610, por extenso, nos 25 códigos que o CID10.DBF não tem (A925, A97, C823 a C826, N182 a N185, P354, U09, U099, U10, U109 e W460 a W469); em O987, que nenhum dos dois traz, o texto dos Protocolos de codificações especiais em mortalidade do Ministério da Saúde (2026), Quadro 7 e Anexo A"
+      description: "CID10.DESCR sem o código impresso no início (abreviada como publicada); tb_cid.NO_CID do SIGTAP 202610, por extenso, nos 25 códigos que o CID10.DBF não tem (A925, A97, C823 a C826, N182 a N185, P354, U09, U099, U10, U109 e W460 a W469); em O987, que nenhum dos dois traz, o texto dos Protocolos de codificações especiais em mortalidade do Ministério da Saúde (2026), Quadro 7 e Anexo A; em L890, L899, N181, O142, O969, O970, R263, R572 e R650 a R659, da atualização da CID-10 de 2010 que nenhum dos dois traz e os arquivos do SIM gravam, o título do Boletim do CBCD vol. 28 (2010), p. 9 a 11, como impresso"
     - name: capitulo
       type: integer
       constraints: { minimum: 1, maximum: 22 }
@@ -27,9 +27,10 @@ schema:
       type: string
       description: "Descrição do grupo em CID10-grup_d.cnv, sem a faixa impressa no início (abreviada como publicada)"
   primaryKey: [codigo]
-x-version: "2.4.0"
+x-version: "2.5.0"
 x-source: DATASUS
 x-source-url:
   - "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/CID10.DBF"
   - "ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202610_v2610271043.zip"
   - "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-cronicas-nao-transmissiveis-dcnt/protocolos-de-codificacoes-especiais-em-mortalidade.pdf"
+  - "https://svs.aids.gov.br/download/SIM/70_VOL_28_JANEIRO_DEZEMBRO_2010_N_UNICO.pdf"

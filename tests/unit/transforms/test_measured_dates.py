@@ -62,6 +62,9 @@ MEASURED = {
     ),
 }
 CASES = [(dataset, name) for dataset, (_, names) in MEASURED.items() for name in names]
+# Datasets whose measured dates were later read in a document and reviewed; their tests
+# are in the file named here.
+READ_LATER = {"sim_obitos_fetais": "tests/unit/test_sim_dofet_datas.py"}
 OTHER = {"yyyyMMdd": "ddMMyyyy", "ddMMyyyy": "yyyyMMdd"}
 # (dataset, field) -> (issue id, fixture, the values of the fixture that are not whole dates).
 NOT_WHOLE = {
@@ -95,7 +98,7 @@ def _filled(frame: pl.DataFrame, name: str) -> pl.Series:
     return values.filter(values.is_not_null() & (values != ""))
 
 
-@pytest.mark.parametrize(("dataset", "name"), CASES)
+@pytest.mark.parametrize(("dataset", "name"), [(d, n) for d, n in CASES if d not in READ_LATER])
 def test_the_field_is_a_measured_date_with_an_open_issue(dataset, name) -> None:
     field = _field(dataset, name)
     assert field["type"] == "date" and field["x-format"] == MEASURED[dataset][0]

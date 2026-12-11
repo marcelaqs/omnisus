@@ -1,5 +1,154 @@
 # Changelog
 
+## Unreleased
+
+### Dictionaries
+
+- `aux_cid10` 2.5.0 (#151): 13 codes of the CID-10 update of 2009-2010 that the SIM files
+  write and neither `CID10.DBF` nor the SIGTAP has enter with the title of
+  the Boletim of the CBCD, vol. 28 (2010, pp. 9 to 11): `L890`, `L899`, `N181`, `O142`,
+  `O969`, `O970`, `R263`, `R572` and `R650` to `R659`. `evidence/2026-12-09-cid10-codigos-de-2010/`
+  counts them in the `DOMAT` of 1996 to 2024 and the `DOBR` of 2010, 2014, 2019 and 2023,
+  and records two pages of the 2008 CID-10 of the DATASUS that lack them.
+  `scripts/build_bootstrap_zip.py` takes them, with `O987`, from `CID10_FROM_DOCUMENTS`
+  (formerly `CID10_FROM_PROTOCOLOS`).
+- `sources/registry.json` registers the Boletim 28 and the 1st edition (2013) of the
+  Protocolos de codificações especiais em mortalidade. `docs/sources/vocabularios.md`
+  gives both dates the two editions set for `O987` and the year the files switch, 2020.
+- Decisions D4, D10 and D11 of #309 (human review by marcelaqs). `sim_obitos` 2.18.0 and
+  the three subsets 1.13.0:
+  - D11: the 17 fields whose files hold values their map does not label (`esc` and
+    `escmae` `0`, `8` and `A`; `gestacao` `7`, `8` and `A`; `0` in 12 fields of DORR2002;
+    `acidtrab` `3` and `4`; `obitopuerp` `8`; `tpmorteoco` `6`; `versaoscb` `4.880`)
+    declare the open issue `valores-fora-do-mapa`, with the records and years of each value
+    in `evidence/2026-11-18-sim-valores-do/` and the pages of the registered layouts that do
+    not list them. No label is added. The 15 of them that come from the paper form also
+    cite the DO form of version 09/98-01, in use while the files write `8` and `A`, which
+    offers none of these values; five cite the form of 12/08 too, and `esc` and `escmae`
+    say, as a hypothesis, that their `0` of 2009/2010 to 2014 may come from the `0 – Sem
+    escolaridade` of the new form.
+  - D4: `versaosist` stays without a map and declares the open issue
+    `versao-cnv-nao-cobre-os-arquivos`: `VERSAO.CNV` goes from 1.8.02 to 3.2.01, and the
+    five SIM fixtures of 2022 and 2023 write 3.2.30 in 94.9% to nearly 100% of their rows.
+- `sources/registry.json` registers three documents of the DO: "A Declaração de Óbito:
+  documento necessário e importante" in its 2006 edition (form 09/98-01; the copy is the one
+  the SVO of USP hosts) and its 2009 edition (form 12/08; copy hosted by SES-DF), and the
+  "Manual de Instruções para o Preenchimento da Declaração de Óbito" of 2011.
+  `evidence/2026-12-09-sim-copias-do/` compares them with copies the reviewer kept since
+  2014 and 2017: the 2011 manual is the same file, and the 2009 edition has the same text.
+- `sources/registry.json` registers the FUNASA "Manual de Procedimentos do Sistema de
+  Informações sobre Mortalidade" of August 2001, on svs.aids.gov.br, whose Anexo I prints the
+  DO form of version 09/98-01; the 15 issues that cite that form cite it too.
+- `sources/registry.json` also registers `SIM/CID9/DOCS/Docs-Tabs-CID9.zip`, whose
+  `MORT98.HLP` describes the files of 1979 to 1998, and `Mortalidade_Geral - Estrutura.pdf`
+  of the open data portal, which gives the year each field entered the file. The issue
+  `valores-fora-do-mapa` cites them for two hypotheses, kept as such: the `0` of DORR2002
+  (12 fields) and of `esc` in 1999 may follow the "0 ou 9: Ignorado" of the CID-9 system,
+  and the `7` and `8` of `gestacao` from 1996 to 2000 may be the coding `SEMANGEST` had
+  from 1995 (7 = 37 a 41 semanas, 8 = 42 semanas e mais).
+- D10: `evidence/2026-12-09-sim-dorext/` measures `DOREXT21` against `DOEXT21`. The 411
+  records of `DOREXT21` all have a `codmunres` starting with `90` (and `codpaisres` is a
+  column only the `DOREXT` files carry); 69 are external causes, and none of them is in
+  `DOEXT21`. That they are deaths of residents abroad is a hypothesis no document states,
+  and `docs/sources/sim_obitos.md` writes it as one; whether omnisus imports `DOREXT` stays
+  open (#309).
+- `evidence/2026-11-18-sim-colunas-do/README.md` counted 15 `DOREXT` files in
+  `SIM/CID10/DOFET`; there are 13, and `SIM/PRELIM/DOFET` has two more.
+- `sim_obitos` 2.18.1 and the `externos`, `infantis` and `maternos` subsets 1.13.1: two
+  open issues of #184 record what the files hold. `causamat-descricao-diverge-do-cnv`:
+  `evidence/2026-12-10-sim-causamat/` reads the `DOMAT` of 1996 to 2024, the `DOBR` of
+  2010, 2014, 2019 and 2023 and `DOEXT21`: the 109 filled values of `causamat` are all
+  `O93` codes, and in the 106 of the `DOBR` and `DOEXT21` the underlying cause is an
+  external cause, matching the `O93` marker of the Protocolos of 2013. No `DOMAT` has an
+  external underlying cause: `docs/sources/sim_obitos.md` warns that the maternal deaths
+  associated with an external cause are not in `sim_obitos_maternos`. `natural-descricao-diverge-do-tamanho`:
+  `Obito_1996_CID10.def` binds `NATURAL` to `NAT1213.CNV` (`800` Brazil with the state
+  unknown, `811` to `853` a state, the rest countries), and
+  `evidence/2026-12-10-sim-natural/` finds that, where `CODMUNNATU` is filled, a state code
+  is `8` followed by the IBGE code of the state that starts `CODMUNNATU` in all but 1,136
+  of 3,746,216 records. Both descriptions keep the documents' text.
+- `sim_obitos_cid9` 1.5.2: `racacor` and `etnia`, which the manual does not list, take the
+  description of `MORT98.HLP` (`SIM/CID9/DOCS`, registered as `sim-057f761988f5`), fields 48
+  and 49; an open issue on `racacor` warns that its codes of 1979 to 1998 (1 amarela, 2
+  branca, 3 indígena, 4 parda, 5 preta) are not those of `sim_obitos`. The code maps come from the TabWin package of the CID-9 era,
+  `SIM/CID9/TAB/OBITOS_CID9_TAB.zip` (registered as `sim-tab-bcac6e41514a`), whose
+  `OBITO.DEF` binds 22 fields; `sources/cnv/sim_cid9/` holds the DEF and its 20 CNVs.
+  `estcivil` 5 becomes "Outro", as in the manual (MTAB16M.pdf, p. 80), instead of the
+  "U.Estável" of the CID-10 `ESTCIV.CNV`; 0 is "Ignorado" in every field that had no label
+  for it (`lococor`, `instrucao`, `atestante`, `exame`, `necropsia` and others); blanks lose
+  the "N Inf" label the CID-10 CNVs gave four fields. The bindings come from X lines of the
+  DEF (issue `def-liga-por-linha-x` of `estcivil`). Deleted from `sources/cnv/sim/`, left
+  without a consumer: `Obito_1979_95_CID-09.DEF`, `OBITOFE1.CNV`, `OBITOFE2.CNV` and
+  `TIPOACID.CNV`. Also in this version, 47 fields take the description of the TAB user manual
+  (`MTAB16M.pdf`, `SIM/CID9/DOCS`, registered as `sim-163079b12443`, PDF pages 80 to 84),
+  each with a `/field/description` claim that cites the page, reviewed by marcelaqs
+  (`verified_in_source`); `contador`,
+  which the manual does not list, is `not_found`. The open issues
+  `data-aammdd-sem-seculo` (`datareg`, `dataobito`) and `data-incompleta` (`datanasc`) cite
+  the manual, which gives `aammdd` and `aaaammdd` (p. 80) and the zeros or blanks of an
+  incomplete date (p. 86); the fields stay strings. `dictionary_url` points to the manual instead of `INTRO.pdf`.
+- `sim_obitos_fetais` 1.6.0: the 23 columns of the layout of before 1996 that only
+  `DOFET96` and `DOFET98` carry (`areares`, `baires`, `codigo`, `critica`, `crsocor`,
+  `crsres`, `etnia`, `filhmort`, `filhvivos`, `fontinfo`, `instrmae`, `instrpai`,
+  `instrucao`, `locacid`, `numexport`, `ocupacao`, `ocuppai`, `pesonasc`, `semangest`,
+  `tipoacid`, `tipograv`, `tipoparto`, `tipoviol`) are declared, all `string`, with the
+  description of the CGIAE Estrutura (reviewed by marcelaqs); `areares`, `etnia` and `fontinfo` have none. Each has
+  the issue `so-em-alguns-anos` with its fill (`evidence/2026-12-10-sim-dofet-leiaute-antigo/`);
+  the nine with a code table in the document have `tabela-nao-aplicada`.
+- `sim_obitos` 2.19.0, `sim_obitos_infantis`, `sim_obitos_maternos` and
+  `sim_obitos_externos` 1.14.0, `sim_obitos_fetais` 1.5.0: twelve columns the server
+  publishes in some years, and the import already loaded, are now declared: `codcart`,
+  `codmuncart`, `numregcart`, `dtregcart`, `dtrecorig`, `codbaires`, `codbaiocor`, `crm`,
+  `numerodn` (DO only), `ufinform` (subsets), `tpassina` and `expdifdata`, all `string`.
+  Descriptions come from the SVS Dicionário de dados da tabela DO and the CGIAE Estrutura
+  (reviewed by marcelaqs); `tpassina` and `expdifdata` have none (issue `sem-descricao`). Each
+  has the issue `so-em-alguns-anos` with its years and measured fill
+  (`evidence/2026-12-10-sim-colunas-nao-declaradas/`). `crm` identifies the certifying
+  physician and fills 1,183,152 of the 1,227,039 records of `DOBR2014` (issue
+  `identificador-de-pessoa`).
+- `sim_obitos_fetais` 1.4.0: the eight issues `formato-sem-documento` are resolved. The
+  Estrutura do SIM 2025 describes the DO record, fetal deaths included (`TIPOBITO` 1), and
+  the reviewer (marcelaqs) read it as covering DOFET; the format claims are now
+  `page-read`, `verified_in_source`. The 29 DOFET files of 1996 to 2024
+  (`evidence/2026-12-10-sim-dofet-datas/`, 965,292 records) agree: every filled date is a
+  whole `ddmmaaaa` date but 468 `dtobito` of 1996 to 2000 and 2003 that hold only the year
+  or the month and year (new open issue `data-sem-dia`); none reads only as `aaaammdd`.
+  The eleven columns no Estrutura lists (`codcart`, `codmuncart`, `numregcart`,
+  `dtregcart`, `dtrecorig`, `medico`, `linhaa_o` to `linhaii_o`) take their description
+  from two official documents, the newly registered SVS Dicionário de dados da tabela DO
+  (`sim-tabdo-5d1852acb228`) and the CGIAE Estrutura with the first year of each field
+  (`sim-estrutura-ed92a702800e`, registered by #315), reviewed by marcelaqs. Their issue
+  `fora-da-estrutura-do-sim` is resolved and says which files fill them: only 2011 to
+  2014 (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`). `medico` is the physician's
+  name, and `DOFET14` publishes 31,403 of them (new open issue `nome-de-pessoa`).
+
+- Review fixes before merging #315 to #323 (`sim_obitos` 2.19.2, its three subsets 1.14.2,
+  `sim_obitos_fetais` 1.6.2):
+  - `versaosist`: the fixtures write 3.2.30 in 94.9% (DOINF23) to nearly 100% of their rows,
+    not 95% or more, and `DOMAT23` writes `2...0` in one row.
+  - `esc`: "0 ou 9: Ignorado" is the `MORT98.HLP`; the CGIAE Estrutura gives INSTRUCAO
+    "0: Ignorado" (pp. 3 and 4 of the PDF). Each source is now cited for what it says.
+  - `DOREXT21`: the README of `evidence/2026-12-09-sim-dorext/` keeps only what `medir.py`
+    counts, and `docs/sources/sim_obitos.md` writes "residents abroad" as a hypothesis.
+  - `docs/sources/vocabularios.md`: the revised Protocolos count B20-B24 until 2020 "menos o
+    puerpério tardio" again, the recommendation to add the two groups is gone, and
+    `CID10.DBF` is said to lack the 2010 update instead of to follow the 2008 CID-10; the
+    pointer to the DEF #318 removed names the registered zip.
+  - `evidence/2026-12-06-def-linha-x/README.md` gives the numbers of its own CSVs again
+    (2,243 `X` lines, 417 fields, 338 by `X` or `x`, 971,572 values in 44 fixtures).
+  - `sim_obitos_fetais`: the eight date issues cite the server header (`DOFET23` holds the
+    87 columns of `DOAC2023` and `DOSP2023`) besides the reviewer; the seven old-layout
+    descriptions that refer to a code table say so in their note; `semangest` names the two
+    tables of the Estrutura (1979 to 1994 and from 1995).
+
+### API
+
+- The sources registry refuses a document registered under two identifiers (the same
+  SHA-256), as it refuses a repeated identifier: #315 and #320 had each registered
+  `Mortalidade_Geral - Estrutura.pdf`, now cited only as `sim-estrutura-ed92a702800e`
+  (`sim_obitos` 2.19.1, its three subsets 1.14.1 and `sim_obitos_fetais` 1.6.1 change
+  only that identifier).
+
 ## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2

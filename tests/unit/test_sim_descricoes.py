@@ -14,6 +14,9 @@ evidence as a description (AGENTS.md rule 1).
 
 from __future__ import annotations
 
+import csv
+from pathlib import Path
+
 import pytest
 
 import omnisus as sus
@@ -21,6 +24,7 @@ from omnisus.metadata import sources_registry
 from omnisus.sources.datasus_ftp.datasets import REGISTRY
 from omnisus.sources.datasus_ftp.library_columns import library_columns
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
+from tests.unit.test_sim_colunas_nao_declaradas import GAINED
 
 ESTRUTURA_2025 = "sim-b4195ac8e0f8"
 ESTRUTURA_2019 = "sim-b014389eca62"
@@ -28,6 +32,8 @@ ESTRUTURA_2025_OPEN_DATA = "sim-2177e17cf20b"
 ESTRUTURA_2006 = "sim-anterior-13cabba0b9a1"
 DICIONARIO_DOM = "sim-dom-fb396a277981"
 EVERY_PAGE = list(range(1, 10))
+CAUSAMAT = Path(__file__).parents[2] / "evidence" / "2026-12-10-sim-causamat" / "registros.csv"
+NATURAL = Path(__file__).parents[2] / "evidence" / "2026-12-10-sim-natural"
 
 # Field -> the page of the Estrutura do SIM 2025 whose "Descrição" column describes it.
 DESCRIBED = {
@@ -183,6 +189,10 @@ NOT_LISTED = ["contador", "estabdescr", "fontesinf", "nudiasinf"]
 # documents do not (the CBO eras, the `aux_cnes` lookup, the `*J189*A419` form), so it stays.
 AUTHORED_BEFORE = ["ocup", "codestab", "linhaa", "linhab", "linhac", "linhad"]
 
+# Published in some years and declared from 2026-12-10, with the SVS Dicionário de dados da
+# tabela DO and the CGIAE Estrutura: tests/unit/test_sim_colunas_nao_declaradas.py.
+DECLARED_FROM_THE_HEADERS = GAINED["sim_obitos"]
+
 # Columns the import adds; the document is about the DBF.
 ADDED_BY_THE_IMPORT = [c.name for c in library_columns(REGISTRY["sim_obitos"])]
 
@@ -203,6 +213,7 @@ def test_every_field_is_in_exactly_one_group() -> None:
         "tp_altera",
         *NOT_LISTED,
         *AUTHORED_BEFORE,
+        *DECLARED_FROM_THE_HEADERS,
         *ADDED_BY_THE_IMPORT,
     ]
     assert sorted(groups) == sorted(_columns())
@@ -240,6 +251,35 @@ def test_causamat_keeps_the_document_text_with_an_issue() -> None:
     only maternal codes, say the reverse."""
     issue = _open_issue("causamat", "causamat-descricao-diverge-do-cnv")["description"]
     assert "Matern Assoc C Ext" in issue and "CAUSAMAT1.cnv" in issue
+    assert "evidence/2026-12-10-sim-causamat/" in issue
+
+
+def test_causamat_holds_the_o93_marker_of_an_external_cause() -> None:
+    """Real data (evidence/2026-12-10-sim-causamat/registros.csv, read from DOMAT 1996-2024,
+    DOBR 2010, 2014, 2019 and 2023 and DOEXT21): every value of CAUSAMAT is an O93 code. In
+    the DOBR and DOEXT files the underlying cause is always an external cause (V01-Y98)
+    and, but for three records, the O93 code is the one the Protocolos of 2013 (PDF p. 15)
+    give its group."""
+    with CAUSAMAT.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 109
+    assert all(r["causamat"].startswith("O93") for r in rows)
+    outside = [r for r in rows if not r["arquivo"].startswith("DOMAT")]
+    assert len(outside) == 106
+    assert all("V01" <= r["causabas"][:3] <= "Y98" for r in outside)
+    assert sum(r["igual"] == "True" for r in outside) == 103
+
+
+def test_the_maternal_subset_has_no_external_underlying_cause() -> None:
+    """Real data (evidence/2026-12-10-sim-causamat/arquivos.csv): no DOMAT of 1996 to 2024
+    has an external underlying cause, so the maternal deaths associated with an external
+    cause, whose underlying cause stays the external one, are only in DO and DOEXT."""
+    with (CAUSAMAT.parent / "arquivos.csv").open(encoding="utf-8") as f:
+        files = {r["arquivo"]: r for r in csv.DictReader(f)}
+    domat = [r for name, r in files.items() if name.startswith("DOMAT")]
+    assert len(domat) == 29
+    assert all(r["causabas_externa"] == "0" for r in domat)
+    assert files["DOEXT21.dbc"]["com_causamat"] == "29"
 
 
 def test_every_described_field_was_reviewed() -> None:
@@ -252,6 +292,22 @@ def test_natural_keeps_the_document_text_with_an_issue() -> None:
     3 numeric characters; the municipality is in CODMUNNATU."""
     issue = _open_issue("natural", "natural-descricao-diverge-do-tamanho")["description"]
     assert "3" in issue and "CODMUNNATU" in issue
+    assert "NAT1213.CNV" in issue and "evidence/2026-12-10-sim-natural/" in issue
+
+
+def test_natural_is_8_and_the_state_code_or_a_country() -> None:
+    """Real data (evidence/2026-12-10-sim-natural/, DOMAT 1996-2024 and DOBR 2010, 2014,
+    2019 and 2023): every filled NATURAL is a code NAT1213.CNV lists by itself (800, a
+    state 811-853 or a country) but 000, 001 and 999; and where CODMUNNATU is filled, a
+    state code ends with the two digits that start CODMUNNATU in all but 1,136 of
+    3,746,216 records."""
+    with (NATURAL / "outros.csv").open(encoding="utf-8") as f:
+        assert {r["natural"] for r in csv.DictReader(f)} == {"000", "001", "999"}
+    with (NATURAL / "uf.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    filled = sum(int(r["com_codmunnatu"]) for r in rows)
+    same = sum(int(r["mesma_uf"]) for r in rows)
+    assert (filled, filled - same) == (3_746_216, 1_136)
 
 
 @pytest.mark.parametrize(
@@ -360,3 +416,24 @@ def test_the_2006_structure_is_registered_with_both_layouts() -> None:
     (source,) = [s for s in sources_registry()["sources"] if s["id"] == ESTRUTURA_2006]
     assert "2005" in source["title"] and "2006" in source["title"]
     assert source["edition"] == "2006 e até 2005"
+
+
+# Keys of tabdo/VERSAO.CNV (SHA-256 8106841f1f362fc7b3eab040d29b4acad55ab6b0be9d581e0202e072f950f097),
+# a member of OBITOS_CID10_TAB.zip (sim-tab-bb1c9f02668e) that Obito_1996_CID10.def binds
+# to VERSAOSIST. Not packaged: the dictionary does not use it (D4 of #309).
+VERSAO_CNV = {
+    "1.8.02", "1.8.03", "1.8.04", "1.8.04a", "1.8.05", "1.8.06", "1.8.07", "1.8.08",
+    "1.8.09", "1.8.10", "1.8.11", "1.8.12", "1.9.00", "2.0.00", "2.0.01", "2.2.00",
+    "2.2.01", "2.2.02", "2.2.03", "2.2.04", "2.2.05", "2.2.06", "2.2.07", "2.2.08",
+    "2.2.09", "3.0.00", "3.2.00", "3.2.01",
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("fixture", SIM_FIXTURES)
+def test_versaosist_has_no_map_because_versao_cnv_stops_at_3_2_01(dbc_fixture, fixture) -> None:
+    """D4 of #309: the versions the files write are not keys of the CNV the DEF binds."""
+    values = _values(dbc_fixture, fixture, "versaosist")
+    assert "3.2.30" in values and not {"3.2.30", "3.2.50", "3.2.02"} & VERSAO_CNV
+    assert not _columns()["versaosist"]["field"]["codes"]
+    text = _open_issue("versaosist", "versao-cnv-nao-cobre-os-arquivos")["description"]
+    assert "sim-tab-bb1c9f02668e" in text and "3.2.01" in text and "3.2.30" in text

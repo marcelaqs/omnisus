@@ -180,3 +180,12 @@ def test_ftp_dataset_storage_names_no_base_table():
     storage = sus.describe_dataset("sim_obitos")["storage"]
     assert "canonical_table" not in storage
     assert storage["provenance"] == "LakeReader.publications()"
+
+
+def test_a_document_is_registered_once():
+    """Two ids for the same bytes split the citations of one document (#315 and #320 each
+    registered `Mortalidade_Geral - Estrutura.pdf`); the loader refuses a repeated SHA-256
+    as it refuses a repeated id."""
+    from omnisus.metadata import sources_registry
+
+    assert sources_registry()["sources"]

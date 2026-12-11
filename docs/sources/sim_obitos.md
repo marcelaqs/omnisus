@@ -88,8 +88,14 @@ publicados = sus.available_releases("sim_obitos", ufs=["RR"], refresh=True)
 Os subconjuntos não leem `SIM/PRELIM/DOFET`: em 2026-09-22 o ano de 2025 estava nos dois
 diretórios, com o mesmo tamanho e data, e a biblioteca recusa um escopo publicado duas
 vezes; os arquivos preliminares de 2026 ficam de fora até o DATASUS remover a cópia.
-`DOREXT` (2013–2025, no mesmo diretório) fica de fora enquanto a documentação não disser o
-que é. `DORBR79`–`DORBR95` são o Brasil, não uma UF.
+`DOREXT` (2013–2025, no mesmo diretório; 2025 e 2026 no preliminar) fica de fora: nenhum
+documento registrado diz o que é. No arquivo de 2021, os 411 registros do `DOREXT21` têm
+`codmunres` começando por `90`, e a coluna `codpaisres` só existe nos `DOREXT`; 69 são de
+causa externa, e nenhum deles está no `DOEXT21` (`evidence/2026-12-09-sim-dorext/`). A
+hipótese é que sejam óbitos de residentes no exterior, de qualquer causa; nenhum documento
+diz isso. Se for assim, quem soma os arquivos por UF, ou usa `sim_obitos_externos`, não
+conta esses óbitos. Importar o
+`DOREXT` é decisão em aberto (#309). `DORBR79`–`DORBR95` são o Brasil, não uma UF.
 
 `sim_obitos_infantis`, `sim_obitos_maternos` e `sim_obitos_externos` usam os campos de
 `sim_obitos`, copiados por `scripts/metadados/gerar_subconjuntos_sim.py`: os
@@ -104,19 +110,64 @@ outra era: os dicionários deles partem do inventário físico do descritor DBF 
 real (`scripts/gen_dicionario.py`). Os rótulos de categoria vêm do CNV do TabWin quando o DEF
 liga o campo e todo valor não branco da fixture é chave do mapa
 (`sources/cnv/vinculos.json`); calendários, cadastros e faixas não são copiados. `sexo`
-fica sem rótulo no DOFET e no CID-9: `SEXO.CNV` rotula só com as letras M, F e I.
+fica sem rótulo no DOFET: `SEXO.CNV` rotula só com as letras M, F e I. No CID-9 os mapas
+vêm do pacote do TabWin da própria era, `SIM/CID9/TAB/OBITOS_CID9_TAB.zip`
+(`sim-tab-bcac6e41514a`), cujo `OBITO.DEF` liga 22 campos, `sexo` incluído, a CNVs que
+rotulam 0 como Ignorado, como o leiaute do Manual do Usuário do TAB (`MTAB16M.pdf`, pp. 80 a
+84 do PDF). O `ESTCIV.CNV` do pacote do CID-10 dava a 5 o rótulo "U.Estável", que não
+existe no leiaute de 1979 a 1995; ali, 5 é "Outro". Os vínculos vêm de linhas X do DEF
+(issue `def-liga-por-linha-x` de `estcivil`).
 
 No DOFET, `dtobito`, `dtatestado`, `dtinvestig`, `dtcadastro`, `dtrecebim`, `dtrecoriga`,
-`dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO, mas medidas, não lidas: todo valor
-preenchido do excerto de `DOFET23` é uma data válida nesse padrão e nenhum lê como
-`yyyyMMdd`. A Estrutura do SIM 2025 dá o formato para o DO, e não foi conferido que ela
-descreva o DOFET (issue `formato-sem-documento` de cada campo). As outras datas do DOFET
-seguem texto: o excerto não as preenche.
+`dtcadinf` e `dtconcaso` são datas `ddMMyyyy`, como no DO. A Estrutura do SIM 2025 descreve
+o registro da DO, que inclui o óbito fetal (`TIPOBITO` 1), e dá esse formato às oito; não
+nomeia o arquivo DOFET, e a revisora leu o documento como válido para ele (issue
+`formato-sem-documento` de cada campo, resolvida em 2026-12-10). Os 29 DOFET de 1996 a 2024
+confirmam o formato (`evidence/2026-12-10-sim-dofet-datas/`): nenhum valor lê só como
+`yyyyMMdd`, e só 468 `dtobito` de 1996 a 2000 e de 2003 guardam o ano ou o mês e o ano, sem
+o dia (issue `data-sem-dia`). As outras datas do DOFET seguem texto: o excerto não as
+preenche.
+
+Onze colunas do DOFET não estão em nenhuma Estrutura do SIM: as do cartório (`codcart`,
+`codmuncart`, `numregcart`, `dtregcart`) e `dtrecorig`, que os arquivos do DO por UF e os
+subconjuntos também trouxeram de 2011 a 2013, e `medico` e as linhas `linhaa_o` a
+`linhaii_o`, que só o DOFET traz, de 2014 em diante (`evidence/2026-11-18-sim-colunas-do/`).
+O Dicionário de dados da tabela DO da SVS descreve as onze, e a Estrutura do SIM da CGIAE
+com o ano inicial de cada campo descreve as cinco primeiras (issue
+`fora-da-estrutura-do-sim`, resolvida). Nos 29 DOFET elas só têm valor de 2011 a 2014; de
+`DOFET15` em diante vêm vazias (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`).
+`medico` é o nome do médico: `DOFET14` publica 31.403 valores (issue `nome-de-pessoa`).
+
+Doze colunas que o servidor publica só em alguns anos não estavam em nenhum dicionário do SIM,
+embora o import já as carregasse como publicadas: as do cartório (`codcart`, `codmuncart`,
+`numregcart`, `dtregcart`) e `dtrecorig`, de 2011 a 2013; `codbaires` e `codbaiocor`, até
+2010; `crm`, de 2014 a 2018; `numerodn` (só no DO), `ufinform`, `tpassina` e `expdifdata`.
+Elas passam a ser declaradas, com a descrição do Dicionário de dados da tabela DO da SVS e
+da Estrutura do SIM da CGIAE com o ano inicial de cada campo; `tpassina` e `expdifdata` não
+têm descrição em nenhum documento (issue `sem-descricao`). Cada uma tem a issue
+`so-em-alguns-anos`, com os anos e o preenchimento medido
+(`evidence/2026-12-10-sim-colunas-nao-declaradas/`).
+
+`crm` é o número do médico atestante no CRM e o identifica: o `DOBR2014` o traz em
+1.183.152 dos 1.227.039 registros (issue `identificador-de-pessoa`). O DOFET96 e o DOFET98
+trazem ainda 23 colunas do leiaute de antes de 1996 (`areares`, `baires`, `codigo`,
+`instrucao`, `tipoparto`, `tipoviol` e outras), únicos dos 1.011 arquivos a tê-las; o
+dicionário do DOFET as declara com a descrição da Estrutura da CGIAE
+(`evidence/2026-12-10-sim-dofet-leiaute-antigo/`). Nove têm tabela de códigos no documento,
+que o dicionário não aplica (issue `tabela-nao-aplicada`).
 
 No CID-9, as três datas seguem texto, sem formato de data. `dataobito` e `datareg` gravam 6
 algarismos (`aammdd`, como `951210`), sem o século (issue `data-aammdd-sem-seculo`).
 `datanasc` tem 8 algarismos em 911 dos 963 valores preenchidos de `DORRR95` e só os 4 do
-ano em 52, como `1945` (issue `data-incompleta`).
+ano em 52, como `1945` (issue `data-incompleta`). O Manual do Usuário do TAB
+(`MTAB16M.pdf`, `SIM/CID9/DOCS`, registrado como `sim-163079b12443`) confirma: `DATAREG` e
+`DATAOBITO` são `aammdd` e `DATANASC` é `aaaammdd` (p. 80 do PDF); quando não se sabe a data
+inteira, o dia ou o mês faltante fica com zeros ou em branco (p. 86). O mesmo manual, nas
+pp. 80 a 84, descreve campo a campo os arquivos de 1979 a 1995, e é a fonte das descrições de
+`sim_obitos_cid9`; `contador`, `racacor` e `etnia` não estão nele. `racacor` e `etnia` estão no
+arquivo de ajuda do CD-ROM de 1979 a 1998, `MORT98.HLP`, da mesma pasta (`sim-057f761988f5`),
+campos 48 e 49. Ali `racacor` tem 1 amarela, 2 branca, 3 indígena, 4 parda e 5 preta: os
+códigos não querem dizer a mesma cor que no `sim_obitos` (issue `codigos-diferem-do-cid10`).
 
 ## Armadilhas
 
@@ -149,6 +200,14 @@ ano em 52, como `1945` (issue `data-incompleta`).
   (Estrutura do SIM 2025, p. 9); `semagestac` traz as semanas com dois algarismos
   (p. 4).
 - `peso` é o peso ao nascer em gramas (Estrutura do SIM 2025, p. 4).
+- `sim_obitos_maternos` (DOMAT) não traz os óbitos maternos associados a causas externas.
+  Nesses óbitos a causa básica continua a causa externa, e o código O93 entra depois dela
+  como marcador (Protocolos de codificações especiais em mortalidade, 2013, pp. 15 e 19 do
+  PDF); nenhum DOMAT de 1996 a 2024 tem causa básica externa. Eles estão em `sim_obitos` e
+  em `sim_obitos_externos`, com `causamat` preenchido por um código O93: 77 nos DOBR de
+  2014, 2019 e 2023 e 29 no DOEXT21 (`evidence/2026-12-10-sim-causamat/`). O campo existe
+  a partir de 2011 no DOMAT e não existe no DOBR2010. Os Protocolos dizem que a razão de
+  mortalidade materna oficial não inclui esses óbitos (p. 19 do PDF).
 - `horaobito` vem como quatro dígitos, HHMM, sem os dois-pontos (`0600`): o documento declara
   5 caracteres no padrão `00:00` (Estrutura do SIM 2025, p. 1), e os arquivos de Roraima de
   2022 e 2023 gravam 4 (`tests/unit/test_sim_descricoes.py`).
