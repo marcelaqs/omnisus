@@ -4,6 +4,18 @@
 
 ### Dictionaries
 
+- `sih_aih_reduzida_1992_1997` 1.4.0: `espec` takes its map from the era's
+  `ESPECIAL1D.CNV`, which the three `RD.DEF` of 1992-2007 bind at position 1
+  ("Especialidad(<=99)"), now packaged under `sources/cnv/sih_199201_199712/` with
+  `mesmo_que` members for the two other packages; its SHA-256 is the one
+  `evidence/2026-11-29-rd-1992-2007-cnv-da-era/members.csv` records in all three. `ESPEC`
+  is C1 in every file of 1992-01 to 1997-12 (`census.csv`), so the map does not depend on
+  decision 6 of #12, and every value of the four RR fixtures of the era has a label
+  (#306). The `sem_cnv` reason of `espec` in `sih_aih_reduzida_1998_2007`, where the width
+  still changes, now says that `ESPECIAL1D.CNV` is packaged as the 1992-1997 map;
+  `test_sih_rd_eras_sem_cnv.py` accepts a packaged member in a reason only in that form.
+  `evidence/2026-12-06-def-linha-x/` is measured again: 419 bound fields, 336 by an `X`
+  line.
 - `aux_cid10` 2.5.0 (#151): 13 codes of the CID-10 update of 2009-2010 that the SIM files
   write and neither `CID10.DBF` nor the SIGTAP has enter with the title of
   the Boletim of the CBCD, vol. 28 (2010, pp. 9 to 11): `L890`, `L899`, `N181`, `O142`,
