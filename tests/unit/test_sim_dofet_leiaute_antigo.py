@@ -158,3 +158,21 @@ def test_a_code_table_of_the_document_is_named_but_not_applied(name: str) -> Non
     assert "x-decode" not in _field(name)
     issue = _issue(name, "tabela-nao-aplicada")
     assert issue["status"] == "open" and ESTRUTURA_ANO in issue["description"]
+
+
+def test_semangest_names_the_two_tables_of_the_document() -> None:
+    """The CGIAE Estrutura (p. 5) gives SEMANGEST one table for 1979 to 1994 and another
+    from 1995; the issue must not speak of a single table."""
+    text = _issue("semangest", "tabela-nao-aplicada")["description"]
+    assert "1979 a 1994" in text and "a partir de 1995" in text
+
+
+@pytest.mark.parametrize(
+    "name", [n for n in WITH_A_CODE_TABLE if n not in {"instrmae", "instrpai"}]
+)
+def test_the_note_says_the_code_table_was_summarised(name: str) -> None:
+    """The document prints a code table after "conforme a tabela:"; the description refers
+    to it instead of transcribing it, which is more than a spelling fix."""
+    claims = _field(name)["x-metadata"]["claims"]
+    (note,) = [c["note"] for c in claims if c["target"] == "/field/description"]
+    assert "tabela" in note

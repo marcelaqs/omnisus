@@ -76,6 +76,20 @@ def test_the_issue_is_resolved_by_the_estrutura_and_the_29_files(name: str) -> N
 
 
 @pytest.mark.parametrize("name", FIELDS)
+def test_the_issue_cites_the_server_header_not_only_the_reviewer(name: str) -> None:
+    """That the DO record describes DOFET rests on what the server publishes (AGENTS.md rule
+    1): the DOFET23 header holds every column of DOAC2023 and DOSP2023."""
+    (issue,) = [i for i in _column(name)["issues"] if i["id"] == "formato-sem-documento"]
+    assert "evidence/2026-11-18-sim-colunas-do/" in issue["description"]
+    assert "DOFET23" in issue["description"] and "DOSP2023" in issue["description"]
+    with (ROOT / "evidence/2026-11-18-sim-colunas-do/colunas.csv").open(encoding="utf-8") as f:
+        columns = {r["file"]: set(r["columns"].upper().split()) for r in csv.DictReader(f)}
+    fet = columns["DOFET23.dbc"]
+    for do in ("DOAC2023.dbc", "DOSP2023.dbc"):
+        assert len(columns[do]) == 87 and columns[do] <= fet and len(fet - columns[do]) == 11
+
+
+@pytest.mark.parametrize("name", FIELDS)
 def test_the_format_is_read_in_the_estrutura_and_reviewed(name: str) -> None:
     field = _field(name)
     assert field["type"] == "date" and field["x-format"] == "ddMMyyyy"

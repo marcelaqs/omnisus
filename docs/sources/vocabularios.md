@@ -125,9 +125,10 @@ que não resolve (`tests/unit/test_references.py`).
   `sources/sigtap/`, com o SHA-256 de cada um e o zip de onde saíram em `membros.json`: o
   DATASUS troca o zip quando republica o mês, e o nome antigo deixa de existir no
   servidor (issue #162).
-- **Códigos que nenhum dos dois arquivos tem (issue #151).** O `CID10.DBF` segue a CID-10
-  do DATASUS de 2008, anterior à atualização da OMS em vigor desde janeiro de 2010: a
-  página N17-N19 da versão 2008 lista só `N18.0`, `N18.8` e `N18.9`, e a O94-O99 vai de
+- **Códigos que nenhum dos dois arquivos tem (issue #151).** O `CID10.DBF` não traz os
+  códigos da atualização da CID-10 de 2010 que o Boletim do CBCD vol. 28 lista, e a CID-10
+  do DATASUS de 2008 também não: a página N17-N19 da versão 2008 lista só `N18.0`,
+  `N18.8` e `N18.9`, e a O94-O99 vai de
   `O98.0` a `O98.6`, `O98.8` e `O98.9`, com o HIV (B20-B24) excluído da O98
   (`evidence/2026-12-09-cid10-codigos-de-2010/`, com o SHA-256 das duas páginas). Os
   arquivos do SIM lidos em 2026-12-09 (DOMAT de 1996 a 2024 e DOBR de 2010, 2014, 2019 e
@@ -150,11 +151,12 @@ que não resolve (`tests/unit/test_references.py`).
   diferentes. A 1ª edição (2013; `sim-protocolos-dd5f24aa3e64`) manda codificar em `O98.7`
   os óbitos de mulheres com aids no ciclo gravídico-puerperal "a partir de 2013" (p. 13
   do PDF) e, para a razão de mortalidade materna, conta os B20-B24 desse período até 2013
-  e só o `O98.7` a partir de 2014 (Anexo 4). A edição revisada (2026) conta os B20-B24 até
-  2020 e só o `O987` a partir de 2021 (p. 17). Nos DOMAT, a causa básica `O987` aparece
+  e só o `O98.7` a partir de 2014 (Anexo 4). A edição revisada (2026) conta os B20-B24
+  desse período até 2020 (menos o puerpério tardio) e só o `O987` a partir de 2021 (p. 17). Nos DOMAT, a causa básica `O987` aparece
   de 2020 (12 óbitos) em diante e nenhum ano antes; os B20-B24 vão de 13 a 77 óbitos por
-  ano até 2019, nenhum de 2020 a 2022 e 1 em 2023 (`hiv.csv` da mesma evidência). Quem
-  calcula a razão numa série que cruza 2020 soma os dois grupos.
+  ano até 2019, nenhum de 2020 a 2022 e 1 em 2023 (`hiv.csv` da mesma evidência, que
+  conta todo B20-B24 do DOMAT, sem separar o puerpério tardio). Numa série que cruza 2020,
+  esses óbitos estão em B20-B24 até 2019 e em `O987` de 2020 em diante.
 - **`N182` e `N185` no S_CID do SIH.** O `DBF/S_CID.DBF` do `TAB_SIH.zip` rotula os dois
   "CID NÃO IDENTIFICADO", como rotula `N181`, e não tem `N183` nem `N184`. Vale o
   `tb_cid.txt` do SIGTAP: "CID NÃO IDENTIFICADO" diz que a tabela do TabWin não tem nome
@@ -184,8 +186,9 @@ As evidências:
   95) e `sim_cid10_dores.txt.gz` (de `DOAC1996.dbc` em diante). No exemplo
   `DORRR95.DBC` (`tests/fixtures/dbc/sim_cid9_rr_1995_mini.dbc`), os 967 `causabas` têm
   4 caracteres, nenhum com letra além do `X` (236). O `Obito_1979_95_CID-09.DEF` do
-  TabWin liga `CAUSABAS` a `CAUSACAP.CNV` e `CAUSABR.CNV`
-  (`sources/cnv/sim/`).
+  TabWin liga `CAUSABAS` a `CAUSACAP.CNV` e `CAUSABR.CNV` (no `OBITOS_CID10_TAB.zip`,
+  `sim-tab-bb1c9f02668e`); o `OBITO.DEF` do pacote do CID-9 (`sources/cnv/sim_cid9/`,
+  `sim-tab-bcac6e41514a`) o liga aos CNV da CID-9, como `CID9CAP.CNV` e `CID9BR.CNV`.
 - **SIH, a troca de 1998.** O censo `evidence/2026-10-01-rd-1992-2007-layouts/census.csv`
   dá `DIAG_PRINC C6.0` em todos os arquivos de 1992-01 a 1997-12 e `C4.0` de 1998-01 em
   diante, em RR, SP e MG (`RDRR9712` e `RDRR9801`, por exemplo). Nos exemplos de 1994-12

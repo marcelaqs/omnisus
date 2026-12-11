@@ -5,7 +5,7 @@
 ### Dictionaries
 
 - `aux_cid10` 2.5.0 (#151): 13 codes of the CID-10 update of 2009-2010 that the SIM files
-  write and neither `CID10.DBF` (2008 edition) nor the SIGTAP has enter with the title of
+  write and neither `CID10.DBF` nor the SIGTAP has enter with the title of
   the Boletim of the CBCD, vol. 28 (2010, pp. 9 to 11): `L890`, `L899`, `N181`, `O142`,
   `O969`, `O970`, `R263`, `R572` and `R650` to `R659`. `evidence/2026-12-09-cid10-codigos-de-2010/`
   counts them in the `DOMAT` of 1996 to 2024 and the `DOBR` of 2010, 2014, 2019 and 2023,
@@ -27,6 +27,9 @@
     offers none of these values; five cite the form of 12/08 too, and `esc` and `escmae`
     say, as a hypothesis, that their `0` of 2009/2010 to 2014 may come from the `0 – Sem
     escolaridade` of the new form.
+  - D4: `versaosist` stays without a map and declares the open issue
+    `versao-cnv-nao-cobre-os-arquivos`: `VERSAO.CNV` goes from 1.8.02 to 3.2.01, and the
+    five SIM fixtures of 2022 and 2023 write 3.2.30 in 94.9% to nearly 100% of their rows.
 - `sources/registry.json` registers three documents of the DO: "A Declaração de Óbito:
   documento necessário e importante" in its 2006 edition (form 09/98-01; the copy is the one
   the SVO of USP hosts) and its 2009 edition (form 12/08; copy hosted by SES-DF), and the
@@ -43,14 +46,12 @@
   (12 fields) and of `esc` in 1999 may follow the "0 ou 9: Ignorado" of the CID-9 system,
   and the `7` and `8` of `gestacao` from 1996 to 2000 may be the coding `SEMANGEST` had
   from 1995 (7 = 37 a 41 semanas, 8 = 42 semanas e mais).
-  - D4: `versaosist` stays without a map and declares the open issue
-    `versao-cnv-nao-cobre-os-arquivos`: `VERSAO.CNV` goes from 1.8.02 to 3.2.01, and the
-    five SIM fixtures of 2022 and 2023 write 3.2.30 in 95% or more of their rows.
 - D10: `evidence/2026-12-09-sim-dorext/` measures `DOREXT21` against `DOEXT21`. The 411
-  records of `DOREXT21` are deaths in Brazil of residents abroad (`codmunres` starting with
-  `90`, and `codpaisres`, a column only the `DOREXT` files carry), of every cause; 69 are
-  external causes, and none of them is in `DOEXT21`. `docs/sources/sim_obitos.md` says so;
-  whether omnisus imports `DOREXT` stays open (#309).
+  records of `DOREXT21` all have a `codmunres` starting with `90` (and `codpaisres` is a
+  column only the `DOREXT` files carry); 69 are external causes, and none of them is in
+  `DOEXT21`. That they are deaths of residents abroad is a hypothesis no document states,
+  and `docs/sources/sim_obitos.md` writes it as one; whether omnisus imports `DOREXT` stays
+  open (#309).
 - `evidence/2026-11-18-sim-colunas-do/README.md` counted 15 `DOREXT` files in
   `SIM/CID10/DOFET`; there are 13, and `SIM/PRELIM/DOFET` has two more.
 - `sim_obitos` 2.18.1 and the `externos`, `infantis` and `maternos` subsets 1.13.1: two
@@ -120,6 +121,25 @@
   `fora-da-estrutura-do-sim` is resolved and says which files fill them: only 2011 to
   2014 (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`). `medico` is the physician's
   name, and `DOFET14` publishes 31,403 of them (new open issue `nome-de-pessoa`).
+
+- Review fixes before merging #315 to #323 (`sim_obitos` 2.19.2, its three subsets 1.14.2,
+  `sim_obitos_fetais` 1.6.2):
+  - `versaosist`: the fixtures write 3.2.30 in 94.9% (DOINF23) to nearly 100% of their rows,
+    not 95% or more, and `DOMAT23` writes `2...0` in one row.
+  - `esc`: "0 ou 9: Ignorado" is the `MORT98.HLP`; the CGIAE Estrutura gives INSTRUCAO
+    "0: Ignorado" (pp. 3 and 4 of the PDF). Each source is now cited for what it says.
+  - `DOREXT21`: the README of `evidence/2026-12-09-sim-dorext/` keeps only what `medir.py`
+    counts, and `docs/sources/sim_obitos.md` writes "residents abroad" as a hypothesis.
+  - `docs/sources/vocabularios.md`: the revised Protocolos count B20-B24 until 2020 "menos o
+    puerpério tardio" again, the recommendation to add the two groups is gone, and
+    `CID10.DBF` is said to lack the 2010 update instead of to follow the 2008 CID-10; the
+    pointer to the DEF #318 removed names the registered zip.
+  - `evidence/2026-12-06-def-linha-x/README.md` gives the numbers of its own CSVs again
+    (2,243 `X` lines, 417 fields, 338 by `X` or `x`, 971,572 values in 44 fixtures).
+  - `sim_obitos_fetais`: the eight date issues cite the server header (`DOFET23` holds the
+    87 columns of `DOAC2023` and `DOSP2023`) besides the reviewer; the seven old-layout
+    descriptions that refer to a code table say so in their note; `semangest` names the two
+    tables of the Estrutura (1979 to 1994 and from 1995).
 
 ### API
 

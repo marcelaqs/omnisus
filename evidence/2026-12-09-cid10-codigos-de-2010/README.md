@@ -1,8 +1,9 @@
 # CID-10 codes the SIM writes that the aux_cid10 lacked: 2026-12-09
 
-`CID10.DBF`, the base of the `aux_cid10`, follows the CID-10 the DATASUS published in 2008,
-before the WHO update in force from January 2010 (issue #151). Two pages of that 2008
-edition show the gap; they were downloaded by marcelaqs on 2026-12-09:
+`CID10.DBF`, the base of the `aux_cid10`, lacks the codes of the CID-10 update of 2010 that
+the Boletim of the CBCD vol. 28 lists (issue #151), and so does the CID-10 the DATASUS
+published in 2008. Two pages of that 2008 edition show the gap; they were downloaded by
+marcelaqs on 2026-12-09:
 
 | Page | Bytes | SHA-256 | Codes it lists |
 | --- | ---: | --- | --- |

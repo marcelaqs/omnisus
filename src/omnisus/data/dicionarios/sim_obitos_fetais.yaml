@@ -2,7 +2,7 @@ name: sim_obitos_fetais
 title: SIM — Óbitos fetais (DOFET), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.6.1
+x-version: 1.6.2
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_dofet_br_2023_excerpt.dbc, 98 fields; observed 2026-09-22
@@ -170,7 +170,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 1, dá DTOBITO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 1996 a 2024; dos 965.292 valores preenchidos, 964.824 são data ddmmaaaa inteira e 468 só o ano ou o mês e o ano (4 ou 6 caracteres), de DOFET96 a DOFET00 e em DOFET03; nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 1, dá DTOBITO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 1996 a 2024; dos 965.292 valores preenchidos, 964.824 são data ddmmaaaa inteira e 468 só o ano ou o mês e o ano (4 ou 6 caracteres), de DOFET96 a DOFET00 e em DOFET03; nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
       - id: data-sem-dia
         status: open
         description: Dos 965.292 valores preenchidos de DTOBITO nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), 468 têm só o ano ou o mês e o ano (4 ou 6 caracteres), de DOFET96 a DOFET00 e em DOFET03. Não são data inteira nem leem como ddMMyyyy, e check_columns os conta como datas inválidas. Os arquivos de 2004 em diante não têm valor assim.
@@ -517,7 +517,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 5, dá DTATESTADO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 999 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 575.902 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 5, dá DTATESTADO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 999 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 575.902 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: circobito
     type: string
   - name: acidtrab
@@ -582,7 +582,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTINVESTIG como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 552 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 220.157 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTINVESTIG como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 552 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 220.157 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: linhaa_o
     type: string
     description: CIDs informados, originalmente, na Linha A da DO.
@@ -726,7 +726,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTCADASTRO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 571.245 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTCADASTRO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 571.245 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: atestante
     type: string
     x-decode:
@@ -876,7 +876,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECEBIM como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 997 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 541.680 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECEBIM como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 997 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2006 a 2024; os 541.680 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: atestado
     type: string
   - name: dtrecorig
@@ -940,7 +940,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECORIGA como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2011 a 2012, 2014 a 2024; os 386.139 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 6, dá DTRECORIGA como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 1.000 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2011 a 2012, 2014 a 2024; os 386.139 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: causamat
     type: string
   - name: escmaeagr1
@@ -1068,7 +1068,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCADINF como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 861 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2010 a 2024; os 326.765 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCADINF como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 861 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2010 a 2024; os 326.765 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: morteparto
     type: string
   - name: dtconcaso
@@ -1107,7 +1107,7 @@ schema:
       issues:
       - id: formato-sem-documento
         status: resolved
-        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCONCASO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 797 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2012 a 2024; os 207.807 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário; o formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
+        description: A Estrutura do SIM 2025 (sim-b4195ac8e0f8), p. 8, dá DTCONCASO como "Data no padrão ddmmaaaa", e sim_obitos declara o campo ddMMyyyy com essa claim. Não foi conferido que o documento descreva o arquivo DOFET, que é outro registro, não cópia do DO (docs/sources/sim_obitos.md). O formato ddMMyyyy foi medido nas 797 linhas preenchidas de DOFET23, todas com 8 dígitos e data válida; nenhuma lida como yyyyMMdd. Não vale como documento. Medido em 2026-12-10 nos 29 DOFET de 1996 a 2024 (evidence/2026-12-10-sim-dofet-datas/), o campo existe em 2012 a 2024; os 207.807 valores preenchidos são todos data ddmmaaaa inteira, e nenhum é lido só como aaaammdd. Nenhum documento registrado nomeia o arquivo DOFET, e o pacote do TabWin (OBITOS_CID10_TAB.zip) não tem DEF para ele. Resolvida em 2026-12-10 pela revisora marcelaqs. A Estrutura do SIM 2025 descreve o registro da DO, que inclui o óbito fetal (TIPOBITO 1 - Fetal), o cabeçalho de DOFET23 tem as 87 colunas de DOAC2023 e DOSP2023 e mais 11 (evidence/2026-11-18-sim-colunas-do/colunas.csv), e a revisora, que digitou DO no SIM, confirma que o óbito fetal é declarado no mesmo formulário. O formato do documento vale para o DOFET, e os 29 arquivos medidos o confirmam.
   - name: fontesinf
     type: string
   - name: altcausa
@@ -1569,7 +1569,7 @@ schema:
           pages:
           - 3
           locator: '19 INSTRUCAO C 9: Instrução, conforme a tabela (0 a 4)'
-        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+        note: Transcrição feita por agente, com ortografia corrigida e com a tabela de códigos que o documento imprime resumida em "conforme a tabela do documento", e revista pela revisora marcelaqs na página citada.
       issues:
       - id: so-em-alguns-anos
         status: open
@@ -1599,7 +1599,7 @@ schema:
           pages:
           - 4
           locator: '43 LOCACID C 7: Indica o local do acidente, se cabivel, conforme a tabela (0 a 4)'
-        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+        note: Transcrição feita por agente, com ortografia corrigida e com a tabela de códigos que o documento imprime resumida em "conforme a tabela do documento", e revista pela revisora marcelaqs na página citada.
       issues:
       - id: so-em-alguns-anos
         status: open
@@ -1730,7 +1730,7 @@ schema:
           - 5
           locator: '27 SEMANGEST C 9: Semanas de gestação, conforme as tabelas (1979 a 1994 e a partir de
             1995)'
-        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+        note: Transcrição feita por agente, com ortografia corrigida e com a tabela de códigos que o documento imprime resumida em "conforme a tabela do documento", e revista pela revisora marcelaqs na página citada.
       issues:
       - id: so-em-alguns-anos
         status: open
@@ -1741,9 +1741,10 @@ schema:
           40.321 registros.'
       - id: tabela-nao-aplicada
         status: open
-        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 5) dá uma tabela de códigos
-          para a coluna. O dicionário não a aplica, porque os valores dos dois arquivos não foram comparados
-          com ela; a coluna tem 10 valores distintos em DOFET96; 10 valores distintos em DOFET98.
+        description: A Estrutura do SIM da CGIAE (sim-estrutura-ed92a702800e, p. 5) dá duas tabelas de códigos
+          para a coluna, uma para os anos de 1979 a 1994 e outra a partir de 1995. O dicionário não as aplica,
+          porque os valores dos dois arquivos não foram comparados com elas; a coluna tem 10 valores distintos
+          em DOFET96; 10 valores distintos em DOFET98.
   - name: tipoacid
     type: string
     description: Indica o tipo de acidente, se cabível, conforme a tabela do documento.
@@ -1760,7 +1761,7 @@ schema:
           pages:
           - 6
           locator: '40 TIPOACID C 8: Indica o tipo de acidente, se cabivel (0 a 5)'
-        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+        note: Transcrição feita por agente, com ortografia corrigida e com a tabela de códigos que o documento imprime resumida em "conforme a tabela do documento", e revista pela revisora marcelaqs na página citada.
       issues:
       - id: so-em-alguns-anos
         status: open
@@ -1790,7 +1791,7 @@ schema:
           pages:
           - 6
           locator: '28 TIPOGRAV C 8: Tipo de gravidez, conforme a tabela (0 a 4)'
-        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+        note: Transcrição feita por agente, com ortografia corrigida e com a tabela de códigos que o documento imprime resumida em "conforme a tabela do documento", e revista pela revisora marcelaqs na página citada.
       issues:
       - id: so-em-alguns-anos
         status: open
@@ -1820,7 +1821,7 @@ schema:
           pages:
           - 6
           locator: '29 TIPOPARTO C 9: Tipo de parto, conforme a tabela (0 a 4)'
-        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+        note: Transcrição feita por agente, com ortografia corrigida e com a tabela de códigos que o documento imprime resumida em "conforme a tabela do documento", e revista pela revisora marcelaqs na página citada.
       issues:
       - id: so-em-alguns-anos
         status: open
@@ -1849,7 +1850,7 @@ schema:
           pages:
           - 6
           locator: '39 TIPOVIOL C 8: Indica o tipo de violencia, se cabivel, conforme a tabela (0 a 4)'
-        note: Transcrição feita por agente, com ortografia corrigida, e revista pela revisora marcelaqs na página citada.
+        note: Transcrição feita por agente, com ortografia corrigida e com a tabela de códigos que o documento imprime resumida em "conforme a tabela do documento", e revista pela revisora marcelaqs na página citada.
       issues:
       - id: so-em-alguns-anos
         status: open

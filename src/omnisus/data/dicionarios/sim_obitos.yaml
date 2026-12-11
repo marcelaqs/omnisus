@@ -566,7 +566,7 @@ schema:
             anos'', CNV ''12 e+''; ''9'' era ''Ignorado'', CNV ''Ign''. Resolvido em 2026-11-18: o mapa anterior não tinha claim; vale o CNV, que o DEF liga ao campo.'
         - id: valores-fora-do-mapa
           status: open
-          description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (3.330 registros, 1999, 2009 a 2012 e 2014), ''8'' (3.836 registros, 1996 a 2001) e ''A'' (4.958 registros, 1999 e 2001), contados em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1, p. 1 e 5) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período, versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do PDF), traz no campo 19 só 1 a 5 e 9, e o da versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39 do PDF) também. O ''0'' de 2009 a 2014 pode vir do nível ''0 – Sem escolaridade'' da DO nova, que o arquivo grava em esc2010 (sim-manual-74dd9dff7d89, p. 18); é hipótese, porque o manual não trata do campo antigo. O ''0'' de 1999 pode seguir a convenção do sistema anterior, da CID-9, em que INSTRUCAO tinha ''0 ou 9: Ignorado'' (MORT98.HLP do sim-cid9-docs-f12880f8aae5; sim-estrutura-ed92a702800e, p. 3); é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
+          description: 'Os arquivos gravam valores que o mapa não rotula: ''0'' (3.330 registros, 1999, 2009 a 2012 e 2014), ''8'' (3.836 registros, 1996 a 2001) e ''A'' (4.958 registros, 1999 e 2001), contados em 186 arquivos DO de dez UF (evidence/2026-11-18-sim-valores-do/). Nenhum dos layouts registrados lista esses valores: a estrutura do arquivo de 2006 e a do CD-ROM até 2005 (sim-anterior-13cabba0b9a1, p. 1 e 5) e o Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 5). O formulário da DO em uso no período, versão 09/98-01 (sim-manual-3ce919884f5f, p. 38 e 39 do PDF; sim-manual-e0dadd257137, p. 27 do PDF), traz no campo 19 só 1 a 5 e 9, e o da versão 12/08 (sim-manual-308b6fa78dc0, p. 38 e 39 do PDF) também. O ''0'' de 2009 a 2014 pode vir do nível ''0 – Sem escolaridade'' da DO nova, que o arquivo grava em esc2010 (sim-manual-74dd9dff7d89, p. 18); é hipótese, porque o manual não trata do campo antigo. O ''0'' de 1999 pode seguir a convenção do sistema anterior, da CID-9, em que a ajuda MORT98.HLP (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado'' e a Estrutura da CGIAE dá, para INSTRUCAO, ''0: Ignorado'' (sim-estrutura-ed92a702800e, p. 3 e 4 do PDF); é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
     - name: esc2010
       type: string
       label: Escolaridade (2010)
@@ -2784,7 +2784,7 @@ schema:
         issues:
         - id: versao-cnv-nao-cobre-os-arquivos
           status: open
-          description: 'O Obito_1996_CID10.def liga VERSAOSIST ao VERSAO.CNV (tabdo/VERSAO.CNV do OBITOS_CID10_TAB.zip, sim-tab-bb1c9f02668e; SHA-256 8106841f1f362fc7b3eab040d29b4acad55ab6b0be9d581e0202e072f950f097), que vai de 1.8.02 a 3.2.01. As cinco fixtures de 2022 e 2023 (DORR2022, DORR2023 e os excertos de DOEXT23, DOINF23 e DOMAT23) gravam 3.2.30 em 95% a quase 100% das linhas, e também 3.2.50, 3.2.00 e 3.2.02; só 3.2.00 é chave do CNV. Um mapa parcial rotularia quase nada, então o campo fica sem mapa. O Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6) descreve o campo como "Números; .", sem lista de versões (D4 de #309, revisão de marcelaqs em 2026-12-09).'
+          description: 'O Obito_1996_CID10.def liga VERSAOSIST ao VERSAO.CNV (tabdo/VERSAO.CNV do OBITOS_CID10_TAB.zip, sim-tab-bb1c9f02668e; SHA-256 8106841f1f362fc7b3eab040d29b4acad55ab6b0be9d581e0202e072f950f097), que vai de 1.8.02 a 3.2.01. As cinco fixtures de 2022 e 2023 (DORR2022, DORR2023 e os excertos de DOEXT23, DOINF23 e DOMAT23) gravam 3.2.30 em 94,9% (DOINF23) a quase 100% (DORR2022 e DORR2023) das linhas, e também 3.2.50, 3.2.00 e 3.2.02, e o DOMAT23 grava ''2...0'' numa linha; só 3.2.00 é chave do CNV. Um mapa parcial rotularia quase nada, então o campo fica sem mapa. O Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6) descreve o campo como "Números; .", sem lista de versões (D4 de #309, revisão de marcelaqs em 2026-12-09).'
     - name: versaoscb
       type: string
       label: Versão SCB
@@ -3633,7 +3633,7 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: DO
-x-version: "2.19.1"
+x-version: "2.19.2"
 
 x-analytics:
   version: 1.2.0

@@ -2,7 +2,7 @@ name: sim_obitos_externos
 title: SIM — Óbitos por causas externas (DOEXT), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.14.1
+x-version: 1.14.2
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_doext_br_2023_excerpt.dbc, 87 fields; observed 2026-09-22
@@ -583,9 +583,10 @@ schema:
           do PDF) também. O ''0'' de 2009 a 2014 pode vir do nível ''0 – Sem escolaridade'' da DO nova,
           que o arquivo grava em esc2010 (sim-manual-74dd9dff7d89, p. 18); é hipótese, porque o manual não
           trata do campo antigo. O ''0'' de 1999 pode seguir a convenção do sistema anterior, da CID-9,
-          em que INSTRUCAO tinha ''0 ou 9: Ignorado'' (MORT98.HLP do sim-cid9-docs-f12880f8aae5; sim-estrutura-ed92a702800e,
-          p. 3); é hipótese. Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado
-          (D11 de #309, revisão de marcelaqs em 2026-12-09, com o formulário da DO).'
+          em que a ajuda MORT98.HLP (sim-cid9-docs-f12880f8aae5) dá ''0 ou 9: Ignorado'' e a Estrutura da
+          CGIAE dá, para INSTRUCAO, ''0: Ignorado'' (sim-estrutura-ed92a702800e, p. 3 e 4 do PDF); é hipótese.
+          Os valores ficam como publicados e sem rótulo; nenhum rótulo foi inventado (D11 de #309, revisão
+          de marcelaqs em 2026-12-09, com o formulário da DO).'
   - name: esc2010
     type: string
     label: Escolaridade (2010)
@@ -2577,10 +2578,11 @@ schema:
         description: 'O Obito_1996_CID10.def liga VERSAOSIST ao VERSAO.CNV (tabdo/VERSAO.CNV do OBITOS_CID10_TAB.zip,
           sim-tab-bb1c9f02668e; SHA-256 8106841f1f362fc7b3eab040d29b4acad55ab6b0be9d581e0202e072f950f097),
           que vai de 1.8.02 a 3.2.01. As cinco fixtures de 2022 e 2023 (DORR2022, DORR2023 e os excertos
-          de DOEXT23, DOINF23 e DOMAT23) gravam 3.2.30 em 95% a quase 100% das linhas, e também 3.2.50,
-          3.2.00 e 3.2.02; só 3.2.00 é chave do CNV. Um mapa parcial rotularia quase nada, então o campo
-          fica sem mapa. O Estrutura do SIM 2025 (sim-b4195ac8e0f8, p. 6) descreve o campo como "Números;
-          .", sem lista de versões (D4 de #309, revisão de marcelaqs em 2026-12-09).'
+          de DOEXT23, DOINF23 e DOMAT23) gravam 3.2.30 em 94,9% (DOINF23) a quase 100% (DORR2022 e DORR2023)
+          das linhas, e também 3.2.50, 3.2.00 e 3.2.02, e o DOMAT23 grava ''2...0'' numa linha; só 3.2.00
+          é chave do CNV. Um mapa parcial rotularia quase nada, então o campo fica sem mapa. O Estrutura
+          do SIM 2025 (sim-b4195ac8e0f8, p. 6) descreve o campo como "Números; .", sem lista de versões
+          (D4 de #309, revisão de marcelaqs em 2026-12-09).'
   - name: versaoscb
     type: string
     label: Versão SCB
