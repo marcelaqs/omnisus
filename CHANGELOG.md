@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Tests
+
+- `tests/fixtures/dbc/sim_dofet_br_2014_excerpt.dbc` (#321): the first 5 records of DOFET14,
+  with `CRM` and `MEDICO` blanked, so a test can see both columns in the header of a real
+  2014–2018 file. Every other byte is as published.
+
 ### Notebooks
 
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that
