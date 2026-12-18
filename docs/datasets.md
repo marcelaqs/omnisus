@@ -115,7 +115,7 @@ Perfil: [SIM · óbitos (`sim_obitos`)](sources/sim_obitos.md)
 | `sim_obitos_externos` | SIM — Óbitos por causas externas (DOEXT), nacional | Brasil, anual | 1996 em diante | [41](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sim_obitos_externos.yaml) | — |
 | `sim_obitos_fetais` | SIM — Óbitos fetais (DOFET), nacional | Brasil, anual | 1996 em diante | [18](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sim_obitos_fetais.yaml) | — |
 | `sim_obitos_infantis` | SIM — Óbitos infantis (DOINF), nacional | Brasil, anual | 1996 em diante | [41](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sim_obitos_infantis.yaml) | — |
-| `sim_obitos_maternos` | SIM — Óbitos maternos (DOMAT), nacional | Brasil, anual | 1996 em diante | [41](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sim_obitos_maternos.yaml) | — |
+| `sim_obitos_maternos` | SIM — Óbitos maternos (DOMAT), nacional | Brasil, anual | 1996 em diante | [41](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sim_obitos_maternos.yaml) | idade, sexo e datas em Brasil, 2023 |
 
 ## SINAN
 

@@ -6,10 +6,12 @@ DORR do ano; em 1996, 2005, 2015 e 2017 só difere `CONTADOR`, a numeração do 
 (evidência em `evidence/2026-09-23-sim-subconjuntos/`). O mesmo valor tem então o
 mesmo rótulo nos dois dicionários. O DOFET fica de fora: é outro registro, não cópia do DO.
 
-A `derivation` que lista colunas harmonizadas (`output`) não é copiada: os subconjuntos
-não têm `x-analytics`, então o `sus.load` não cria essas colunas neles (ADR 0003). Pelo
-mesmo motivo, a `applicability` que o `sim_obitos` confirma só para os arquivos do seu
-`validated_sources` vira `unknown` no subconjunto, que não tem `validated_sources` (#177).
+Num subconjunto sem `x-analytics`, a `derivation` que lista colunas harmonizadas (`output`)
+não é copiada: o `sus.load` não cria essas colunas nele (ADR 0003). Pelo mesmo motivo, a
+`applicability` que o `sim_obitos` confirma só para os arquivos do seu `validated_sources`
+vira `unknown`. Um subconjunto com `x-analytics` tem arquivos validados próprios (#177):
+recebe o campo inteiro e as regras do `sim_obitos` (idade, sexo, datas), e só a lista
+`validated_sources` é dele.
 
 Só os campos físicos, os que o DBF publica, são copiados: as colunas que o import acrescenta
 (`gerar_colunas_lib.py`) são de cada subconjunto.
@@ -66,21 +68,47 @@ def physical(fields: list[dict]) -> list[dict]:
     return [f for f in fields if not is_library_field(f)]
 
 
+def regras(text: str) -> tuple[str, str, str]:
+    """The `x-analytics` block, which closes the dictionary, split around `validated_sources`:
+    the lines before the list, the list, and the rules after it."""
+    _, sep, block = text.partition("\nx-analytics:\n")
+    if not sep:
+        raise ValueError("no x-analytics block")
+    lines = block.splitlines(keepends=True)
+    start = lines.index("  validated_sources:\n") + 1
+    end = next(
+        (i for i in range(start, len(lines)) if not lines[i].startswith(("  - ", "    "))),
+        len(lines),
+    )
+    return "".join(lines[:start]), "".join(lines[start:end]), "".join(lines[end:])
+
+
 def generate() -> dict[Path, str]:
-    """New text of each subset dictionary, with sim_obitos' definition of every shared field."""
+    """New text of each subset dictionary, with sim_obitos' definition of every shared field
+    and, for a subset with validated sources, sim_obitos' rules."""
     do_text = (DICIONARIOS / "sim_obitos.yaml").read_text(encoding="utf-8")
-    do_fields = yaml.load(do_text, Loader=yaml.CSafeLoader)["schema"]["fields"]
-    do = {f["name"]: sem_saidas_harmonizadas(f) for f in physical(do_fields)}
+    do_fields = {
+        f["name"]: f
+        for f in physical(yaml.load(do_text, Loader=yaml.CSafeLoader)["schema"]["fields"])
+    }
+    do_head, _, do_rules = regras(do_text)
     out = {}
     for dataset in SUBCONJUNTOS:
         path = DICIONARIOS / f"{dataset}.yaml"
         text = path.read_text(encoding="utf-8")
-        for field in physical(yaml.load(text, Loader=yaml.CSafeLoader)["schema"]["fields"]):
+        raw = yaml.load(text, Loader=yaml.CSafeLoader)
+        validated = "x-analytics" in raw
+        for field in physical(raw["schema"]["fields"]):
             name = field["name"]
-            if name not in do:
+            if name not in do_fields:
                 raise ValueError(f"{dataset}.{name} is not a sim_obitos field")
-            if field != do[name]:
-                text = replace_field(text, name, do[name])
+            definition = do_fields[name] if validated else sem_saidas_harmonizadas(do_fields[name])
+            if field != definition:
+                text = replace_field(text, name, definition)
+        if validated:
+            _, sources, _ = regras(text)
+            text = text.partition("\nx-analytics:\n")[0] + "\nx-analytics:\n"
+            text += do_head + sources + do_rules
         out[path] = text
     return out
 

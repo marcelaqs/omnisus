@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Dictionaries
+
+- `sim_obitos_maternos` 1.15.0 (#177): gains `x-analytics` with the age, sex and date rules of
+  `sim_obitos`, so `sus.load` creates `idade_anos_completos`, `sexo_categoria` and the `*_data`
+  columns for the whole DOMAT23 (SHA-256 `8d27be60f635…`, rechecked on the DATASUS FTP on
+  2026-12-18). The audit is in `evidence/2026-12-18-validacao-sim_obitos_maternos-domat23/`:
+  1,325 records, every age valid (14 to 55 years), every sex female, no invalid date. The
+  fields keep the `idade` derivation and the applicability of `sim_obitos`.
+- `scripts/metadados/gerar_subconjuntos_sim.py`: a subset with `x-analytics` takes each
+  `sim_obitos` field whole and its rules; only `validated_sources` is its own. A subset without
+  it is generated as before. `sim_obitos_infantis` and `sim_obitos_externos` are unchanged.
+
 ### Notebooks
 
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that

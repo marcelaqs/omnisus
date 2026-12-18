@@ -264,7 +264,7 @@ def test_every_validated_sim_and_sih_source_was_read_by_a_committed_audit():
         for path in (ROOT / "evidence").glob("*/manifest.json")
         for m in json.loads(path.read_text(encoding="utf-8"))
     }
-    for dataset in ["sim_obitos", "sih_aih_reduzida"]:
+    for dataset in ["sim_obitos", "sim_obitos_maternos", "sih_aih_reduzida"]:
         for source in sus.describe_dataset(dataset)["analytics"]["validated_sources"]:
             key = (source.get("uf"), source["ano"], source.get("mes"), source["source_sha256"])
             assert key in recorded, (dataset, source)
@@ -346,3 +346,63 @@ def test_sia_age_is_enabled_only_for_the_audited_files(dataset, fixture, uf, yea
         assert not sus.analytical_projection(
             dataset, observed_schema=schema, scopes=[context, bad]
         ).columns
+
+
+DOMAT23_SHA256 = "8d27be60f635b81d465248b814eb8549d9eb22cd0f66a970632e88e973c27e7d"
+
+
+def test_domat23_is_the_validated_source_of_sim_obitos_maternos(dbc_fixture):
+    """#177: the whole DOMAT23 (FIXTURES.md `source_sha256`, audited in
+    evidence/2026-12-18-validacao-sim_obitos_maternos-domat23/) enables the same age, sex and
+    date rules as sim_obitos; another year, release or SHA-256 enables none."""
+    raw = dbc_fixture("sim_domat_br_2023_mini").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == DOMAT23_SHA256
+    context = sus.SourceContext(sus.ScopeKey(uf=None, ano=2023), "final", DOMAT23_SHA256)
+    assert contexts("sim_obitos_maternos") == [context]
+    do, mat = (sus.describe_dataset(d)["analytics"] for d in ("sim_obitos", "sim_obitos_maternos"))
+    assert {k: v for k, v in mat.items() if k != "validated_sources"} == {
+        k: v for k, v in do.items() if k != "validated_sources"
+    }
+    frame = dbc_bytes_to_lazyframe(raw, dataset="sim_obitos_maternos").collect()
+    with duckdb.connect() as con:
+        con.register("source", frame)
+        schema = {row[0]: row[1] for row in con.execute("DESCRIBE source").fetchall()}
+        projection = sus.analytical_projection(
+            "sim_obitos_maternos", observed_schema=schema, scopes=[context]
+        )
+        names = [c.name for c in projection.columns]
+        assert names[:6] == [
+            "idade_anos_completos",
+            "idade_status",
+            "idade_quantidade",
+            "idade_unidade",
+            "sexo_categoria",
+            "sexo_status",
+        ]
+        assert "dtobito_data" in names
+        derived = ", ".join(f'{c.expression} AS "{c.name}"' for c in projection.columns)
+        rows = con.execute(f"SELECT idade, sexo, {derived} FROM source").fetchall()
+        statuses = con.execute(
+            f"""SELECT idade_status, sexo_categoria, count(*)
+            FROM (SELECT {derived} FROM source) GROUP BY ALL ORDER BY ALL"""
+        ).fetchall()
+        for bad in [
+            replace(context, source_sha256="0" * 64),
+            replace(context, release="preliminary"),
+            replace(context, scope=sus.ScopeKey(uf=None, ano=2022)),
+        ]:
+            refused = sus.analytical_projection(
+                "sim_obitos_maternos", observed_schema=schema, scopes=[bad]
+            )
+            assert not refused.columns
+    # Measured on the 1,325 records: every age is in years, every woman decodes as female.
+    assert statuses == [("valid", "female", 1325)]
+    rule = mat["age"]
+    for value, _sexo, years, status, quantity, unit, *_ in rows:
+        scalar = decode_age(rule, value)
+        assert (years, status, quantity) == (
+            scalar.years_completed,
+            scalar.status,
+            scalar.quantity,
+        )
+        assert unit == "year", value
