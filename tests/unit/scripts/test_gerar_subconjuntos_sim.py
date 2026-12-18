@@ -41,9 +41,12 @@ def test_generator_output_is_committed(monkeypatch):
         assert path.read_text(encoding="utf-8") == text, path.name
 
 
-@pytest.mark.parametrize(("dataset", "fixture"), SUBSETS)
+WITHOUT_RULES = [s for s in SUBSETS if s[0] != "sim_obitos_maternos"]
+
+
+@pytest.mark.parametrize(("dataset", "fixture"), WITHOUT_RULES)
 def test_every_shared_field_is_sim_obitos_field(monkeypatch, dataset, fixture):
-    """Except what needs validated sources: a subset has no `x-analytics`, so it creates no age
+    """Except what needs validated sources: a subset without `x-analytics` creates no age
     column and confirms no applicability for sim_obitos' validated sources (#177)."""
     copied = _load(monkeypatch).sem_saidas_harmonizadas
     do = {f["name"]: f for f in _physical(load_dicionario("sim_obitos").fields)}
@@ -57,6 +60,20 @@ def test_every_shared_field_is_sim_obitos_field(monkeypatch, dataset, fixture):
         "confirmed"
     }
     assert load_dicionario(dataset).raw.get("x-analytics") is None
+
+
+def test_a_subset_with_validated_sources_takes_sim_obitos_fields_and_rules_whole():
+    """#177: sim_obitos_maternos has its own validated source (DOMAT23), so it keeps the age
+    derivation and the applicability of sim_obitos, and the same rules; only the list of
+    validated sources is its own."""
+    do, mat = load_dicionario("sim_obitos"), load_dicionario("sim_obitos_maternos")
+    fields = {f["name"]: f for f in _physical(do.fields)}
+    assert [f["name"] for f in _physical(mat.fields) if f != fields[f["name"]]] == []
+    rules = {k: v for k, v in do.raw["x-analytics"].items() if k != "validated_sources"}
+    assert {k: v for k, v in mat.raw["x-analytics"].items() if k != "validated_sources"} == rules
+    assert [s["source_sha256"][:12] for s in mat.raw["x-analytics"]["validated_sources"]] == [
+        "8d27be60f635"
+    ]
 
 
 @pytest.mark.parametrize(("dataset", "fixture"), SUBSETS)
