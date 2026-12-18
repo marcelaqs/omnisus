@@ -24,6 +24,14 @@
   with their packaged members. The new `Producao_Ambulatorial.DEF` adds a line
   for `PA_VL_CRD`. The packaged DEF keeps its original provenance (#351).
 
+### Auxiliary tables
+
+- `scripts/build_bootstrap_zip.py`: the docstring of `NEW_MUNICIPALITIES` states the rule
+  decided in #180: a municipality CADMUN lacks enters when a file read of the SIH, SIM or SINASC
+  writes it. `510183` Boa Esperança do Norte (MT) stays out: DOMT2024 and DNMT2024 do not write
+  it (`evidence/2026-12-16-sim-sinasc-mt-2024-510183/`), nor do the three RD months read before.
+  The packaged zip is unchanged.
+
 ## v0.5.51 — 2026-12-24
 
 ### Research
