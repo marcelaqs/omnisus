@@ -37,6 +37,7 @@ FIXTURES = {
     "sinan_tuberculose": ("sinan_tuberculose_br_2020_excerpt", ScopeKey(None, 2020)),
     "sinan_dengue": ("sinan_dengue_br_2017_excerpt", ScopeKey(None, 2017)),
     "sim_obitos": ("sim_rr_2023_mini", ScopeKey("RR", 2023)),
+    "sim_obitos_maternos": ("sim_domat_br_2023_mini", ScopeKey(None, 2023)),
     "sinasc_nascidos_vivos": ("sinasc_rr_2022_mini", ScopeKey("RR", 2022)),
     "sih_aih_reduzida": ("sih_rr_2024_01_mini", ScopeKey("RR", 2024, 1)),
     "sia_bpa_individualizado": ("sia_bi_rr_2022_01_mini", ScopeKey("RR", 2022, 1)),

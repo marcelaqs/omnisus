@@ -99,8 +99,10 @@ conta esses óbitos. Importar o
 
 `sim_obitos_infantis`, `sim_obitos_maternos` e `sim_obitos_externos` usam os campos de
 `sim_obitos`, copiados por `scripts/metadados/gerar_subconjuntos_sim.py`: os
-registros do DOINF, DOMAT e DOEXT são registros do DO. A única diferença é em `idade`: os
-subconjuntos não declaram as colunas de idade harmonizadas, que só `sim_obitos` cria. Em 11 anos de 1996 a 2024, os 7.999
+registros do DOINF, DOMAT e DOEXT são registros do DO. O `sim_obitos_maternos` tem as
+mesmas regras de idade, sexo e datas do `sim_obitos`, validadas no DOMAT23 inteiro
+(`evidence/2026-12-18-validacao-sim_obitos_maternos-domat23/`, #177). O DOINF e o DOEXT ainda
+não têm arquivo validado e não criam as colunas harmonizadas. Em 11 anos de 1996 a 2024, os 7.999
 residentes de RR com um único par no DORR (mesmas data e hora do óbito, nascimento, sexo e
 causa básica) são iguais a ele, exceto `CONTADOR`, a numeração do arquivo.
 Em 2010 e 2015 o subconjunto deixa vazios `CODBAIRES`, `CODBAIOCOR` e `NUDIASOBIN`, que o
