@@ -264,7 +264,13 @@ def test_every_validated_sim_and_sih_source_was_read_by_a_committed_audit():
         for path in (ROOT / "evidence").glob("*/manifest.json")
         for m in json.loads(path.read_text(encoding="utf-8"))
     }
-    for dataset in ["sim_obitos", "sim_obitos_maternos", "sih_aih_reduzida"]:
+    for dataset in [
+        "sim_obitos",
+        "sim_obitos_infantis",
+        "sim_obitos_maternos",
+        "sim_obitos_externos",
+        "sih_aih_reduzida",
+    ]:
         for source in sus.describe_dataset(dataset)["analytics"]["validated_sources"]:
             key = (source.get("uf"), source["ano"], source.get("mes"), source["source_sha256"])
             assert key in recorded, (dataset, source)
@@ -406,3 +412,59 @@ def test_domat23_is_the_validated_source_of_sim_obitos_maternos(dbc_fixture):
             scalar.quantity,
         )
         assert unit == "year", value
+
+
+@pytest.mark.parametrize(
+    ("dataset", "fixture", "sha256", "units"),
+    [
+        (
+            "sim_obitos_infantis",
+            "sim_doinf_br_2023_excerpt",
+            "8634319e3555cfd4d88f6c544160b4947ed7c69d54705fd15400d9d5a8c3b0c9",
+            {"minute", "hour", "day", "month"},
+        ),
+        (
+            "sim_obitos_externos",
+            "sim_doext_br_2023_excerpt",
+            "a201fd5911c38e482760452644e4b9b13ebf0e090fd2acbe2e6dd9d1c4525b92",
+            {"day", "month", "year"},
+        ),
+    ],
+)
+def test_doinf23_and_doext23_are_the_validated_sources_of_their_subsets(
+    dbc_fixture, dataset, sha256, fixture, units
+):
+    """#177: DOINF23 and DOEXT23, audited whole in evidence/2026-12-21-validacao-*, enable the
+    rules of sim_obitos in their subsets. On the 1,000 records of each excerpt, the SQL and
+    the scalar decoder agree, and in DOINF every age below one year (units 0xx to 3xx) has
+    zero complete years, as in sim_obitos."""
+    context = sus.SourceContext(sus.ScopeKey(uf=None, ano=2023), "final", sha256)
+    assert contexts(dataset) == [context]
+    do, sub = (sus.describe_dataset(d)["analytics"] for d in ("sim_obitos", dataset))
+    assert {k: v for k, v in sub.items() if k != "validated_sources"} == {
+        k: v for k, v in do.items() if k != "validated_sources"
+    }
+    frame = dbc_bytes_to_lazyframe(dbc_fixture(fixture).read_bytes(), dataset=dataset).collect()
+    with duckdb.connect() as con:
+        con.register("source", frame)
+        schema = {row[0]: row[1] for row in con.execute("DESCRIBE source").fetchall()}
+        projection = sus.analytical_projection(dataset, observed_schema=schema, scopes=[context])
+        derived = ", ".join(f'{c.expression} AS "{c.name}"' for c in projection.columns)
+        rows = con.execute(f"SELECT idade, {derived} FROM source").fetchall()
+        refused = sus.analytical_projection(
+            dataset, observed_schema=schema, scopes=[replace(context, source_sha256="0" * 64)]
+        )
+    assert not refused.columns
+    rule = sub["age"]
+    seen = set()
+    for value, years, status, quantity, unit, *_ in rows:
+        scalar = decode_age(rule, value)
+        assert (years, status, quantity) == (
+            scalar.years_completed,
+            scalar.status,
+            scalar.quantity,
+        )
+        if unit in {"minute", "hour", "day", "month"}:
+            assert years == 0, value
+        seen.add(unit)
+    assert units <= seen
