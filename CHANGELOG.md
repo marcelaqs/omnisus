@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Tests
+
+- `tests/fixtures/FIXTURES.md` (#310): a CNS that the DATASUS publishes encrypted
+  (`x-crypto: datasus-cns`) stays in fixtures as published. It is pseudonymised data of the
+  public FTP, not anonymous, kept for the linkage tests, and the omnisus never reverses it.
+  `blanked:` stays required for person identifiers in clear.
+
 ## v0.5.5 — 2026-12-20
 
 ### Research
