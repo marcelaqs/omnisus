@@ -24,6 +24,13 @@
   with their packaged members. The new `Producao_Ambulatorial.DEF` adds a line
   for `PA_VL_CRD`. The packaged DEF keeps its original provenance (#351).
 
+### Tests
+
+- `tests/fixtures/FIXTURES.md` (#310): a CNS that the DATASUS publishes encrypted
+  (`x-crypto: datasus-cns`) stays in fixtures as published. It is pseudonymised data of the
+  public FTP, not anonymous, kept for the linkage tests, and the omnisus never reverses it.
+  `blanked:` stays required for person identifiers in clear.
+
 ## v0.5.51 — 2026-12-24
 
 ### Research

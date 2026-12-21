@@ -25,6 +25,13 @@ Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
   `--blank` filled with spaces because they hold a CPF or CNS in clear
   (AGENTS.md, "Never commit"); `COLUMN:FLAG=VALUE` blanks only the records whose
   `FLAG` holds `VALUE`. Every other byte of those records is as published.
+  A CNS that the DATASUS publishes encrypted (a field with `x-crypto: datasus-cns` in its
+  dictionary, such as `AP_CNSPCN` of the SIA) is kept as published (#310). It is
+  pseudonymised data of the public FTP, not anonymous in the strict sense: the same person
+  keeps the same value across files, which the linkage tests need. The omnisus never reverses
+  it. `blanked:` is still required for every person identifier in clear; the three SIA
+  excerpts already committed with `AP_CNSPCN` blanked (`sia_acf_sp_2024_01_excerpt.dbc`,
+  `sia_amp_sp_2024_01_excerpt.dbc` and `sia_an_rr_2014_01_mini.dbc`) stay as they are.
 - `listing`: raw `LIST` lines of the directory in `source`, gzipped;
   `source_sha256` is the digest of the full listing text; `records` is the number
   of lines kept; `note` names the filter, if any. `scripts/capture_listing.py`
