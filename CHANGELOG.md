@@ -10,9 +10,16 @@
   2026-12-18). The audit is in `evidence/2026-12-18-validacao-sim_obitos_maternos-domat23/`:
   1,325 records, every age valid (14 to 55 years), every sex female, no invalid date. The
   fields keep the `idade` derivation and the applicability of `sim_obitos`.
-- `scripts/metadados/gerar_subconjuntos_sim.py`: a subset with `x-analytics` takes each
-  `sim_obitos` field whole and its rules; only `validated_sources` is its own. A subset without
-  it is generated as before. `sim_obitos_infantis` and `sim_obitos_externos` are unchanged.
+- `sim_obitos_infantis` and `sim_obitos_externos` 1.15.0 (#177): the same `x-analytics`, with
+  DOINF23 (`8634319e3555…`) and DOEXT23 (`a201fd5911c3…`) as their validated sources, each
+  audited whole (`evidence/2026-12-21-validacao-*`). In DOINF23 every age is valid: 2,638 in
+  minutes, 4,749 in hours, 14,450 in days, 10,179 in months and one of 0 years, all with zero
+  complete years. In DOEXT23, 153,163 ages are valid and 1,036 ignored (`9xx`), with no code
+  outside the rule.
+- `scripts/metadados/gerar_subconjuntos_sim.py`: every subset takes each `sim_obitos` field
+  whole and its rules; only `validated_sources` is its own. The path that stripped the age
+  derivation and the applicability from a subset without `x-analytics` is removed, since no
+  subset is left without it.
 
 ## v0.5.5 — 2026-12-20
 
