@@ -9,7 +9,7 @@ profile: tabular-data-resource
 # NOTA: o header real tem 86 campos; 8 sem nome sao
 # descartados pelo dbfread2 e ficam fora do dicionario.
 encoding: latin-1
-x-version: "0.8.0"
+x-version: "0.9.0"
 schema:
   fields:
     - name: ap_mvm
@@ -558,9 +558,39 @@ schema:
     - name: co_cidprim
       type: string
       label: CID-10 principal (variante ABO)
+      foreignKeys:
+        - { fields: co_cidprim, reference: { resource: aux_cid10, fields: codigo } }
+      x-metadata:
+        claims:
+        - target: /field/relationships
+          value_sha256: b08ff3d342243537559665673eb1aebad374a8c9e86ddbce6c83d0d2f7026f88
+          status: verified_in_source
+          checked_at: '2026-12-21'
+          method: def-read
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sia-tab-1ce232b217c6
+            pages: []
+            locator: 'APAC_Cirurgia_Bariatica.DEF, linha 90: CID Principal/Topografia, CO_CIDPRIM, CD_DESCR, DBF/S_CID.DBF'
+          note: 'O APAC_Cirurgia_Bariatica.DEF, cuja máscara DADOS\AB*.DBC cobre também os nomes ABO, liga o campo ao S_CID.DBF; o APAC_Pos_Cirurgia_Bariatica.def, que o vinculos.json dá ao ABO, não o nomeia. Os 557.210 registros ABO de 2014-01 a 2026-09 guardam 0000 neste campo (evidence/2026-12-15-sia-abo-amp-cid/): a referência vale para um código que o arquivo venha a gravar (#312).'
     - name: co_cidsec
       type: string
       label: CID-10 secundário (variante ABO)
+      foreignKeys:
+        - { fields: co_cidsec, reference: { resource: aux_cid10, fields: codigo } }
+      x-metadata:
+        claims:
+        - target: /field/relationships
+          value_sha256: b78b4e75fcdbad463d58b374598038fc64fe7d9e248ce6e76a3b15708006efe3
+          status: verified_in_source
+          checked_at: '2026-12-21'
+          method: def-read
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sia-tab-1ce232b217c6
+            pages: []
+            locator: 'APAC_Cirurgia_Bariatica.DEF, linha 92: CID Secundário, CO_CIDSEC, CD_DESCR, DBF/S_CID.DBF'
+          note: 'O APAC_Cirurgia_Bariatica.DEF, cuja máscara DADOS\AB*.DBC cobre também os nomes ABO, liga o campo ao S_CID.DBF; o APAC_Pos_Cirurgia_Bariatica.def, que o vinculos.json dá ao ABO, não o nomeia. Os 557.210 registros ABO de 2014-01 a 2026-09 guardam 0000 neste campo (evidence/2026-12-15-sia-abo-amp-cid/): a referência vale para um código que o arquivo venha a gravar (#312).'
     - name: ap_etnia
       type: string
       label: Ap etnia
@@ -748,6 +778,18 @@ schema:
     - name: ap_cid_co
       type: string
       label: Ap cid co
+      foreignKeys:
+        - { fields: ap_cid_co, reference: { resource: aux_cid10, fields: codigo } }
+      x-metadata:
+        claims:
+        - target: /field/relationships
+          value_sha256: 04d401177921aa5734425aa32258da9e03158c2e0e890faef9b1f57cc75753ff
+          status: unreviewed
+          checked_at: '2026-12-21'
+          method: fixture-measure
+          reviewer: marcelaqs
+          evidence: []
+          note: 'Nenhuma linha de DEF liga este campo ao S_CID.DBF. A referência vem da medida: nos registros ABO de 2014-01 a 2026-09, o campo está preenchido em 4.969, com 166 códigos diferentes, todos com linha na aux_cid10 (evidence/2026-12-15-sia-abo-amp-cid/, cid.csv) (#312).'
     - name: ap_medicam
       type: string
       label: Ap medicam

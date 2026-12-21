@@ -122,6 +122,8 @@ UNRESOLVED: dict[tuple[str, str, int, str], list[tuple[str, str, int]]] = {
     ],
     ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini", 2024, "SP"): [
         ("ap_cidcas", "0000", 487),
+        ("co_cidprim", "0000", 844),
+        ("co_cidsec", "0000", 844),
     ],
     ("sia_apac_fistula_arteriovenosa", "sia_acf_rr_2024_01_mini", 2024, "RR"): [
         ("ap_cidcas", "0000", 20),
@@ -395,9 +397,13 @@ SIA_CID = {
     },
     # ABOSP2401, the whole file (#175). The DEF relates AP_CIDPRI, AP_CIDSEC and AP_CIDCAS
     # to S_CID.DBF; the file has AP_CIDCAS and, instead of the other two, CO_CIDPRIM and
-    # CO_CIDSEC, which the DEF does not name (DEF_FIELDS_NOT_PUBLISHED).
+    # CO_CIDSEC, which the DEF does not name (DEF_FIELDS_NOT_PUBLISHED). Those two and
+    # AP_CID_CO declare aux_cid10 without a line of that DEF (CID_WITHOUT_ITS_DEF, #312).
     ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini", 2024, "SP"): {
         "ap_cidcas": (844, 357),
+        "co_cidprim": (844, 0),
+        "co_cidsec": (844, 0),
+        "ap_cid_co": (0, 0),
     },
     # ACFRR2401, the whole file, and ACFSP2401 from record 11 (#175): ap_cidpri and
     # ap_cidsec are 0000 in every row of both, and of the whole ACFSP2401 (581 rows,
@@ -455,6 +461,17 @@ DEF_FIELDS_NOT_PUBLISHED = {
 }
 
 
+# CID fields that declare aux_cid10 although the DEF vinculos.json gives the dataset does
+# not relate them to S_CID.DBF (#312). In ABO, APAC_Cirurgia_Bariatica.DEF, whose mask
+# DADOS\AB*.DBC also covers the ABO names, relates CO_CIDPRIM and CO_CIDSEC to S_CID.DBF
+# (lines 90 and 92); both are 0000 in all 557,210 ABO records of 2014-01 to 2026-09.
+# AP_CID_CO has no DEF line: its 4,969 filled values, 166 codes, all have a row in
+# aux_cid10 (evidence/2026-12-15-sia-abo-amp-cid/).
+CID_WITHOUT_ITS_DEF = {
+    "sia_apac_cirurgia_bariatrica": {"co_cidprim", "co_cidsec", "ap_cid_co"},
+}
+
+
 # Datasets with no archived DEF, so no DEF line says which fields relate to S_CID.DBF:
 # the DEFs of 1994-07 to 2007-12 are in SIASUS/200801_/Auxiliar/TAB_SIA_199407-199910.zip
 # and the two archives after it, which the repo has not read (docs/sources/sia.md). Their
@@ -486,7 +503,9 @@ def test_sia_cid_fields_declare_the_cid10_reference(con, dbc_fixture, dataset, f
         assert dataset not in vinculos["datasets"]
     else:
         absent = DEF_FIELDS_NOT_PUBLISHED.get(dataset, set())
-        assert s_cid_fields(dataset) == set(expected) | absent
+        extra = CID_WITHOUT_ITS_DEF.get(dataset, set())
+        assert extra <= set(expected)
+        assert s_cid_fields(dataset) == (set(expected) - extra) | absent
         dbf = decompress_bytes(dbc_fixture(fixture).read_bytes())
         header = {f.name.strip().lower() for f in _read_field_descriptors(dbf)}
         assert absent.isdisjoint(header) and set(expected) <= header

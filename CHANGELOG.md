@@ -24,6 +24,13 @@
   with their packaged members. The new `Producao_Ambulatorial.DEF` adds a line
   for `PA_VL_CRD`. The packaged DEF keeps its original provenance (#351).
 
+- `sia_apac_cirurgia_bariatrica` 0.9.0 (#312): `co_cidprim` and `co_cidsec` declare
+  `aux_cid10.codigo`, from `APAC_Cirurgia_Bariatica.DEF` (lines 90 and 92, mask
+  `DADOS\AB*.DBC`); they are `0000` in all 557,210 ABO records of 2014-01 to 2026-09.
+  `ap_cid_co` declares it from the measure alone: no DEF line binds it, and its 4,969
+  filled values, 166 codes, all have a row in `aux_cid10`. Each has a claim on
+  `/field/relationships`. The AMP is unchanged.
+
 ## v0.5.51 — 2026-12-24
 
 ### Research
