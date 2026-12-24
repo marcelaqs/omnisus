@@ -30,6 +30,13 @@
   `EESP2610`). The weekly registry probe had failed on it
   (`evidence/2026-12-21-cnes-ee-2611/README.md`).
 
+### Dictionaries
+
+- Registered the December 2026 edition of `TAB_SIA.zip` (`sia-tab-66918dc697a1`).
+  `evidence/2026-12-24-tab-sia-republicado/` compares the SIA and SIH archives
+  with their packaged members. The new `Producao_Ambulatorial.DEF` adds a line
+  for `PA_VL_CRD`. The packaged DEF keeps its original provenance (#351).
+
 ## v0.5.5 — 2026-12-20
 
 ### Research

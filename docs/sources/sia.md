@@ -459,7 +459,10 @@ só em `ap_cidcas`: no `AMPSP2401` inteiro (681 linhas), 83 têm código com lin
 `aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todos os
 211.313 registros dos 917 arquivos AMP do servidor, de 2016-03 a 2026-09, e ficam sem
 referência; o `TAB_SIA.zip` de 2026-12-14 continua sem DEF do AMP
-(`evidence/2026-12-15-sia-abo-amp-cid/`).
+(`evidence/2026-12-15-sia-abo-amp-cid/`). A edição está no registro como
+`sia-tab-66918dc697a1`. A comparação com os membros empacotados encontrou uma
+alteração em `Producao_Ambulatorial.DEF`, que agora cita `PA_VL_CRD`. O DEF
+empacotado conserva a edição usada no dicionário. [Comparação dos arquivos SIA e SIH](https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-12-24-tab-sia-republicado/README.md)
 `sia_apac_acompanhamento_bariatrica` (`AB`) declara referência em `ap_cidpri`,
 `ap_cidsec` e `ap_cidcas`, os três campos que o `APAC_Cirurgia_Bariatica.DEF` relaciona a
 `S_CID.DBF`, como no ACF. São C(4) e `0000` em todas as linhas do `ABSE2507` (5) e do

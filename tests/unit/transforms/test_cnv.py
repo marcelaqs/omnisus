@@ -48,6 +48,25 @@ def test_packaged_members_are_the_archived_bytes():
         assert registry[entry["fonte"]]["authority"] == "official"
 
 
+def test_sia_republication_is_registered_without_reattributing_the_changed_def():
+    """The live archive and packaged DEF differ (AGENTS.md rule 1, #351)."""
+    sources = {source["id"]: source for source in sources_registry()["sources"]}
+    old = sources["sia-tab-e5812b51d802"]
+    new = sources["sia-tab-66918dc697a1"]
+    assert new["url"] == old["url"]
+    assert new["sha256"] == "66918dc697a16f80c7a5e989290cf0d620110cae1a5da963619eaa0d60d818fc"
+    assert new["bytes"] == 74_068_281
+
+    bindings = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
+    member_path = "sia/Producao_Ambulatorial.DEF"
+    assert bindings["membros"][member_path]["fonte"] == old["id"]
+    census = CNV.parents[1] / "evidence/2026-12-24-tab-sia-republicado/members.csv"
+    with census.open(encoding="utf-8", newline="") as handle:
+        row = next(row for row in csv.DictReader(handle) if row["packaged_as"] == member_path)
+    assert row["packaged_sha256"] == hashlib.sha256((CNV / member_path).read_bytes()).hexdigest()
+    assert row["sha256"] != row["packaged_sha256"]
+
+
 def test_no_two_packaged_files_share_a_sha256():
     """A CNV published byte for byte in two packages (or twice in one) is stored once;
     the other members say `mesmo_que` (issue #28)."""
