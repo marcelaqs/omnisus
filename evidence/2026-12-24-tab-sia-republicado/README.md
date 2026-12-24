@@ -17,7 +17,8 @@ Reproduce `members.csv` with the two archives:
 uv run --locked python evidence/2026-12-24-tab-sia-republicado/census.py TAB_SIA.zip TAB_SIH.zip
 ```
 
-The script hashes every member and compares it with the previous SIA census
+The script checks both archive hashes against the registry before reading their
+members. It hashes every member and compares it with the previous SIA census
 (`sia-tab-5e145464db62`) or the recorded SIH edition (`sih-tab-8a58bc287031`). The CSV
 includes all differences, members packaged through `sources/cnv/vinculos.json`,
 and `DBF/CBO.dbf` from both archives. `packaged_sha256` is read from the file in

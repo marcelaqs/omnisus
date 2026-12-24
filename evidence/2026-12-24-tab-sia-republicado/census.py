@@ -16,11 +16,24 @@ BASELINES = {
     "SIA": "2026-11-28-tab-sia-republicado",
     "SIH": "2026-12-10-tab-sih-republicado",
 }
+EDITIONS = {"SIA": "sia-tab-66918dc697a1", "SIH": "sih-tab-8a58bc287031"}
 
 
 def main(sia: Path, sih: Path) -> None:
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))["sources"]
     bindings = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))["membros"]
+    archives = {"SIA": sia, "SIH": sih}
+    for family, path in archives.items():
+        size = path.stat().st_size
+        with path.open("rb") as archive:
+            digest = hashlib.file_digest(archive, "sha256").hexdigest()
+        edition = next(source for source in registry if source["id"] == EDITIONS[family])
+        if digest != edition["sha256"] or size != edition["bytes"]:
+            raise SystemExit(
+                f"{family}: {size} bytes, SHA-256 {digest} do not match {edition['id']}"
+            )
+        print(f"{family}: {size} bytes, SHA-256 {digest}", file=sys.stderr)
+
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(
         [
@@ -33,13 +46,8 @@ def main(sia: Path, sih: Path) -> None:
             "packaged_sha256",
         ]
     )
-    for family, path in (("SIA", sia), ("SIH", sih)):
-        size = path.stat().st_size
-        with path.open("rb") as archive:
-            digest = hashlib.file_digest(archive, "sha256").hexdigest()
-        print(f"{family}: {size} bytes, SHA-256 {digest}", file=sys.stderr)
-
-        with path.open("rb") as archive, ZipFile(archive) as zipped:
+    for family, path in archives.items():
+        with ZipFile(path) as zipped:
             members = {
                 info.filename: (info.file_size, hashlib.sha256(zipped.read(info)).hexdigest())
                 for info in zipped.infolist()

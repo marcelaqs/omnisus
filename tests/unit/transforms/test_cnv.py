@@ -64,6 +64,8 @@ def test_sia_republication_is_registered_without_reattributing_the_changed_def()
     with census.open(encoding="utf-8", newline="") as handle:
         row = next(row for row in csv.DictReader(handle) if row["packaged_as"] == member_path)
     assert row["packaged_sha256"] == hashlib.sha256((CNV / member_path).read_bytes()).hexdigest()
+    assert row["archive"] == "SIA"
+    assert row["sha256"] == "f942cca041c452475e764c3ea64ebedb6bcdd5afdcb5c236d90c6889afb16779"
     assert row["sha256"] != row["packaged_sha256"]
 
 
