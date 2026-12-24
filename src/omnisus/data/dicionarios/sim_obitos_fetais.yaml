@@ -2,7 +2,7 @@ name: sim_obitos_fetais
 title: SIM — Óbitos fetais (DOFET), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.6.4
+x-version: 1.6.5
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_dofet_br_2023_excerpt.dbc, 98 fields; observed 2026-09-22
@@ -1224,14 +1224,7 @@ schema:
         uf: null
         field_name: dtconcaso
         checked_at: '2026-12-24'
-        scope: Fixture sim_dofet_br_2014_excerpt, os 5 primeiros registros de DOFET14.
-        observed:
-          pattern: ddMMyyyy
-          filled: 0
-          valid: 0
-          valid_min: null
-          valid_max: null
-          also_valid_as_ddMMyyyy: 0
+        scope: Fixture sim_dofet_br_2014_excerpt, os 5 primeiros registros de DOFET14. Campo vazio.
       - file: DOFET23.dbc
         url: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOFET23.dbc
         sha256: 1c5837af833eb3f0d9cd8e7326293252571255c3daf6146ca8226241184b43d5

@@ -127,15 +127,18 @@ def test_each_fixture_is_an_observation_with_what_it_shows(dataset, name, dbc_fi
         assert observation["file"] == row["source"].rsplit("/", 1)[1]
         assert observation["field_name"] == name
         values = _filled(_frame(dbc_fixture, dataset, fixture), name)
+        if values.is_empty():
+            assert observation["scope"].endswith("Campo vazio.")
+            assert "observed" not in observation
+            continue
         parsed = values.str.strptime(pl.Date, DATE_FORMATS[pattern])
         other = values.str.strptime(pl.Date, DATE_FORMATS[OTHER[pattern]], strict=False)
-        first, last = parsed.min(), parsed.max()
         assert observation["observed"] == {
             "pattern": pattern,
             "filled": values.len(),
             "valid": values.len(),
-            "valid_min": first.isoformat() if first else None,
-            "valid_max": last.isoformat() if last else None,
+            "valid_min": parsed.min().isoformat(),
+            "valid_max": parsed.max().isoformat(),
             "also_valid_as_ddMMyyyy": other.drop_nulls().len(),
         }, (fixture, name)
 
