@@ -3434,8 +3434,7 @@ schema:
           description: A coluna guarda o número de inscrição do médico que atestou o óbito no Conselho Regional
             de Medicina, que identifica o profissional. DOBR2014 a preenche em 1.183.152 de 1.227.039 registros
             (evidence/2026-12-10-sim-colunas-nao-declaradas/), e o servidor a publica de 2014 a 2018 nos arquivos
-            do DO e dos subconjuntos. O omnisus mantém o valor como publicado, e a evidência não copia nenhum
-            valor.
+            do DO e dos subconjuntos. O omnisus exclui CRM na importação para o lake (#321).
     - name: dtrecorig
       type: string
       label: Data do recebimento original
@@ -3633,7 +3632,7 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: DO
-x-version: "2.19.2"
+x-version: "2.19.3"
 
 x-analytics:
   version: 1.2.0

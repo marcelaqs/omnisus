@@ -141,12 +141,14 @@ def dbc_bytes_to_parquet(
     mes: int | None = None,
     source_ano: int | None = None,
     release: Release | None = None,
+    excluded_fields: Sequence[str] = (),
 ) -> StagingResult:
     """Validate and stage records atomically; leave existing target intact on error.
 
     ``raw`` is one DBC, or the parts of one scope in part order; parts are
     staged into one Parquet and must share one DBF layout. Each part's record
-    count is checked against its own header.
+    count is checked against its own header. Excluded field names use the
+    normalized DBF spelling and are dropped before the IPC spool.
 
     Memory is bounded by the compressed payloads, one part's full decompressed
     DBF, and a record batch (not by all parsed frames). IPC spool trades extra
@@ -194,6 +196,8 @@ def dbc_bytes_to_parquet(
                 raise ValueError("DBF uses reserved source column _source_ano")
             if "_source_release" in lowered:
                 raise ValueError("DBF uses reserved source column _source_release")
+            if excluded_fields:
+                table = table.drop_columns([name for name in excluded_fields if name in lowered])
             for index, field in enumerate(table.schema):
                 if field.name in converted:
                     column = table.column(index).cast(converted[field.name])
@@ -242,6 +246,7 @@ def dbc_bytes_to_parquet(
                 [
                     pa.field(field.name, staged.get(field.name, field.type))
                     for field in empty_schema
+                    if field.name not in excluded_fields
                 ]
             )
             for name, _, dtype in partitions:

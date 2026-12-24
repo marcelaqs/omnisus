@@ -2,6 +2,12 @@
 
 ## v0.5.51 — 2026-12-24
 
+### Import
+
+- **Breaking:** SIM imports omit the attesting physician's `CRM` and `MEDICO` fields
+  when writing to the lake (#321). Existing lakes and historical snapshots may contain
+  these fields. Import the scopes into a new lake to work with the corrected data.
+
 ### Research
 
 - The interactive catalog now supports selecting multiple datasets in a single

@@ -2,7 +2,7 @@ name: sim_obitos_infantis
 title: SIM — Óbitos infantis (DOINF), nacional
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.14.2
+x-version: 1.14.3
 x-source-format: dbc
 x-evidence:
   physical_schema: sim_doinf_br_2023_excerpt.dbc, 87 fields; observed 2026-09-22
@@ -3961,8 +3961,7 @@ schema:
         description: A coluna guarda o número de inscrição do médico que atestou o óbito no Conselho Regional
           de Medicina, que identifica o profissional. DOBR2014 a preenche em 1.183.152 de 1.227.039 registros
           (evidence/2026-12-10-sim-colunas-nao-declaradas/), e o servidor a publica de 2014 a 2018 nos arquivos
-          do DO e dos subconjuntos. O omnisus mantém o valor como publicado, e a evidência não copia nenhum
-          valor.
+          do DO e dos subconjuntos. O omnisus exclui CRM na importação para o lake (#321).
   - name: dtrecorig
     type: string
     label: Data do recebimento original

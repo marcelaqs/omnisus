@@ -258,7 +258,11 @@ def test_import_dataset_reaches_every_registry_row(
         physical_arrow_types(dbc.decompress_bytes(dbc_fixture(fixture_name).read_bytes()))
     )
     added = library_columns(REGISTRY[dataset_name])
-    assert set(written) == {name.lower() for name in published} | {c.name for c in added}
+    # SIM source identifiers are documented in the dictionaries and omitted from the lake (#321).
+    unpublished = {"crm", "medico"} if dataset_name.startswith("sim_obitos") else set()
+    assert set(written) == ({name.lower() for name in published} - unpublished) | {
+        c.name for c in added
+    }
     declared = {f["name"]: f for f in load_dicionario(dataset_name).fields}
     stored = {pa.uint16(): "USMALLINT", pa.uint8(): "UTINYINT", pa.string(): "VARCHAR"}
     for column in added:

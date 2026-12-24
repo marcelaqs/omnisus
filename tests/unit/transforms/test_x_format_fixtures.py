@@ -38,7 +38,7 @@ EARLIEST = date(1900, 1, 1)
 # The one dictionary issue that lets a date fall outside EARLIEST..the file's server date.
 OUT_OF_BOUNDS = "data-implausivel"
 # The issues that say why a field whose values look like dates stays a string (#279).
-STRING_DATE = {"data-incompleta", "data-aammdd-sem-seculo"}
+STRING_DATE = {"data-incompleta", "data-aammdd-sem-seculo", "tipo-preservado"}
 
 
 def _dataset_of(source: str) -> str:

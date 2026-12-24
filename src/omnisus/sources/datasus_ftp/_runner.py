@@ -11,7 +11,8 @@ import json
 import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from posixpath import normpath
 from uuid import uuid4
 
 import structlog
@@ -136,19 +137,30 @@ class StagedScope:
     parser_version: str
 
 
-def parser_version(d: Dataset) -> str:
+def _excluded_fields(directory: str) -> tuple[str, ...]:
+    """Attesting physician identifiers in the SIM source files (#321)."""
+    path = PurePosixPath(normpath("/" + directory.lstrip("/")).casefold())
+    if path.is_relative_to("/dissemin/publicos/sim"):
+        return ("crm", "medico")
+    return ()
+
+
+def parser_version(d: Dataset, *, directory: str | None = None) -> str:
     """The publication parser version for ``d``, known before any download.
 
-    It hashes the ``encoding`` that decodes text and the ``x-identity`` that accepts or
-    rejects a file. Labels, code maps and claims are read when rows are queried, so
-    editing them leaves published scopes unchanged. Staging also reads each field's
+    It hashes the ``encoding`` that decodes text, the ``x-identity`` that accepts or
+    rejects a file, and any source fields omitted before storage. Labels, code maps
+    and claims are read when rows are queried, so editing them leaves published
+    scopes unchanged. Staging also reads each field's
     ``type`` (``staging._staged_types``); the types are not hashed, because a file's
     rows depend on them only when its header has a whole number declared otherwise.
     """
     from omnisus.sources.datasus_ftp.dbf_contract import publication_parser_version
 
     dic = load_dicionario(d.dictionary if d.dictionary is not None else d.name)
-    read = {"encoding": dic.encoding, "x-identity": dic.raw.get("x-identity")}
+    read: dict[str, object] = {"encoding": dic.encoding, "x-identity": dic.raw.get("x-identity")}
+    if excluded := _excluded_fields(d.ftp_dir if directory is None else directory):
+        read["excluded_fields"] = excluded
     canonical = json.dumps(read, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return publication_parser_version(hashlib.sha256(canonical.encode("utf-8")).hexdigest())
 
@@ -156,7 +168,7 @@ def parser_version(d: Dataset) -> str:
 def _listed(entry: FtpEntry) -> tuple[str, int, str]:
     """What a publication records of a listed file besides its digest: URI, bytes, server time."""
     return (
-        f"ftp://{ftp_host()}{entry.path}",
+        f"ftp://{ftp_host()}/{entry.path.lstrip('/')}",
         entry.size_bytes,
         entry.modified.strftime("%Y-%m-%dT%H:%M"),
     )
@@ -178,6 +190,7 @@ def stage_raw(
         raise ValueError(f"{d.name} {scope}: files must come from one of the row's directories")
     (release,) = releases
     assert release is not None
+    directory_name = payloads[0][0].parent
     sources = []
     for entry, raw in payloads:
         uri, size_bytes, modified = _listed(entry)
@@ -194,11 +207,12 @@ def stage_raw(
         mes=scope.mes if "mes" in added else None,
         source_ano=scope.ano if "_source_ano" in added else None,
         release=release,
+        excluded_fields=_excluded_fields(directory_name),
     )
     validate_identity(
         staging, load_dicionario(d.dictionary if d.dictionary is not None else d.name), scope
     )
-    return StagedScope(staging, sources, parser_version(d))
+    return StagedScope(staging, sources, parser_version(d, directory=directory_name))
 
 
 def publish_staged(
@@ -332,7 +346,9 @@ async def run_scopes(
         raise ValueError(f"batch_size must be >= 1; got {batch_size}")
 
     sources = await asyncio.to_thread(list_sources, d, refresh=True)
-    version = parser_version(d)
+    versions = {
+        release: parser_version(d, directory=path) for release, path in d.directories().items()
+    }
     outcomes: dict[int, ScopeOutcome] = {}
     queued: list[tuple[int, ScopeKey, ResolvedSource]] = []
     for index, scope in enumerate(scopes):
@@ -355,7 +371,7 @@ async def run_scopes(
             lake,
             d.name,
             scope,
-            parser_version=version,
+            parser_version=versions[sources[scope].release],
             listed=[_listed(entry) for entry in sources[scope].files],
         ):
             outcomes[index] = ScopeOutcome(
