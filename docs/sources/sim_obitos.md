@@ -141,9 +141,10 @@ com o ano inicial de cada campo descreve as cinco primeiras (issue
 
 Por privacidade, o omnisus exclui `CRM` e `MEDICO` dos arquivos do SIM antes de gravar
 os registros no lake (#321). Os dicionários documentam as colunas do arquivo de origem.
-A política `skip_same` sinaliza a mudança de versão do parser para escopos já importados.
-Lakes antigos podem conter esses valores, inclusive em snapshots históricos. Para trabalhar
-com os arquivos sem esses campos, importe os escopos em um lake novo.
+A política `skip_same` recusa publicar de novo um escopo do parser anterior, mesmo
+quando o SHA-256 do arquivo é igual. Uma importação com `replace` regrava apenas os
+escopos solicitados e preserva os snapshots anteriores. Para trabalhar sem esses campos,
+importe os escopos em um lake novo.
 
 Doze colunas que o servidor publica só em alguns anos não estavam em nenhum dicionário do SIM,
 embora o import já as carregasse como publicadas: as do cartório (`codcart`, `codmuncart`,

@@ -13,6 +13,7 @@ import pytest
 import omnisus as sus
 from omnisus.lake import Lake
 from omnisus.sources._base import ScopeKey
+from omnisus.sources.datasus_ftp import _runner
 from omnisus.sources.datasus_ftp._ftp import ftp_host
 from omnisus.sources.datasus_ftp.datasets import Release, resolve
 from tests.support import fake_datasus
@@ -84,3 +85,28 @@ def test_import_sim_fetal_excludes_attesting_physician_identifiers(
     again = sus.import_dataset(dataset, scopes=[scope], target=target, policy="skip_same")
     assert again.outcomes[0].code == "unchanged"
     assert len(fetched) == 1
+
+
+def test_sim_skip_same_refuses_a_scope_written_before_the_privacy_filter(
+    monkeypatch, tmp_path: Path, dbc_fixture
+) -> None:
+    dataset = "sim_obitos_fetais"
+    scope = ScopeKey(uf=None, ano=2014)
+    raw = dbc_fixture("sim_dofet_br_2014_excerpt").read_bytes()
+    fetched = fake_datasus.serve(monkeypatch, dataset, {scope: raw})
+    target = f"ducklake:{tmp_path}/sim.ducklake"
+
+    # Reproduce the preceding parser on the sanitized fixture, in a disposable lake.
+    with monkeypatch.context() as legacy:
+        legacy.setattr(_runner, "_excluded_fields", lambda _directory: ())
+        imported = sus.import_dataset(dataset, scopes=[scope], target=target)
+    assert not imported.failed, imported.failed
+    with Lake.local(target) as lake:
+        before = lake.publications()
+
+    report = sus.import_dataset(dataset, scopes=[scope], target=target, policy="skip_same")
+    (failure,) = report.failed
+    assert "same file, imported by another parser version" in failure.reason
+    assert len(fetched) == 2
+    with Lake.local(target) as lake:
+        assert lake.publications() == before
