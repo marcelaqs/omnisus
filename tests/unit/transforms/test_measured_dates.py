@@ -114,7 +114,7 @@ def test_the_field_is_a_measured_date_with_an_open_issue(dataset, name) -> None:
 
 @pytest.mark.parametrize(("dataset", "name"), CASES)
 def test_each_fixture_is_an_observation_with_what_it_shows(dataset, name, dbc_fixture) -> None:
-    """Every fixture of the dictionary fills the field and is one observation of it.
+    """Every fixture of the dictionary is one observation, even when the field is blank.
     ``test_every_date_reads_every_fixture_strictly`` checks the values themselves."""
     pattern, _ = MEASURED[dataset]
     fixtures = [fixture for fixture, _ in FIXTURES_OF[dataset]]
@@ -127,7 +127,10 @@ def test_each_fixture_is_an_observation_with_what_it_shows(dataset, name, dbc_fi
         assert observation["file"] == row["source"].rsplit("/", 1)[1]
         assert observation["field_name"] == name
         values = _filled(_frame(dbc_fixture, dataset, fixture), name)
-        assert values.len(), (fixture, name)
+        if values.is_empty():
+            assert observation["scope"].endswith("Campo vazio.")
+            assert "observed" not in observation
+            continue
         parsed = values.str.strptime(pl.Date, DATE_FORMATS[pattern])
         other = values.str.strptime(pl.Date, DATE_FORMATS[OTHER[pattern]], strict=False)
         assert observation["observed"] == {

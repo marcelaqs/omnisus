@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Import
+
+- **Breaking:** SIM imports omit the attesting physician's `CRM` and `MEDICO` fields
+  when writing to the lake (#321). Existing lakes and historical snapshots may contain
+  these fields. Import the scopes into a new lake to work with the corrected data.
+
 ### Datasets
 
 - `aux_ocupacoes` (1.1.0) keeps the 2,458 codes and labels from the SIM's

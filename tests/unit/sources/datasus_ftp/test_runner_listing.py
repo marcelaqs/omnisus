@@ -124,7 +124,9 @@ def test_a_new_dictionary_downloads_even_when_the_listing_is_unchanged(
     fake_datasus.serve(monkeypatch, "sim_obitos", {scopes[0]: SIM_RR})
     sus.import_dataset("sim_obitos", scopes=scopes, target=_target(tmp_path), policy="skip_same")
     fetched = fake_datasus.serve(monkeypatch, "sim_obitos", {scopes[0]: SIM_RR})
-    monkeypatch.setattr(_runner, "parser_version", lambda d: "dbc-staging-v1:" + "0" * 64)
+    monkeypatch.setattr(
+        _runner, "parser_version", lambda _d, **_kwargs: "dbc-staging-v1:" + "0" * 64
+    )
     again = sus.import_dataset(
         "sim_obitos", scopes=scopes, target=_target(tmp_path), policy="skip_same"
     )
@@ -186,7 +188,7 @@ def test_an_editorial_dictionary_change_keeps_the_scope_unchanged(monkeypatch, t
     ],
     ids=["editorial", "encoding", "x-identity", "type"],
 )
-def test_the_parser_version_follows_the_encoding_and_the_identity_and_nothing_else(
+def test_the_parser_version_follows_the_dictionary_encoding_and_identity(
     tmp_path, dataset, edit, same
 ) -> None:
     """The version follows the dictionary's ``encoding`` (to decode text) and

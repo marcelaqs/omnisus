@@ -58,6 +58,7 @@
   "sih_sp_rr_2024_01_mini.dbc": {"length": 8918435, "sha256": "be289978853c3b4ae37450a4bc91902e44b296ba1cb74fc53d49b2b65ef1d69e"},
   "sim_cid9_rr_1995_mini.dbc": {"length": 370060, "sha256": "13fbd2a2a376d6d3cd65108182bae8a7a32c5aa8b7b29c5af404e27ba1d19f08"},
   "sim_doext_br_2023_excerpt.dbc": {"length": 492818, "sha256": "04f1f37cd2b17b9e183e4e1d80dc808a0cdacf3613ec7c0032e636e66afc0915"},
+  "sim_dofet_br_2014_excerpt.dbc": {"length": 8027, "sha256": "6fff672cc125504449d59bb4b29cace93cbc9a8b2e3052c4f676903b004ae64e"},
   "sim_dofet_br_2023_excerpt.dbc": {"length": 642170, "sha256": "88b26174d7d612dae1327b47701f359676de1ef0091e13c0b7b714637b13ad56"},
   "sim_doinf_br_2023_excerpt.dbc": {"length": 492818, "sha256": "4490aeb641ae5d7bbab0a15ffd49c517de1ded72bbd4410ea8e536383fa52c36"},
   "sim_domat_br_2023_mini.dbc": {"length": 652068, "sha256": "f11be58ec622872278eaf9d2d31bd9a3393a8fe601bc5051f581e0b9fdcd6d5c"},

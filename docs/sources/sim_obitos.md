@@ -125,8 +125,9 @@ nomeia o arquivo DOFET, e a revisora leu o documento como válido para ele (issu
 `formato-sem-documento` de cada campo, resolvida em 2026-12-10). Os 29 DOFET de 1996 a 2024
 confirmam o formato (`evidence/2026-12-10-sim-dofet-datas/`): nenhum valor lê só como
 `yyyyMMdd`, e só 468 `dtobito` de 1996 a 2000 e de 2003 guardam o ano ou o mês e o ano, sem
-o dia (issue `data-sem-dia`). As outras datas do DOFET seguem texto: o excerto não as
-preenche.
+o dia (issue `data-sem-dia`). Os cinco registros da fixture de DOFET14 trazem
+`dtrecorig` em `ddMMyyyy`, também observado no censo dos 29 arquivos. O tipo público
+`string` é preservado nesta alteração de privacidade.
 
 Onze colunas do DOFET não estão em nenhuma Estrutura do SIM: as do cartório (`codcart`,
 `codmuncart`, `numregcart`, `dtregcart`) e `dtrecorig`, que os arquivos do DO por UF e os
@@ -137,6 +138,13 @@ com o ano inicial de cada campo descreve as cinco primeiras (issue
 `fora-da-estrutura-do-sim`, resolvida). Nos 29 DOFET elas só têm valor de 2011 a 2014; de
 `DOFET15` em diante vêm vazias (`evidence/2026-12-10-sim-dofet-datas/colunas.csv`).
 `medico` é o nome do médico: `DOFET14` publica 31.403 valores (issue `nome-de-pessoa`).
+
+Por privacidade, o omnisus exclui `CRM` e `MEDICO` dos arquivos do SIM antes de gravar
+os registros no lake (#321). Os dicionários documentam as colunas do arquivo de origem.
+A política `skip_same` recusa publicar de novo um escopo do parser anterior, mesmo
+quando o SHA-256 do arquivo é igual. Uma importação com `replace` regrava apenas os
+escopos solicitados e preserva os snapshots anteriores. Para trabalhar sem esses campos,
+importe os escopos em um lake novo.
 
 Doze colunas que o servidor publica só em alguns anos não estavam em nenhum dicionário do SIM,
 embora o import já as carregasse como publicadas: as do cartório (`codcart`, `codmuncart`,

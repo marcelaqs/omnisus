@@ -314,7 +314,9 @@ def test_a_scope_imported_by_another_omnisus_version_asks_for_and_takes_substitu
         "sim_obitos", scopes=[ESCOPO], target=f"ducklake:{tmp_path / 'omnisus.ducklake'}"
     )
     versao = _runner.parser_version
-    monkeypatch.setattr(_runner, "parser_version", lambda d: versao(d) + "-nova")
+    monkeypatch.setattr(
+        _runner, "parser_version", lambda d, **kwargs: versao(d, **kwargs) + "-nova"
+    )
 
     texto, recusado = _executar(monkeypatch, "--lake", str(tmp_path), "--executar", "true")
     substituido = _importar(monkeypatch, tmp_path, "--substituir", "true")["relatorio"]
