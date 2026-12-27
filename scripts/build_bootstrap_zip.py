@@ -4,7 +4,8 @@
 
 Every source is a file of ``SIM/CID10/TABELAS`` registered in
 ``sources/registry.json``, plus the TabWin members ``sources/cnv/sim/CBO2002.CNV`` and
-``sources/cnv/sim/CID10-grup_d.cnv`` of the repository root. Two newer registered files
+``sources/cnv/sim/CID10-grup_d.cnv`` of the repository root, and ``DBF/CBO.dbf`` of
+the registered ``TAB_SIH.zip``, which complements ``CBO2002.CNV``. Two newer files
 fill what the TABELAS (CADMUN of 2011, CID10 of 2020) lack: ``NEW_MUNICIPALITIES``, from
 ``tb_municip.dbf`` of the DATASUS territorial base, and every CID-10 code of
 ``tb_cid.txt`` of the SIGTAP that ``CID10.DBF`` does not have. ``tb_cid.txt`` and its
@@ -44,6 +45,7 @@ from omnisus.transforms.cnv import cnv_map, parse_cnv
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "src" / "omnisus" / "data" / "auxiliares-bootstrap.zip"
 CNV_MEMBERS = ROOT / "sources" / "cnv" / "vinculos.json"
+CBO_MEMBER = "sih/DBF/CBO.dbf"
 SIGTAP_MEMBERS = ROOT / "sources" / "sigtap" / "membros.json"
 TABELAS = "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/"
 TERRITORIAL = "ftp://ftp.datasus.gov.br/territorio/tabelas/2026/06-base_territorial_jun26.zip"
@@ -390,9 +392,13 @@ def aux_cid10(
     )
 
 
-def aux_ocupacoes(tabocup: list[dict[str, Any]]) -> tuple[pl.DataFrame, dict[str, str]]:
+def aux_ocupacoes(
+    tabocup: list[dict[str, Any]], cbo_dbf: list[dict[str, Any]]
+) -> tuple[pl.DataFrame, dict[str, str]]:
     raw, source = _member(CNV_MEMBERS, "sim/CBO2002.CNV")
     cbo = {k: v for k, v in cnv_map(parse_cnv(raw.decode("cp1252"))).items() if k}
+    for row in cbo_dbf:
+        cbo.setdefault(row["CBO"], row["DS_CBO"])
     frame = pl.DataFrame(
         {
             "esquema": ["cbo2002"] * len(cbo) + ["tabocup"] * len(tabocup),
@@ -421,14 +427,14 @@ def assemble(
     out_path: Path,
 ) -> None:
     """Write the zip to ``out_path`` from sources already read: ``read`` maps each TABELAS
-    file to its records, ``territorial_read`` holds the records of tb_municip.dbf and
+    file and CBO.dbf to its records and source, ``territorial_read`` holds tb_municip.dbf and
     ``tb_cid`` the layout and lines of the SIGTAP tb_cid.txt."""
     territorial, territorial_source = new_municipalities(territorial_read[0]), territorial_read[1]
     layout, lines, sigtap_source = tb_cid
     cid10 = {r["CID10"] for r in read["CID10.DBF"][0]}
     sigtap = sigtap_cid10(layout, lines, cid10)
     documented = documented_cid10(cid10 | set(parse_tb_cid(layout, lines)))
-    ocupacoes, cbo_source = aux_ocupacoes(read["TABOCUP.DBF"][0])
+    ocupacoes, cbo_source = aux_ocupacoes(read["TABOCUP.DBF"][0], read["CBO.dbf"][0])
     blocks, blocks_source = cid10_blocks()
     tables = {
         "aux_uf": (aux_uf(read["TABUF.DBF"][0]), ["TABUF.DBF"]),
@@ -457,7 +463,7 @@ def assemble(
             zf.writestr(_entry(f"{table}.parquet"), buf.getvalue())
             sources = [read[n][1] for n in names]
             if table == "aux_ocupacoes":
-                sources.append(cbo_source)
+                sources.extend([cbo_source, read["CBO.dbf"][1]])
             if table == "aux_municipios":
                 sources.append(territorial_source)
             if table == "aux_cid10":
@@ -476,6 +482,10 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         into = Path(tmp)
         read = {name: download(name, into) for name in ENCODING}
+        cbo_raw, cbo_source = _member(CNV_MEMBERS, CBO_MEMBER)
+        cbo_path = into / "CBO.dbf"
+        cbo_path.write_bytes(cbo_raw)
+        read["CBO.dbf"] = ([dict(r) for r in DBF(cbo_path, encoding="cp1252")], cbo_source)
         territorial = territorial_municipalities(into)
     assemble(read, territorial, sigtap_tb_cid(), OUT_PATH)
 

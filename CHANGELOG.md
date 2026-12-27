@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Datasets
+
+- `aux_ocupacoes` (1.1.0) keeps the 2,458 codes and labels from the SIM's
+  `CBO2002.CNV` and adds 393 codes from the SIH's `DBF/CBO.dbf` by literal code.
+  This gives the `cbo2002` family 2,851 distinct codes. The source's text for
+  `111505` includes the Windows-1252 characters `¶ù`. Run
+  `omnisus lake update-auxiliares` on an existing lake to refresh its auxiliary
+  tables (`evidence/2026-12-24-cbo-ocupacoes/`, #346).
+
 ## v0.5.51 — 2026-12-24
 
 ### Research

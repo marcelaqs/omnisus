@@ -571,6 +571,11 @@
       "membro": "CNV/sitrejeicao.cnv",
       "sha256": "cce36f3c34fda62bb48ceffeb785496bb3752594d79f913c269b033bf4de59fc"
     },
+    "sih/DBF/CBO.dbf": {
+      "fonte": "sih-tab-8a58bc287031",
+      "membro": "DBF/CBO.dbf",
+      "sha256": "a37c09a72a15bac2612ed6708e25f6fae4edb065134af75dd60f1ca434886739"
+    },
     "sih/DBF/LIBGESTOR.dbf": {
       "fonte": "sih-tab-8a58bc287031",
       "membro": "DBF/LIBGESTOR.dbf",
