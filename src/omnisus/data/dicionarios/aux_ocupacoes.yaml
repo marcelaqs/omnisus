@@ -7,14 +7,15 @@ schema:
     - name: esquema
       type: string
       constraints: { required: true, enum: [cbo2002, tabocup] }
-      description: "cbo2002: CBO2002.CNV de OBITOS_CID10_TAB.zip, um código por linha; tabocup: TABOCUP.DBF, vários títulos por código"
+      description: "cbo2002: CBO2002.CNV do SIM e códigos adicionais de DBF/CBO.dbf do SIH, uma linha por código; tabocup: TABOCUP.DBF, vários títulos por código"
     - name: codigo
       type: string
       constraints: { required: true }
-      description: "Como publicado: cbo2002 tem 6 dígitos e, para códigos iniciados em 0, também a variante de 5; tabocup tem 3"
+      description: "Como publicado: cbo2002 tem códigos numéricos de 5 ou 6 caracteres e alfanuméricos de 6, com zeros à esquerda preservados; tabocup tem 3"
     - name: descricao
       type: string
       constraints: { required: true }
-x-version: "1.0.0"
+      description: "Em cbo2002, o rótulo do SIM prevalece quando o mesmo código consta nas duas fontes. O DBF do SIH fornece os rótulos dos demais códigos."
+x-version: "1.1.0"
 x-source: DATASUS
 x-source-url: "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TAB/OBITOS_CID10_TAB.zip"

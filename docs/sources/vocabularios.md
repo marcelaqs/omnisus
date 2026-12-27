@@ -7,11 +7,14 @@ origem, para você juntar aos microdados quando quiser. Nada é juntado na impor
 
 ## O que vem pronto
 
-`omnisus init` (ou `omnisus lake update-auxiliares`) carrega cinco tabelas do zip
-empacotado. Todas vêm de `ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/TABELAS/`,
-exceto a CBO 2002 e os blocos da CID-10, que vêm de `CBO2002.CNV` e `CID10-grup_d.cnv` em
-`SIM/CID10/TAB/OBITOS_CID10_TAB.zip`. O
-`manifest.json` do zip lista as linhas e o SHA-256 de cada fonte, e cada fonte está em
+`omnisus init` carrega cinco tabelas do zip empacotado. Para atualizar as tabelas
+auxiliares de um lake existente, informe seu alvo com `--target`.
+
+```bash
+omnisus lake update-auxiliares --target ducklake:caminho/lake.ducklake
+```
+
+O `manifest.json` do zip lista as linhas e o SHA-256 de cada fonte. Cada fonte está em
 `src/omnisus/data/dicionarios/sources/registry.json`.
 
 | Tabela | Fonte | Linhas | Chave |
@@ -19,7 +22,7 @@ exceto a CBO 2002 e os blocos da CID-10, que vêm de `CBO2002.CNV` e `CID10-grup
 | `aux_uf` | `TABUF.DBF` | 27 | `codigo_ibge` (2 dígitos) |
 | `aux_municipios` | `CADMUN.DBF` + `tb_municip.dbf` da base territorial | 5.652 + 6 | `codigo_ibge` (7 dígitos); `codigo_6` também é único |
 | `aux_cid10` | `CID10.DBF` + `CIDCAP10.DBF` + `CID10-grup_d.cnv` + `tb_cid.txt` do SIGTAP + dois documentos do Ministério | 14.257 + 25 + 14 | `codigo` sem ponto (`B571`) |
-| `aux_ocupacoes` | `CBO2002.CNV` + `TABOCUP.DBF` | 2.458 + 3.564 | `(esquema, codigo)` só em `cbo2002` |
+| `aux_ocupacoes` | `CBO2002.CNV` + `DBF/CBO.dbf` de `TAB_SIH.zip` + `TABOCUP.DBF` | 2.458 + 393 + 3.564 | `(esquema, codigo)` só em `cbo2002` |
 | `aux_paises` | `TABPAIS.DBF` | 264 | nenhuma: 3 códigos têm dois nomes |
 
 ## Juntar um campo à sua tabela
@@ -69,6 +72,12 @@ que não resolve (`tests/unit/test_references.py`).
   Atlântico.
 - **Nomes de UF sem acento** (`RONDONIA`), como o `TABUF.DBF` grava. A região da UF não
   vem: o DATASUS não a publica nesses arquivos.
+- **Ocupações da CBO 2002.** `CBO2002.CNV` do SIM fornece os rótulos dos seus 2.458
+  códigos. `DBF/CBO.dbf` do SIH complementa a tabela com 393 códigos, incluindo 30
+  alfanuméricos. A comparação usa o código como publicado e preserva zeros à esquerda
+  e a caixa das letras. No código `111505`, os bytes `b6 f9` do rótulo do SIH são
+  lidos como `¶ù` em Windows-1252. A comparação das duas fontes está registrada em
+  `evidence/2026-12-24-cbo-ocupacoes/`.
 - **Ocupação antes de 2006.** De 1996 a 2005 o SIM grava cinco caracteres, os três
   dígitos da `TABOCUP` seguidos de `00`. A `TABOCUP` lista vários títulos por código
   (383 códigos, 3.564 títulos), e o `OCUPA.CNV` do TabWin tem os mesmos títulos. Não há
