@@ -2,7 +2,7 @@
 
 The zip is built by ``scripts/build_bootstrap_zip.py`` from the hashed DATASUS files in
 ``SIM/CID10/TABELAS``, the DATASUS territorial base, the SIGTAP Tabela Unificada and
-``CBO2002.CNV``; its ``manifest.json`` names each digest.
+``CBO2002.CNV``, and the SIH ``DBF/CBO.dbf``. Its ``manifest.json`` names each digest.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ def test_bootstrap_loads_the_five_vocabularies(lake: Lake) -> None:
         + 25
         + 14,  # CID10.DBF, tb_cid.txt, O987 and 13 of the Boletim 28 (#151)
         "aux_municipios": 5652 + 6,
-        "aux_ocupacoes": 2458 + 3564,
+        "aux_ocupacoes": 2851 + 3564,
         "aux_paises": 264,
         "aux_uf": 27,
     }
@@ -187,7 +187,7 @@ def test_occupations_keep_both_schemes(lake: Lake) -> None:
         lake,
         "SELECT count(*), count(DISTINCT codigo) FROM lake.aux_ocupacoes "
         "WHERE esquema = 'cbo2002'",
-    ) == (2458, 2458)
+    ) == (2851, 2851)
     assert one(
         lake,
         "SELECT descricao FROM lake.aux_ocupacoes WHERE esquema = 'cbo2002' AND codigo = '10105'",
@@ -203,6 +203,22 @@ def test_occupations_keep_both_schemes(lake: Lake) -> None:
         "SELECT descricao FROM lake.aux_ocupacoes WHERE esquema = 'tabocup' "
         "AND descricao LIKE 'COLOCADOR DE LI%'",
     ) == ("COLOCADOR DE LIÇOS",)
+
+
+def test_occupations_add_literal_codes_without_replacing_sim_labels(lake: Lake) -> None:
+    """AGENTS.md rule 2: CBO_excerpt.dbf and the archived SIM CBO2002.CNV in #346."""
+    assert lake.connect().execute(
+        "SELECT codigo, descricao FROM lake.aux_ocupacoes WHERE esquema = 'cbo2002' "
+        "AND codigo IN ('00000', '010105', '10105', '111505', '131225', '1312C1', '1312c1') "
+        "ORDER BY codigo"
+    ).fetchall() == [
+        ("00000", "Nao informada"),
+        ("010105", "Oficial General da Aeronáutica"),
+        ("10105", "Oficial General da Aeronáutica"),
+        ("111505", "Especialista de politicas publicas e gestao governamental ¶ù EPPGG"),
+        ("131225", "Sanitarista"),
+        ("1312C1", "Sanitarista"),
+    ]
 
 
 def test_uf_and_countries_come_from_the_dbf_verbatim(lake: Lake) -> None:

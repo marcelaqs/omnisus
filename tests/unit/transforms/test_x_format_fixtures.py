@@ -160,8 +160,8 @@ def test_every_date_reads_every_fixture_strictly(dataset, fixture) -> None:
     ``data-implausivel``: the values stay as published (AGENTS.md rule 1), and the
     dictionary says so. A ``string`` field whose filled values are all whole dates in those
     bounds is a date declared as text (#279), unless an issue says why it stays text. A
-    value the other pattern also reads is reported, since the format claim then rests on
-    more than the parse."""
+    value the other pattern also reads within those bounds is reported, since the format
+    claim then rests on more than the parse."""
     frame, upper = _read(dataset, fixture), dict(FIXTURES_OF[dataset])[fixture]
     fields = {f["name"]: f for f in load_dicionario(dataset).raw["schema"]["fields"]}
     outside = {
@@ -183,7 +183,8 @@ def test_every_date_reads_every_fixture_strictly(dataset, fixture) -> None:
         if field.get("x-format") and name in frame.columns:
             values = _filled(frame, name)
             other = DATE_FORMATS["ddMMyyyy" if field["x-format"] == "yyyyMMdd" else "yyyyMMdd"]
-            both = values.str.strptime(pl.Date, other, strict=False).drop_nulls().len()
+            alternative_dates = values.str.strptime(pl.Date, other, strict=False)
+            both = alternative_dates.filter(alternative_dates.is_between(EARLIEST, upper)).len()
             if both:
                 where = f"{dataset}.{name} in {fixture}"
                 warnings.warn(

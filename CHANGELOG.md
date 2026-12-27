@@ -8,6 +8,22 @@
   when writing to the lake (#321). Existing lakes and historical snapshots may contain
   these fields. Import the scopes into a new lake to work with the corrected data.
 
+### Datasets
+
+- `aux_ocupacoes` (1.1.0) keeps the 2,458 codes and labels from the SIM's
+  `CBO2002.CNV` and adds 393 codes from the SIH's `DBF/CBO.dbf` by literal code.
+  This gives the `cbo2002` family 2,851 distinct codes. The source's text for
+  `111505` includes the Windows-1252 characters `¶ù`. Run
+  `omnisus lake update-auxiliares` on an existing lake to refresh its auxiliary
+  tables (`evidence/2026-12-24-cbo-ocupacoes/`, #346).
+
+### Dictionaries
+
+- Registered the December 2026 edition of `TAB_SIA.zip` (`sia-tab-66918dc697a1`).
+  `evidence/2026-12-24-tab-sia-republicado/` compares the SIA and SIH archives
+  with their packaged members. The new `Producao_Ambulatorial.DEF` adds a line
+  for `PA_VL_CRD`. The packaged DEF keeps its original provenance (#351).
+
 ## v0.5.51 — 2026-12-24
 
 ### Research

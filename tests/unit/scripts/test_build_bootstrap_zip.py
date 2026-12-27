@@ -18,6 +18,7 @@ import scripts.build_bootstrap_zip as build
 from dbfread2 import DBF
 from scripts.build_bootstrap_zip import (
     BOLETIM_28,
+    CBO_MEMBER,
     CID10_FROM_DOCUMENTS,
     CNV_MEMBERS,
     ENCODING,
@@ -246,7 +247,13 @@ def _assemble(tmp_path: Path, territorial: list[dict] | None = None) -> zipfile.
     records = list(TB_MUNICIP.values()) if territorial is None else territorial
     out = tmp_path / "auxiliares-bootstrap.zip"
     assemble(
-        _read_tabelas(),
+        {
+            **_read_tabelas(),
+            "CBO.dbf": (
+                [dict(r) for r in DBF(AUXILIARES / "CBO_excerpt.dbf", encoding="cp1252")],
+                _member(CNV_MEMBERS, CBO_MEMBER)[1],
+            ),
+        },
         (records, _registered(TERRITORIAL)),
         (layout, lines, sigtap_tb_cid()[2]),
         out,
@@ -365,6 +372,24 @@ def test_the_built_aux_municipios_appends_the_six(built: zipfile.ZipFile) -> Non
     assert sorted(codes[20:]) == sorted(NEW_MUNICIPALITIES)
 
 
+def test_occupation_build_preserves_the_sim_label_and_adds_dbf_codes(
+    built: zipfile.ZipFile,
+) -> None:
+    # AGENTS.md rule 2: CBO_excerpt.dbf and the archived SIM CBO2002.CNV (#346).
+    codes = dict(
+        _table(built, "aux_ocupacoes")
+        .filter(pl.col("esquema") == "cbo2002")
+        .select("codigo", "descricao")
+        .iter_rows()
+    )
+    assert len(codes) == 2458 + 3
+    assert codes["010105"] == codes["10105"] == "Oficial General da Aeronáutica"
+    assert codes["00000"] == "Nao informada"
+    assert codes["111505"] == "Especialista de politicas publicas e gestao governamental ¶ù EPPGG"
+    assert codes["131225"] == codes["1312C1"] == "Sanitarista"
+    assert "1312c1" not in codes
+
+
 def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -> None:
     tabelas = {name: source for name, (_, source) in _read_tabelas().items()}
     cbo = _member(CNV_MEMBERS, "sim/CBO2002.CNV")[1]
@@ -381,7 +406,16 @@ def test_the_manifest_names_the_sources_of_every_table(built: zipfile.ZipFile) -
             _registered(PROTOCOLOS),
             _registered(BOLETIM_28),
         ],
-        "aux_ocupacoes": [tabelas["TABOCUP.DBF"], cbo],
+        "aux_ocupacoes": [
+            tabelas["TABOCUP.DBF"],
+            cbo,
+            {
+                "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Auxiliar/TAB_SIH.zip",
+                "sha256": "8a58bc287031f1f29261f79d0d0309974e4fdd497e530353f03849a559a01e7f",
+                "member": "DBF/CBO.dbf",
+                "member_sha256": "a37c09a72a15bac2612ed6708e25f6fae4edb065134af75dd60f1ca434886739",
+            },
+        ],
         "aux_paises": [tabelas["TABPAIS.DBF"]],
     }
     assert {table: entry["rows"] for table, entry in manifest.items()} == {
