@@ -1,0 +1,17 @@
+[
+  {
+    "dataset": "sim_obitos_externos",
+    "path": "data/fontes/sim/DOEXT23.dbc",
+    "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOEXT23.dbc",
+    "sha256": "a201fd5911c38e482760452644e4b9b13ebf0e090fd2acbe2e6dd9d1c4525b92",
+    "bytes": 13990015,
+    "scope": {
+      "uf": null,
+      "ano": 2023,
+      "mes": null
+    },
+    "release": "final",
+    "server_time": "2024-12-19T15:36",
+    "retrieved_at": "2026-12-21"
+  }
+]

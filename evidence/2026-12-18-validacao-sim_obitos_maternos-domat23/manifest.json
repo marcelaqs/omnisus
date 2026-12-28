@@ -1,0 +1,17 @@
+[
+  {
+    "dataset": "sim_obitos_maternos",
+    "path": "data/fontes/sim/DOMAT23.dbc",
+    "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOMAT23.dbc",
+    "sha256": "8d27be60f635b81d465248b814eb8549d9eb22cd0f66a970632e88e973c27e7d",
+    "bytes": 157428,
+    "scope": {
+      "uf": null,
+      "ano": 2023,
+      "mes": null
+    },
+    "release": "final",
+    "server_time": "2024-12-26T12:53",
+    "retrieved_at": "2026-12-18"
+  }
+]

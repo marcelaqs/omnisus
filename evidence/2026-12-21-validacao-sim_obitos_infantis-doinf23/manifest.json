@@ -1,0 +1,17 @@
+[
+  {
+    "dataset": "sim_obitos_infantis",
+    "path": "data/fontes/sim/DOINF23.dbc",
+    "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DOFET/DOINF23.dbc",
+    "sha256": "8634319e3555cfd4d88f6c544160b4947ed7c69d54705fd15400d9d5a8c3b0c9",
+    "bytes": 3524627,
+    "scope": {
+      "uf": null,
+      "ano": 2023,
+      "mes": null
+    },
+    "release": "final",
+    "server_time": "2024-12-19T11:55",
+    "retrieved_at": "2026-12-21"
+  }
+]
