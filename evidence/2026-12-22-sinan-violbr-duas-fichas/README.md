@@ -118,3 +118,30 @@ form: the slower change by `dt_notific` (2.3% in January 2014) is forms notified
 2014 and typed after the system changed. Since `dt_digita` is not updated when a record is
 changed, the records typed before October 2014 that hold fields of both forms may be
 records typed in the old version and changed in the new; this was not checked.
+
+## Espírito Santo from 2020 (2026-12-28)
+
+`uf.py` read `VIOLBR18` to `VIOLBR25` and wrote `uf.csv`: per file and UF of notification,
+the records that fill `dt_invest`, `dt_digita`, `sem_not`, `enc_saude`, `enc_tutela`,
+`sex_pudor` and `orient_sex`.
+
+- The 13,768 records of `VIOLBR22` with `enc_saude` filled are the 13,767 notified in
+  Espírito Santo (UF 32), every record of the state that year, and one of another UF. The
+  same 13,767 fill `enc_tutela` and `dt_invest`.
+- `dt_invest` is filled only in Espírito Santo: in none of its records to `VIOLBR21`, and
+  in 13,767 of 13,767, 17,028 of 17,028, 20,913 of 20,914 and 25,869 of 25,902 from
+  `VIOLBR22` to `VIOLBR25`. No other UF fills it in any file.
+- The state's records change in 2020: `dt_digita` is filled in 9,195 of 9,195 in 2018 and
+  10,233 of 10,293 in 2019, in 519 of 7,700 in 2020 and in none of 9,348 in 2021; from
+  2022 it is filled again in all.
+- `sem_not` is empty in every UF in `VIOLBR20`, and in `VIOLBR21` it is filled only in the
+  9,348 records of Espírito Santo.
+- `sex_pudor`, a field of the old form, is filled in every record of Espírito Santo from
+  2022. In the other UFs it comes back in part of the records of 2022 to 2024 (in
+  `VIOLBR23`, 9.6% in Minas Gerais, 6.8% in Ceará, 4.5% in São Paulo); this was not
+  explained.
+
+Espírito Santo notifies in a system of its own, e-SUS VS, official in the state since
+Portaria SESA nº 001-R of 2 January 2020 (state health department pages, read on
+2026-12-28, not hashed). That the state's records reach the VIOLBR files by conversion
+from e-SUS VS is the reading that fits the measure; no document read here states how.
