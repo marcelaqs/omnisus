@@ -96,7 +96,30 @@ The dictionary of the new form does not always name the column as the file does:
 `DELEG_MUL` for `deleg_mulh`, `CICL_VID_AU` for `cicl_vid`, `NUM_ENVOL` for `num_envolv`,
 `REL_IRMÃO` for `rel_irmao`, `NDUPLIC_N` for `nduplic`, and gives no DBF name for "Ministério Público" (`mpu`).
 
-Not done: comparing the categories of the 94 shared columns between the two forms.
+## The categories of the 94 shared columns (2026-12-28)
+
+The last column of `campos.csv` compares, for each shared column, the list of categories
+the form of 10/07/2008 prints with the one the form of 15.06.2015 and its dictionary give.
+The values in `VIOLBR12` and `VIOLBR18` were counted to check the reading.
+
+- 23 columns have no list of categories in the forms (dates, places, occupation, the
+  free-text `*_espec`, `circ_lesao`).
+- 67 have the same categories, with the same codes, in both forms: `cs_sexo`, `cs_gestant`,
+  `cs_raca`, `cs_escol_n`, `sit_conjug`, five of the deficiency columns, `local_ocor`,
+  `out_vezes`, `les_autop`, the ten `viol_*`, eight of the nine `ag_*`, the five `sex_*`
+  both forms keep, the eight `proc_*`, `num_envolv`, the eighteen `rel_*` of the bond with
+  the author, `autor_sexo`, `autor_alco`, `rel_trab` and `rel_cat`.
+- 3 keep the codes and change the label: `def_mental` ("Mental", then "Deficiência
+  intelectual"), `def_out` ("Outras deficiências/Síndromes", then "Outras") and `ag_enven`
+  ("Envenenamento", then "Envenenamento, Intoxicação").
+- `def_trans` has 1, 2 and 9 in both forms; `VIOLBR12` also has the value 8, which neither
+  form lists, and `VIOLBR18` does not.
+- The values agree with the reading: every other coded column has the same set of values
+  in `VIOLBR12` and `VIOLBR18`, but for `rel_pai` (a `.` in 2018) and `rel_outros` (a `0`
+  in 2018), which no form lists.
+
+So what changes between the two forms is which columns exist, not what the codes of the
+shared columns mean.
 
 ## The change by the month the form was typed (2026-12-23)
 
