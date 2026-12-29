@@ -17,6 +17,12 @@ dicionário SINAN tem, ou de `agravo.<dataset>` que aquele dicionário não tem,
 o gerador parar. `nota` de uma entrada vai para a nota da claim, não para o campo.
 A claim de um campo de `agravo.<dataset>` leva a data de `revisado_em_agravo.<dataset>`,
 se houver; as demais, a de `revisado_em`.
+
+Um campo com `description` e `fonte_descricao` recebe também uma claim
+`/field/description`, com a página citada como evidência e a data e o revisor de
+`descricoes`: é a descrição do documento, revista por pessoa. Uma `description` sem
+`fonte_descricao` vai para o campo sem claim. Uma entrada de `agravo.<dataset>` sem
+`description` mantém a descrição e a fonte da entrada de `comum` com o mesmo nome.
 Rodar de novo não muda nada; `--check` falha se algum dicionário mudaria.
 """
 
@@ -42,22 +48,62 @@ ROOT = Path(__file__).resolve().parents[2]
 BLOCO = Path(__file__).resolve().parent / "sinan_bloco_comum.yaml"
 METHOD = "page-read"
 REVIEWER = "scripts/metadados/sinan_bloco_comum.yaml"
+DESCRIPTION_METHOD = (
+    "Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada"
+)
+BLOCK_ONLY = ("fontes", "nota", "fonte_descricao")
+
+
+def description_claim(
+    entry: dict[str, Any], where: str, registry: set[str], revisao: dict[str, str]
+) -> dict[str, Any] | None:
+    """The `/field/description` claim of an entry that cites the page of its description."""
+    fonte = entry.get("fonte_descricao")
+    if fonte is None:
+        return None
+    if "description" not in entry:
+        raise ValueError(f"{where}: fonte_descricao without description")
+    if fonte["source_id"] not in registry:
+        raise ValueError(f"{where}: unknown source {fonte['source_id']!r}")
+    return {
+        "target": "/field/description",
+        "value_sha256": hashlib.sha256(canonical_json(entry["description"])).hexdigest(),
+        "status": "verified_in_source",
+        "checked_at": revisao["revisado_em"],
+        "method": DESCRIPTION_METHOD,
+        "reviewer": revisao["revisor"],
+        "evidence": [{k: fonte[k] for k in ("source_id", "pages", "locator")}],
+        "note": (
+            f"Revisão humana de {revisao['revisor']} em {revisao['revisado_em']}, na página "
+            "citada. Transcrição do documento, com a ortografia corrigida."
+        ),
+    }
 
 
 def definition_for(
-    entry: dict[str, Any], where: str, checked_at: str, membros: dict[str, Any]
+    entry: dict[str, Any],
+    where: str,
+    checked_at: str,
+    membros: dict[str, Any],
+    revisao: dict[str, str],
 ) -> dict[str, Any]:
-    """The dictionary field an entry of the block describes, with its codes claim.
+    """The dictionary field an entry of the block describes, with its claims.
 
-    `membros` is the member table of `vinculos.json`, used to read a cited CNV.
+    `membros` is the member table of `vinculos.json`, used to read a cited CNV; `revisao`
+    is the block's `descricoes`, the date and the reviewer of the description claims.
     """
-    field = {k: v for k, v in entry.items() if k not in ("fontes", "nota")}
+    field = {k: v for k, v in entry.items() if k not in BLOCK_ONLY}
+    registry = {s["id"] for s in sources_registry()["sources"]}
+    described = description_claim(entry, where, registry, revisao)
     decode = field.get("x-decode")
     if not decode:
         if entry.get("fontes"):
             raise ValueError(f"{where}: fontes without x-decode")
-        return field
-    registry = {s["id"] for s in sources_registry()["sources"]}
+        if described is None:
+            return field
+        meta = dict(field.get("x-metadata", {}))
+        meta["claims"] = [described]
+        return {**field, "x-metadata": meta}
     cited: set[str] = set()
     evidence = []
     for fonte in entry["fontes"]:
@@ -96,6 +142,8 @@ def definition_for(
             ),
         }
     ]
+    if described is not None:
+        meta["claims"].append(described)
     return {**field, "x-metadata": meta}
 
 
@@ -121,7 +169,15 @@ def generate() -> dict[Path, str]:
             raise ValueError(f"{dataset}: agravo names no field {missing}")
         entries = {e["name"]: e for e in bloco["comum"]}
         do_agravo = {e["name"]: e for e in bloco["agravo"].get(dataset, [])}
-        entries.update(do_agravo)
+        for name, entry in do_agravo.items():
+            comum = entries.get(name, {})
+            if "description" not in entry and "description" in comum:
+                entry = {
+                    **entry,
+                    "description": comum["description"],
+                    "fonte_descricao": comum["fonte_descricao"],
+                }
+            entries[name] = entry
         lido_em = bloco.get("revisado_em_agravo", {}).get(dataset, bloco["revisado_em"])
         for name, field in fields.items():
             claims = field.get("x-metadata", {}).get("claims", [])
@@ -140,7 +196,9 @@ def generate() -> dict[Path, str]:
                     "review it by hand before the block may replace it"
                 )
             checked_at = lido_em if name in do_agravo else bloco["revisado_em"]
-            new = definition_for(entry, where, checked_at, vinculos["membros"])
+            new = definition_for(
+                entry, where, checked_at, vinculos["membros"], bloco["descricoes"]
+            )
             if new != fields[name]:
                 text = replace_field(text, name, new)
         out[path] = text

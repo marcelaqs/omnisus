@@ -231,6 +231,11 @@ com `membro` não estiver naquele CNV. Um campo do bloco nunca é também um cam
 `campos` em `sources/cnv/vinculos.json`: cada campo SINAN tem exatamente uma fonte de
 decodificação, a página ou o CNV, nunca as duas.
 
+A descrição de um campo comum também é escrita uma vez no bloco: uma entrada com
+`description` e `fonte_descricao` (registro, páginas e localizador) gera uma claim
+`/field/description` com a página citada, a data e o revisor de `descricoes`. Uma entrada
+de `agravo.<dataset>` sem `description` mantém a do bloco comum.
+
 Numa entrada de `agravo.<dataset>`, o campo substitui, só naquele dicionário, a entrada
 de `comum` de mesmo nome (é o caso de `sinan_tuberculose.doenca_tra`). Os dois geradores
 têm campos disjuntos e podem rodar em qualquer ordem, mas mover um campo de um para o

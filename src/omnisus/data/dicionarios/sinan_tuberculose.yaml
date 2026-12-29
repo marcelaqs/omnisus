@@ -2,7 +2,7 @@ name: sinan_tuberculose
 title: SINAN — Tuberculose, notificações nacionais
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.2.0
+x-version: 1.3.0
 x-source-format: dbc
 x-evidence:
   physical_schema: TUBEBR20.dbc, 94 fields (layout of 2019-2025); observed 2026-09-22.
@@ -15,6 +15,7 @@ schema:
   fields:
   - name: tp_not
     type: string
+    description: Tipo da notificação. Campo obrigatório.
     x-decode:
       '1': Negativa
       '2': Individual
@@ -34,24 +35,144 @@ schema:
           - 1
           locator: '1. Tipo de Notificação (TP_NOT): 1 – Negativa, 2 – Individual, 3 – Surto, 4 – Agregado'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: b705df4cd5542d55071ba082947826e40db2462f462dc3b0ab1f6eeee7c218d3
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 1
+          locator: 1. Tipo de Notificação (TP_NOT), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: id_agravo
     type: string
+    description: Nome e código do agravo notificado, segundo a CID-10. Campo chave; ao exportar, o ponto
+      do código é retirado.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: eb172b508e5e628f8fc563c15ed017dc544815e6d3ad39d49178f6fe52518c28
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 1
+          locator: 2. Agravo (ID_AGRAVO), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_notific
     type: date
+    description: Data de preenchimento da ficha de notificação. Campo chave.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 064745c8b9e3f516a588cf9617fc747e51f107170f2054e94167ba4dfa55d3e1
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 2
+          locator: 3. Data da Notificação (DT_NOTIFIC), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: nu_ano
     type: string
+    description: Ano da notificação. Campo interno, preenchido pelo sistema a partir da data de notificação.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 796899e7431382d7ac50ce160ea662eac25d661b263d15fea3a613f0bbbd7f4f
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 2
+          locator: Campo interno NU_ANO, colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: sg_uf_not
     type: string
+    description: Unidade da Federação onde está localizada a unidade de saúde (ou outra fonte notificadora)
+      que realizou a notificação, na tabela de códigos e siglas padronizados pelo IBGE. Campo obrigatório.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: d8cbabbe45d0fcb63bb549c8ba13dd2ecc1269f01099fc762e3c24254dfefc54
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 2
+          locator: 4. UF de Notificação (SG_UF_NOT), colunas Categoria, Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: id_municip
     type: string
+    description: Código do município onde está localizada a unidade de saúde (ou outra fonte notificadora)
+      que realizou a notificação, na tabela de municípios do cadastro do IBGE. Campo chave.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: c65dd8c5ce95e9b99601b8e08de3490625cc82cf0870c85a0d74fd6f21b2311b
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 2
+          - 3
+          locator: 5. Município de Notificação (ID_MUNICIP), colunas Categoria, Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: id_regiona
     type: string
+    description: 'Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte
+      notificadora. Campo interno: o sistema relaciona o município de notificação com a regional da tabela
+      de municípios.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: fa3564927f9515b992ea397d5f0f4432a734e942fb71ee0a1ec06958deb92e37
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 3
+          locator: Campo interno ID_REGIONA, colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_diag
     type: date
   - name: ano_nasc
     type: string
   - name: nu_idade_n
     type: integer
+    description: 'Idade do paciente, composta pela unidade de medida de tempo no primeiro dígito (1 hora,
+      2 dia, 3 mês, 4 ano) e pelo número da idade: 3009 são nove meses e 4018, dezoito anos. Calculada entre
+      a data de nascimento e a data dos primeiros sintomas ou do diagnóstico; sem data de nascimento, é
+      a idade informada pelo paciente, referida à data dos primeiros sintomas, ou, na falta desse dado,
+      a idade aparente.'
     label: Idade
     x-metadata:
       physical_name: NU_IDADE_N
@@ -74,8 +195,8 @@ schema:
         conditions:
         - Only the exact source identities in dataset.analytics.validated_sources.
         reason: Documented rule compared with the complete-file audits of 2026-09-21 (evidence/2026-09-21-w3-idade-sinan/)
-          and 2026-09-22 (evidence/2026-09-22-w6-idade-tb/); no applicability to other source hashes
-          is inferred.
+          and 2026-09-22 (evidence/2026-09-22-w6-idade-tb/); no applicability to other source hashes is
+          inferred.
         evidence:
         - source_id: sinan-b3e0561c7a2d
           pages:
@@ -83,8 +204,24 @@ schema:
           - 4
           locator: '10. Idade (NU_IDADE_N): 1º dígito 1 Hora, 2 Dia, 3 Mês, 4 Ano; ex. 3009 = nove meses,
             4018 = dezoito anos'
+      claims:
+      - target: /field/description
+        value_sha256: f3ea81167e9feac5df7f4c25ba565ae410ec3183c907b4a62ff6170963e69872
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 3
+          - 4
+          locator: 10. Idade (NU_IDADE_N), colunas Categoria, Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: cs_sexo
     type: string
+    description: Sexo do paciente. Campo obrigatório.
     x-decode:
       M: Masculino
       F: Feminino
@@ -105,8 +242,23 @@ schema:
           - 4
           locator: '11. Sexo (CS_SEXO): M- Masculino, F- Feminino, I- Ignorado'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: 6041b623c30c213e839c87ba69c8350152164cdfd02b452d09371fe45933f470
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 4
+          locator: 11. Sexo (CS_SEXO), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: cs_gestant
     type: string
+    description: Idade gestacional da paciente. Campo obrigatório se o sexo for feminino; se o sexo for
+      masculino ou a idade for menor ou igual a 10 anos, o sistema preenche com 6 (não se aplica).
     x-decode:
       '1': 1º Trimestre
       '2': 2º Trimestre
@@ -132,8 +284,22 @@ schema:
           - 4
           locator: '12. Gestante (CS_GESTANT): 1 a 6 e 9. Ignorado'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: 481b2045d7527ae592d8db044ff40593ab794a99ce9c894cb56f20c42ac4a6ce
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 4
+          locator: 12. Gestante (CS_GESTANT), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: cs_raca
     type: string
+    description: Cor ou raça declarada pela pessoa. Campo essencial.
     x-decode:
       '1': branca
       '2': preta
@@ -157,8 +323,24 @@ schema:
           - 5
           locator: '13. Raça/Cor (CS_RACA): 1- branca, 2- preta, 3- amarela, 4- parda, 5- indígena, 9 Ignorado'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: e94849be9b7a82a1c6432087eadef917cfe164d9ec5dad4785f0cbc2b45b2e99
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 5
+          locator: 13. Raça/Cor (CS_RACA), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: cs_escol_n
     type: string
+    description: Série e grau que a pessoa está frequentando ou frequentou, considerando a última série
+      concluída com aprovação, ou grau de instrução do paciente por ocasião da notificação. Campo essencial;
+      o sistema preenche com 10 (não se aplica) quando a idade é menor que 7 anos.
     x-decode:
       '0': Analfabeto
       '00': Analfabeto
@@ -203,16 +385,101 @@ schema:
           pages: []
           locator: 'TAB_SINANNET/Escolarnet.cnv: 0 e 00 Analfabeto; 01 a 09 na mesma linha de 1 a 9'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: d2b37614d61e84242fbf294b2d61cd39e6528bbd2a1696a8fec24d6e257258ac
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 5
+          locator: 14. Escolaridade (CS_ESCOL_N), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: sg_uf
     type: string
+    description: Unidade da Federação de residência do paciente por ocasião da notificação, na tabela de
+      códigos e siglas padronizados pelo IBGE. Campo obrigatório se o paciente reside no Brasil.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 1c066ff4851ab4ed8c648c6a0b538d2e852509c0ee51d254123ced0258d38a73
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 6
+          locator: 17. UF (SG_UF), colunas Categoria, Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: id_mn_resi
     type: string
+    description: Código do município de residência do caso notificado, na tabela de códigos e nomes padronizados
+      pelo IBGE. Campo obrigatório quando a UF é digitada.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: b0440c0666d8ff8ec80f695d62a820376eb1a384d737446ef224042e0e9d4ea6
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 6
+          locator: 18. Município de residência (ID_MN_RESI), colunas Categoria, Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: id_rg_resi
     type: string
+    description: Regional de saúde onde está localizado o município de residência do paciente por ocasião
+      da notificação. Campo interno, que o sistema relaciona com a regional da tabela de municípios.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f59794f8bb0f2a691d50508be6876e9f64233c9e9f1f968b4d7815637752212c
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 6
+          locator: Campo interno ID_RG_RESI, colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: id_pais
     type: string
+    description: País onde residia o paciente por ocasião da notificação. Campo obrigatório; se a UF for
+      digitada, o sistema preenche com Brasil.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ffdc04007ddec36d41a676c6c88e782254d58c3ec47518346475582f4e8de1ab
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 8
+          locator: 30. País (se residente fora do Brasil) (ID_PAIS), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: nduplic_n
     type: string
+    description: Identifica duplicidade. As categorias 1 e 2 são atribuídas pelo usuário do sistema na rotina
+      de duplicidade, para identificar duplicidades que não devem ser listadas no relatório de duplicidade
+      ou não devem ser computadas na incidência do agravo; o registro marcado para não listar que retorna
+      à rotina de duplicidade recebe a categoria 0.
     x-decode:
       ? ''
       : Não identificado
@@ -234,8 +501,24 @@ schema:
           locator: 'Não Listar/Não Contar (NDUPLIC_N): 0 ou branco – Não identificado, 1 – Não é duplicidade
             (não listar), 2 – Duplicidade (não contar)'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: 19cd040cf13a4b9e683653bd30c86c153ef533c6eaf0642b32bf711d2df7ba46
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 8
+          - 9
+          locator: Não Listar/Não Contar (NDUPLIC_N), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: in_vincula
     type: string
+    description: Indica se a notificação foi vinculada. A categoria 1 é atribuída pelo sistema após a vinculação
+      de notificações de hanseníase ou tuberculose.
     x-decode:
       ? ''
       : Não Vinculado
@@ -255,22 +538,159 @@ schema:
           - 9
           locator: 'Vinculação (IN_VINCULA): 0 ou branco – Não Vinculado, 1 – Vinculado'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: 892c8373cbed6c5322185ec916cb2cbe469ba84a8fe2c525b5467ca9d9eb9c33
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 9
+          locator: Vinculação (IN_VINCULA), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_digita
     type: date
+    description: Data de digitação da primeira inclusão da notificação no sistema. Campo interno, preenchido
+      automaticamente na digitação da ficha; não é atualizado se houver alterações de dados na notificação.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4b9740cbcb1429ddf5e13c95b91e45b289a88f7c1a72fcb4680ff78b6d4909f0
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 14
+          locator: Data de digitação (DT_DIGITA), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_transus
     type: date
+    description: Data de transferência do registro da unidade de saúde para o nível superior do sistema.
+      Campo interno, preenchido quando a unidade de saúde realiza a transferência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 835ce5b2629f2c6494c1fd94e4a30971d9352655ac048bad07492918a75b3c36
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 14
+          locator: Data de transferência da unidade de saúde (DT_TRANSUS), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_transdm
     type: date
+    description: Data de transferência do registro do distrito municipal para o nível superior do sistema.
+      Campo interno, preenchido quando o distrito municipal realiza a transferência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 7eb9f3f6884cee3f3170d4c3488ea0a6530266c994c8030695d01e44560e3f3e
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 14
+          locator: Data de transferência do distrito municipal (DT_TRANSDM), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_transsm
     type: date
+    description: Data de transferência do registro da secretaria municipal de saúde para o nível superior
+      do sistema. Campo interno, preenchido quando a secretaria municipal de saúde realiza a transferência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 9379e743916d3586f545699ea4380ab783ac73ee22d16b2b7ed9d205362aeb4d
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 14
+          locator: Data de transferência da secretaria municipal de saúde (DT_TRANSSM), colunas Descrição
+            e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_transrm
     type: date
+    description: Data de transferência do registro da regional municipal para o nível superior do sistema.
+      Campo interno, preenchido quando a regional municipal realiza a transferência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 10dea177837d3abea6272021bc9fe9cf3074a34a10c99a120b5a723ae0e1ff28
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 14
+          locator: Data de transferência da regional municipal (DT_TRANSRM), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_transrs
     type: date
+    description: Data de transferência do registro da regional de saúde para o nível superior do sistema.
+      Campo interno, preenchido quando a regional de saúde realiza a transferência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 67878c58e39742a839716b9e1c81d0e16f18adf3a5d8b60ea10e3471a92f9730
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 14
+          locator: Data de transferência da regional de saúde (DT_TRANSRS), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: dt_transse
     type: date
+    description: Data de transferência do registro da secretaria estadual de saúde para o nível superior
+      do sistema. Campo interno, preenchido quando a secretaria estadual de saúde realiza a transferência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f34dfb48ba809a4a7ca4877bce9cb1a447a366032665e480a7f3d42ba736e08d
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 14
+          locator: Data de transferência da secretaria estadual de saúde (DT_TRANSSE), colunas Descrição
+            e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: cs_flxret
     type: string
+    description: Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município
+      de residência. A categoria 1 é atribuída manualmente ou automaticamente pelo sistema; a categoria
+      2, exclusivamente pelo sistema.
     x-decode:
       '0': Não
       '1': habilitado para envio
@@ -289,10 +709,43 @@ schema:
           - 15
           locator: 'Fluxo de retorno (CS_FLXRET): 0 - Não, 1 - habilitado para envio., 2 - enviado'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: 56f609ecf5b113c0cd7f521008b0bf9f27d65642355f55b360f30211554c347e
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 15
+          locator: Fluxo de retorno (CS_FLXRET), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: flxrecebi
     type: string
+    description: Identifica se o registro foi recebido pelo fluxo de retorno. Campo interno, atribuído pelo
+      sistema na rotina de recebimento do fluxo de retorno, usada para resgatar casos notificados fora do
+      município de residência.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 7a7ab6a4111a3c25e03aa6ffc37074de6e03269707f9b93cd621c7caff1a6dfe
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 15
+          locator: Recebida por fluxo de retorno (FLXRECEBI), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: migrado_w
     type: string
+    description: Identifica se o registro é oriundo da rotina de migração da base do Sinan Windows. Campo
+      interno.
     x-decode:
       '1': migrado do Sinan Windows
     x-metadata:
@@ -309,6 +762,19 @@ schema:
           - 15
           locator: 'Identifica migração (MIGRADO_W): 1- migrado do Sinan Windows'
         note: Cada código citado por uma página ou um CNV oficial.
+      - target: /field/description
+        value_sha256: 0518eb83f4be29eed43347a58c74469a76178de3bcfa59e8fc363ed51436ba54
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 15
+          locator: Identifica migração (MIGRADO_W), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: id_ocupa_n
     type: string
   - name: tratamento
@@ -853,6 +1319,23 @@ schema:
         note: Cada código citado por uma página ou um CNV oficial.
   - name: dt_encerra
     type: date
+    description: Data do encerramento. Campo obrigatório se a classificação final estiver preenchida; maior
+      ou igual à data da investigação.
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4deb6bf00203695d63d837c4d5b6cd91f1233e4f5d465f502c991d98b58004ad
+        status: verified_in_source
+        checked_at: '2026-12-29'
+        method: Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinan-b3e0561c7a2d
+          pages:
+          - 13
+          locator: 43. Data de encerramento (DT_ENCERRA), colunas Descrição e Características
+        note: Revisão humana de marcelaqs em 2026-12-29, na página citada. Transcrição do documento, com
+          a ortografia corrigida.
   - name: tpuninot
     type: string
   - name: pop_liber

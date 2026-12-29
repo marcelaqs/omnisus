@@ -40,6 +40,10 @@ def _bloco() -> dict:
     )
 
 
+def _revisao() -> dict:
+    return _bloco()["descricoes"]
+
+
 def _membros(gerar: ModuleType) -> dict:
     return json.loads((gerar.CNV / "vinculos.json").read_text("utf-8"))["membros"]
 
@@ -128,7 +132,7 @@ def test_a_code_no_source_cites_is_refused(monkeypatch):
     entry = _entry(_bloco()["comum"], "cs_raca")
     entry["x-decode"]["0"] = "Ign/Branco"
     with pytest.raises(ValueError, match=r"x\.cs_raca: codes without a source \['0'\]"):
-        gerar.definition_for(entry, "x.cs_raca", "2026-09-22", _membros(gerar))
+        gerar.definition_for(entry, "x.cs_raca", "2026-09-22", _membros(gerar), _revisao())
 
 
 def test_a_code_the_cited_cnv_does_not_list_is_refused(monkeypatch):
@@ -137,7 +141,7 @@ def test_a_code_the_cited_cnv_does_not_list_is_refused(monkeypatch):
     entry["x-decode"]["A"] = "Analfabeto"
     entry["fontes"][1]["codigos"].append("A")
     with pytest.raises(ValueError, match=r"sinan/Escolarnet\.cnv does not list \['A'\]"):
-        gerar.definition_for(entry, "x.cs_escol_n", "2026-09-22", _membros(gerar))
+        gerar.definition_for(entry, "x.cs_escol_n", "2026-09-22", _membros(gerar), _revisao())
 
 
 def test_a_block_field_also_bound_in_vinculos_is_refused(monkeypatch, tmp_path):
@@ -230,3 +234,69 @@ def test_a_cnv_field_moved_into_the_block_is_refused(monkeypatch, tmp_path):
     monkeypatch.setattr(gerar, "BLOCO", path)
     with pytest.raises(ValueError, match=r"sinan_hanseniase\.tpalta_n: cnv-parse claim"):
         gerar.generate()
+
+
+SINAN = (
+    "sinan_chagas",
+    "sinan_dengue",
+    "sinan_dengue_2000_2012",
+    "sinan_dengue_2013",
+    "sinan_hanseniase",
+    "sinan_tuberculose",
+)
+
+
+@pytest.mark.parametrize("dataset", SINAN)
+def test_common_fields_carry_the_description_of_the_notification_dictionary(dataset):
+    """`dt_digita` is "Data de Digitação da primeira inclusão da notificação no sistema",
+    not updated when the notification changes (DIC_DADOS_Notificacao_Individual_v5.pdf,
+    p. 14): written once in the block, it reaches every SINAN dictionary with its claim."""
+    fields = {f["field"]["name"]: f for f in describe_dataset(dataset)["fields"]}
+    column = fields["dt_digita"]
+    assert column["field"]["description"] == (
+        "Data de digitação da primeira inclusão da notificação no sistema. Campo interno, "
+        "preenchido automaticamente na digitação da ficha; não é atualizado se houver "
+        "alterações de dados na notificação."
+    )
+    (claim,) = [c for c in column["claims"] if c["target"] == "/field/description"]
+    assert claim["status"] == "verified_in_source"
+    assert claim["reviewer"] == "marcelaqs"
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        ("sinan-b3e0561c7a2d", [14])
+    ]
+
+
+def test_every_common_field_the_dictionary_describes_has_a_description():
+    """42 of the 43 common fields are in the notification dictionary; `ano_nasc` is not
+    (the dictionary has the date of birth, which the public files do not carry)."""
+    described = {e["name"] for e in _bloco()["comum"] if "description" in e}
+    assert {e["name"] for e in _bloco()["comum"]} - described == {"ano_nasc"}
+    assert all("fonte_descricao" in e for e in _bloco()["comum"] if "description" in e)
+
+
+def test_an_agravo_entry_without_a_description_keeps_the_common_one():
+    """The hanseníase entry of `dt_digita` only adds the measured issues of HANSBR26; the
+    description is still the common one. The tuberculose entry of `doenca_tra` has its own."""
+    hans = {f["field"]["name"]: f for f in describe_dataset("sinan_hanseniase")["fields"]}
+    assert hans["dt_digita"]["issues"]
+    assert hans["dt_transse"]["field"]["description"].startswith("Data de transferência")
+    tb = {f["field"]["name"]: f["field"] for f in describe_dataset("sinan_tuberculose")["fields"]}
+    assert tb["doenca_tra"]["description"].startswith(
+        "Doença relacionada ao trabalho: no TUBEBR20"
+    )
+
+
+def test_a_description_source_without_a_description_is_refused(monkeypatch):
+    gerar = _load(monkeypatch)
+    entry = _entry(_bloco()["comum"], "dt_digita")
+    del entry["description"]
+    with pytest.raises(ValueError, match="fonte_descricao without description"):
+        gerar.definition_for(entry, "sinan_x.dt_digita", "2026-09-22", _membros(gerar), _revisao())
+
+
+def test_a_description_citing_an_unknown_source_is_refused(monkeypatch):
+    gerar = _load(monkeypatch)
+    entry = _entry(_bloco()["comum"], "dt_digita")
+    entry["fonte_descricao"]["source_id"] = "sinan-000000000000"
+    with pytest.raises(ValueError, match="unknown source"):
+        gerar.definition_for(entry, "sinan_x.dt_digita", "2026-09-22", _membros(gerar), _revisao())

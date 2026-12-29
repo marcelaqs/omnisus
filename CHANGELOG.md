@@ -24,6 +24,19 @@
   with their packaged members. The new `Producao_Ambulatorial.DEF` adds a line
   for `PA_VL_CRD`. The packaged DEF keeps its original provenance (#351).
 
+- The six SINAN dictionaries (`sinan_chagas` 1.5.0, `sinan_dengue` 1.2.0,
+  `sinan_dengue_2000_2012` 1.2.0, `sinan_dengue_2013` 1.2.0, `sinan_hanseniase` 1.7.0 and
+  `sinan_tuberculose` 1.3.0) describe the fields of the individual notification: 42 of the
+  43 common fields take the description of `DIC_DADOS_Notificacao_Individual_v5.pdf`
+  (`sinan-b3e0561c7a2d`), each with a `/field/description` claim citing the page, reviewed
+  by a person. Among them `dt_digita` (the first typing of the notification, not updated
+  when it changes), `sem_not` and `nu_ano` (filled by the system from the notification
+  date), the six `dt_trans*` (transfer to the level above, by level) and `nduplic_n`.
+  `ano_nasc` stays without one: the dictionary has the date of birth, which the public
+  files do not carry. `scripts/metadados/sinan_bloco_comum.yaml` holds each description
+  once, with `fonte_descricao`; `gerar_sinan.py` writes the claim, and an `agravo` entry
+  without a description keeps the common one.
+
 ## v0.5.51 — 2026-12-24
 
 ### Research

@@ -16,12 +16,22 @@
 # mudar a data aqui redata as claims de todos os dicionários SINAN, menos as dos mapas de
 # um agravo listado em `revisado_em_agravo`.
 revisado_em: '2026-09-22'
+# Revisão das descrições de `comum`: `revisado_em` é o `checked_at` e `revisor` o `reviewer`
+# de toda claim `/field/description` gerada de uma entrada com `fonte_descricao`.
+descricoes:
+  revisado_em: '2026-12-29'
+  revisor: marcelaqs
 # Data de leitura dos mapas de `agravo.<dataset>`, quando não é a de `revisado_em`.
 revisado_em_agravo:
   sinan_dengue: '2026-11-20'
 comum:
 - name: tp_not
   type: string
+  description: 'Tipo da notificação. Campo obrigatório.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [1]
+    locator: '1. Tipo de Notificação (TP_NOT), colunas Descrição e Características'
   x-decode:
     '1': Negativa
     '2': Individual
@@ -34,28 +44,83 @@ comum:
     codigos: ['1', '2', '3', '4']
 - name: id_agravo
   type: string
+  description: 'Nome e código do agravo notificado, segundo a CID-10. Campo chave; ao exportar, o ponto do código é retirado.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [1]
+    locator: '2. Agravo (ID_AGRAVO), colunas Descrição e Características'
 - name: dt_notific
   type: date
+  description: 'Data de preenchimento da ficha de notificação. Campo chave.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [2]
+    locator: '3. Data da Notificação (DT_NOTIFIC), colunas Descrição e Características'
 - name: sem_not
   type: string
+  description: 'Semana epidemiológica em que o caso foi notificado, no formato AAAASS, segundo o calendário epidemiológico padronizado. Campo interno, preenchido automaticamente a partir da data de notificação.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [2]
+    locator: 'Semana epidemiológica da notificação (SEM_NOT), colunas Categoria, Descrição e Características'
 - name: nu_ano
   type: string
+  description: 'Ano da notificação. Campo interno, preenchido pelo sistema a partir da data de notificação.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [2]
+    locator: 'Campo interno NU_ANO, colunas Descrição e Características'
 - name: sg_uf_not
   type: string
+  description: 'Unidade da Federação onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação, na tabela de códigos e siglas padronizados pelo IBGE. Campo obrigatório.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [2]
+    locator: '4. UF de Notificação (SG_UF_NOT), colunas Categoria, Descrição e Características'
 - name: id_municip
   type: string
+  description: 'Código do município onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação, na tabela de municípios do cadastro do IBGE. Campo chave.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [2, 3]
+    locator: '5. Município de Notificação (ID_MUNICIP), colunas Categoria, Descrição e Características'
 - name: id_regiona
   type: string
+  description: 'Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. Campo interno: o sistema relaciona o município de notificação com a regional da tabela de municípios.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [3]
+    locator: 'Campo interno ID_REGIONA, colunas Descrição e Características'
 - name: id_unidade
   type: string
+  description: 'Código da unidade de saúde (ou outra fonte notificadora) que realizou o atendimento e a notificação do caso, na tabela do Cadastro Nacional de Estabelecimentos de Saúde (CNES). Campo obrigatório.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [3]
+    locator: '6. Unidade de saúde ou outra fonte notificadora (ID_UNIDADE), colunas Categoria, Descrição e Características'
 - name: dt_sin_pri
   type: date
+  description: 'Data dos primeiros sintomas do caso de agravo agudo; data do diagnóstico do caso de agravo crônico e das doenças relacionadas ao trabalho; data do acidente nos acidentes da saúde do trabalhador. Campo obrigatório, menor ou igual à data de notificação.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [3]
+    locator: '7. Data dos primeiros sintomas / Diagnóstico (DT_SIN_PRI), colunas Descrição e Características'
 - name: sem_pri
   type: string
+  description: 'Semana epidemiológica dos primeiros sintomas ou do diagnóstico, no formato AAAASS, segundo o calendário epidemiológico padronizado. Campo interno, preenchido automaticamente a partir da data dos primeiros sintomas ou do diagnóstico.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [3]
+    locator: 'Semana epidemiológica dos primeiros sintomas/diagnóstico (SEM_PRI), colunas Categoria, Descrição e Características'
 - name: ano_nasc
   type: string
 - name: nu_idade_n
   type: integer
+  description: 'Idade do paciente, composta pela unidade de medida de tempo no primeiro dígito (1 hora, 2 dia, 3 mês, 4 ano) e pelo número da idade: 3009 são nove meses e 4018, dezoito anos. Calculada entre a data de nascimento e a data dos primeiros sintomas ou do diagnóstico; sem data de nascimento, é a idade informada pelo paciente, referida à data dos primeiros sintomas, ou, na falta desse dado, a idade aparente.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [3, 4]
+    locator: '10. Idade (NU_IDADE_N), colunas Categoria, Descrição e Características'
   label: Idade
   x-metadata:
     physical_name: NU_IDADE_N
@@ -88,6 +153,11 @@ comum:
           3009 = nove meses, 4018 = dezoito anos'
 - name: cs_sexo
   type: string
+  description: 'Sexo do paciente. Campo obrigatório.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [4]
+    locator: '11. Sexo (CS_SEXO), colunas Descrição e Características'
   x-decode:
     M: Masculino
     F: Feminino
@@ -102,6 +172,11 @@ comum:
     codigos: [M, F, I]
 - name: cs_gestant
   type: string
+  description: 'Idade gestacional da paciente. Campo obrigatório se o sexo for feminino; se o sexo for masculino ou a idade for menor ou igual a 10 anos, o sistema preenche com 6 (não se aplica).'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [4]
+    locator: '12. Gestante (CS_GESTANT), colunas Descrição e Características'
   x-decode:
     '1': 1º Trimestre
     '2': 2º Trimestre
@@ -121,6 +196,11 @@ comum:
     codigos: ['1', '2', '3', '4', '5', '6', '9']
 - name: cs_raca
   type: string
+  description: 'Cor ou raça declarada pela pessoa. Campo essencial.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [5]
+    locator: '13. Raça/Cor (CS_RACA), colunas Descrição e Características'
   x-decode:
     '1': branca
     '2': preta
@@ -138,6 +218,11 @@ comum:
     codigos: ['1', '2', '3', '4', '5', '9']
 - name: cs_escol_n
   type: string
+  description: 'Série e grau que a pessoa está frequentando ou frequentou, considerando a última série concluída com aprovação, ou grau de instrução do paciente por ocasião da notificação. Campo essencial; o sistema preenche com 10 (não se aplica) quando a idade é menor que 7 anos.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [5]
+    locator: '14. Escolaridade (CS_ESCOL_N), colunas Descrição e Características'
   x-decode:
     '0': Analfabeto
     '00': Analfabeto
@@ -178,14 +263,39 @@ comum:
     codigos: ['0', '00', '01', '02', '03', '04', '05', '06', '07', '08', '09']
 - name: sg_uf
   type: string
+  description: 'Unidade da Federação de residência do paciente por ocasião da notificação, na tabela de códigos e siglas padronizados pelo IBGE. Campo obrigatório se o paciente reside no Brasil.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [6]
+    locator: '17. UF (SG_UF), colunas Categoria, Descrição e Características'
 - name: id_mn_resi
   type: string
+  description: 'Código do município de residência do caso notificado, na tabela de códigos e nomes padronizados pelo IBGE. Campo obrigatório quando a UF é digitada.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [6]
+    locator: '18. Município de residência (ID_MN_RESI), colunas Categoria, Descrição e Características'
 - name: id_rg_resi
   type: string
+  description: 'Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. Campo interno, que o sistema relaciona com a regional da tabela de municípios.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [6]
+    locator: 'Campo interno ID_RG_RESI, colunas Descrição e Características'
 - name: id_pais
   type: string
+  description: 'País onde residia o paciente por ocasião da notificação. Campo obrigatório; se a UF for digitada, o sistema preenche com Brasil.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [8]
+    locator: '30. País (se residente fora do Brasil) (ID_PAIS), colunas Descrição e Características'
 - name: nduplic_n
   type: string
+  description: 'Identifica duplicidade. As categorias 1 e 2 são atribuídas pelo usuário do sistema na rotina de duplicidade, para identificar duplicidades que não devem ser listadas no relatório de duplicidade ou não devem ser computadas na incidência do agravo; o registro marcado para não listar que retorna à rotina de duplicidade recebe a categoria 0.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [8, 9]
+    locator: 'Não Listar/Não Contar (NDUPLIC_N), colunas Descrição e Características'
   x-decode:
     '': Não identificado
     '0': Não identificado
@@ -199,6 +309,11 @@ comum:
     codigos: ['', '0', '1', '2']
 - name: in_vincula
   type: string
+  description: 'Indica se a notificação foi vinculada. A categoria 1 é atribuída pelo sistema após a vinculação de notificações de hanseníase ou tuberculose.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [9]
+    locator: 'Vinculação (IN_VINCULA), colunas Descrição e Características'
   x-decode:
     '': Não Vinculado
     '0': Não Vinculado
@@ -210,8 +325,18 @@ comum:
     codigos: ['', '0', '1']
 - name: dt_invest
   type: date
+  description: 'Data de início da investigação do caso. Campo obrigatório, maior ou igual à data da notificação.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [9]
+    locator: '31. Data da investigação (DT_INVEST), colunas Descrição e Características'
 - name: tpautocto
   type: string
+  description: 'Indica se o caso é autóctone do município de residência. Campo obrigatório se a classificação final for 1 (confirmado); quando a classificação final é 2 (descartado), o dado é apagado.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [9, 10]
+    locator: '34. O caso é autóctone de residência? (TPAUTOCTO), colunas Descrição e Características'
   x-decode:
     '1': Sim
     '2': Não
@@ -223,12 +348,32 @@ comum:
     codigos: ['1', '2', '3']
 - name: coufinf
   type: string
+  description: 'Unidade da Federação onde o paciente foi provavelmente infectado. Se o caso for autóctone do município de residência, o sistema preenche com a UF de residência; quando a classificação final é 2 (descartado), o dado é apagado.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [10, 11]
+    locator: '35. UF (provável da fonte de infecção) (COUFINF), colunas Descrição e Características'
 - name: copaisinf
   type: string
+  description: 'País onde o paciente foi provavelmente infectado. Se o caso for autóctone do município de residência, o sistema preenche com o país de residência; quando a classificação final é 2 (descartado), o dado é apagado.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [11]
+    locator: '36. País (provável da fonte de infecção) (COPAISINF), colunas Descrição e Características'
 - name: comuninf
   type: string
+  description: 'Código do município onde o paciente foi provavelmente infectado. Se o caso for autóctone do município de residência, o sistema preenche com o município de residência; quando a classificação final é 2 (descartado), o dado é apagado.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [11, 12]
+    locator: '37. Município (provável da fonte de infecção) (COMUNINF), colunas Descrição e Características'
 - name: doenca_tra
   type: string
+  description: 'Indica se a doença está ou não relacionada ao trabalho. Campo essencial, habilitado se a classificação final for 1 ou estiver em branco; quando a classificação final é 2 (descartado), o dado é apagado.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [13]
+    locator: '40. Doença relacionada ao trabalho (DOENCA_TRA), colunas Descrição e Características'
   x-decode:
     '1': Sim
     '2': Não
@@ -243,28 +388,88 @@ comum:
     codigos: ['1', '2', '9']
 - name: dt_obito
   type: date
+  description: 'Data do óbito. Maior ou igual à data dos primeiros sintomas; campo habilitado se a evolução for 2 ou 3.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [13]
+    locator: '42. Data de óbito (DT_OBITO), colunas Descrição e Características'
 - name: dt_encerra
   type: date
+  description: 'Data do encerramento. Campo obrigatório se a classificação final estiver preenchida; maior ou igual à data da investigação.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [13]
+    locator: '43. Data de encerramento (DT_ENCERRA), colunas Descrição e Características'
 - name: dt_digita
   type: date
+  description: 'Data de digitação da primeira inclusão da notificação no sistema. Campo interno, preenchido automaticamente na digitação da ficha; não é atualizado se houver alterações de dados na notificação.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14]
+    locator: 'Data de digitação (DT_DIGITA), colunas Descrição e Características'
 - name: dt_transus
   type: date
+  description: 'Data de transferência do registro da unidade de saúde para o nível superior do sistema. Campo interno, preenchido quando a unidade de saúde realiza a transferência.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14]
+    locator: 'Data de transferência da unidade de saúde (DT_TRANSUS), colunas Descrição e Características'
 - name: dt_transdm
   type: date
+  description: 'Data de transferência do registro do distrito municipal para o nível superior do sistema. Campo interno, preenchido quando o distrito municipal realiza a transferência.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14]
+    locator: 'Data de transferência do distrito municipal (DT_TRANSDM), colunas Descrição e Características'
 - name: dt_transsm
   type: date
+  description: 'Data de transferência do registro da secretaria municipal de saúde para o nível superior do sistema. Campo interno, preenchido quando a secretaria municipal de saúde realiza a transferência.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14]
+    locator: 'Data de transferência da secretaria municipal de saúde (DT_TRANSSM), colunas Descrição e Características'
 - name: dt_transrm
   type: date
+  description: 'Data de transferência do registro da regional municipal para o nível superior do sistema. Campo interno, preenchido quando a regional municipal realiza a transferência.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14]
+    locator: 'Data de transferência da regional municipal (DT_TRANSRM), colunas Descrição e Características'
 - name: dt_transrs
   type: date
+  description: 'Data de transferência do registro da regional de saúde para o nível superior do sistema. Campo interno, preenchido quando a regional de saúde realiza a transferência.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14]
+    locator: 'Data de transferência da regional de saúde (DT_TRANSRS), colunas Descrição e Características'
 - name: dt_transse
   type: date
+  description: 'Data de transferência do registro da secretaria estadual de saúde para o nível superior do sistema. Campo interno, preenchido quando a secretaria estadual de saúde realiza a transferência.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14]
+    locator: 'Data de transferência da secretaria estadual de saúde (DT_TRANSSE), colunas Descrição e Características'
 - name: nu_lote_v
   type: string
+  description: 'Identifica o lote da transferência da notificação de um nível do sistema para outro (transferência vertical). Campo interno, preenchido quando a transferência vertical é realizada.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [14, 15]
+    locator: 'Número do lote vertical (NU_LOTE_V), colunas Descrição e Características'
 - name: nu_lote_h
   type: string
+  description: 'Identifica o lote da transferência de registros dentro de um mesmo nível do sistema (transferência horizontal). Campo interno, preenchido quando a transferência horizontal é realizada.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [15]
+    locator: 'Número do lote horizontal (NU_LOTE_H), colunas Descrição e Características'
 - name: cs_flxret
   type: string
+  description: 'Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. A categoria 1 é atribuída manualmente ou automaticamente pelo sistema; a categoria 2, exclusivamente pelo sistema.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [15]
+    locator: 'Fluxo de retorno (CS_FLXRET), colunas Descrição e Características'
   x-decode:
     '0': Não
     '1': habilitado para envio
@@ -276,8 +481,18 @@ comum:
     codigos: ['0', '1', '2']
 - name: flxrecebi
   type: string
+  description: 'Identifica se o registro foi recebido pelo fluxo de retorno. Campo interno, atribuído pelo sistema na rotina de recebimento do fluxo de retorno, usada para resgatar casos notificados fora do município de residência.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [15]
+    locator: 'Recebida por fluxo de retorno (FLXRECEBI), colunas Descrição e Características'
 - name: migrado_w
   type: string
+  description: 'Identifica se o registro é oriundo da rotina de migração da base do Sinan Windows. Campo interno.'
+  fonte_descricao:
+    source_id: sinan-b3e0561c7a2d
+    pages: [15]
+    locator: 'Identifica migração (MIGRADO_W), colunas Descrição e Características'
   x-decode:
     '1': migrado do Sinan Windows
   fontes:
