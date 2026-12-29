@@ -161,10 +161,34 @@ the records that fill `dt_invest`, `dt_digita`, `sem_not`, `enc_saude`, `enc_tut
   9,348 records of Espírito Santo.
 - `sex_pudor`, a field of the old form, is filled in every record of Espírito Santo from
   2022. In the other UFs it comes back in part of the records of 2022 to 2024 (in
-  `VIOLBR23`, 9.6% in Minas Gerais, 6.8% in Ceará, 4.5% in São Paulo); this was not
-  explained.
+  `VIOLBR23`, 9.6% in Minas Gerais, 6.8% in Ceará, 4.5% in São Paulo); the next section
+  says which records.
 
 Espírito Santo notifies in a system of its own, e-SUS VS, official in the state since
 Portaria SESA nº 001-R of 2 January 2020 (state health department pages, read on
 2026-12-28, not hashed). That the state's records reach the VIOLBR files by conversion
 from e-SUS VS is the reading that fits the measure; no document read here states how.
+
+## `sex_pudor` after the form changed (2026-12-29)
+
+`pudor.py` read `VIOLBR16` to `VIOLBR25` and wrote `pudor.csv`: per file, the records by
+Espírito Santo or not, by whether none of the nine named types of violence is marked (all
+`2`), and by the values of `viol_outr`, `les_autop` and `sex_pudor`. Outside Espírito Santo:
+
+- `sex_pudor` is filled in 2,177, 1,310 and 1,301 records of 2016 to 2018, in none of 2019,
+  in 539 and 249 of 2020 and 2021, in 25,237, 30,090 and 33,419 of 2022 to 2024, and in
+  1,132 of the preliminary `VIOLBR25`.
+- The value is `8` ("não se aplica") in all but 203 of the 88,746 records of 2022 to 2024
+  that fill it; `1` ("sim") appears in none. It is not the old category in use again.
+- 86,587 of those 88,746 (97.6%) are records that mark none of the nine named types of
+  violence, and 87,120 (98.2%) have `les_autop` = 1: self-inflicted injuries notified with
+  no type, or only "outros". Among the records of 2022 to 2024 with no named type, the
+  column is filled in 96.3% of those with `viol_outr` = 9, 65.1% of those with `2` and
+  10.9% of those with `1`.
+- The filling does not follow the typing date (about a quarter of the records with no
+  named type typed in each month of 2022) nor the place (2,410 municipalities in 2022).
+
+In Espírito Santo the column is empty to 2021 and has `8` or `9` in every record from 2022.
+
+Why the `8` is written in those records of the final files of 2022 to 2024, and not in
+2019 or in the preliminary file of 2025, was not found in any document.
