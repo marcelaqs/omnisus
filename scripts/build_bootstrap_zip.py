@@ -114,10 +114,11 @@ NEW_MUNICIPALITIES = ("150475", "220672", "421265", "422000", "431454", "500627"
 """Municipalities that CADMUN.DBF (2011) lacks and that a file read of the SIH, SIM or SINASC
 codes: a code enters when one of those systems writes it (#180). tb_municip.dbf has 74 codes
 that CADMUN lacks, 7 of them ATIVO: these six and 510183 Boa Esperança do Norte (MT). No file
-read writes 510183: not ``br_municgestor.cnv`` nor three months of the RD of MT
-(``evidence/2026-11-29-tb-municip-fora-do-cadmun/``), nor DOMT2024 nor DNMT2024
-(``evidence/2026-12-16-sim-sinasc-mt-2024-510183/``). It enters by the same rule when a
-published file writes it."""
+read of the SIH, SIM or SINASC writes 510183: not ``br_municgestor.cnv`` nor three months of
+the RD of MT (``evidence/2026-11-29-tb-municip-fora-do-cadmun/``), nor DOMT2024 nor DNMT2024
+(``evidence/2026-12-16-sim-sinasc-mt-2024-510183/``). The SI-PNI coverage file does write it,
+from 2023 on (``evidence/2026-12-19-sipni-cobertura-residencia.md``), and is outside the rule.
+It enters by the same rule when a published file of one of the three systems writes it."""
 # The DBF headers do not state these reliably (CID10 declares none); read from the text.
 ENCODING = {
     "TABUF.DBF": "ascii",

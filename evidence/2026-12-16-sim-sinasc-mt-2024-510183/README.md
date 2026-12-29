@@ -33,5 +33,10 @@ Lidos em 2026-12-18 com `dbc_bytes_to_lazyframe` do omnisus (`sim_obitos` e
 
 Nenhum dos dois arquivos grava `510183`, e nenhuma das seis colunas tem código que a
 `aux_municipios` não traga. Somando os três meses do RD de 2026-11-29, nenhum arquivo lido
-grava `510183`. O código entra pela mesma regra quando um arquivo publicado (por exemplo, o
-`DOMT2025` preliminar ou um `RDMT25xx`) passar a gravá-lo.
+do SIH, do SIM ou do SINASC grava `510183`. Fora desses três sistemas há uma exceção
+conhecida: o `Cobertura_Residencia.parquet` do SI-PNI traz o código em 5 linhas em 2023, 22
+em 2024, 21 em 2025 e 25 em 2026, e em nenhuma antes
+(`evidence/2026-12-19-sipni-cobertura-residencia.md`). O critério da #180 vale para o SIH, o
+SIM e o SINASC, então o código segue fora e entra pela mesma regra quando um arquivo
+publicado de um deles (por exemplo, o `DOMT2025` preliminar ou um `RDMT25xx`) passar a
+gravá-lo.
