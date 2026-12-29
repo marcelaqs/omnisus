@@ -63,8 +63,10 @@ def description_claim(
         return None
     if "description" not in entry:
         raise ValueError(f"{where}: fonte_descricao without description")
-    if fonte["source_id"] not in registry:
-        raise ValueError(f"{where}: unknown source {fonte['source_id']!r}")
+    fontes = fonte if isinstance(fonte, list) else [fonte]
+    for cited in fontes:
+        if cited["source_id"] not in registry:
+            raise ValueError(f"{where}: unknown source {cited['source_id']!r}")
     return {
         "target": "/field/description",
         "value_sha256": hashlib.sha256(canonical_json(entry["description"])).hexdigest(),
@@ -72,7 +74,7 @@ def description_claim(
         "checked_at": revisao["revisado_em"],
         "method": DESCRIPTION_METHOD,
         "reviewer": revisao["revisor"],
-        "evidence": [{k: fonte[k] for k in ("source_id", "pages", "locator")}],
+        "evidence": [{k: f[k] for k in ("source_id", "pages", "locator")} for f in fontes],
         "note": (
             f"Revisão humana de {revisao['revisor']} em {revisao['revisado_em']}, na página "
             "citada. Transcrição do documento, com a ortografia corrigida."

@@ -234,7 +234,9 @@ decodificação, a página ou o CNV, nunca as duas.
 A descrição de um campo comum também é escrita uma vez no bloco: uma entrada com
 `description` e `fonte_descricao` (registro, páginas e localizador) gera uma claim
 `/field/description` com a página citada, a data e o revisor de `descricoes`. Uma entrada
-de `agravo.<dataset>` sem `description` mantém a do bloco comum.
+de `agravo.<dataset>` sem `description` mantém a do bloco comum. Quando a descrição junta
+dois documentos (o dicionário do agravo e as instruções de preenchimento da ficha),
+`fonte_descricao` é uma lista, e cada item vira uma evidência da mesma claim.
 
 Numa entrada de `agravo.<dataset>`, o campo substitui, só naquele dicionário, a entrada
 de `comum` de mesmo nome (é o caso de `sinan_tuberculose.doenca_tra`). Os dois geradores

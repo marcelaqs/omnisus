@@ -300,3 +300,74 @@ def test_a_description_citing_an_unknown_source_is_refused(monkeypatch):
     entry["fonte_descricao"]["source_id"] = "sinan-000000000000"
     with pytest.raises(ValueError, match="unknown source"):
         gerar.definition_for(entry, "sinan_x.dt_digita", "2026-09-22", _membros(gerar), _revisao())
+
+
+def test_tuberculose_fields_carry_the_description_of_the_tuberculosis_dictionary():
+    """`tratsup_at` is the directly observed treatment "durante todo o tratamento do caso",
+    which takes 24 observed doses in the intensive phase and 48 in the maintenance phase
+    (DICI_DADOS_NET_Tuberculose_23_07_2020.pdf, p. 19), in the section "Acompanhamento"
+    that opens on p. 9: the monthly follow-up bulletin feeds it, not the notification."""
+    fields = {f["field"]["name"]: f for f in describe_dataset("sinan_tuberculose")["fields"]}
+    column = fields["tratsup_at"]
+    assert column["field"]["description"] == (
+        "Campo de acompanhamento do caso. Se foi realizado o Tratamento Diretamente "
+        "Observado (TDO) durante todo o tratamento do caso. Para ser considerado TDO "
+        "realizado são necessárias 24 doses observadas na fase intensiva e 48 doses "
+        "observadas na fase de manutenção. Campo essencial."
+    )
+    (claim,) = [c for c in column["claims"] if c["target"] == "/field/description"]
+    assert claim["status"] == "verified_in_source"
+    assert claim["reviewer"] == "marcelaqs"
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        ("sinan-0e0aac57f975", [9, 19])
+    ]
+
+
+def test_tuberculose_fields_without_a_description_are_the_ones_no_dictionary_lists():
+    """The 2020 dictionary lists 43 of the columns TUBEBR publishes beyond the common block,
+    and the Sinan NET 4.0 dictionary lists 18 of the other twenty (the drugs of the regimen,
+    the outcome at the 9th and 12th month, the tuberculin test). `dt_diag` is item 7 of the
+    filling instructions of the form, and no document read names `tpuninot`."""
+    comum = {e["name"] for e in _bloco()["comum"]}
+    path = Path("src/omnisus/data/dicionarios/sinan_tuberculose.yaml")
+    fields = yaml.safe_load(path.read_text(encoding="utf-8"))["schema"]["fields"]
+    undescribed = {
+        f["name"]
+        for f in fields
+        if f["name"] not in comum and not f["name"].startswith("_") and "description" not in f
+    }
+    assert undescribed == {"tpuninot"}
+
+
+def test_fields_of_the_earlier_form_cite_the_sinan_net_4_dictionary():
+    """`situa_12_m` is the outcome of the nine-month regimen, enabled only for the
+    meningoencephalic form (Dicionário de Dados Sinan NET 4.0, pp. 15-16 and 18)."""
+    fields = {f["field"]["name"]: f for f in describe_dataset("sinan_tuberculose")["fields"]}
+    column = fields["situa_12_m"]
+    assert "esquema de duração de 9 meses (meningite)" in column["field"]["description"]
+    (claim,) = [c for c in column["claims"] if c["target"] == "/field/description"]
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        ("sinan-24c47f8e5025", [15, 16, 18])
+    ]
+
+
+def test_a_description_may_cite_the_dictionary_and_the_filling_instructions():
+    """`benef_gov`: the dictionary says "do governo" (p. 3); the filling instructions of the
+    form add "federal, estadual ou municipal" and what does not count (item 34, p. 2). Both
+    are evidence of the one description claim."""
+    fields = {f["field"]["name"]: f for f in describe_dataset("sinan_tuberculose")["fields"]}
+    column = fields["benef_gov"]
+    assert "governo federal, estadual ou municipal" in column["field"]["description"]
+    (claim,) = [c for c in column["claims"] if c["target"] == "/field/description"]
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        ("sinan-0e0aac57f975", [3]),
+        ("sinan-55ac24f87b0d", [2]),
+    ]
+
+
+def test_a_second_description_source_the_registry_lacks_is_refused(monkeypatch):
+    gerar = _load(monkeypatch)
+    entry = copy.deepcopy(_entry(_bloco()["agravo"]["sinan_tuberculose"], "benef_gov"))
+    entry["fonte_descricao"][1]["source_id"] = "sinan-000000000000"
+    with pytest.raises(ValueError, match="unknown source"):
+        gerar.description_claim(entry, "x", {"sinan-0e0aac57f975"}, _revisao())

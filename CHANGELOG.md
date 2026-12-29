@@ -37,6 +37,26 @@
   once, with `fonte_descricao`; `gerar_sinan.py` writes the claim, and an `agravo` entry
   without a description keeps the common one.
 
+- **`sinan_tuberculose` 1.4.0 — 62 of the 63 fields of the disease gain a description.**
+  The columns TUBEBR publishes beyond the common block of the notification had none. The
+  43 the Sinan Net tuberculosis dictionary of 23/07/2020 lists (type of entry, special
+  populations, associated conditions, exams, directly observed treatment, contacts,
+  outcome and transfer) carry its text, and 18 of the earlier form (the drugs of the
+  regimen, the outcome at the 9th and 12th month, the tuberculin test, the second
+  extrapulmonary site) carry that of the Sinan NET 4.0 dictionary; each is written in the
+  `agravo.sinan_tuberculose` section of `sinan_bloco_comum.yaml` with the page, and has a
+  `/field/description` claim reviewed by a person. The follow-up fields open with "Campo
+  de acompanhamento do caso": the monthly follow-up bulletin feeds them, not the
+  notification form. Seven descriptions also cite the filling instructions of the form,
+  which `fonte_descricao` now accepts as a second source. The 4.0 dictionary, the
+  instructions, the follow-up screen and the Guia de Vigilância em Saúde, 7th edition,
+  enter the sources registry. The dataset page gains three caveats: follow-up fields and
+  the exams the bulletin updates hold the state of the case when the file was generated;
+  the file mixes fields and code lists of two versions of the form (the change came with
+  Sinan NET 5.0, in 2015); and the 4.0 dictionary labels four drug columns with another
+  drug's name. The date of diagnosis (`dt_diag`) takes its text from item 7 of the
+  filling instructions; `tpuninot` stays without a description.
+
 ## v0.5.51 — 2026-12-24
 
 ### Research

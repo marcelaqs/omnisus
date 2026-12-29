@@ -559,6 +559,11 @@ agravo:
       decodificação.
   - name: tratamento
     type: string
+    description: 'Tipo de entrada do paciente na unidade de saúde. Caso novo é todo paciente que nunca se submeteu ao tratamento de tuberculose, ou o fez por até 30 dias. Os retratamentos podem acontecer por recidiva, após cura, e por reingresso após abandono, quando ocorre interrupção de um tratamento por mais de 30 dias. "Não sabe" só deve ser preenchido quando esgotadas as possibilidades de investigação das entradas anteriores do paciente. Transferência se refere ao paciente encaminhado de outro serviço para seguimento do tratamento. Pós-óbito são os casos identificados tardiamente, no momento ou após a morte do paciente. Campo obrigatório; com entrada 6 (pós-óbito), a situação de encerramento só pode ser 3 (óbito por TB) ou 4 (óbito por outras causas).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [1, 2]
+      locator: '32. Tipo de Entrada (DBF TRATAMENTO), colunas Descrição e Característica'
     x-decode:
       '1': Caso Novo
       '2': Recidiva
@@ -574,6 +579,14 @@ agravo:
   - &sim_nao_ign
     name: pop_liber
     type: string
+    description: 'Situação do paciente quanto à condição de vulnerabilidade, no momento da notificação do caso: população privada de liberdade. São considerados os indivíduos maiores de 18 anos custodiados em unidades prisionais do sistema prisional; excluem-se os tutelados pelo Sistema Nacional Socioeducativo (Sinase). Campo essencial.'
+    fonte_descricao:
+    - source_id: sinan-0e0aac57f975
+      pages: [2, 3]
+      locator: '33. Populações Especiais, População privada de liberdade (POP_LIBER), colunas Descrição e Característica'
+    - source_id: sinan-55ac24f87b0d
+      pages: [2]
+      locator: 'Item 33 das instruções de preenchimento da ficha de notificação/investigação'
     x-decode:
       '1': Sim
       '2': Não
@@ -588,6 +601,14 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: pop_rua
+    description: 'Situação do paciente quanto à condição de vulnerabilidade, no momento da notificação do caso: população em situação de rua. Campo essencial.'
+    fonte_descricao:
+    - source_id: sinan-0e0aac57f975
+      pages: [3]
+      locator: '33. Populações Especiais, População em situação de rua (POP_RUA), colunas Descrição e Característica'
+    - source_id: sinan-55ac24f87b0d
+      pages: [2]
+      locator: 'Item 33 das instruções de preenchimento da ficha de notificação/investigação'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [3]
@@ -595,6 +616,14 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: pop_saude
+    description: 'Situação do paciente quanto à condição de vulnerabilidade, no momento da notificação do caso: profissional de saúde. Campo essencial.'
+    fonte_descricao:
+    - source_id: sinan-0e0aac57f975
+      pages: [3]
+      locator: '33. Populações Especiais, Profissional de saúde (POP_SAUDE), colunas Descrição e Característica'
+    - source_id: sinan-55ac24f87b0d
+      pages: [2]
+      locator: 'Item 33 das instruções de preenchimento da ficha de notificação/investigação'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [3]
@@ -602,6 +631,14 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: pop_imig
+    description: 'Situação do paciente quanto à condição de vulnerabilidade, no momento da notificação do caso: imigrante, considerado o estrangeiro residente no Brasil por menos de 2 anos. Campo essencial.'
+    fonte_descricao:
+    - source_id: sinan-0e0aac57f975
+      pages: [3]
+      locator: '33. Populações Especiais, Imigrante (POP_IMIG), colunas Descrição e Característica'
+    - source_id: sinan-55ac24f87b0d
+      pages: [2]
+      locator: 'Item 33 das instruções de preenchimento da ficha de notificação/investigação'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [3]
@@ -609,6 +646,14 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: benef_gov
+    description: 'Se o paciente é beneficiário de programa de transferência de renda do governo federal, estadual ou municipal; não se aplica a cesta básica, vale-transporte ou outros benefícios de tratamento. Campo essencial.'
+    fonte_descricao:
+    - source_id: sinan-0e0aac57f975
+      pages: [3]
+      locator: '34. Beneficiário de programa de transferência de renda do governo (BENEF_GOV), colunas Descrição e Característica'
+    - source_id: sinan-55ac24f87b0d
+      pages: [2]
+      locator: 'Item 34 das instruções de preenchimento da ficha de notificação/investigação'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [3]
@@ -616,6 +661,11 @@ agravo:
       codigos: ['1', '2', '9']
   - name: forma
     type: string
+    description: 'Forma clínica da tuberculose, por ocasião da notificação, segundo a sua localização. Campo obrigatório. Com forma 2 ou 3, o campo "Se extrapulmonar" é de preenchimento obrigatório; com forma 2 (extrapulmonar), as baciloscopias do 1º ao 6º mês e após o 6º mês são preenchidas automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [3, 4]
+      locator: '35. Forma (FORMA), colunas Descrição e Característica'
     x-decode:
       '1': Pulmonar
       '2': Extrapulmonar
@@ -627,6 +677,11 @@ agravo:
       codigos: ['1', '2', '3']
   - name: extrapu1_n
     type: string
+    description: 'Localização extrapulmonar da tuberculose nos casos em que o paciente apresenta a forma clínica 2 ou 3. "Outra" se refere às formas extrapulmonares que não estão nas categorias de 1 a 9. Campo obrigatório se a forma é 2 (extrapulmonar) ou 3 (pulmonar + extrapulmonar); desabilitado se a forma é 1.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [4]
+      locator: '36. Se extrapulmonar (dicionário: EXTRAPU_N; DBF: EXTRAPU1_N), colunas Descrição e Característica'
     x-decode:
       '1': Pleural
       '2': Gang. Perif.
@@ -645,6 +700,11 @@ agravo:
       codigos: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
   - <<: *sim_nao_ign
     name: agravaids
+    description: 'Agravo associado à tuberculose por ocasião da notificação: aids. Campo essencial. Com aids = 1 (sim), o campo HIV é preenchido automaticamente com 1 (positivo) e fica desabilitado para alterações.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [5]
+      locator: '37. Doenças e agravos associados, Aids (AGRAVAIDS), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [5]
@@ -652,6 +712,11 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: agravalcoo
+    description: 'Agravo associado à tuberculose por ocasião da notificação: alcoolismo. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [5]
+      locator: '37. Doenças e agravos associados, Alcoolismo (AGRAVALCOO), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [5]
@@ -659,6 +724,11 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: agravdiabe
+    description: 'Agravo associado à tuberculose por ocasião da notificação: diabetes. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [5]
+      locator: '37. Doenças e agravos associados, Diabetes (AGRAVDIABE), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [5]
@@ -666,6 +736,11 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: agravdoenc
+    description: 'Agravo associado à tuberculose por ocasião da notificação: doença mental. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [5]
+      locator: '37. Doenças e agravos associados, Doença Mental (AGRAVDOENC), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [5]
@@ -673,6 +748,11 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: agravdroga
+    description: 'Agravo associado à tuberculose por ocasião da notificação: uso de drogas ilícitas. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [5]
+      locator: '37. Doenças e agravos associados, Uso de drogas ilícitas (dicionário: AGRAVDROGAS; DBF: AGRAVDROGA), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [5]
@@ -680,6 +760,11 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: agravtabac
+    description: 'Agravo associado à tuberculose por ocasião da notificação: tabagismo. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [5]
+      locator: '37. Doenças e agravos associados, Tabagismo (dicionário: AGRAVTABACO; DBF: AGRAVTABAC), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [5]
@@ -687,6 +772,11 @@ agravo:
       codigos: ['1', '2', '9']
   - <<: *sim_nao_ign
     name: agravoutra
+    description: 'Agravo associado à tuberculose por ocasião da notificação: outras doenças e agravos. Campo essencial; com 1 (sim), habilita o campo para especificar qual.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [5]
+      locator: '37. Doenças e agravos associados, Outras (AGRAVOUTRA), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [5]
@@ -695,6 +785,11 @@ agravo:
   - &baciloscopia
     name: bacilosc_e
     type: string
+    description: 'Resultado da baciloscopia de escarro para BAAR (bacilo álcool-ácido resistente) realizada em 1ª e 2ª amostras para diagnóstico. O resultado positivo em qualquer das baciloscopias de diagnóstico deve ser informado. A opção 4 (não se aplica) é usada nos casos de forma 2 (extrapulmonar). Campo obrigatório; com baciloscopia 1 (positiva), a forma não pode ser 2 (extrapulmonar).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [6]
+      locator: '38. Baciloscopia de escarro (diagnóstico) (BACILOSC_E), colunas Descrição e Característica'
     x-decode:
       '1': Positiva
       '2': Negativa
@@ -710,6 +805,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - name: raiox_tora
     type: string
+    description: 'Resultado da radiografia do tórax por ocasião da notificação. A opção 3 diz respeito a outras alterações não compatíveis com a tuberculose. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [6]
+      locator: '39. Radiografia do tórax (RAIOX_TORA), colunas Descrição e Característica'
     x-decode:
       '1': Suspeito
       '2': Normal
@@ -722,6 +822,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - name: hiv
     type: string
+    description: 'Resultado da sorologia para o vírus da imunodeficiência adquirida, realizada antes ou depois da notificação de TB. Objetiva avaliar a coinfecção pelo HIV e não a oferta do teste aos pacientes de TB. Campo obrigatório. É preenchido automaticamente com 1 (positivo) quando aids = 1 (sim). A opção 3 (em andamento) é alterada automaticamente para 4 (não realizado) quando a situação de encerramento é preenchida com 1, 2, 3, 4, 6 ou 10.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [6, 7]
+      locator: '40. HIV (HIV), colunas Descrição e Característica'
     x-decode:
       '1': Positivo
       '2': Negativo
@@ -734,6 +839,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *sim_nao_ign
     name: ant_retro
+    description: 'Uso da terapia antirretroviral para HIV/aids durante o tratamento de tuberculose. Campo essencial; não é habilitado se HIV = 2, 3 ou 4.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [7]
+      locator: '41. Terapia Antirretroviral durante o tratamento para a TB (dicionário: ANTIRRETROVIRAL; DBF: ANT_RETRO), colunas Descrição e Característica'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [7]
@@ -741,6 +851,14 @@ agravo:
       codigos: ['1', '2', '9']
   - name: histopatol
     type: string
+    description: 'Resultado do exame histopatológico (biópsia) para diagnóstico de TB. Campo essencial.'
+    fonte_descricao:
+    - source_id: sinan-0e0aac57f975
+      pages: [7]
+      locator: '42. Histopatologia (HISTOPATOL), colunas Descrição e Característica'
+    - source_id: sinan-55ac24f87b0d
+      pages: [3]
+      locator: 'Item 42 das instruções de preenchimento da ficha de notificação/investigação'
     x-decode:
       '1': Baar Positivo
       '2': Sugestivo de TB
@@ -754,6 +872,14 @@ agravo:
       codigos: ['1', '2', '3', '4', '5']
   - name: cultura_es
     type: string
+    description: 'Resultado da cultura para M. tuberculosis, de escarro ou de outro material, realizada em amostra para diagnóstico ou para acompanhamento. Campo obrigatório. Cultura 1 (positiva) habilita o teste de sensibilidade. A opção 3 (em andamento) é alterada automaticamente para 4 (não realizada) quando a situação de encerramento é preenchida com 1, 2, 3, 4, 6 ou 10.'
+    fonte_descricao:
+    - source_id: sinan-0e0aac57f975
+      pages: [8]
+      locator: '43. Cultura (CULTURA_ES), colunas Descrição e Característica'
+    - source_id: sinan-55ac24f87b0d
+      pages: [3]
+      locator: 'Item 43 das instruções de preenchimento da ficha de notificação/investigação'
     x-decode:
       '1': Positiva
       '2': Negativa
@@ -766,6 +892,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - name: test_molec
     type: string
+    description: 'Resultado do Teste Molecular Rápido para TB (TMR-TB), realizado para M. tuberculosis e resistência à rifampicina, em amostra para diagnóstico. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [8]
+      locator: '44. Teste Molecular Rápido TB (dicionário: TESTE_MOLEC; DBF: TEST_MOLEC), colunas Descrição e Característica'
     x-decode:
       '1': Detectável sensível à Rifampicina
       '2': Detectável resistente à Rifampicina
@@ -779,6 +910,11 @@ agravo:
       codigos: ['1', '2', '3', '4', '5']
   - name: test_sensi
     type: string
+    description: 'Resultado do teste de sensibilidade, para conhecimento oportuno do padrão de resistência às drogas do esquema básico. Campo obrigatório se a cultura é 1 (positiva). Com as opções 1, 2 ou 3, a situação de encerramento é preenchida automaticamente com 7 (TB-DR).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [8, 9]
+      locator: '45. Teste de Sensibilidade (dicionário: TEST_SENSIBILID; DBF: TEST_SENSI), colunas Descrição e Característica'
     x-decode:
       '1': Resistente somente à Isoniazida
       '2': Resistente somente à Rifampicina
@@ -792,8 +928,62 @@ agravo:
       pages: [8, 9]
       locator: '45. Teste de Sensibilidade (dicionário: TEST_SENSIBILID; DBF: TEST_SENSI): 1 a 7'
       codigos: ['1', '2', '3', '4', '5', '6', '7']
+  - name: dt_inic_tr
+    type: date
+    description: 'Data em que o paciente iniciou o tratamento atual. Em situações de transferência, deve ser igual à data de início do tratamento onde o paciente diagnosticou e iniciou o tratamento. Campo essencial; maior ou igual à data do diagnóstico e menor ou igual à data atual do sistema.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9]
+      locator: '46. Data de início do tratamento atual (DT_INIC_TR), colunas Descrição e Característica'
+  - name: nu_contato
+    type: integer
+    description: 'Total de contatos identificados pelo paciente na ocasião do diagnóstico do caso. Campo obrigatório.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9]
+      locator: '47. Total de contatos identificados (dicionário: NU_COMU_ID; DBF: NU_CONTATO), colunas Descrição e Característica'
+  - name: sg_uf_at
+    type: string
+    description: 'Campo de acompanhamento do caso. UF de notificação atual, pelo código da UF no cadastro do IBGE. Campo alimentado automaticamente pelo sistema a partir do campo 4 (UF de notificação) da notificação, na digitação da ficha de notificação/investigação; é alterado quando há vinculação de dois registros, por transferência do caso de uma unidade para outra.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 10]
+      locator: '48. UF de notificação atual (dicionário: SG_UF_ATUAL; DBF: SG_UF_AT), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
+  - name: id_munic_a
+    type: string
+    description: 'Campo de acompanhamento do caso. Município de notificação atual, pelo código do município no cadastro do IBGE. Campo alimentado automaticamente pelo sistema a partir do campo 5 (Município de notificação) da notificação, na digitação da ficha de notificação/investigação; é alterado quando há vinculação de dois registros, por transferência do caso de uma unidade para outra.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 10]
+      locator: '49. Município de notificação atual (dicionário: ID_MUNIC_AT; DBF: ID_MUNIC_A), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
+  - name: dt_noti_at
+    type: date
+    description: 'Campo de acompanhamento do caso. Data da notificação atual. Campo alimentado automaticamente pelo sistema a partir do campo 3 (Data da notificação) da notificação, na digitação da ficha de notificação/investigação; é alterado quando há vinculação de dois registros, por transferência do caso de uma unidade para outra.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 11, 12]
+      locator: '51. Data de notificação atual (DT_NOTI_AT), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
+  - name: sg_uf_2
+    type: string
+    description: 'Campo de acompanhamento do caso. UF de residência atual. Campo alimentado automaticamente pelo sistema a partir do campo 17 (UF de residência) da notificação, na digitação da ficha de notificação/investigação; é alterado quando há vinculação de dois registros, por transferência do caso de uma unidade para outra. Pode ser alterado pelo usuário.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 12, 13]
+      locator: '53. UF de residência atual (SG_UF_2), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
+  - name: id_munic_2
+    type: string
+    description: 'Campo de acompanhamento do caso. Município de residência atual. Campo alimentado automaticamente pelo sistema a partir do campo 18 (Município de residência) da notificação, na digitação da ficha de notificação/investigação; é alterado quando há vinculação de dois registros, por transferência do caso de uma unidade para outra. Pode ser alterado pelo usuário.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 13, 14]
+      locator: '54. Município de residência atual (ID_MUNIC_2), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
   - <<: *baciloscopia
     name: bacilosc_1
+    description: 'Campo de acompanhamento do caso. Resultado da baciloscopia de escarro para BAAR (bacilo álcool-ácido resistente) realizada em amostra colhida ao final do 1º mês de tratamento. Campo essencial; quando a forma é 2 (extrapulmonar), é preenchido automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 16]
+      locator: '58. Baciloscopia no 1º mês (BACILOSC_1), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [16]
@@ -801,6 +991,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *baciloscopia
     name: bacilosc_2
+    description: 'Campo de acompanhamento do caso. Resultado da baciloscopia de escarro para BAAR (bacilo álcool-ácido resistente) realizada em amostra colhida ao final do 2º mês de tratamento. Campo essencial; quando a forma é 2 (extrapulmonar), é preenchido automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 16]
+      locator: '58. Baciloscopia no 2º mês (BACILOSC_2), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [16]
@@ -808,6 +1003,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *baciloscopia
     name: bacilosc_3
+    description: 'Campo de acompanhamento do caso. Resultado da baciloscopia de escarro para BAAR (bacilo álcool-ácido resistente) realizada em amostra colhida ao final do 3º mês de tratamento. Campo essencial; quando a forma é 2 (extrapulmonar), é preenchido automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 17]
+      locator: '58. Baciloscopia no 3º mês (BACILOSC_3), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [17]
@@ -815,6 +1015,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *baciloscopia
     name: bacilosc_4
+    description: 'Campo de acompanhamento do caso. Resultado da baciloscopia de escarro para BAAR (bacilo álcool-ácido resistente) realizada em amostra colhida ao final do 4º mês de tratamento. Campo essencial; quando a forma é 2 (extrapulmonar), é preenchido automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 17]
+      locator: '58. Baciloscopia no 4º mês (BACILOSC_4), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [17]
@@ -822,6 +1027,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *baciloscopia
     name: bacilosc_5
+    description: 'Campo de acompanhamento do caso. Resultado da baciloscopia de escarro para BAAR (bacilo álcool-ácido resistente) realizada em amostra colhida ao final do 5º mês de tratamento. Campo essencial; quando a forma é 2 (extrapulmonar), é preenchido automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 17]
+      locator: '58. Baciloscopia no 5º mês (BACILOSC_5), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [17]
@@ -829,6 +1039,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *baciloscopia
     name: bacilosc_6
+    description: 'Campo de acompanhamento do caso. Resultado das baciloscopias de escarro para BAAR (bacilo álcool-ácido resistente) realizadas em amostras colhidas no 6º mês de tratamento. Campo essencial; quando a forma é 2 (extrapulmonar), é preenchido automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 17, 18]
+      locator: '58. Baciloscopia no 6º mês (BACILOSC_6), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [17]
@@ -836,6 +1051,11 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *baciloscopia
     name: bac_apos_6
+    description: 'Campo de acompanhamento do caso. Resultado das baciloscopias de escarro para BAAR (bacilo álcool-ácido resistente) realizadas em amostras colhidas após o 6º mês de tratamento. Campo essencial; quando a forma é 2 (extrapulmonar), é preenchido automaticamente com 4 (não se aplica).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 18]
+      locator: '58. Baciloscopia após 6º mês (dicionário: BACILOSC_APOS_6; DBF: BAC_APOS_6), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [18]
@@ -843,13 +1063,30 @@ agravo:
       codigos: ['1', '2', '3', '4']
   - <<: *sim_nao_ign
     name: tratsup_at
+    description: 'Campo de acompanhamento do caso. Se foi realizado o Tratamento Diretamente Observado (TDO) durante todo o tratamento do caso. Para ser considerado TDO realizado são necessárias 24 doses observadas na fase intensiva e 48 doses observadas na fase de manutenção. Campo essencial.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 19]
+      locator: '60. Tratamento Diretamente Observado (TDO) realizado (TRATSUP_AT), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     fontes:
     - source_id: sinan-0e0aac57f975
       pages: [19]
       locator: '60. Tratamento Diretamente Observado (TDO) realizado (TRATSUP_AT): 1- Sim, 2- Não, 9- Ignorado'
       codigos: ['1', '2', '9']
+  - name: nu_comu_ex
+    type: integer
+    description: 'Campo de acompanhamento do caso. Total de contatos examinados na investigação e acompanhamento do caso. Campo essencial; menor ou igual ao total de contatos identificados.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 19]
+      locator: '61. Total de Contatos Examinados (dicionário: NU_CONT_EX; DBF: NU_COMU_EX), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
   - name: situa_ence
     type: string
+    description: 'Campo de acompanhamento do caso. Situação de encerramento do caso notificado. Campo obrigatório quando a data de encerramento está preenchida. Com 5 (transferência), habilita o campo "Se transferência". É preenchida automaticamente com 7 (TB-DR) se o teste de sensibilidade for preenchido com 1, 2 ou 3.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 19, 20]
+      locator: '62. Situação de encerramento (SITUA_ENCE), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     x-decode:
       '1': Cura
       '2': Abandono
@@ -869,6 +1106,11 @@ agravo:
       codigos: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
   - name: transf
     type: string
+    description: 'Campo de acompanhamento do caso. Destino do paciente quando a situação de encerramento é por transferência. Campo obrigatório se a situação de encerramento é 5 (transferência).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 20, 21]
+      locator: '63. Se transferência (TRANSF), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
     x-decode:
       '1': Mesmo município
       '2': Município diferente (mesma UF)
@@ -884,6 +1126,156 @@ agravo:
       locator: '63. Se transferência (TRANSF): 1. Mesmo município, 2. Município diferente (mesma
         UF), 3. UF diferente, 4. País diferente, 9. Ignorado'
       codigos: ['1', '2', '3', '4', '9']
+  - name: uf_transf
+    type: string
+    description: 'Campo de acompanhamento do caso. UF para onde o paciente foi transferido, para os pacientes transferidos para outro município ou outro estado. Campo obrigatório se "Se transferência" = 3 (UF diferente); é preenchido automaticamente com a UF de notificação quando "Se transferência" = 2 (município diferente, mesma UF).'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 21]
+      locator: '64. UF de Transferência, destino do paciente (dicionário: SG_UF_TRANSF; DBF: UF_TRANSF), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
+  - name: mun_transf
+    type: string
+    description: 'Campo de acompanhamento do caso. Município para onde o paciente foi transferido. Campo obrigatório se "Se transferência" = 2 ou 3.'
+    fonte_descricao:
+      source_id: sinan-0e0aac57f975
+      pages: [9, 22]
+      locator: '65. Município de Transferência, destino do paciente (MUN_TRANSF), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
+  - name: id_ocupa_n
+    type: string
+    description: 'Ocupação: atividade exercida pelo paciente no setor formal, informal ou autônomo, ou a última atividade exercida quando desempregado. O nome interno do campo é co_cbo_ocupacao. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [1, 2]
+      locator: '32. Ocupação (ID_OCUPA_N), colunas Descrição e Características'
+  - name: institucio
+    type: string
+    description: 'Institucionalizado: situação do paciente que se encontra ou não em cárcere. As categorias são 1 não, 2 presídio, 3 asilo, 4 orfanato, 5 hospital psiquiátrico, 6 outro e 9 ignorado. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [3]
+      locator: '34. Institucionalizado (INSTITUCIO), colunas Descrição e Características'
+  - name: teste_tube
+    type: string
+    description: 'Resultado do teste tuberculínico: 1 não reator (0 a 4 mm), 2 reator fraco (5 a 9 mm), 3 reator forte (10 mm ou mais), 4 não realizado. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [3]
+      locator: '36. Teste tuberculínico (TESTE_TUBE), colunas Descrição e Características'
+  - name: extrapu2_n
+    type: string
+    description: 'Segunda localização extrapulmonar da tuberculose, com as mesmas categorias de extrapu1_n; preenchida quando há mais de uma forma extrapulmonar. Campo essencial, habilitado se a forma é 2 ou 3. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [4]
+      locator: '38. Se extrapulmonar, 2º campo (EXTRAPU2_N), colunas Descrição e Características'
+  - name: bacilos_e2
+    type: string
+    description: 'Resultado da baciloscopia de escarro para BAAR (bacilo álcool-ácido resistente) realizada em amostra para diagnóstico, 2ª amostra. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [6]
+      locator: '40. Baciloscopia de escarro – 2ª amostra (BACILOS_E2), colunas Descrição e Características'
+  - name: bacilosc_o
+    type: string
+    description: 'Resultado da baciloscopia de outro material para BAAR (bacilo álcool-ácido resistente) realizada em amostra para diagnóstico: 1 positiva, 2 negativa, 3 não realizada. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [6]
+      locator: '41. Baciloscopia de outro material (BACILOSC_O), colunas Descrição e Características'
+  - name: cultura_ou
+    type: string
+    description: 'Resultado da cultura de outro material para M. tuberculosis realizada em amostra para diagnóstico: 1 positiva, 2 negativa, 3 em andamento, 4 não realizada. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [6]
+      locator: '43. Cultura de outro material (CULTURA_OU), colunas Descrição e Características'
+  - name: rifampicin
+    type: string
+    description: 'Droga do esquema de tratamento: rifampicina (1 sim, 2 não). Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [7]
+      locator: '47. Drogas, Rifampicina (RIFAMPICIN), colunas Descrição e Características'
+  - name: isoniazida
+    type: string
+    description: 'Droga do esquema de tratamento: isoniazida (1 sim, 2 não). Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [7]
+      locator: '47. Drogas, Isoniazida (ISONIAZIDA), colunas Descrição e Características'
+  - name: etambutol
+    type: string
+    description: 'Coluna ETAMBUTOL do item 47 (Drogas), com 1 sim e 2 não. No dicionário 4.0 a linha que traz esta coluna tem o rótulo "Pirazinamida" e o nome interno st_droga_etambutol; o documento não permite dizer qual dos dois vale. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [7]
+      locator: '47. Drogas, linha com o rótulo Pirazinamida e a coluna ETAMBUTOL, colunas Descrição e Características'
+  - name: estreptomi
+    type: string
+    description: 'Coluna ESTREPTOMI do item 47 (Drogas), com 1 sim e 2 não. No dicionário 4.0 a linha que traz esta coluna tem o rótulo "Etionamida" e o nome interno st_droga_estreptomicina; o documento não permite dizer qual dos dois vale. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [7]
+      locator: '47. Drogas, linha com o rótulo Etionamida e a coluna ESTREPTOMI, colunas Descrição e Características'
+  - name: pirazinami
+    type: string
+    description: 'Coluna PIRAZINAMI do item 47 (Drogas), com 1 sim e 2 não. No dicionário 4.0 a linha que traz esta coluna tem o rótulo "Etambutol" e o nome interno st_droga_pirazinamida; o documento não permite dizer qual dos dois vale. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [7]
+      locator: '47. Drogas, linha com o rótulo Etambutol e a coluna PIRAZINAMI, colunas Descrição e Características'
+  - name: etionamida
+    type: string
+    description: 'Coluna ETIONAMIDA do item 47 (Drogas), com 1 sim e 2 não. No dicionário 4.0 a linha que traz esta coluna tem o rótulo "Estreptomicina" e o nome interno st_droga_etionamida; o documento não permite dizer qual dos dois vale. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [8]
+      locator: '47. Drogas, linha com o rótulo Estreptomicina e a coluna ETIONAMIDA, colunas Descrição e Características'
+  - name: outras
+    type: string
+    description: 'Drogas do esquema de tratamento: outras (1 sim, 2 não). Com 1, especifica-se qual. Campo essencial. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [8]
+      locator: '47. Drogas, Outras (OUTRAS), colunas Descrição e Características'
+  - name: trat_super
+    type: string
+    description: 'Se o tratamento supervisionado (TS/DOTS) foi indicado por ocasião do diagnóstico: 1 sim, 2 não, 9 ignorado. Campo obrigatório. O campo de acompanhamento tratsup_at era preenchido automaticamente a partir dele e podia ser alterado depois. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [8, 13]
+      locator: '48. Indicado para Tratamento supervisionado (TS/DOTS)? (TRAT_SUPER); tela de acompanhamento, 12 (TRATSUP_AT), colunas Descrição e Características'
+  - name: dt_mudanca
+    type: date
+    description: 'Campo de acompanhamento do caso. Data de mudança do tratamento por intolerância medicamentosa, toxicidade ou falência. Campo essencial; não pode ser maior que a data atual nem menor que a data de início do tratamento atual. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [13, 14]
+      locator: 'Tela de acompanhamento, 13. Data da mudança de tratamento (DT_MUDANCA), colunas Descrição e Características'
+  - name: situa_9_m
+    type: string
+    description: 'Campo de acompanhamento do caso. Situação até o 9º mês: resultado do tratamento com esquema de duração de 6 meses. As categorias são 1 cura, 2 abandono, 3 óbito por tuberculose, 4 óbito por outras causas, 5 transferência para o mesmo município (outra unidade), 6 transferência para outro município (mesma UF), 7 transferência para outro estado, 8 transferência para outro país, 9 mudança de esquema por intolerância medicamentosa, 10 mudança de diagnóstico, 11 falência, 12 continua em tratamento e 13 TB multirresistente. Campo essencial, não habilitado na forma meningoencefálica. Com 1 a 8, 10 ou 13, o sistema preenchia a situação de encerramento pela tabela de correspondência do documento; com 9, 11 ou 12, o encerramento ficava livre. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [14, 15, 18]
+      locator: 'Tela de acompanhamento, 15. Situação até o 9º mês (SITUA_9_M), e tabela de correspondência da p. 18, colunas Descrição e Características'
+  - name: situa_12_m
+    type: string
+    description: 'Campo de acompanhamento do caso. Situação no 12º mês: resultado do tratamento com esquema de duração de 9 meses (meningite), habilitado só quando a forma é 2 ou 3 e a localização extrapulmonar é meningoencefálica. As categorias são 1 cura, 2 abandono, 3 óbito por tuberculose, 4 óbito por outras causas, 5 transferência no mesmo município (para outra unidade), 6 transferência para outro município (mesma UF), 7 transferência para outro estado, 8 transferência para outro país, 9 mudança de esquema por intolerância medicamentosa, 10 mudança de diagnóstico e 11 continua em tratamento. Campo essencial. Com 1 a 8 ou 10, o sistema preenchia a situação de encerramento pela tabela de correspondência do documento; com 9 ou 11, o encerramento ficava livre. Campo do dicionário do Sinan NET 4.0; o dicionário de 23/07/2020 não o lista.'
+    fonte_descricao:
+      source_id: sinan-24c47f8e5025
+      pages: [15, 16, 18]
+      locator: 'Tela de acompanhamento, 16. Situação no 12º mês (SITUA_12_M), e tabela de correspondência da p. 18, colunas Descrição e Características'
+  - name: dt_diag
+    type: date
+    description: 'Data do diagnóstico: data do diagnóstico ou da evidência laboratorial e/ou clínica da doença, de acordo com a definição de caso vigente no momento da notificação. Campo obrigatório. É o item 7 da ficha de tuberculose; o dicionário do Sinan NET 4.0 diz que os campos 1 a 30 seguem a ficha de notificação, exceto a data de diagnóstico.'
+    fonte_descricao:
+    - source_id: sinan-55ac24f87b0d
+      pages: [1]
+      locator: 'Item 7 das instruções de preenchimento da ficha de notificação/investigação'
+    - source_id: sinan-24c47f8e5025
+      pages: [1]
+      locator: 'Parágrafo de abertura: campos de 1 a 30 correspondem aos da ficha de notificação, exceto a data de diagnóstico'
   # DENGBR07-12 publica NU_IDADE_N como F 4 e DENGBR13 como N 4 (leiautes.json da evidência
   # de 2026-11-20). Nenhum arquivo dessas duas bases foi auditado, então o campo não declara
   # a derivação de idade do bloco comum.
