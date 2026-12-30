@@ -371,3 +371,23 @@ def test_a_second_description_source_the_registry_lacks_is_refused(monkeypatch):
     entry["fonte_descricao"][1]["source_id"] = "sinan-000000000000"
     with pytest.raises(ValueError, match="unknown source"):
         gerar.description_claim(entry, "x", {"sinan-0e0aac57f975"}, _revisao())
+
+
+def test_the_outcome_is_defined_code_by_code_from_the_manual():
+    """`situa_ence` 2 (abandono) is a patient who took the medicine for 30 days or more and
+    stopped for 30 consecutive days or more; 10 (abandono primário) took it for less than 30
+    days, or never started (Manual de Recomendações para o Controle da Tuberculose no
+    Brasil, 2nd ed., 2019, printed pp. 334-335, pages 335-336 of the PDF)."""
+    fields = {f["field"]["name"]: f for f in describe_dataset("sinan_tuberculose")["fields"]}
+    column = fields["situa_ence"]
+    text = column["field"]["description"]
+    assert (
+        "2, abandono: usou o medicamento por 30 dias ou mais e interrompeu o tratamento por "
+        "30 dias consecutivos ou mais." in text
+    )
+    assert "10, abandono primário: usou o medicamento por menos de 30 dias" in text
+    (claim,) = [c for c in column["claims"] if c["target"] == "/field/description"]
+    assert [(e["source_id"], e["pages"]) for e in claim["evidence"]] == [
+        ("sinan-0e0aac57f975", [9, 19, 20]),
+        ("sinan-7578aba6cdd5", [335, 336, 341]),
+    ]

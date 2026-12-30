@@ -57,6 +57,22 @@
   drug's name. The date of diagnosis (`dt_diag`) takes its text from item 7 of the
   filling instructions; `tpuninot` stays without a description.
 
+- **`sinan_tuberculose` 1.5.0 — the type of entry and the outcome are defined code by code.**
+  `tratamento` and `situa_ence` listed their codes without saying what each means. Their
+  descriptions now carry the definitions of the Manual de Recomendações para o Controle da
+  Tuberculose no Brasil (2nd edition, 2019, section 10.2), cited beside the dictionary:
+  cure, default (30 days of medicine or more, then 30 consecutive days or more without
+  it), primary default, death from tuberculosis and from other causes, transfer, change
+  of diagnosis, drug-resistant tuberculosis, change of regimen and failure; and new case,
+  relapse, return after default, transfer and post-mortem. The dataset page replaces "no
+  page says a transfer opens a new notification" with what the manual says: the unit that
+  receives the patient notifies again, and the linkage routine later merges the two
+  records. It gains four caveats: a person can hold more than one row, and one kind of
+  duplicate is never linked; recent years are still open by the closing deadlines (nine
+  and fifteen months); outcomes 7, 8 and 9 continue in SITE-TB; and for people deprived
+  of liberty the municipality of residence is the prison's. The manual enters the sources
+  registry.
+
 ## v0.5.51 — 2026-12-24
 
 ### Research

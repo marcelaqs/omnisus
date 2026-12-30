@@ -747,6 +747,20 @@
       "last_checked_on": "2026-12-29"
     },
     {
+      "id": "sinan-7578aba6cdd5",
+      "category": "SINAN",
+      "title": "Manual de Recomendações para o Controle da Tuberculose no Brasil, 2ª edição atualizada",
+      "publisher": "Ministério da Saúde / Secretaria de Vigilância em Saúde",
+      "authority": "official",
+      "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/tuberculose/manual-de-recomendacoes-e-controle-da-tuberculose-no-brasil-2a-ed.pdf",
+      "sha256": "7578aba6cdd520237144bf1686c56ca4a887e62bc38b66f42e8827d28a2feeab",
+      "bytes": 3759027,
+      "edition": "2ª edição atualizada, 2019",
+      "published_on": null,
+      "retrieved_on": "2026-12-29",
+      "last_checked_on": "2026-12-30"
+    },
+    {
       "id": "sinan-b0e9d0ef283b",
       "category": "SINAN",
       "title": "Tuberculose_Acomp_v5.pdf",

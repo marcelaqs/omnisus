@@ -559,11 +559,14 @@ agravo:
       decodificação.
   - name: tratamento
     type: string
-    description: 'Tipo de entrada do paciente na unidade de saúde. Caso novo é todo paciente que nunca se submeteu ao tratamento de tuberculose, ou o fez por até 30 dias. Os retratamentos podem acontecer por recidiva, após cura, e por reingresso após abandono, quando ocorre interrupção de um tratamento por mais de 30 dias. "Não sabe" só deve ser preenchido quando esgotadas as possibilidades de investigação das entradas anteriores do paciente. Transferência se refere ao paciente encaminhado de outro serviço para seguimento do tratamento. Pós-óbito são os casos identificados tardiamente, no momento ou após a morte do paciente. Campo obrigatório; com entrada 6 (pós-óbito), a situação de encerramento só pode ser 3 (óbito por TB) ou 4 (óbito por outras causas).'
+    description: 'Tipo de entrada do paciente na unidade de saúde. 1, caso novo: tuberculose ativa em quem nunca usou medicamento antituberculose ou usou por menos de 30 dias (o dicionário diz "até 30 dias"). 2, recidiva: tuberculose ativa em quem foi tratado antes e teve alta por cura comprovada ou por ter completado o tratamento. 3, reingresso após abandono: tuberculose ativa em quem foi tratado antes por mais de 30 dias e deixou de tomar o medicamento por 30 dias consecutivos ou mais. 4, não sabe: história prévia desconhecida, registrado só quando esgotadas as possibilidades de investigação. 5, transferência: paciente que chega à unidade para continuar o tratamento iniciado em outra, sem interrupção de 30 dias ou mais; todo paciente transferido é notificado pela unidade que o recebe. 6, pós-óbito: caso nunca registrado no Sinan, descoberto após a morte por investigação epidemiológica; não vale para quem teve o diagnóstico antes do óbito. Recidiva e reingresso após abandono são retratamentos; transferência, não sabe e pós-óbito são definições operacionais, para registro no Sinan. Campo obrigatório; com entrada 6 (pós-óbito), a situação de encerramento só pode ser 3 (óbito por TB) ou 4 (óbito por outras causas).'
     fonte_descricao:
-      source_id: sinan-0e0aac57f975
+    - source_id: sinan-0e0aac57f975
       pages: [1, 2]
       locator: '32. Tipo de Entrada (DBF TRATAMENTO), colunas Descrição e Característica'
+    - source_id: sinan-7578aba6cdd5
+      pages: [334, 335]
+      locator: 'Seção 10.2.1, Notificação do caso, tipos de entrada e observações (pp. 333–334 impressas)'
     x-decode:
       '1': Caso Novo
       '2': Recidiva
@@ -1082,11 +1085,14 @@ agravo:
       locator: '61. Total de Contatos Examinados (dicionário: NU_CONT_EX; DBF: NU_COMU_EX), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
   - name: situa_ence
     type: string
-    description: 'Campo de acompanhamento do caso. Situação de encerramento do caso notificado. Campo obrigatório quando a data de encerramento está preenchida. Com 5 (transferência), habilita o campo "Se transferência". É preenchida automaticamente com 7 (TB-DR) se o teste de sensibilidade for preenchido com 1, 2 ou 3.'
+    description: 'Campo de acompanhamento do caso. Situação de encerramento do caso notificado. 1, cura: duas baciloscopias negativas, uma em qualquer mês de acompanhamento e outra ao final do tratamento (5º ou 6º mês), ou tratamento completo sem evidência de falência, com alta por critérios clínicos e radiológicos quando não foi possível fazer baciloscopia. 2, abandono: usou o medicamento por 30 dias ou mais e interrompeu o tratamento por 30 dias consecutivos ou mais. 3, óbito por tuberculose: a tuberculose (CID-10 A15 a A19) é a causa básica, de acordo com o SIM. 4, óbito por outras causas: a causa básica não foi a tuberculose, que consta como causa associada, de acordo com o SIM. 5, transferência: o doente foi transferido para outro serviço de saúde. 6, mudança de diagnóstico: elucidou-se que não era um caso de tuberculose. 7, TB-DR: resistência a qualquer medicamento antituberculose confirmada por teste de sensibilidade ou teste rápido molecular, exceto a monorresistência a etambutol, pirazinamida ou estreptomicina com o esquema básico mantido. 8, mudança de esquema: regime diferente do esquema básico, por intolerância ou toxicidade medicamentosa. 9, falência: baciloscopia de escarro positiva ao final do tratamento; fortemente positiva (++ ou +++) no início e mantida até o 4º mês; ou positiva, negativada e de novo positiva por 2 meses consecutivos a partir do 4º mês. 10, abandono primário: usou o medicamento por menos de 30 dias e interrompeu por 30 dias consecutivos ou mais, ou foi diagnosticado e não iniciou o tratamento. Os casos encerrados como 7, 8 ou 9 são notificados e acompanhados no SITE-TB. Campo obrigatório quando a data de encerramento está preenchida. Com 5 (transferência), habilita o campo "Se transferência". É preenchida automaticamente com 7 (TB-DR) se o teste de sensibilidade for preenchido com 1, 2 ou 3.'
     fonte_descricao:
-      source_id: sinan-0e0aac57f975
+    - source_id: sinan-0e0aac57f975
       pages: [9, 19, 20]
       locator: '62. Situação de encerramento (SITUA_ENCE), colunas Descrição e Característica; seção Acompanhamento, que abre na p. 9'
+    - source_id: sinan-7578aba6cdd5
+      pages: [335, 336, 341]
+      locator: 'Seções 10.2.3, Encerramento dos casos (pp. 334–335 impressas), e 10.3.2, casos encerrados no Sinan e notificados no SITE-TB (p. 340 impressa)'
     x-decode:
       '1': Cura
       '2': Abandono

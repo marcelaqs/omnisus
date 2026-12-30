@@ -12,10 +12,14 @@ nacional por ano: 2001 a 2019 no diretório final e 2020 a 2025 no preliminar
 - Uma linha é uma notificação: os campos da notificação individual seguem o Dicionário
   Notificação Individual v5, e os do agravo seguem o Dicionário de Dados de Tuberculose
   (`DICI_DADOS_NET_Tuberculose_23_07_2020.pdf`, campos 31 a 66).
-- O código de transferência aparece em dois campos, mas as páginas citadas não afirmam
-  que ele abre uma nova notificação: `TRATAMENTO` 5 = Transferência (Tipo de Entrada,
-  p. 1) e `SITUA_ENCE` 5 = Transferência (Situação de Encerramento; preenchida com essa
-  opção, habilita o campo 63 "Se transferência", pp. 19–20).
+- A transferência abre uma nova notificação: "todo paciente transferido deve ser
+  notificado pela unidade que o recebe", com tipo de entrada 5 (`tratamento`), e a
+  unidade de origem encerra o caso com `situa_ence` 5 (Manual de Recomendações para o
+  Controle da Tuberculose no Brasil, 2ª ed., 2019, pp. 333 e 336). As duas notificações
+  devem depois ser vinculadas pelo primeiro nível informatizado. A rotina de vinculação
+  mantém "em um único registro" os dados de notificação/investigação da unidade de
+  origem e os de acompanhamento da unidade que conclui o tratamento (p. 336); o manual
+  recomenda fazê-la depois de concluído o tratamento (p. 337).
 - A notificação é acompanhada no tempo, e o arquivo guarda as duas partes na mesma linha.
   A ficha de notificação/investigação vai até o campo 47: as instruções de preenchimento
   (`Tuberculose_v5_instr.pdf`) terminam nele. Os campos 48 a 66 são da Tela de
@@ -91,6 +95,32 @@ nacional por ano: 2001 a 2019 no diretório final e 2020 a 2025 no preliminar
 - `situa_9_m` e `situa_12_m` têm listas de códigos próprias e diferentes entre si: 11 é
   falência na primeira e "continua em tratamento" na segunda. A primeira é o resultado do
   esquema de 6 meses; a segunda, o do esquema de 9 meses, só na forma meningoencefálica.
+- Uma pessoa pode ter mais de uma linha, e nem toda repetição é erro (manual, pp.
+  336–338). Recidiva e reingresso após abandono são tratamentos diferentes e ficam como
+  registros separados. Notificações do mesmo tratamento em unidades diferentes ficam em
+  duas linhas enquanto não são vinculadas: a de origem encerrada por transferência e a
+  de destino com entrada por transferência. Pela regra do manual há ainda um caso em que
+  as duas ficam: quando o paciente passa por um serviço de urgência numa intercorrência
+  e segue em tratamento na unidade de origem, o serviço de urgência notifica com entrada
+  e encerramento por transferência, e as fichas são marcadas "não listar", sem
+  vinculação. A prática pode ser outra. Pelo relato da revisora (marcelaqs, vigilância
+  epidemiológica municipal), dentro do mesmo município a pessoa consta uma só vez: a
+  vigilância mantém uma ficha e a completa à mão com os dados da segunda, ou não digita
+  a segunda; e a vigilância municipal não vê a ficha de outro município, de modo que a
+  vinculação entre municípios cabe à Regional de Saúde. O manual prevê análise do
+  relatório de duplicidade pelo município, pela regional e pelo estado (p. 336). Quantas
+  linhas repetidas sobram no arquivo não foi medido, e o arquivo público não traz
+  identificador para juntá-las; linhas com `tratamento` 5 ou `situa_ence` 5 pedem esse
+  cuidado antes de serem contadas como casos.
+- Os prazos de encerramento explicam por que os anos recentes vêm com `situa_ence` em
+  branco: o manual recomenda encerrar em até nove meses os casos em esquema básico (de
+  seis meses) e em até 15 meses os de tuberculose meningoencefálica (p. 334).
+- Os casos encerrados como TB-DR (7), mudança de esquema (8) ou falência (9) continuam
+  em outro sistema, o SITE-TB, que o omnisus não importa (manual, p. 340). No Sinan esses
+  códigos são o fim do registro, não o desfecho do tratamento.
+- Na população privada de liberdade, o município e a UF de residência registrados são
+  os do presídio, "para fins de cálculos de indicadores" (manual, p. 338). Com
+  `pop_liber` = 1, `id_mn_resi` não é onde a pessoa morava.
 - `tpuninot` é o único campo do agravo sem descrição: nenhum documento lido o cita. Pela
   leitura da revisora (marcelaqs, da prática de vigilância epidemiológica), é o tipo da
   unidade notificante. No recorte de 3.000 registros de `TUBEBR20` vem preenchido em 229,
@@ -170,6 +200,13 @@ Passo a passo com Chagas, hanseníase, tuberculose e dengue, análise e procedê
   Sistema de Informação de Agravos de Notificação (Sinan): principais características da
   notificação e da análise de dados relacionada à tuberculose. Epidemiol Serv Saude.
   2020;29(1):e2019017. <https://doi.org/10.5123/S1679-49742020000100009>
+- Manual de Recomendações para o Controle da Tuberculose no Brasil, 2ª edição
+  atualizada, Ministério da Saúde, 2019, capítulo 10.2 (O Sinan), pp. 332–339, e 10.3.2,
+  p. 340:
+  <https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/tuberculose/manual-de-recomendacoes-e-controle-da-tuberculose-no-brasil-2a-ed.pdf>
+  — consultado em 2026-12-29; 3.759.027 bytes; SHA-256
+  `7578aba6cdd520237144bf1686c56ca4a887e62bc38b66f42e8827d28a2feeab`. Registro:
+  `sinan-7578aba6cdd5`.
 - Guia de Vigilância em Saúde, 7ª edição, Ministério da Saúde, 2026
   (`guia_vigilancia_saude_7ed.pdf`), capítulo Tuberculose, "Tratamento diretamente observado"
   (pp. 1275–1276) e "Acompanhamento e encerramento dos casos" (p. 1290):
